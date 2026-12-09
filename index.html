@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -24,6 +23,9 @@ button:hover{background:#075d78}
 .section{display:none;background:white;padding:20px;border-radius:16px;margin-top:18px}
 .subject{background:#eef6ff;padding:14px;margin:10px 0;border-radius:12px;cursor:pointer}
 .back{background:#64748b}
+.lesson-item{background:white;border-right:4px solid #087e9b;border-radius:10px;padding:12px 14px;margin-top:10px;box-shadow:0 2px 6px #0001}
+.lesson-link{display:inline-block;margin-top:6px;color:#123b70;font-weight:bold;text-decoration:none}
+.lesson-link:hover{text-decoration:underline}
 footer{text-align:center;padding:25px;color:#64748b;font-size:14px}
 </style>
 </head>
@@ -65,7 +67,8 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:14px}
 <p>مرحباً بك في فضاء المادة.</p>
 <div class="subject">
 <h3>📘 الدروس</h3>
-<p>سيتم إضافة الدروس التعليمية والملخصات هنا.</p>
+<p id="lessonsIntro">سيتم إضافة الدروس التعليمية والملخصات هنا.</p>
+<div id="lessonsList"></div>
 </div>
 <div class="subject">
 <h3>📝 التمارين</h3>
@@ -89,6 +92,16 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:14px}
 <script>
 let grade=6;
 let subjects=[];
+const lessonsData={
+  5:{
+    "التاريخ":[
+      {
+        title:"الوثائق التاريخية الصامتة والمكتوبة",
+        file:"5ème-lesson-history-docs.html"
+      }
+    ]
+  }
+};
 function openGrade(n){
 grade=n;
 subjects=n===6?
@@ -101,10 +114,28 @@ document.getElementById("gradeTitle").textContent="مواد السنة "+(n===6?
 document.getElementById("subjectList").innerHTML=subjects.map(s=>
 `<div class="subject" onclick="openSubject('${s}')">📚 ${s} ←</div>`).join("");
 }
+function renderLessons(currentGrade,currentSubject){
+const listEl=document.getElementById("lessonsList");
+const introEl=document.getElementById("lessonsIntro");
+const gradeLessons=lessonsData[currentGrade]||{};
+const subjectLessons=gradeLessons[currentSubject]||[];
+if(subjectLessons.length>0){
+introEl.textContent="الدروس المتاحة في هذه المادة:";
+listEl.innerHTML=subjectLessons.map(item=>`
+<div class="lesson-item">
+<div>📄 ${item.title}</div>
+<a class="lesson-link" href="${encodeURI(item.file)}">فتح الدرس ←</a>
+</div>`).join("");
+}else{
+introEl.textContent="سيتم إضافة الدروس التعليمية والملخصات هنا.";
+listEl.innerHTML="";
+}
+}
 function openSubject(s){
 document.getElementById("subjects").style.display="none";
 document.getElementById("details").style.display="block";
 document.getElementById("subjectTitle").textContent=s;
+renderLessons(grade,s);
 document.getElementById("quiz").innerHTML="";
 }
 function goHome(){
