@@ -101,8 +101,11 @@ url:"5%C3%A8me-lesson-history-capsian.html"
 ]
 };
 
-/* درس الجغرافيا للسنة الخامسة */
-const geographyLesson=`
+/* دروس الجغرافيا للسنة الخامسة */
+const geographyLessons=[
+{
+title:"🌍 الدرس الأول: موقع البلاد التونسية",
+content:`
 <div class="geo-box">
 <h3>🎯 الهدف من الدرس</h3>
 أن يتعرف المتعلم موقع البلاد التونسية بالنسبة إلى قارة إفريقيا والبحر الأبيض المتوسط والبلدان المجاورة.
@@ -125,7 +128,7 @@ const geographyLesson=`
 
 <div class="geo-box">
 <h3>🌍 خريطة توضيحية لموقع تونس</h3>
-<svg class="geo-map" viewBox="0 0 600 390" role="img" aria-label="رسم توضيحي لموقع تونس بين الجزائر وليبيا والبحر الأبيض المتوسط">
+<svg class="geo-map" viewBox="0 0 600 390" role="img" aria-label="رسم توضيحي لموقع تونس">
 <rect width="600" height="390" rx="15" fill="#dff3fa"/>
 <text x="300" y="35" text-anchor="middle" font-size="23" fill="#087e91" font-weight="bold">البحر الأبيض المتوسط</text>
 <path d="M0 70 L160 70 L185 105 L170 150 L190 190 L165 235 L180 290 L150 390 L0 390Z" fill="#d9d1b5" stroke="#9d9276" stroke-width="2"/>
@@ -135,8 +138,6 @@ const geographyLesson=`
 <path d="M270 65 L315 75 L340 105 L330 140 L350 170 L325 205 L330 240 L305 265 L285 235 L275 200 L250 175 L260 135 L245 100Z" fill="#e8c65e" stroke="#9a7622" stroke-width="3"/>
 <text x="292" y="160" text-anchor="middle" font-size="22" font-weight="bold" fill="#594314">تونس</text>
 <text x="292" y="185" text-anchor="middle" font-size="13" fill="#594314">البلاد التونسية</text>
-<path d="M220 95 L252 115" stroke="#087e91" stroke-width="3"/>
-<text x="215" y="80" text-anchor="end" font-size="15" fill="#087e91">شمال</text>
 <text x="300" y="350" text-anchor="middle" font-size="17" fill="#5b503b">رسم توضيحي مبسط - غير مقياسي</text>
 </svg>
 <p>نلاحظ من الرسم أن تونس تقع بين الجزائر غرباً وليبيا جنوب شرق، وتطل على البحر الأبيض المتوسط شمالاً وشرقاً.</p>
@@ -171,10 +172,13 @@ const geographyLesson=`
 <div id="answer3" class="geo-answer">البحر الأبيض المتوسط.</div>
 </div>
 <p style="text-align:center;color:#087e91;font-weight:bold">إعداد المربي مروان سعنون</p>
-`;
+`
+}
+];
 
 /* التنقل بين الصفحات */
 let currentGrade=6;
+let currentSubject="";
 
 function show(id){
 ["home","subjects","details"].forEach(x=>{
@@ -205,20 +209,29 @@ show("subjects");
 }
 
 function openSubject(name){
+currentSubject=name;
+
 document.getElementById("subjectTitle").textContent=
 name+" - السنة "+(currentGrade===6?"السادسة":"الخامسة");
 
 const list=document.getElementById("lessonsList");
 list.innerHTML="";
 
-/* عرض درس الجغرافيا داخل التطبيقة */
+/* قائمة دروس الجغرافيا للسنة الخامسة */
 if(name==="الجغرافيا" && currentGrade===5){
-list.innerHTML=geographyLesson;
+geographyLessons.forEach((item,index)=>{
+const b=document.createElement("button");
+b.className="lesson";
+b.type="button";
+b.textContent=item.title+" ← افتح الدرس";
+b.onclick=()=>openGeographyLesson(index);
+list.appendChild(b);
+});
 show("details");
 return;
 }
 
-/* عرض دروس التاريخ من ملفات المستودع */
+/* قائمة دروس التاريخ */
 const available=lessons[name+"-"+currentGrade]||[];
 
 if(available.length){
@@ -238,6 +251,20 @@ p.textContent=
 list.appendChild(p);
 }
 
+show("details");
+}
+
+/* فتح درس الجغرافيا عند الضغط على عنوانه */
+function openGeographyLesson(index){
+const item=geographyLessons[index];
+const list=document.getElementById("lessonsList");
+
+list.innerHTML=`
+<button class="back" onclick="openSubject('الجغرافيا')">↩ العودة إلى قائمة الدروس</button>
+${item.content}
+`;
+
+document.getElementById("subjectTitle").textContent=item.title;
 show("details");
 }
 
