@@ -1,3 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدرستي التفاعلية - مروان سعنون</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f0f5fa;color:#18334a}
+header{background:linear-gradient(135deg,#123653,#087e91);color:white;text-align:center;padding:28px 12px;border-bottom:5px solid #e9bd55}
+header h1{font-size:28px;margin:12px}
+.logo{font-size:42px}
+main{max-width:850px;margin:25px auto;padding:12px}
+.panel{background:white;padding:22px;border-radius:18px;box-shadow:0 5px 20px #0001;margin-bottom:20px}
+h2{color:#126078}
+.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:20px}
+button{font-family:inherit;cursor:pointer;transition:.2s}
+button:active{transform:scale(.97)}
+.grade{padding:25px 12px;border-radius:16px;background:linear-gradient(135deg,#126078,#123653);color:white;font-size:21px;font-weight:bold;min-height:130px;border:0}
+.grade span{display:block;font-size:38px;margin-bottom:10px}
+.subject{background:#edf6fa;border:2px solid #d9eaf0;color:#123653;border-radius:13px;padding:18px;font-size:18px;font-weight:bold;width:100%;text-align:right}
+.back{background:#e8eef3;color:#123653;padding:12px 18px;border-radius:10px;font-weight:bold;margin:5px;border:0}
+.lesson{display:block;width:100%;text-align:right;padding:17px;margin:12px 0;background:#fff7e5;color:#654b12;border:1px solid #f0dca8;border-radius:12px;font-size:17px;text-decoration:none;font-weight:bold}
+.content{background:#f0f7fa;border-right:4px solid #e9bd55;padding:18px;border-radius:10px;line-height:2;margin-top:15px;white-space:pre-wrap}
+.geo-box{background:#f0f8fc;border-radius:14px;padding:15px;margin:15px 0;line-height:2}
+.geo-box h3{color:#087e91}
+.geo-map{width:100%;height:auto;display:block;background:#dff3fa;border-radius:12px;margin:15px auto}
+.geo-question{background:#fff7e5;padding:15px;border-radius:12px;margin:15px 0;line-height:2}
+.geo-answer{background:#e7f6ed;padding:12px;border-radius:10px;margin-top:10px;display:none}
+.geo-button{background:#126078;color:white;border:0;border-radius:10px;padding:12px 20px;font-size:16px;margin-top:10px}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:#637b8b}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎓</div>
+<h1>مدرستي التفاعلية</h1>
+<p>فضاء التعلم والاكتشاف</p>
+<strong>إعداد المربي مروان سعنون</strong>
+</header>
+
+<main>
+<section id="home" class="panel center">
+<h2>مرحباً بكم في مدرستي</h2>
+<p>اختر مستواك الدراسي</p>
+<div class="grid">
+<button class="grade" onclick="openGrade(6)"><span>🎓</span>السنة السادسة</button>
+<button class="grade" onclick="openGrade(5)"><span>✏️</span>السنة الخامسة</button>
+</div>
+</section>
+
+<section id="subjects" class="panel hidden">
+<button class="back" onclick="goHome()">↩ الرئيسية</button>
+<h2 id="gradeTitle"></h2>
+<p>اختر المادة التعليمية:</p>
+<div id="subjectList" class="grid"></div>
+</section>
+
+<section id="details" class="panel hidden">
+<button class="back" onclick="goSubjects()">↩ المواد</button>
+<button class="back" onclick="goHome()">⌂ الرئيسية</button>
+<h2 id="subjectTitle"></h2>
+<h3>📘 الدروس والملخصات</h3>
+<div id="lessonsList"></div>
+</section>
+</main>
+
+<footer>© 2026 مدرستي التفاعلية<br>المربي مروان سعنون</footer>
+
+<script>
+const subjects={
+6:[
+["📜","التاريخ"],
+["🌍","الجغرافيا"],
+["🤝","التربية المدنية"],
+["☪️","التربية الإسلامية"],
+["📐","الرياضيات"],
+["🔬","الإيقاظ العلمي"]
+],
+5:[
+["📜","التاريخ"],
+["🌍","الجغرافيا"],
+["🤝","التربية المدنية"]
+]
+};
+
+/* دروس التاريخ للسنة الخامسة */
+const lessons={
+"التاريخ-5":[
+{
+title:"📚 الدرس الأول: الوثائق التاريخية الصامتة والمكتوبة",
+url:"5%C3%A8me-lesson-history-docs.html"
+},
+{
+title:"📜 الدرس الثاني: الحضارة القبصية",
+url:"5%C3%A8me-lesson-history-capsian.html"
+}
+]
+};
+
+/* دروس الجغرافيا للسنة الخامسة */
+const geographyLessons=[
+
+/* الدرس الأول */
+{
+title:"🌍 الدرس الأول: موقع البلاد التونسية",
+content:`
+<div class="geo-box">
+<h3>🎯 الهدف من الدرس</h3>
+أن يتعرف المتعلم موقع البلاد التونسية بالنسبة إلى قارة إفريقيا والبحر الأبيض المتوسط والبلدان المجاورة.
+</div>
+
+<div class="geo-box">
+<h3>📖 1- موقع البلاد التونسية</h3>
+تقع البلاد التونسية في شمال قارة إفريقيا، وهي جزء من بلاد المغرب العربي.
+وتطل على البحر الأبيض المتوسط من الشمال والشرق.
+</div>
+
+<div class="geo-box">
+<h3>🗺️ 2- موقع تونس بالنسبة إلى البلدان المجاورة</h3>
+<ul>
+<li>الجزائر: تقع غرب البلاد التونسية.</li>
+<li>ليبيا: تقع جنوب شرق البلاد التونسية.</li>
+<li>البحر الأبيض المتوسط: يقع شمال تونس وشرقها.</li>
+</ul>
+</div>
+
+<div class="geo-box">
+<h3>🌍 خريطة توضيحية لموقع تونس</h3>
+<svg class="geo-map" viewBox="0 0 600 390" role="img" aria-label="رسم توضيحي لموقع تونس">
+<rect width="600" height="390" rx="15" fill="#dff3fa"/>
+<text x="300" y="35" text-anchor="middle" font-size="23" fill="#087e91" font-weight="bold">البحر الأبيض المتوسط</text>
+<path d="M0 70 L160 70 L185 105 L170 150 L190 190 L165 235 L180 290 L150 390 L0 390Z" fill="#d9d1b5" stroke="#9d9276" stroke-width="2"/>
+<text x="70" y="205" text-anchor="middle" font-size="23" fill="#5b503b">الجزائر</text>
+<path d="M390 105 L600 85 L600 390 L380 390 L400 315 L390 260 L410 205Z" fill="#d9d1b5" stroke="#9d9276" stroke-width="2"/>
+<text x="500" y="260" text-anchor="middle" font-size="23" fill="#5b503b">ليبيا</text>
+<path d="M270 65 L315 75 L340 105 L330 140 L350 170 L325 205 L330 240 L305 265 L285 235 L275 200 L250 175 L260 135 L245 100Z" fill="#e8c65e" stroke="#9a7622" stroke-width="3"/>
+<text x="292" y="160" text-anchor="middle" font-size="22" font-weight="bold" fill="#594314">تونس</text>
+<text x="292" y="185" text-anchor="middle" font-size="13" fill="#594314">البلاد التونسية</text>
+<text x="300" y="350" text-anchor="middle" font-size="17" fill="#5b503b">رسم توضيحي مبسط - غير مقياسي</text>
+</svg>
+<p>نلاحظ من الرسم أن تونس تقع بين الجزائر غرباً وليبيا جنوب شرق، وتطل على البحر الأبيض المتوسط شمالاً وشرقاً.</p>
+</div>
+
+<div class="geo-box">
+<h3>📌 3- أهمية موقع البلاد التونسية</h3>
+<ul>
+<li>تطل على البحر الأبيض المتوسط.</li>
+<li>تربط بين المغرب العربي وأوروبا عبر البحر.</li>
+<li>يساعد موقعها على تنشيط المبادلات التجارية والسياحة.</li>
+</ul>
+</div>
+
+<div class="geo-box">
+<h3>📝 الاستنتاج</h3>
+تقع البلاد التونسية في شمال قارة إفريقيا، بين الجزائر غرباً وليبيا جنوب شرق، ويحدها البحر الأبيض المتوسط شمالاً وشرقاً.
+</div>
+
+<div class="geo-question">
+<h3>🧠 اختبر معلوماتك</h3>
+<p><strong>1- في أي قارة تقع البلاد التونسية؟</strong></p>
+<button class="geo-button" onclick="showAnswer('answer1')">إظهار الإجابة</button>
+<div id="answer1" class="geo-answer">تقع في قارة إفريقيا.</div>
+
+<p><strong>2- ما البلد الذي يحد تونس من الغرب؟</strong></p>
+<button class="geo-button" onclick="showAnswer('answer2')">إظهار الإجابة</button>
+<div id="answer2" class="geo-answer">الجزائر.</div>
+
+<p><strong>3- ما البحر الذي تطل عليه تونس؟</strong></p>
+<button class="geo-button" onclick="showAnswer('answer3')">إظهار الإجابة</button>
+<div id="answer3" class="geo-answer">البحر الأبيض المتوسط.</div>
+</div>
+<p style="text-align:center;color:#087e91;font-weight:bold">إعداد المربي مروان سعنون</p>
+`
+},
+
+/* الدرس الثاني */
+{
+title:"🌐 الدرس الثاني: القارات والمحيطات والوحدات التضاريسية الكبرى",
+content:`
+<div class="geo-box">
+<h3>🎯 الهدف من الدرس</h3>
+أن يتعرف المتعلم القارات والمحيطات الكبرى، ويميز أهم الوحدات التضاريسية على سطح الأرض.
+</div>
+
+<div class="geo-box">
+<h3>🌍 1- القارات</h3>
+القارة مساحة واسعة جداً من اليابسة تضم بلداناً ومناطق مختلفة.
+
+تنقسم اليابسة إلى سبع قارات:
+<ul>
+<li>آسيا.</li>
+<li>إفريقيا.</li>
+<li>أوروبا.</li>
+<li>أمريكا الشمالية.</li>
+<li>أمريكا الجنوبية.</li>
+<li>أوقيانوسيا.</li>
+<li>القارة القطبية الجنوبية.</li>
+</ul>
+</div>
+
+<div class="geo-box">
+<h3>🗺️ رسم توضيحي للقارات</h3>
+<svg class="geo-map" viewBox="0 0 600 360" role="img" aria-label="رسم مبسط للقارات السبع">
+<rect width="600" height="360" rx="15" fill="#bde8f5"/>
+<g fill="#80b879" stroke="#477d50" stroke-width="2">
+<path d="M65 65 L110 40 L160 55 L185 90 L160 125 L130 140 L115 190 L90 165 L70 125Z"/>
+<path d="M150 190 L185 180 L210 215 L195 275 L170 315 L150 270 L135 230Z"/>
+<path d="M245 65 L290 50 L320 75 L300 110 L270 115 L250 95Z"/>
+<path d="M300 130 L330 140 L350 185 L330 225 L310 210 L290 165Z"/>
+<path d="M375 65 L430 45 L480 65 L520 105 L500 140 L455 135 L425 115 L390 125 L365 100Z"/>
+<path d="M410 175 L445 170 L475 205 L455 260 L425 285 L405 240Z"/>
+<path d="M210 325 L275 315 L340 325 L390 315 L410 335 L350 345 L260 345Z"/>
+</g>
+<g fill="#173d55" font-size="16" font-weight="bold" text-anchor="middle">
+<text x="120" y="105">أمريكا</text>
+<text x="120" y="125">الشمالية</text>
+<text x="175" y="245">أمريكا</text>
+<text x="175" y="265">الجنوبية</text>
+<text x="280" y="85">أوروبا</text>
+<text x="315" y="175">إفريقيا</text>
+<text x="445" y="95">آسيا</text>
+<text x="440" y="225">أوقيانوسيا</text>
+<text x="310" y="340">القارة القطبية الجنوبية</text>
+</g>
+<text x="300" y="25" text-anchor="middle" font-size="16" fill="#17627a">رسم تخطيطي مبسط للقارات - غير مقياسي</text>
+</svg>
+<p>تختلف القارات في مساحتها ومناخها وتضاريسها، وتحيط بها المحيطات والبحار.</p>
+</div>
+
+<div class="geo-box">
+<h3>🌊 2- المحيطات</h3>
+المحيط مساحة مائية شاسعة ومالحة تفصل بين القارات.
+
+توجد خمسة محيطات كبرى:
+<ul>
+<li>المحيط الهادئ.</li>
+<li>المحيط الأطلسي.</li>
+<li>المحيط الهندي.</li>
+<li>المحيط المتجمد الشمالي.</li>
+<li>المحيط المتجمد الجنوبي.</li>
+</ul>
+</div>
+
+<div class="geo-box">
+<h3>💧 رسم توضيحي للمحيطات</h3>
+<svg class="geo-map" viewBox="0 0 600 300" role="img" aria-label="رسم توضيحي للمحيطات الخمسة">
+<rect width="600" height="300" rx="15" fill="#bde8f5"/>
+<g fill="#176b91" font-size="21" font-weight="bold" text-anchor="middle">
+<text x="300" y="45">المحيط المتجمد الشمالي</text>
+<text x="100" y="145">المحيط</text>
+<text x="100" y="172">الهادئ</text>
+<text x="270" y="145">المحيط</text>
+<text x="270" y="172">الأطلسي</text>
+<text x="455" y="145">المحيط</text>
+<text x="455" y="172">الهندي</text>
+<text x="300" y="265">المحيط المتجمد الجنوبي</text>
+</g>
+<path d="M0 65 Q100 50 200 65 T400 65 T600 65" fill="none" stroke="#fff" stroke-width="5"/>
+<path d="M0 220 Q100 205 200 220 T400 220 T600 220" fill="none" stroke="#fff" stroke-width="5"/>
+</svg>
+<p>المحيطات الخمسة هي أكبر المساحات المائية على سطح الأرض.</p>
+</div>
+
+<div class="geo-box">
+<h3>⛰️ 3- الوحدات التضاريسية الكبرى</h3>
+التضاريس هي أشكال سطح الأرض، ومن أهمها:
+
+<h3>أ- الجبال</h3>
+مرتفعات أرضية شاهقة، تتميز بقممها وسفوحها.
+<ul>
+<li>مثال: جبال الأطلس.</li>
+</ul>
+
+<h3>ب- الهضاب</h3>
+أراض مرتفعة نسبياً، يكون سطحها واسعاً ومستويًا أو قليل التموج.
+<ul>
+<li>مثال: هضبة البحيرات العليا بإفريقيا.</li>
+</ul>
+
+<h3>ج- السهول</h3>
+أراض واسعة ومنبسطة أو قليلة الانحدار، وتصلح غالباً للزراعة والعمران.
+<ul>
+<li>مثال: سهول وادي النيل.</li>
+</ul>
+</div>
+
+<div class="geo-box">
+<h3>🖼️ صورة توضيحية للوحدات التضاريسية</h3>
+<svg class="geo-map" viewBox="0 0 600 300" role="img" aria-label="رسم توضيحي للجبال والهضاب والسهول">
+<rect width="600" height="300" rx="15" fill="#dff3fa"/>
+<rect x="0" y="220" width="600" height="80" fill="#b8dca5"/>
+<path d="M0 220 L55 185 L100 90 L145 165 L180 120 L230 220Z" fill="#8b9b8c" stroke="#586c5a" stroke-width="3"/>
+<path d="M230 220 L270 170 L370 170 L410 220Z" fill="#d5bd76" stroke="#a48b4e" stroke-width="3"/>
+<path d="M410 220 L600 220 L600 300 L410 300Z" fill="#a9d18e"/>
+<path d="M0 220 L600 220" stroke="#527d45" stroke-width="3"/>
+<g fill="#173d55" font-size="20" font-weight="bold" text-anchor="middle">
+<text x="115" y="55">الجبال</text>
+<text x="320" y="145">الهضبة</text>
+<text x="500" y="195">السهل</text>
+</g>
+<g fill="#fff">
+<path d="M100 90 L85 120 L100 112 L115 125Z"/>
+<path d="M180 120 L168 145 L180 139 L192 150Z"/>
+</g>
+<text x="300" y="280" text-anchor="middle" font-size="15" fill="#315b35">رسم توضيحي مبسط للتضاريس</text>
+</svg>
+</div>
+
+<div class="geo-box">
+<h3>📝 الاستنتاج</h3>
+يتكون سطح الأرض من يابسة وماء. وتنقسم اليابسة إلى سبع قارات، وتفصل بينها خمسة محيطات كبرى. وتتنوع التضاريس إلى جبال وهضاب وسهول.
+</div>
+
+<div class="geo-question">
+<h3>🧠 اختبر معلوماتك</h3>
+
+<p><strong>1- كم عدد القارات على سطح الأرض؟</strong></p>
+<button class="geo-button" onclick="showAnswer('answer4')">إظهار الإجابة</button>
+<div id="answer4" class="geo-answer">سبع قارات.</div>
+
+<p><strong>2- ما اسم أكبر محيط؟</strong></p>
+<button class="geo-button" onclick="showAnswer('answer5')">إظهار الإجابة</button>
+<div id="answer5" class="geo-answer">المحيط الهادئ.</div>
+
+<p><strong>3- ما اسم القارة التي تقع فيها تونس؟</strong></p>
+<button class="geo-button" onclick="showAnswer('answer6')">إظهار الإجابة</button>
+<div id="answer6" class="geo-answer">قارة إفريقيا.</div>
+
+<p><strong>4- ما الفرق بين الجبل والسهل؟</strong></p>
+<button class="geo-button" onclick="showAnswer('answer7')">إظهار الإجابة</button>
+<div id="answer7" class="geo-answer">الجبل مرتفع شاهق له قمة وسفوح، أما السهل فهو أرض واسعة منبسطة أو قليلة الانحدار.</div>
+
+<p><strong>5- اذكر الوحدات التضاريسية الكبرى الثلاث.</strong></p>
+<button class="geo-button" onclick="showAnswer('answer8')">إظهار الإجابة</button>
+<div id="answer8" class="geo-answer">الجبال والهضاب والسهول.</div>
+
+</div>
+
+<p style="text-align:center;color:#087e91;font-weight:bold">إعداد المربي مروان سعنون</p>
+`
+}
+
+];
+
+/* التنقل بين الصفحات */
+let currentGrade=6;
+let currentSubject="";
+
+function show(id){
+["home","subjects","details"].forEach(x=>{
+document.getElementById(x).classList.add("hidden");
+});
+document.getElementById(id).classList.remove("hidden");
+window.scrollTo(0,0);
+}
+
+function openGrade(grade){
+currentGrade=grade;
+document.getElementById("gradeTitle").textContent=
+"مواد السنة "+(grade===6?"السادسة":"الخامسة");
+
+const list=document.getElementById("subjectList");
+list.innerHTML="";
+
+subjects[grade].forEach(item=>{
+const b=document.createElement("button");
+b.className="subject";
+b.type="button";
+b.textContent=item[0]+" "+item[1];
+b.onclick=()=>openSubject(item[1]);
+list.appendChild(b);
+});
+
+show("subjects");
+}
+
+function openSubject(name){
+currentSubject=name;
+
+document.getElementById("subjectTitle").textContent=
+name+" - السنة "+(currentGrade===6?"السادسة":"الخامسة");
+
+const list=document.getElementById("lessonsList");
+list.innerHTML="";
+
+/* قائمة دروس الجغرافيا للسنة الخامسة */
+if(name==="الجغرافيا" && currentGrade===5){
+geographyLessons.forEach((item,index)=>{
+const b=document.createElement("button");
+b.className="lesson";
+b.type="button";
 b.textContent=item.title+" ← افتح الدرس";
 b.onclick=()=>openGeographyLesson(index);
 list.appendChild(b);
@@ -29,7 +424,7 @@ list.appendChild(p);
 show("details");
 }
 
-/* فتح درس الجغرافيا عند الضغط على عنوانه */
+/* فتح الدرس المختار */
 function openGeographyLesson(index){
 const item=geographyLessons[index];
 const list=document.getElementById("lessonsList");
