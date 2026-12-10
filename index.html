@@ -4,72 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مدرستي التفاعلية - المربي مروان سعنون</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#f1f5fb;
- color:#17243a;
- line-height:1.9
-}
-header{
- background:linear-gradient(120deg,#102c54,#176b9b);
- color:white;text-align:center;padding:22px 12px;
- border-bottom:5px solid #d8ad45
-}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f1f5fb;color:#17243a;line-height:1.9}
+header{background:linear-gradient(120deg,#102c54,#176b9b);color:white;text-align:center;padding:22px 12px;border-bottom:5px solid #d8ad45}
 header h1{margin:0;font-size:27px}
 header p{margin:5px 0 0;color:#f5df9e}
 main{max-width:950px;margin:20px auto;padding:12px}
-.panel{
- background:white;border-radius:16px;padding:20px;
- margin:14px 0;box-shadow:0 4px 15px #152d5014
-}
+.panel{background:white;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 15px #152d5014}
 h2{color:#164d78;margin-top:0}
 h3{color:#946b13}
-button{
- border:0;border-radius:10px;padding:12px 17px;
- margin:5px;background:#176b9b;color:white;
- font-size:16px;font-weight:bold;cursor:pointer
-}
+button{border:0;border-radius:10px;padding:12px 17px;margin:5px;background:#176b9b;color:white;font-size:16px;font-weight:bold;cursor:pointer}
 button:hover{filter:brightness(.92)}
 .back{background:#596579}
 .subject{background:#174d78;min-width:145px}
-.lesson-btn{
- display:block;width:100%;text-align:right;
- background:#f0f5fa;color:#163b60;
- border:1px solid #d5e1ec;margin:9px 0
-}
+.lesson-btn{display:block;width:100%;text-align:right;background:#f0f5fa;color:#163b60;border:1px solid #d5e1ec;margin:9px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.card{
- background:#fff;border:1px solid #dce5ef;
- border-radius:13px;padding:14px;text-align:center
-}
+.card{background:#fff;border:1px solid #dce5ef;border-radius:13px;padding:14px;text-align:center}
 .hidden{display:none}
-.lesson-title{
- background:#eaf3fb;border-right:5px solid #d8ad45;
- padding:12px;border-radius:8px
-}
-.figure{
- background:#f7f9fc;border:1px solid #dce5ef;
- border-radius:12px;padding:12px;text-align:center;margin:12px 0
-}
+.lesson-title{background:#eaf3fb;border-right:5px solid #d8ad45;padding:12px;border-radius:8px}
+.figure{background:#f7f9fc;border:1px solid #dce5ef;border-radius:12px;padding:12px;text-align:center;margin:12px 0}
 .figure svg{max-width:100%;height:auto}
 .caption{font-size:14px;color:#53677c}
-.exercise{
- background:#fbfcff;border:1px solid #dce5ef;
- border-radius:12px;padding:14px;margin:14px 0
-}
-.answer{
- display:none;background:#e8f7ed;color:#176334;
- padding:10px;border-radius:8px;margin-top:8px
-}
-.option{
- display:block;width:100%;text-align:right;
- background:#edf2f8;color:#1c3551;
- border:2px solid #d8e1eb;margin:7px 0
-}
+.exercise{background:#fbfcff;border:1px solid #dce5ef;border-radius:12px;padding:14px;margin:14px 0}
+.answer{display:none;background:#e8f7ed;color:#176334;padding:10px;border-radius:8px;margin-top:8px}
+.option{display:block;width:100%;text-align:right;background:#edf2f8;color:#1c3551;border:2px solid #d8e1eb;margin:7px 0}
 .option.correct{background:#d9f5df;border-color:#23964b;color:#12652d}
 .option.wrong{background:#ffe0e0;border-color:#d33;color:#a00}
 .feedback{font-weight:bold;margin-top:8px}
@@ -77,552 +36,330 @@ table{border-collapse:collapse;width:100%;margin:12px 0}
 td,th{border:1px solid #cbd7e4;padding:9px;text-align:center}
 th{background:#eaf2f9}
 footer{text-align:center;color:#68788a;padding:20px}
-.number{font-size:23px;font-weight:bold;color:#174d78}
+.number{font-size:23px;font-weight:bold;color:#174d78;direction:ltr;unicode-bidi:embed;display:inline-block}
 .small{font-size:14px;color:#64748b}
+.math{direction:ltr;unicode-bidi:embed;text-align:center;font-size:22px;font-weight:bold;color:#174d78}
 </style>
 </head>
-
 <body>
 <header>
- <h1>📚 مدرستي التفاعلية</h1>
- <p>فضاء التعلم والاكتشاف والنجاح</p>
- <p>إعداد المربي مروان سعنون</p>
+<h1>📚 مدرستي التفاعلية</h1>
+<p>فضاء التعلم والاكتشاف والنجاح</p>
+<p>إعداد المربي مروان سعنون</p>
 </header>
-
 <main>
- <section id="home" class="panel">
-  <h2>مرحباً بكم في مدرستي التفاعلية</h2>
-  <p>اختر مستواك الدراسي للانطلاق في رحلة التعلم.</p>
-  <div class="grid">
-   <button onclick="chooseGrade(5)">السنة الخامسة</button>
-   <button onclick="chooseGrade(6)">السنة السادسة</button>
-  </div>
- </section>
-
- <section id="subjects" class="panel hidden">
-  <button class="back" onclick="goHome()">↩ العودة إلى المستويات</button>
-  <h2 id="gradeTitle"></h2>
-  <p>اختر المادة الدراسية:</p>
-  <div id="subjectList" class="grid"></div>
- </section>
-
- <section id="lessons" class="panel hidden">
-  <button class="back" onclick="goSubjects()">↩ العودة إلى المواد</button>
-  <h2 id="subjectTitle"></h2>
-  <p>اختر الدرس الذي تريد مراجعته:</p>
-  <div id="lessonList"></div>
- </section>
-
- <section id="lessonContent" class="panel hidden">
-  <button class="back" onclick="goLessons()">↩ العودة إلى قائمة الدروس</button>
-  <div id="lessonBody"></div>
- </section>
+<section id="home" class="panel">
+<h2>مرحباً بكم في مدرستي التفاعلية</h2>
+<p>اختر مستواك الدراسي للانطلاق في رحلة التعلم.</p>
+<div class="grid">
+<button onclick="chooseGrade(5)">السنة الخامسة</button>
+<button onclick="chooseGrade(6)">السنة السادسة</button>
+</div>
+</section>
+<section id="subjects" class="panel hidden">
+<button class="back" onclick="goHome()">↩ العودة إلى المستويات</button>
+<h2 id="gradeTitle"></h2>
+<p>اختر المادة الدراسية:</p>
+<div id="subjectList" class="grid"></div>
+</section>
+<section id="lessons" class="panel hidden">
+<button class="back" onclick="goSubjects()">↩ العودة إلى المواد</button>
+<h2 id="subjectTitle"></h2>
+<p>اختر الدرس الذي تريد مراجعته:</p>
+<div id="lessonList"></div>
+</section>
+<section id="lessonContent" class="panel hidden">
+<button class="back" onclick="goLessons()">↩ العودة إلى قائمة الدروس</button>
+<div id="lessonBody"></div>
+</section>
 </main>
-
-<footer>
- مدرستي التفاعلية © ٢٠٢٦ — المربي مروان سعنون
-</footer>
+<footer>مدرستي التفاعلية © 2026 — المربي مروان سعنون</footer>
 
 <script>
 let currentGrade=0;
 let currentSubject="";
-
 const subjects={
- 5:["التاريخ","الجغرافيا","التربية المدنية"],
- 6:["التاريخ","الجغرافيا","التربية المدنية","التربية الإسلامية","الرياضيات","الإيقاظ العلمي"]
+5:["التاريخ","الجغرافيا","التربية المدنية"],
+6:["التاريخ","الجغرافيا","التربية المدنية","التربية الإسلامية","الرياضيات","الإيقاظ العلمي"]
 };
 
 const lessons={
- "5|التاريخ":[
-  {title:"الوثائق التاريخية الصامتة والمكتوبة",content:`
-   <h3>ما الوثيقة التاريخية؟</h3>
-   <p>الوثيقة التاريخية هي كل أثر يساعدنا على معرفة أحداث الماضي وفهم حياة الإنسان قديماً.</p>
-   <div class="figure">
-    <svg viewBox="0 0 600 190" role="img" aria-label="وثائق تاريخية">
-     <rect x="35" y="20" width="145" height="135" rx="8" fill="#e9d5a5" stroke="#98743b" stroke-width="3"/>
-     <path d="M55 50h105 M55 75h105 M55 100h80" stroke="#98743b" stroke-width="5"/>
-     <rect x="225" y="20" width="145" height="135" rx="8" fill="#d8e5ef" stroke="#537b9d" stroke-width="3"/>
-     <path d="M250 120l35-55 35 55z" fill="#b68b50"/>
-     <circle cx="295" cy="55" r="13" fill="#d5ae55"/>
-     <rect x="415" y="20" width="145" height="135" rx="8" fill="#d7c4a3" stroke="#826c4c" stroke-width="3"/>
-     <path d="M435 45l105 85 M435 85l105 45 M435 125l105-80" stroke="#806442" stroke-width="4"/>
-     <text x="105" y="180" text-anchor="middle" font-size="15" fill="#333">وثيقة مكتوبة</text>
-     <text x="295" y="180" text-anchor="middle" font-size="15" fill="#333">أثر أثري</text>
-     <text x="485" y="180" text-anchor="middle" font-size="15" fill="#333">رسم قديم</text>
-    </svg>
-    <div class="caption">أمثلة عن الوثائق التاريخية</div>
-   </div>
-   <h3>أنواع الوثائق</h3>
-   <ul>
-    <li>وثائق مكتوبة: الرسائل، الكتب، المعاهدات، النقوش.</li>
-    <li>وثائق صامتة: الأدوات، النقود، المباني، الأواني، التماثيل.</li>
-   </ul>
-   <div class="exercise"><b>تمرين:</b> هل القطعة النقدية وثيقة تاريخية مكتوبة أم صامتة؟
-    <button onclick="toggleAnswer('old1')">إظهار الإجابة</button>
-    <div id="old1" class="answer">وثيقة تاريخية صامتة.</div>
-   </div>
-   <div class="exercise"><b>تمرين:</b> اذكر مثالين عن الوثائق المكتوبة.
-    <button onclick="toggleAnswer('old2')">إظهار الإجابة</button>
-    <div id="old2" class="answer">الرسائل والكتب والمعاهدات والنقوش.</div>
-   </div>
-  `},
-  {title:"الحضارة القبصية",content:`
-   <h3>ظهور الحضارة القبصية</h3>
-   <p>ظهرت الحضارة القبصية في عصور ما قبل التاريخ في منطقة قفصة وما جاورها، وانتشرت في أجزاء من البلاد التونسية.</p>
-   <div class="figure">
-    <svg viewBox="0 0 600 220" role="img" aria-label="مشهد من حياة الإنسان القديم">
-     <rect width="600" height="220" fill="#e8f1f5"/>
-     <path d="M0 170 Q150 115 280 170 T600 160 V220 H0" fill="#d6b17b"/>
-     <path d="M130 160 L230 45 L330 160Z" fill="#b88b59" stroke="#795b39" stroke-width="4"/>
-     <path d="M185 160 L230 90 L275 160Z" fill="#e8d2ae"/>
-     <circle cx="430" cy="65" r="28" fill="#e6b94e"/>
-     <path d="M390 165l20-48 20 48 M430 165l20-48 20 48" stroke="#65503a" stroke-width="7" fill="none"/>
-     <path d="M405 125l-25-25 M450 125l25-25" stroke="#65503a" stroke-width="6"/>
-    </svg>
-    <div class="caption">رسم تخطيطي لحياة الإنسان في عصور ما قبل التاريخ</div>
-   </div>
-   <h3>مظاهر الحياة</h3>
-   <ul>
-    <li>اعتمد الإنسان على الصيد وجمع الثمار.</li>
-    <li>استعمل الأدوات الحجرية والعظمية.</li>
-    <li>صنع أدوات مختلفة من الحجارة والعظام.</li>
-    <li>ترك بقايا أثرية تساعدنا على دراسة حياته.</li>
-   </ul>
-   <div class="exercise"><b>أين انتشرت الحضارة القبصية؟</b>
-    <button onclick="toggleAnswer('cap1')">إظهار الإجابة</button>
-    <div id="cap1" class="answer">في منطقة قفصة وما جاورها وأجزاء من البلاد التونسية.</div>
-   </div>
-   <div class="exercise"><b>ما أهم نشاط للإنسان القبصي؟</b>
-    <button onclick="toggleAnswer('cap2')">إظهار الإجابة</button>
-    <div id="cap2" class="answer">الصيد وجمع الثمار.</div>
-   </div>
-  `},
-  {title:"نشأة قرطاج وتوسعها",content:`
-   <h3>١- نشأة قرطاج</h3>
-   <p>تأسست مدينة قرطاج على الساحل الشمالي الشرقي للبلاد التونسية، قرب مدينة تونس الحالية، على يد الفينيقيين القادمين من مدينة صور. ويرتبط تأسيسها تقليدياً بالأميرة عليسة، ويؤرخ له عادة بسنة <b>٨١٤ قبل الميلاد</b>.</p>
-   <div class="figure">
-    <svg viewBox="0 0 620 250" role="img" aria-label="رسم توضيحي لمدينة قرطاج القديمة">
-     <rect width="620" height="250" fill="#dceefa"/>
-     <path d="M0 170 Q150 150 280 180 T620 160 V250 H0" fill="#5ba4c9"/>
-     <path d="M0 155 L120 100 L230 145 L360 95 L500 145 L620 105 V180 H0" fill="#c9b18a"/>
-     <path d="M240 150V75h100v75 M225 75l65-45 65 45" fill="#d9c7a6" stroke="#876a45" stroke-width="4"/>
-     <rect x="265" y="100" width="22" height="50" fill="#8d6542"/>
-     <rect x="300" y="100" width="22" height="50" fill="#8d6542"/>
-     <path d="M420 160v-65l70 65z" fill="#f5f1df" stroke="#6c5942" stroke-width="3"/>
-     <path d="M455 95v65" stroke="#705b43" stroke-width="4"/>
-     <text x="300" y="220" text-anchor="middle" font-size="21" fill="white">قرطاج على الساحل التونسي</text>
-    </svg>
-    <div class="caption">رسم تعليمي تخطيطي لمدينة قرطاج ومينائها</div>
-   </div>
-   <h3>٢- موقع قرطاج</h3>
-   <p>ساعد الموقع البحري لقرطاج على الاتصال بالمناطق الساحلية وتطوير الملاحة والتجارة.</p>
-   <h3>٣- توسع قرطاج</h3>
-   <p>تحولت قرطاج تدريجياً إلى قوة بحرية وتجارية مهمة في غرب البحر الأبيض المتوسط، وأقامت علاقات ومراكز تجارية في مناطق عديدة، وامتد نفوذها إلى أجزاء من شمال إفريقيا وجزر البحر المتوسط وشبه الجزيرة الإيبيرية.</p>
-   <div class="figure">
-    <svg viewBox="0 0 620 240" role="img" aria-label="خريطة تخطيطية للتوسع القرطاجي">
-     <rect width="620" height="240" rx="10" fill="#e6f3fa"/>
-     <path d="M0 0H620V240H0Z" fill="#b9dfef"/>
-     <path d="M0 25L140 15 180 75 145 140 70 155 0 130Z" fill="#d5c39e" stroke="#9d865d" stroke-width="2"/>
-     <path d="M210 0L330 0 350 60 320 120 250 110 220 65Z" fill="#d5c39e" stroke="#9d865d" stroke-width="2"/>
-     <path d="M370 0L620 0V150L540 165 480 120 420 130 380 75Z" fill="#d5c39e" stroke="#9d865d" stroke-width="2"/>
-     <circle cx="300" cy="145" r="9" fill="#c43b2c"/>
-     <circle cx="245" cy="170" r="7" fill="#c43b2c"/>
-     <circle cx="405" cy="185" r="7" fill="#c43b2c"/>
-     <path d="M300 145L245 170 M300 145L405 185" stroke="#c43b2c" stroke-width="3" stroke-dasharray="7 5"/>
-     <text x="300" y="137" font-size="17" text-anchor="middle" fill="#7a1f16">قرطاج</text>
-     <text x="90" y="100" font-size="17" text-anchor="middle">شمال إفريقيا</text>
-     <text x="270" y="40" font-size="17" text-anchor="middle">أوروبا</text>
-     <text x="500" y="75" font-size="17" text-anchor="middle">شرق المتوسط</text>
-     <text x="310" y="225" font-size="15" text-anchor="middle" fill="#31556a">رسم تقريبي توضيحي وليس خريطة تاريخية دقيقة</text>
-    </svg>
-   </div>
-   <h3>أسباب توسع قرطاج</h3>
-   <ul>
-    <li>الموقع البحري المتميز.</li>
-    <li>تطور الملاحة وصناعة السفن.</li>
-    <li>نشاط التجارة وتبادل السلع.</li>
-    <li>تنظيم الأسطول البحري.</li>
-   </ul>
-   <div class="exercise"><b>تمرين ١: متى تأسست قرطاج حسب التاريخ التقليدي؟</b>
-    <button onclick="toggleAnswer('car1')">إظهار الإجابة</button>
-    <div id="car1" class="answer">سنة ٨١٤ قبل الميلاد.</div>
-   </div>
-   <div class="exercise"><b>تمرين ٢: من أسس قرطاج؟</b>
-    <button onclick="toggleAnswer('car2')">إظهار الإجابة</button>
-    <div id="car2" class="answer">الفينيقيون القادمون من مدينة صور.</div>
-   </div>
-   <div class="exercise"><b>تمرين ٣: اذكر سببين من أسباب توسع قرطاج.</b>
-    <button onclick="toggleAnswer('car3')">إظهار الإجابة</button>
-    <div id="car3" class="answer">الموقع البحري، تطور الملاحة، التجارة، وتنظيم الأسطول البحري.</div>
-   </div>
-   <div class="exercise"><b>اختر الإجابة الصحيحة: كان نشاط قرطاج الأساسي مرتبطاً بـ:</b>
-    <div class="quiz" data-answer="b">
-     <button class="option" onclick="chooseOption(this,false)">الزراعة فقط</button>
-     <button class="option" onclick="chooseOption(this,true)">الملاحة والتجارة البحرية</button>
-     <button class="option" onclick="chooseOption(this,false)">تربية المواشي فقط</button>
-     <p class="feedback"></p>
-    </div>
-   </div>
-  `},
-  {title:"الإشعاع الحضاري لقرطاج",content:`
-   <h3>قرطاج مركز حضاري مهم</h3>
-   <p>لم تكن قرطاج مدينة تجارية فحسب، بل أصبحت مركزاً حضارياً مؤثراً في غرب البحر الأبيض المتوسط، وأسهمت في نشر المعارف والخبرات والعادات.</p>
-   <div class="figure">
-    <svg viewBox="0 0 620 250" role="img" aria-label="مظاهر الحضارة القرطاجية">
-     <rect width="620" height="250" fill="#eef3f5"/>
-     <rect x="30" y="45" width="125" height="135" rx="8" fill="#d8c29d" stroke="#92764d" stroke-width="3"/>
-     <path d="M45 145h95 M55 90h75 M55 115h75" stroke="#8b6840" stroke-width="5"/>
-     <path d="M75 45V20h35v25" fill="#b38b55"/>
-     <path d="M245 175V70h130v105 M230 70l80-45 80 45" fill="#dfcba8" stroke="#8c704b" stroke-width="4"/>
-     <rect x="275" y="105" width="25" height="70" fill="#9b7951"/>
-     <rect x="320" y="105" width="25" height="70" fill="#9b7951"/>
-     <path d="M465 170v-85l80 85z" fill="#fff" stroke="#92764d" stroke-width="3"/>
-     <path d="M505 85v85" stroke="#92764d" stroke-width="4"/>
-     <text x="92" y="210" text-anchor="middle" font-size="16">الصناعة</text>
-     <text x="310" y="210" text-anchor="middle" font-size="16">العمران</text>
-     <text x="505" y="210" text-anchor="middle" font-size="16">الملاحة</text>
-    </svg>
-    <div class="caption">رسوم تخطيطية لبعض مظاهر الحضارة القرطاجية</div>
-   </div>
-   <h3>مظاهر الإشعاع الحضاري</h3>
-   <ul>
-    <li><b>التجارة:</b> ربطت قرطاج بين مناطق عديدة عبر البحر.</li>
-    <li><b>الملاحة:</b> اشتهر القرطاجيون بخبرتهم في البحر وصناعة السفن.</li>
-    <li><b>الصناعة:</b> تطورت لديهم صناعات الفخار والمعادن والنسيج وغيرها.</li>
-    <li><b>الفلاحة:</b> اهتموا باستغلال الأراضي وتطوير أساليب الزراعة.</li>
-    <li><b>العمران:</b> شيدوا المباني والموانئ والمنشآت.</li>
-    <li><b>التبادل الثقافي:</b> ساهمت التجارة والاتصالات في انتقال المعارف والتأثيرات الحضارية.</li>
-   </ul>
-   <h3>الميناء القرطاجي</h3>
-   <p>كان الميناء من أهم مظاهر قوة قرطاج، وقد ساعدها على تنظيم النشاط التجاري والبحري.</p>
-   <div class="exercise"><b>تمرين ١: اذكر ثلاثة مظاهر للإشعاع الحضاري لقرطاج.</b>
-    <button onclick="toggleAnswer('shine1')">إظهار الإجابة</button>
-    <div id="shine1" class="answer">التجارة، الملاحة، الصناعة، الفلاحة، والعمران.</div>
-   </div>
-   <div class="exercise"><b>تمرين ٢: ما أهمية الميناء بالنسبة إلى قرطاج؟</b>
-    <button onclick="toggleAnswer('shine2')">إظهار الإجابة</button>
-    <div id="shine2" class="answer">ساعد على تنشيط التجارة وتنظيم الملاحة والاتصال بالمناطق الأخرى.</div>
-   </div>
-   <div class="exercise"><b>اختر الإجابة الصحيحة: من الصناعات التي عرفتها قرطاج:</b>
-    <div class="quiz" data-answer="a">
-     <button class="option" onclick="chooseOption(this,true)">الفخار والمعادن والنسيج</button>
-     <button class="option" onclick="chooseOption(this,false)">صناعة الطائرات</button>
-     <button class="option" onclick="chooseOption(this,false)">صناعة الحواسيب</button>
-     <p class="feedback"></p>
-    </div>
-   </div>
-   <div class="exercise"><b>صح أم خطأ: ساهم الموقع البحري في ازدهار قرطاج.</b>
-    <div class="quiz" data-answer="a">
-     <button class="option" onclick="chooseOption(this,true)">صحيح</button>
-     <button class="option" onclick="chooseOption(this,false)">خطأ</button>
-     <p class="feedback"></p>
-    </div>
-   </div>
-  `}
- ],
-
- "5|الجغرافيا":[
-  {title:"موقع البلاد التونسية",content:`
-   <h3>موقع تونس</h3>
-   <p>تقع البلاد التونسية في شمال القارة الإفريقية، وتطل على البحر الأبيض المتوسط.</p>
-   <div class="figure">
-    <svg viewBox="0 0 600 220">
-     <rect width="600" height="220" fill="#d9eff9"/>
-     <path d="M0 0H600V65L500 55 420 80 330 60 220 90 130 65 0 85Z" fill="#c9b68d"/>
-     <path d="M250 75l55-10 35 45-20 60-45 10-35-55z" fill="#e4c991" stroke="#987d4f" stroke-width="3"/>
-     <text x="305" y="135" text-anchor="middle" font-size="20">تونس</text>
-     <text x="300" y="30" text-anchor="middle" font-size="20" fill="#245c80">البحر الأبيض المتوسط</text>
-     <text x="110" y="180" font-size="18">إفريقيا</text>
-    </svg>
-   </div>
-   <h3>حدود تونس</h3>
-   <ul><li>شمالاً وشرقاً: البحر الأبيض المتوسط.</li><li>غرباً: الجزائر.</li><li>جنوباً: ليبيا والجزائر.</li></ul>
-   <div class="exercise"><b>في أي قارة تقع تونس؟</b><button onclick="toggleAnswer('geo1')">إظهار الإجابة</button><div id="geo1" class="answer">في قارة إفريقيا.</div></div>
-  `},
-  {title:"القارات والمحيطات والوحدات التضاريسية الكبرى",content:`
-   <h3>القارات السبع</h3>
-   <p>يتكون سطح اليابسة من سبع قارات كبرى:</p>
-   <div class="figure">
-    <svg viewBox="0 0 600 230">
-     <rect width="600" height="230" fill="#dff1fa"/>
-     <g fill="#c9b17d" stroke="#8f774b" stroke-width="2">
-      <path d="M45 45l65-25 55 30-25 45-65 5-35-30z"/>
-      <path d="M145 115l40 5 25 55-25 45-30-55z"/>
-      <path d="M250 35l75-15 45 45-35 35-70-15z"/>
-      <path d="M310 110l60-5 30 55-55 50-40-45z"/>
-      <path d="M405 45l85-20 65 45-35 45-75-5z"/>
-      <path d="M490 150l45 10-10 35-45-5z"/>
-      <path d="M200 25l25-10 15 15-20 20z"/>
-     </g>
-     <g font-size="15" fill="#25465e" text-anchor="middle">
-      <text x="100" y="65">أمريكا</text><text x="180" y="160">أمريكا</text>
-      <text x="180" y="178">الجنوبية</text><text x="300" y="65">أوروبا</text>
-      <text x="350" y="155">إفريقيا</text><text x="480" y="65">آسيا</text>
-      <text x="510" y="175">أستراليا</text>
-     </g>
-    </svg>
-    <div class="caption">رسم مبسط لتوزيع القارات</div>
-   </div>
-   <p>آسيا، إفريقيا، أوروبا، أمريكا الشمالية، أمريكا الجنوبية، أوقيانوسيا، القارة القطبية الجنوبية.</p>
-   <h3>المحيطات الكبرى</h3>
-   <p>المحيط الهادئ، المحيط الأطلسي، المحيط الهندي، المحيط المتجمد الشمالي، المحيط الجنوبي.</p>
-   <h3>الوحدات التضاريسية الكبرى</h3>
-   <ul><li>الجبال: مرتفعات ذات قمم عالية.</li><li>الهضاب: أراض مرتفعة سطحها شبه مستوٍ.</li><li>السهول: أراض منبسطة أو قليلة الانحدار.</li><li>الأحواض: مناطق منخفضة تحيط بها أراض أعلى.</li></ul>
-   <div class="exercise"><b>كم عدد القارات؟</b><button onclick="toggleAnswer('geo2')">إظهار الإجابة</button><div id="geo2" class="answer">سبع قارات.</div></div>
-   <div class="exercise"><b>ما الفرق بين الجبل والسهل؟</b><button onclick="toggleAnswer('geo3')">إظهار الإجابة</button><div id="geo3" class="answer">الجبل مرتفع ذو قمم، أما السهل فأرض منبسطة أو قليلة الانحدار.</div></div>
-  `}
- ],
-
- "5|التربية المدنية":[
-  {title:"توزيع الأدوار داخل العائلة",content:`
-   <h3>العائلة فضاء للتعاون والتضامن</h3>
-   <p>تقوم الحياة العائلية على المحبة والاحترام والتعاون وتقاسم المسؤوليات بين أفراد الأسرة.</p>
-   <ul><li>يساهم الأب والأم في رعاية الأسرة.</li><li>يساعد الأبناء في الأعمال المناسبة لأعمارهم.</li><li>يتعاون الجميع في تنظيم شؤون البيت.</li></ul>
-   <div class="figure"><div class="number">👨‍👩‍👧‍👦</div><p>عائلة متعاونة ومتحابة</p></div>
-   <div class="exercise"><b>لماذا نتعاون داخل العائلة؟</b><button onclick="toggleAnswer('civ1')">إظهار الإجابة</button><div id="civ1" class="answer">لتقاسم المسؤوليات ونشر المحبة والمساعدة وتنظيم الحياة العائلية.</div></div>
-   <div class="exercise"><b>هل يشارك الطفل في أعمال البيت المناسبة لعمره؟</b><button onclick="toggleAnswer('civ2')">إظهار الإجابة</button><div id="civ2" class="answer">نعم، مثل ترتيب غرفته والمحافظة على نظافته ومساعدة أفراد أسرته.</div></div>
-  `},
-  {title:"واجبات الطفل في العائلة والمدرسة",content:`
-   <h3>واجبات الطفل في العائلة</h3>
-   <ul><li>احترام الوالدين ومساعدتهما.</li><li>احترام الإخوة والأخوات.</li><li>المحافظة على نظافة البيت وترتيب الأغراض.</li></ul>
-   <h3>واجبات الطفل في المدرسة</h3>
-   <ul><li>المواظبة على الحضور واحترام الوقت.</li><li>احترام المعلم والزملاء.</li><li>المحافظة على أدوات المدرسة وممتلكاتها.</li><li>الاجتهاد في الدراسة وإنجاز الواجبات.</li><li>احترام النظام الداخلي للمؤسسة.</li></ul>
-   <div class="figure"><div class="number">🏫 📚 🤝</div><p>التعلم والاحترام والتعاون</p></div>
-   <div class="exercise"><b>اذكر واجبين للطفل في المدرسة.</b><button onclick="toggleAnswer('civ3')">إظهار الإجابة</button><div id="civ3" class="answer">احترام المعلم والزملاء، والمحافظة على الممتلكات، والاجتهاد في الدراسة.</div></div>
-   <div class="exercise"><b>هل من واجبنا المحافظة على الطاولات والكتب؟</b><button onclick="toggleAnswer('civ4')">إظهار الإجابة</button><div id="civ4" class="answer">نعم، لأنها من ممتلكات المدرسة وحق لجميع التلاميذ.</div></div>
-  `}
- ]
+"5|التاريخ":[
+{title:"الوثائق التاريخية الصامتة والمكتوبة",content:`
+<h3>ما الوثيقة التاريخية؟</h3>
+<p>الوثيقة التاريخية هي كل أثر يساعدنا على معرفة أحداث الماضي وفهم حياة الإنسان قديماً.</p>
+<div class="figure">
+<svg viewBox="0 0 600 190">
+<rect x="35" y="20" width="145" height="135" rx="8" fill="#e9d5a5" stroke="#98743b" stroke-width="3"/>
+<path d="M55 50h105 M55 75h105 M55 100h80" stroke="#98743b" stroke-width="5"/>
+<rect x="225" y="20" width="145" height="135" rx="8" fill="#d8e5ef" stroke="#537b9d" stroke-width="3"/>
+<path d="M250 120l35-55 35 55z" fill="#b68b50"/>
+<circle cx="295" cy="55" r="13" fill="#d5ae55"/>
+<rect x="415" y="20" width="145" height="135" rx="8" fill="#d7c4a3" stroke="#826c4c" stroke-width="3"/>
+<path d="M435 45l105 85 M435 85l105 45 M435 125l105-80" stroke="#806442" stroke-width="4"/>
+<text x="105" y="180" text-anchor="middle" font-size="15">وثيقة مكتوبة</text>
+<text x="295" y="180" text-anchor="middle" font-size="15">أثر أثري</text>
+<text x="485" y="180" text-anchor="middle" font-size="15">رسم قديم</text>
+</svg>
+<div class="caption">أمثلة عن الوثائق التاريخية</div>
+</div>
+<h3>أنواع الوثائق</h3>
+<ul><li>وثائق مكتوبة: الرسائل، الكتب، المعاهدات، النقوش.</li><li>وثائق صامتة: الأدوات، النقود، المباني، الأواني، التماثيل.</li></ul>
+<div class="exercise"><b>هل القطعة النقدية وثيقة تاريخية مكتوبة أم صامتة؟</b><button onclick="toggleAnswer('old1')">إظهار الإجابة</button><div id="old1" class="answer">وثيقة تاريخية صامتة.</div></div>
+<div class="exercise"><b>اذكر مثالين عن الوثائق المكتوبة.</b><button onclick="toggleAnswer('old2')">إظهار الإجابة</button><div id="old2" class="answer">الرسائل والكتب والمعاهدات والنقوش.</div></div>
+`},
+{title:"الحضارة القبصية",content:`
+<h3>ظهور الحضارة القبصية</h3>
+<p>ظهرت الحضارة القبصية في عصور ما قبل التاريخ في منطقة قفصة وما جاورها، وانتشرت في أجزاء من البلاد التونسية.</p>
+<div class="figure">
+<svg viewBox="0 0 600 220">
+<rect width="600" height="220" fill="#e8f1f5"/>
+<path d="M0 170 Q150 115 280 170 T600 160 V220 H0" fill="#d6b17b"/>
+<path d="M130 160 L230 45 L330 160Z" fill="#b88b59" stroke="#795b39" stroke-width="4"/>
+<path d="M185 160 L230 90 L275 160Z" fill="#e8d2ae"/>
+<circle cx="430" cy="65" r="28" fill="#e6b94e"/>
+<path d="M390 165l20-48 20 48 M430 165l20-48 20 48" stroke="#65503a" stroke-width="7" fill="none"/>
+</svg>
+<div class="caption">رسم تخطيطي لحياة الإنسان القديم</div>
+</div>
+<ul><li>اعتمد الإنسان على الصيد وجمع الثمار.</li><li>استعمل الأدوات الحجرية والعظمية.</li><li>صنع أدوات مختلفة من الحجارة والعظام.</li><li>ترك بقايا أثرية تساعدنا على دراسة حياته.</li></ul>
+<div class="exercise"><b>أين انتشرت الحضارة القبصية؟</b><button onclick="toggleAnswer('cap1')">إظهار الإجابة</button><div id="cap1" class="answer">في منطقة قفصة وما جاورها وأجزاء من البلاد التونسية.</div></div>
+<div class="exercise"><b>ما أهم نشاط للإنسان القبصي؟</b><button onclick="toggleAnswer('cap2')">إظهار الإجابة</button><div id="cap2" class="answer">الصيد وجمع الثمار.</div></div>
+`},
+{title:"نشأة قرطاج وتوسعها",content:`
+<h3>١- نشأة قرطاج</h3>
+<p>تأسست مدينة قرطاج على الساحل الشمالي الشرقي للبلاد التونسية، قرب مدينة تونس الحالية، على يد الفينيقيين القادمين من مدينة صور. ويرتبط تأسيسها تقليدياً بالأميرة عليسة، ويؤرخ له عادة بسنة 814 قبل الميلاد.</p>
+<div class="figure">
+<svg viewBox="0 0 620 250">
+<rect width="620" height="250" fill="#dceefa"/>
+<path d="M0 170 Q150 150 280 180 T620 160 V250 H0" fill="#5ba4c9"/>
+<path d="M0 155 L120 100 L230 145 L360 95 L500 145 L620 105 V180 H0" fill="#c9b18a"/>
+<path d="M240 150V75h100v75 M225 75l65-45 65 45" fill="#d9c7a6" stroke="#876a45" stroke-width="4"/>
+<rect x="265" y="100" width="22" height="50" fill="#8d6542"/>
+<rect x="300" y="100" width="22" height="50" fill="#8d6542"/>
+<path d="M420 160v-65l70 65z" fill="#f5f1df" stroke="#6c5942" stroke-width="3"/>
+<text x="300" y="220" text-anchor="middle" font-size="21" fill="white">قرطاج على الساحل التونسي</text>
+</svg>
+<div class="caption">رسم تعليمي تخطيطي لمدينة قرطاج ومينائها</div>
+</div>
+<h3>٢- موقع قرطاج</h3>
+<p>ساعد الموقع البحري لقرطاج على الاتصال بالمناطق الساحلية وتطوير الملاحة والتجارة.</p>
+<h3>٣- توسع قرطاج</h3>
+<p>تحولت قرطاج تدريجياً إلى قوة بحرية وتجارية مهمة في غرب البحر الأبيض المتوسط، وأقامت علاقات ومراكز تجارية في مناطق عديدة، وامتد نفوذها إلى أجزاء من شمال إفريقيا وجزر البحر المتوسط وشبه الجزيرة الإيبيرية.</p>
+<div class="figure">
+<svg viewBox="0 0 620 240">
+<rect width="620" height="240" rx="10" fill="#b9dfef"/>
+<path d="M0 25L140 15 180 75 145 140 70 155 0 130Z" fill="#d5c39e" stroke="#9d865d" stroke-width="2"/>
+<path d="M210 0L330 0 350 60 320 120 250 110 220 65Z" fill="#d5c39e" stroke="#9d865d" stroke-width="2"/>
+<path d="M370 0L620 0V150L540 165 480 120 420 130 380 75Z" fill="#d5c39e" stroke="#9d865d" stroke-width="2"/>
+<circle cx="300" cy="145" r="9" fill="#c43b2c"/>
+<circle cx="245" cy="170" r="7" fill="#c43b2c"/>
+<circle cx="405" cy="185" r="7" fill="#c43b2c"/>
+<path d="M300 145L245 170 M300 145L405 185" stroke="#c43b2c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="300" y="137" font-size="17" text-anchor="middle" fill="#7a1f16">قرطاج</text>
+<text x="90" y="100" font-size="17" text-anchor="middle">شمال إفريقيا</text>
+<text x="270" y="40" font-size="17" text-anchor="middle">أوروبا</text>
+<text x="500" y="75" font-size="17" text-anchor="middle">شرق المتوسط</text>
+<text x="310" y="225" font-size="15" text-anchor="middle" fill="#31556a">رسم تقريبي توضيحي</text>
+</svg>
+</div>
+<h3>أسباب توسع قرطاج</h3>
+<ul><li>الموقع البحري المتميز.</li><li>تطور الملاحة وصناعة السفن.</li><li>نشاط التجارة وتبادل السلع.</li><li>تنظيم الأسطول البحري.</li></ul>
+<div class="exercise"><b>متى تأسست قرطاج حسب التاريخ التقليدي؟</b><button onclick="toggleAnswer('car1')">إظهار الإجابة</button><div id="car1" class="answer">سنة 814 قبل الميلاد.</div></div>
+<div class="exercise"><b>من أسس قرطاج؟</b><button onclick="toggleAnswer('car2')">إظهار الإجابة</button><div id="car2" class="answer">الفينيقيون القادمون من مدينة صور.</div></div>
+<div class="exercise"><b>اذكر سببين من أسباب توسع قرطاج.</b><button onclick="toggleAnswer('car3')">إظهار الإجابة</button><div id="car3" class="answer">الموقع البحري، تطور الملاحة، التجارة، وتنظيم الأسطول البحري.</div></div>
+<div class="exercise"><b>اختر الإجابة الصحيحة: كان نشاط قرطاج الأساسي مرتبطاً بـ:</b>
+<div class="quiz"><button class="option" onclick="chooseOption(this,false)">الزراعة فقط</button><button class="option" onclick="chooseOption(this,true)">الملاحة والتجارة البحرية</button><button class="option" onclick="chooseOption(this,false)">تربية المواشي فقط</button><p class="feedback"></p></div></div>
+`},
+{title:"الإشعاع الحضاري لقرطاج",content:`
+<h3>قرطاج مركز حضاري مهم</h3>
+<p>لم تكن قرطاج مدينة تجارية فحسب، بل أصبحت مركزاً حضارياً مؤثراً في غرب البحر الأبيض المتوسط، وأسهمت في نشر المعارف والخبرات والعادات.</p>
+<div class="figure">
+<svg viewBox="0 0 620 250">
+<rect width="620" height="250" fill="#eef3f5"/>
+<rect x="30" y="45" width="125" height="135" rx="8" fill="#d8c29d" stroke="#92764d" stroke-width="3"/>
+<path d="M45 145h95 M55 90h75 M55 115h75" stroke="#8b6840" stroke-width="5"/>
+<path d="M75 45V20h35v25" fill="#b38b55"/>
+<path d="M245 175V70h130v105 M230 70l80-45 80 45" fill="#dfcba8" stroke="#8c704b" stroke-width="4"/>
+<rect x="275" y="105" width="25" height="70" fill="#9b7951"/>
+<rect x="320" y="105" width="25" height="70" fill="#9b7951"/>
+<path d="M465 170v-85l80 85z" fill="#fff" stroke="#92764d" stroke-width="3"/>
+<path d="M505 85v85" stroke="#92764d" stroke-width="4"/>
+<text x="92" y="210" text-anchor="middle" font-size="16">الصناعة</text>
+<text x="310" y="210" text-anchor="middle" font-size="16">العمران</text>
+<text x="505" y="210" text-anchor="middle" font-size="16">الملاحة</text>
+</svg>
+<div class="caption">رسوم تخطيطية لبعض مظاهر الحضارة القرطاجية</div>
+</div>
+<h3>مظاهر الإشعاع الحضاري</h3>
+<ul><li><b>التجارة:</b> ربطت قرطاج بين مناطق عديدة عبر البحر.</li><li><b>الملاحة:</b> اشتهر القرطاجيون بخبرتهم في البحر وصناعة السفن.</li><li><b>الصناعة:</b> تطورت لديهم صناعات الفخار والمعادن والنسيج وغيرها.</li><li><b>الفلاحة:</b> اهتموا باستغلال الأراضي وتطوير أساليب الزراعة.</li><li><b>العمران:</b> شيدوا المباني والموانئ والمنشآت.</li><li><b>التبادل الثقافي:</b> ساهمت التجارة والاتصالات في انتقال المعارف والتأثيرات الحضارية.</li></ul>
+<h3>الميناء القرطاجي</h3>
+<p>كان الميناء من أهم مظاهر قوة قرطاج، وقد ساعدها على تنظيم النشاط التجاري والبحري.</p>
+<div class="exercise"><b>اذكر ثلاثة مظاهر للإشعاع الحضاري لقرطاج.</b><button onclick="toggleAnswer('shine1')">إظهار الإجابة</button><div id="shine1" class="answer">التجارة، الملاحة، الصناعة، الفلاحة، والعمران.</div></div>
+<div class="exercise"><b>ما أهمية الميناء بالنسبة إلى قرطاج؟</b><button onclick="toggleAnswer('shine2')">إظهار الإجابة</button><div id="shine2" class="answer">ساعد على تنشيط التجارة وتنظيم الملاحة والاتصال بالمناطق الأخرى.</div></div>
+<div class="exercise"><b>اختر الإجابة الصحيحة: من الصناعات التي عرفتها قرطاج:</b><div class="quiz"><button class="option" onclick="chooseOption(this,true)">الفخار والمعادن والنسيج</button><button class="option" onclick="chooseOption(this,false)">صناعة الطائرات</button><button class="option" onclick="chooseOption(this,false)">صناعة الحواسيب</button><p class="feedback"></p></div></div>
+<div class="exercise"><b>صح أم خطأ: ساهم الموقع البحري في ازدهار قرطاج.</b><div class="quiz"><button class="option" onclick="chooseOption(this,true)">صحيح</button><button class="option" onclick="chooseOption(this,false)">خطأ</button><p class="feedback"></p></div></div>
+`}
+],
+"5|الجغرافيا":[
+{title:"موقع البلاد التونسية",content:`
+<h3>موقع تونس</h3><p>تقع البلاد التونسية في شمال القارة الإفريقية، وتطل على البحر الأبيض المتوسط.</p>
+<div class="figure"><svg viewBox="0 0 600 220"><rect width="600" height="220" fill="#d9eff9"/><path d="M0 0H600V65L500 55 420 80 330 60 220 90 130 65 0 85Z" fill="#c9b68d"/><path d="M250 75l55-10 35 45-20 60-45 10-35-55z" fill="#e4c991" stroke="#987d4f" stroke-width="3"/><text x="305" y="135" text-anchor="middle" font-size="20">تونس</text><text x="300" y="30" text-anchor="middle" font-size="20" fill="#245c80">البحر الأبيض المتوسط</text><text x="110" y="180" font-size="18">إفريقيا</text></svg></div>
+<h3>حدود تونس</h3><ul><li>شمالاً وشرقاً: البحر الأبيض المتوسط.</li><li>غرباً: الجزائر.</li><li>جنوباً: ليبيا والجزائر.</li></ul>
+<div class="exercise"><b>في أي قارة تقع تونس؟</b><button onclick="toggleAnswer('geo1')">إظهار الإجابة</button><div id="geo1" class="answer">في قارة إفريقيا.</div></div>
+`},
+{title:"القارات والمحيطات والوحدات التضاريسية الكبرى",content:`
+<h3>القارات السبع</h3><p>يتكون سطح اليابسة من سبع قارات كبرى:</p>
+<div class="figure"><svg viewBox="0 0 600 230"><rect width="600" height="230" fill="#dff1fa"/><g fill="#c9b17d" stroke="#8f774b" stroke-width="2"><path d="M45 45l65-25 55 30-25 45-65 5-35-30z"/><path d="M145 115l40 5 25 55-25 45-30-55z"/><path d="M250 35l75-15 45 45-35 35-70-15z"/><path d="M310 110l60-5 30 55-55 50-40-45z"/><path d="M405 45l85-20 65 45-35 45-75-5z"/><path d="M490 150l45 10-10 35-45-5z"/></g><g font-size="15" fill="#25465e" text-anchor="middle"><text x="100" y="65">أمريكا</text><text x="180" y="160">أمريكا الجنوبية</text><text x="300" y="65">أوروبا</text><text x="350" y="155">إفريقيا</text><text x="480" y="65">آسيا</text><text x="510" y="175">أستراليا</text></g></svg><div class="caption">رسم مبسط لتوزيع القارات</div></div>
+<p>آسيا، إفريقيا، أوروبا، أمريكا الشمالية، أمريكا الجنوبية، أوقيانوسيا، القارة القطبية الجنوبية.</p>
+<h3>المحيطات الكبرى</h3><p>المحيط الهادئ، المحيط الأطلسي، المحيط الهندي، المحيط المتجمد الشمالي، المحيط الجنوبي.</p>
+<h3>الوحدات التضاريسية الكبرى</h3><ul><li>الجبال: مرتفعات ذات قمم عالية.</li><li>الهضاب: أراض مرتفعة سطحها شبه مستوٍ.</li><li>السهول: أراض منبسطة أو قليلة الانحدار.</li><li>الأحواض: مناطق منخفضة تحيط بها أراض أعلى.</li></ul>
+<div class="exercise"><b>كم عدد القارات؟</b><button onclick="toggleAnswer('geo2')">إظهار الإجابة</button><div id="geo2" class="answer">سبع قارات.</div></div>
+<div class="exercise"><b>ما الفرق بين الجبل والسهل؟</b><button onclick="toggleAnswer('geo3')">إظهار الإجابة</button><div id="geo3" class="answer">الجبل مرتفع ذو قمم، أما السهل فأرض منبسطة أو قليلة الانحدار.</div></div>
+`}
+],
+"5|التربية المدنية":[
+{title:"توزيع الأدوار داخل العائلة",content:`
+<h3>العائلة فضاء للتعاون والتضامن</h3><p>تقوم الحياة العائلية على المحبة والاحترام والتعاون وتقاسم المسؤوليات بين أفراد الأسرة.</p>
+<ul><li>يساهم الأب والأم في رعاية الأسرة.</li><li>يساعد الأبناء في الأعمال المناسبة لأعمارهم.</li><li>يتعاون الجميع في تنظيم شؤون البيت.</li></ul>
+<div class="figure"><div class="number">👨‍👩‍👧‍👦</div><p>عائلة متعاونة ومتحابة</p></div>
+<div class="exercise"><b>لماذا نتعاون داخل العائلة؟</b><button onclick="toggleAnswer('civ1')">إظهار الإجابة</button><div id="civ1" class="answer">لتقاسم المسؤوليات ونشر المحبة والمساعدة وتنظيم الحياة العائلية.</div></div>
+<div class="exercise"><b>هل يشارك الطفل في أعمال البيت المناسبة لعمره؟</b><button onclick="toggleAnswer('civ2')">إظهار الإجابة</button><div id="civ2" class="answer">نعم، مثل ترتيب غرفته والمحافظة على نظافته ومساعدة أفراد أسرته.</div></div>
+`},
+{title:"واجبات الطفل في العائلة والمدرسة",content:`
+<h3>واجبات الطفل في العائلة</h3><ul><li>احترام الوالدين ومساعدتهما.</li><li>احترام الإخوة والأخوات.</li><li>المحافظة على نظافة البيت وترتيب الأغراض.</li></ul>
+<h3>واجبات الطفل في المدرسة</h3><ul><li>المواظبة على الحضور واحترام الوقت.</li><li>احترام المعلم والزملاء.</li><li>المحافظة على أدوات المدرسة وممتلكاتها.</li><li>الاجتهاد في الدراسة وإنجاز الواجبات.</li><li>احترام النظام الداخلي للمؤسسة.</li></ul>
+<div class="figure"><div class="number">🏫 📚 🤝</div><p>التعلم والاحترام والتعاون</p></div>
+<div class="exercise"><b>اذكر واجبين للطفل في المدرسة.</b><button onclick="toggleAnswer('civ3')">إظهار الإجابة</button><div id="civ3" class="answer">احترام المعلم والزملاء، والمحافظة على الممتلكات، والاجتهاد في الدراسة.</div></div>
+<div class="exercise"><b>هل من واجبنا المحافظة على الطاولات والكتب؟</b><button onclick="toggleAnswer('civ4')">إظهار الإجابة</button><div id="civ4" class="answer">نعم، لأنها من ممتلكات المدرسة وحق لجميع التلاميذ.</div></div>
+`}
+]
 };
 
 lessons["6|الرياضيات"]=[
- {title:"الجمع والطرح في مجموعة الأعداد العشرية",content:`
-  <h3>أولاً: تذكير بالأعداد العشرية</h3>
-  <p>العدد العشري يتكون من جزء صحيح وجزء عشري يفصل بينهما فاصلة.</p>
-  <div class="figure">
-   <div class="number">٢٤,٣٥</div>
-   <p>٢٤ هو الجزء الصحيح، و٣٥ هو الجزء العشري.</p>
-  </div>
-  <h3>ثانياً: الجمع في مجموعة الأعداد العشرية</h3>
-  <p>لجمع عددين عشريين نرتب الأعداد بحيث تكون الفواصل تحت بعضها، ثم نجمع الأرقام من اليمين إلى اليسار.</p>
-  <table>
-   <tr><th>العملية</th><th>النتيجة</th></tr>
-   <tr><td>١٢,٥ + ٣,٢</td><td class="number">١٥,٧</td></tr>
-   <tr><td>٢٤,٣٥ + ١٢,٤٠</td><td class="number">٣٦,٧٥</td></tr>
-   <tr><td>٧,٨ + ٢,٦</td><td class="number">١٠,٤</td></tr>
-  </table>
-  <div class="figure">
-   <h3>مثال على الجمع العمودي</h3>
-   <div class="number">  ١٢,٥٠</div>
-   <div class="number">+  ٣,٢٥</div>
-   <div style="border-top:3px solid #174d78;width:180px;margin:auto"></div>
-   <div class="number">  ١٥,٧٥</div>
-  </div>
-  <h3>ثالثاً: الطرح في مجموعة الأعداد العشرية</h3>
-  <p>لطرح عددين عشريين نرتب الفواصل تحت بعضها، ونضيف أصفاراً عند الحاجة حتى تتساوى المنازل، ثم نطرح.</p>
-  <table>
-   <tr><th>العملية</th><th>النتيجة</th></tr>
-   <tr><td>١٥,٨ − ٤,٣</td><td class="number">١١,٥</td></tr>
-   <tr><td>٣٠,٠٠ − ١٢,٧٥</td><td class="number">١٧,٢٥</td></tr>
-   <tr><td>٩,٥ − ٢,٨</td><td class="number">٦,٧</td></tr>
-  </table>
-  <div class="figure">
-   <h3>مثال على الطرح العمودي</h3>
-   <div class="number">  ٢٥,٧٠</div>
-   <div class="number">−  ٨,٤٠</div>
-   <div style="border-top:3px solid #174d78;width:180px;margin:auto"></div>
-   <div class="number">  ١٧,٣٠</div>
-  </div>
-  <h3>رابعاً: توظيف الجمع والطرح في وضعيات</h3>
-  <p>اشترى تلميذ كراساً بثمن ٢,٥٠ ديناراً وقلماً بثمن ١,٧٥ ديناراً.</p>
-  <p>المبلغ الجملي هو: ٢,٥٠ + ١,٧٥ = <b>٤,٢٥ دنانير</b>.</p>
-  <p>إذا دفع ٥ دنانير، فإن الباقي هو: ٥ − ٤,٢٥ = <b>٠,٧٥ دينار</b>.</p>
+{title:"الجمع والطرح في مجموعة الأعداد العشرية",content:`
+<h3>أولاً: تذكير بالأعداد العشرية</h3>
+<p>العدد العشري يتكون من جزء صحيح وجزء عشري يفصل بينهما فاصلة.</p>
+<div class="figure">
+<div class="math">24,35</div>
+<p>24 هو الجزء الصحيح، و35 هو الجزء العشري.</p>
+</div>
 
-  <h3>خامساً: تمارين إظهار الإجابة</h3>
-  <div class="exercise">
-   <b>التمرين ١: احسب ١٣,٤ + ٥,٢</b>
-   <button onclick="toggleAnswer('math1')">إظهار الإجابة</button>
-   <div id="math1" class="answer">١٣,٤ + ٥,٢ = ١٨,٦</div>
-  </div>
-  <div class="exercise">
-   <b>التمرين ٢: احسب ٢٥,٧٥ + ١٢,٢٥</b>
-   <button onclick="toggleAnswer('math2')">إظهار الإجابة</button>
-   <div id="math2" class="answer">٢٥,٧٥ + ١٢,٢٥ = ٣٨</div>
-  </div>
-  <div class="exercise">
-   <b>التمرين ٣: احسب ٤٠,٥ − ١٨,٢</b>
-   <button onclick="toggleAnswer('math3')">إظهار الإجابة</button>
-   <div id="math3" class="answer">٤٠,٥ − ١٨,٢ = ٢٢,٣</div>
-  </div>
-  <div class="exercise">
-   <b>التمرين ٤: احسب ١٠٠ − ٣٧,٦٥</b>
-   <button onclick="toggleAnswer('math4')">إظهار الإجابة</button>
-   <div id="math4" class="answer">١٠٠ − ٣٧,٦٥ = ٦٢,٣٥</div>
-  </div>
-  <div class="exercise">
-   <b>التمرين ٥: اشترت سلمى ٢,٥٠ متر من القماش ثم اشترت ١,٧٥ متر أخرى. ما طول القماش الجملي؟</b>
-   <button onclick="toggleAnswer('math5')">إظهار الإجابة</button>
-   <div id="math5" class="answer">٢,٥٠ + ١,٧٥ = ٤,٢٥ أمتار.</div>
-  </div>
-  <div class="exercise">
-   <b>التمرين ٦: لدى بائع ١٥,٥ كيلوغراماً من التفاح، باع منها ٦,٧٥ كيلوغرامات. ما الكمية المتبقية؟</b>
-   <button onclick="toggleAnswer('math6')">إظهار الإجابة</button>
-   <div id="math6" class="answer">١٥,٥٠ − ٦,٧٥ = ٨,٧٥ كيلوغرامات.</div>
-  </div>
+<h3>ثانياً: الجمع في مجموعة الأعداد العشرية</h3>
+<p>لجمع عددين عشريين نرتب الأعداد بحيث تكون الفواصل تحت بعضها، ثم نجمع الأرقام من اليمين إلى اليسار.</p>
+<table>
+<tr><th>العملية</th><th>النتيجة</th></tr>
+<tr><td><span class="math">12,5 + 3,2</span></td><td><span class="math">15,7</span></td></tr>
+<tr><td><span class="math">24,35 + 12,40</span></td><td><span class="math">36,75</span></td></tr>
+<tr><td><span class="math">7,8 + 2,6</span></td><td><span class="math">10,4</span></td></tr>
+</table>
+<div class="figure">
+<h3>مثال على الجمع العمودي</h3>
+<div class="math">  12,50</div>
+<div class="math">+  3,25</div>
+<div style="border-top:3px solid #174d78;width:180px;margin:auto"></div>
+<div class="math">  15,75</div>
+</div>
 
-  <h3>سادساً: اختر الإجابة الصحيحة</h3>
-  <p class="small">اضغط على الإجابة المناسبة. ستظهر الإجابة الصحيحة بالأخضر والخاطئة بالأحمر.</p>
+<h3>ثالثاً: الطرح في مجموعة الأعداد العشرية</h3>
+<p>لطرح عددين عشريين نرتب الفواصل تحت بعضها، ونضيف أصفاراً عند الحاجة حتى تتساوى المنازل، ثم نطرح.</p>
+<table>
+<tr><th>العملية</th><th>النتيجة</th></tr>
+<tr><td><span class="math">15,8 − 4,3</span></td><td><span class="math">11,5</span></td></tr>
+<tr><td><span class="math">30,00 − 12,75</span></td><td><span class="math">17,25</span></td></tr>
+<tr><td><span class="math">9,5 − 2,8</span></td><td><span class="math">6,7</span></td></tr>
+</table>
+<div class="figure">
+<h3>مثال على الطرح العمودي</h3>
+<div class="math">  25,70</div>
+<div class="math">−  8,40</div>
+<div style="border-top:3px solid #174d78;width:180px;margin:auto"></div>
+<div class="math">  17,30</div>
+</div>
 
-  <div class="exercise">
-   <b>١- ما نتيجة ٧,٥ + ٢,٥؟</b>
-   <div class="quiz">
-    <button class="option" onclick="chooseOption(this,false)">٩</button>
-    <button class="option" onclick="chooseOption(this,true)">١٠</button>
-    <button class="option" onclick="chooseOption(this,false)">١١</button>
-    <p class="feedback"></p>
-   </div>
-  </div>
+<h3>رابعاً: توظيف الجمع والطرح في وضعيات</h3>
+<p>اشترى تلميذ كراساً بثمن 2,50 ديناراً وقلماً بثمن 1,75 ديناراً.</p>
+<p>المبلغ الجملي هو:</p>
+<div class="math">2,50 + 1,75 = 4,25 ديناراً</div>
+<p>إذا دفع 5 دنانير، فإن الباقي هو:</p>
+<div class="math">5 − 4,25 = 0,75 دينار</div>
 
-  <div class="exercise">
-   <b>٢- ما نتيجة ١٨,٦ − ٥,٤؟</b>
-   <div class="quiz">
-    <button class="option" onclick="chooseOption(this,false)">١٢,٢</button>
-    <button class="option" onclick="chooseOption(this,true)">١٣,٢</button>
-    <button class="option" onclick="chooseOption(this,false)">١٤,٢</button>
-    <p class="feedback"></p>
-   </div>
-  </div>
+<h3>خامساً: تمارين إظهار الإجابة</h3>
+<div class="exercise"><b>التمرين 1: احسب 13,4 + 5,2</b><button onclick="toggleAnswer('math1')">إظهار الإجابة</button><div id="math1" class="answer"><span class="math">13,4 + 5,2 = 18,6</span></div></div>
+<div class="exercise"><b>التمرين 2: احسب 25,75 + 12,25</b><button onclick="toggleAnswer('math2')">إظهار الإجابة</button><div id="math2" class="answer"><span class="math">25,75 + 12,25 = 38</span></div></div>
+<div class="exercise"><b>التمرين 3: احسب 40,5 − 18,2</b><button onclick="toggleAnswer('math3')">إظهار الإجابة</button><div id="math3" class="answer"><span class="math">40,5 − 18,2 = 22,3</span></div></div>
+<div class="exercise"><b>التمرين 4: احسب 100 − 37,65</b><button onclick="toggleAnswer('math4')">إظهار الإجابة</button><div id="math4" class="answer"><span class="math">100 − 37,65 = 62,35</span></div></div>
+<div class="exercise"><b>التمرين 5: اشترت سلمى 2,50 متر من القماش ثم اشترت 1,75 متر أخرى. ما طول القماش الجملي؟</b><button onclick="toggleAnswer('math5')">إظهار الإجابة</button><div id="math5" class="answer"><span class="math">2,50 + 1,75 = 4,25</span> أمتار.</div></div>
+<div class="exercise"><b>التمرين 6: لدى بائع 15,5 كيلوغراماً من التفاح، باع منها 6,75 كيلوغرامات. ما الكمية المتبقية؟</b><button onclick="toggleAnswer('math6')">إظهار الإجابة</button><div id="math6" class="answer"><span class="math">15,50 − 6,75 = 8,75</span> كيلوغرامات.</div></div>
 
-  <div class="exercise">
-   <b>٣- ما نتيجة ٣,٢٥ + ١,٧٥؟</b>
-   <div class="quiz">
-    <button class="option" onclick="chooseOption(this,true)">٥</button>
-    <button class="option" onclick="chooseOption(this,false)">٤,٥</button>
-    <button class="option" onclick="chooseOption(this,false)">٥,٥</button>
-    <p class="feedback"></p>
-   </div>
-  </div>
+<h3>سادساً: اختر الإجابة الصحيحة</h3>
+<p class="small">اضغط على الإجابة المناسبة. ستظهر الإجابة الصحيحة بالأخضر والخاطئة بالأحمر.</p>
 
-  <div class="exercise">
-   <b>٤- ما نتيجة ٢٠ − ٧,٨٥؟</b>
-   <div class="quiz">
-    <button class="option" onclick="chooseOption(this,false)">١٢,٠٥</button>
-    <button class="option" onclick="chooseOption(this,false)">١٣,١٥</button>
-    <button class="option" onclick="chooseOption(this,true)">١٢,١٥</button>
-    <p class="feedback"></p>
-   </div>
-  </div>
+<div class="exercise"><b>1- ما نتيجة 7,5 + 2,5؟</b><div class="quiz"><button class="option" onclick="chooseOption(this,false)">9</button><button class="option" onclick="chooseOption(this,true)">10</button><button class="option" onclick="chooseOption(this,false)">11</button><p class="feedback"></p></div></div>
 
-  <div class="exercise">
-   <b>٥- اشترى تلميذ كتاباً بثمن ٦,٥٠ دنانير ودفترًا بثمن ٢,٢٥ دينار. كم دفع؟</b>
-   <div class="quiz">
-    <button class="option" onclick="chooseOption(this,false)">٨,٥٠ دنانير</button>
-    <button class="option" onclick="chooseOption(this,true)">٨,٧٥ دنانير</button>
-    <button class="option" onclick="chooseOption(this,false)">٩,٧٥ دنانير</button>
-    <p class="feedback"></p>
-   </div>
-  </div>
+<div class="exercise"><b>2- ما نتيجة 18,6 − 5,4؟</b><div class="quiz"><button class="option" onclick="chooseOption(this,false)">12,2</button><button class="option" onclick="chooseOption(this,true)">13,2</button><button class="option" onclick="chooseOption(this,false)">14,2</button><p class="feedback"></p></div></div>
 
-  <div class="exercise">
-   <b>٦- اشترى تلميذ سلعة بثمن ١٢,٧٥ ديناراً ودفع ٢٠ ديناراً. كم يسترجع؟</b>
-   <div class="quiz">
-    <button class="option" onclick="chooseOption(this,true)">٧,٢٥ دنانير</button>
-    <button class="option" onclick="chooseOption(this,false)">٨,٢٥ دنانير</button>
-    <button class="option" onclick="chooseOption(this,false)">٧,٧٥ دنانير</button>
-    <p class="feedback"></p>
-   </div>
-  </div>
- `}
+<div class="exercise"><b>3- ما نتيجة 3,25 + 1,75؟</b><div class="quiz"><button class="option" onclick="chooseOption(this,true)">5</button><button class="option" onclick="chooseOption(this,false)">4,5</button><button class="option" onclick="chooseOption(this,false)">5,5</button><p class="feedback"></p></div></div>
+
+<div class="exercise"><b>4- ما نتيجة 20 − 7,85؟</b><div class="quiz"><button class="option" onclick="chooseOption(this,false)">12,05</button><button class="option" onclick="chooseOption(this,false)">13,15</button><button class="option" onclick="chooseOption(this,true)">12,15</button><p class="feedback"></p></div></div>
+
+<div class="exercise"><b>5- اشترى تلميذ كتاباً بثمن 6,50 دنانير ودفترًا بثمن 2,25 دينار. كم دفع؟</b><div class="quiz"><button class="option" onclick="chooseOption(this,false)">8,50 دنانير</button><button class="option" onclick="chooseOption(this,true)">8,75 دنانير</button><button class="option" onclick="chooseOption(this,false)">9,75 دنانير</button><p class="feedback"></p></div></div>
+
+<div class="exercise"><b>6- اشترى تلميذ سلعة بثمن 12,75 ديناراً ودفع 20 ديناراً. كم يسترجع؟</b><div class="quiz"><button class="option" onclick="chooseOption(this,true)">7,25 دنانير</button><button class="option" onclick="chooseOption(this,false)">8,25 دنانير</button><button class="option" onclick="chooseOption(this,false)">7,75 دنانير</button><p class="feedback"></p></div></div>
+`}
 ];
 
 function hideAll(){
- document.getElementById("home").classList.add("hidden");
- document.getElementById("subjects").classList.add("hidden");
- document.getElementById("lessons").classList.add("hidden");
- document.getElementById("lessonContent").classList.add("hidden");
+["home","subjects","lessons","lessonContent"].forEach(id=>document.getElementById(id).classList.add("hidden"));
 }
-
 function chooseGrade(grade){
- currentGrade=grade;
- hideAll();
- document.getElementById("subjects").classList.remove("hidden");
- document.getElementById("gradeTitle").textContent="المستوى: السنة "+(grade===5?"الخامسة":"السادسة");
- const list=document.getElementById("subjectList");
- list.innerHTML="";
- subjects[grade].forEach(subject=>{
-  const btn=document.createElement("button");
-  btn.className="subject";
-  btn.textContent=subject;
-  btn.onclick=()=>chooseSubject(subject);
-  list.appendChild(btn);
- });
+currentGrade=grade;hideAll();
+document.getElementById("subjects").classList.remove("hidden");
+document.getElementById("gradeTitle").textContent="المستوى: السنة "+(grade===5?"الخامسة":"السادسة");
+const list=document.getElementById("subjectList");list.innerHTML="";
+subjects[grade].forEach(subject=>{
+const btn=document.createElement("button");
+btn.className="subject";btn.textContent=subject;
+btn.onclick=()=>chooseSubject(subject);list.appendChild(btn);
+});
 }
-
 function chooseSubject(subject){
- currentSubject=subject;
- hideAll();
- document.getElementById("lessons").classList.remove("hidden");
- document.getElementById("subjectTitle").textContent="دروس "+subject+" — السنة "+(currentGrade===5?"الخامسة":"السادسة");
- const list=document.getElementById("lessonList");
- list.innerHTML="";
- const data=lessons[currentGrade+"|"+subject]||[];
- if(data.length===0){
-  list.innerHTML="<div class='card'>سيتم إضافة دروس هذه المادة قريباً بإذن الله.</div>";
-  return;
- }
- data.forEach((lesson,index)=>{
-  const btn=document.createElement("button");
-  btn.className="lesson-btn";
-  btn.textContent="📖 "+(index+1)+"- "+lesson.title;
-  btn.onclick=()=>openLesson(index);
-  list.appendChild(btn);
- });
+currentSubject=subject;hideAll();
+document.getElementById("lessons").classList.remove("hidden");
+document.getElementById("subjectTitle").textContent="دروس "+subject+" — السنة "+(currentGrade===5?"الخامسة":"السادسة");
+const list=document.getElementById("lessonList");list.innerHTML="";
+const data=lessons[currentGrade+"|"+subject]||[];
+if(data.length===0){list.innerHTML="<div class='card'>سيتم إضافة دروس هذه المادة قريباً بإذن الله.</div>";return;}
+data.forEach((lesson,index)=>{
+const btn=document.createElement("button");
+btn.className="lesson-btn";btn.textContent="📖 "+(index+1)+"- "+lesson.title;
+btn.onclick=()=>openLesson(index);list.appendChild(btn);
+});
 }
-
 function openLesson(index){
- const data=lessons[currentGrade+"|"+currentSubject];
- if(!data || !data[index])return;
- hideAll();
- document.getElementById("lessonContent").classList.remove("hidden");
- document.getElementById("lessonBody").innerHTML=
-  "<h2 class='lesson-title'>"+data[index].title+"</h2>"+data[index].content;
- window.scrollTo({top:0,behavior:"smooth"});
+const data=lessons[currentGrade+"|"+currentSubject];
+if(!data||!data[index])return;
+hideAll();document.getElementById("lessonContent").classList.remove("hidden");
+document.getElementById("lessonBody").innerHTML="<h2 class='lesson-title'>"+data[index].title+"</h2>"+data[index].content;
+window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function toggleAnswer(id){
- const el=document.getElementById(id);
- if(!el)return;
- el.style.display=el.style.display==="block"?"none":"block";
+const el=document.getElementById(id);if(!el)return;
+el.style.display=el.style.display==="block"?"none":"block";
 }
-
 function chooseOption(button,isCorrect){
- const quiz=button.closest(".quiz");
- if(!quiz)return;
- quiz.querySelectorAll(".option").forEach(option=>{
-  option.classList.remove("correct","wrong");
- });
- button.classList.add(isCorrect?"correct":"wrong");
- const feedback=quiz.querySelector(".feedback");
- if(feedback){
-  feedback.textContent=isCorrect?"✓ إجابة صحيحة، أحسنت!":"✗ إجابة غير صحيحة، حاول مرة أخرى.";
-  feedback.style.color=isCorrect?"#176334":"#b00020";
- }
+const quiz=button.closest(".quiz");if(!quiz)return;
+quiz.querySelectorAll(".option").forEach(option=>option.classList.remove("correct","wrong"));
+button.classList.add(isCorrect?"correct":"wrong");
+const feedback=quiz.querySelector(".feedback");
+if(feedback){
+feedback.textContent=isCorrect?"✓ إجابة صحيحة، أحسنت!":"✗ إجابة غير صحيحة، حاول مرة أخرى.";
+feedback.style.color=isCorrect?"#176334":"#b00020";
 }
-
-function goHome(){
- hideAll();
- document.getElementById("home").classList.remove("hidden");
- window.scrollTo(0,0);
 }
-function goSubjects(){
- hideAll();
- document.getElementById("subjects").classList.remove("hidden");
- window.scrollTo(0,0);
-}
-function goLessons(){
- hideAll();
- document.getElementById("lessons").classList.remove("hidden");
- window.scrollTo(0,0);
-}
+function goHome(){hideAll();document.getElementById("home").classList.remove("hidden");window.scrollTo(0,0);}
+function goSubjects(){hideAll();document.getElementById("subjects").classList.remove("hidden");window.scrollTo(0,0);}
+function goLessons(){hideAll();document.getElementById("lessons").classList.remove("hidden");window.scrollTo(0,0);}
 </script>
 </body>
 </html>
