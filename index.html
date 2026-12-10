@@ -1,24 +1,105 @@
-k="openGrade(6)">
-<span>🎓</span>السنة السادسة
-</div>
-<div class="card" onclick="openGrade(5)">
-<span>✏️</span>السنة الخامسة
-</div>
-</div>
-</div>
 
-<div id="subjects" class="section">
-<button class="back" onclick="goHome()">↩ العودة</button>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدرستي التفاعلية - مروان سعنون</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f0f5fa;color:#18334a}
+header{background:linear-gradient(135deg,#123653,#087e91);color:white;text-align:center;padding:28px 12px;border-bottom:5px solid #e9bd55}
+header h1{font-size:28px;margin:12px}
+.logo{font-size:42px}
+main{max-width:850px;margin:25px auto;padding:12px}
+.panel{background:white;padding:22px;border-radius:18px;box-shadow:0 5px 20px #0001;margin-bottom:20px}
+h2{color:#126078}
+.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:20px}
+button{font-family:inherit;cursor:pointer;transition:.2s}
+button:active{transform:scale(.97)}
+.grade{padding:25px 12px;border-radius:16px;background:linear-gradient(135deg,#126078,#123653);color:white;font-size:21px;font-weight:bold;min-height:130px;border:0}
+.grade span{display:block;font-size:38px;margin-bottom:10px}
+.subject{background:#edf6fa;border:2px solid #d9eaf0;color:#123653;border-radius:13px;padding:18px;font-size:18px;font-weight:bold;width:100%;text-align:right}
+.back{background:#e8eef3;color:#123653;padding:12px 18px;border-radius:10px;font-weight:bold;margin:5px;border:0}
+.lesson{display:block;width:100%;text-align:right;padding:15px;margin:10px 0;background:#fff7e5;color:#654b12;border:1px solid #f0dca8;border-radius:12px;font-size:16px}
+.content{background:#f0f7fa;border-right:4px solid #e9bd55;padding:18px;border-radius:10px;line-height:2;margin-top:15px;white-space:pre-wrap}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:#637b8b}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎓</div>
+<h1>مدرستي التفاعلية</h1>
+<p>فضاء التعلم والاكتشاف</p>
+<strong>إعداد المربي مروان سعنون</strong>
+</header>
+<main>
+<section id="home" class="panel center">
+<h2>مرحباً بكم في مدرستي</h2>
+<p>اختر مستواك الدراسي</p>
+<div class="grid">
+<button class="grade" onclick="openGrade(6)"><span>🎓</span>السنة السادسة</button>
+<button class="grade" onclick="openGrade(5)"><span>✏️</span>السنة الخامسة</button>
+</div>
+</section>
+
+<section id="subjects" class="panel hidden">
+<button class="back" onclick="goHome()">↩ الرئيسية</button>
 <h2 id="gradeTitle"></h2>
 <p>اختر المادة التعليمية:</p>
-<div id="subjectList"></div>
-</div>
+<div id="subjectList" class="grid"></div>
+</section>
 
-<div id="details" class="section">
+<section id="details" class="panel hidden">
 <button class="back" onclick="goSubjects()">↩ المواد</button>
+<button class="back" onclick="goHome()">⌂ الرئيسية</button>
 <h2 id="subjectTitle"></h2>
-<p>مرحباً بك في فضاء المادة.</p>
-<div class="subject">
-<h3>📘 الدروس</h3>
-<p id="lessonsIntro">سيتم إضافة الدروس التعليمية والملخصات هنا.</p>
+<h3>📘 الدروس والملخصات</h3>
 <div id="lessonsList"></div>
+</section>
+</main>
+<footer>© 2026 مدرستي التفاعلية<br>المربي مروان سعنون</footer>
+
+<script>
+const subjects={
+6:[["📜","التاريخ"],["🌍","الجغرافيا"],["🤝","التربية المدنية"],["☪️","التربية الإسلامية"],["📐","الرياضيات"],["🔬","الإيقاظ العلمي"]],
+5:[["📜","التاريخ"],["🌍","الجغرافيا"],["🤝","التربية المدنية"]]
+};
+let currentGrade=6;
+function show(id){
+["home","subjects","details"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+window.scrollTo(0,0);
+}
+function openGrade(grade){
+currentGrade=grade;
+document.getElementById("gradeTitle").textContent="مواد السنة "+(grade===6?"السادسة":"الخامسة");
+const list=document.getElementById("subjectList");
+list.innerHTML="";
+subjects[grade].forEach(item=>{
+const b=document.createElement("button");
+b.className="subject";
+b.textContent=item[0]+" "+item[1];
+b.onclick=()=>openSubject(item[1]);
+list.appendChild(b);
+});
+show("subjects");
+}
+function openSubject(name){
+document.getElementById("subjectTitle").textContent=name+" - السنة "+(currentGrade===6?"السادسة":"الخامسة");
+const list=document.getElementById("lessonsList");
+list.innerHTML="";
+const p=document.createElement("div");
+p.className="content";
+p.textContent="مرحباً بك في مادة "+name+".\n\nسيتم إضافة الدروس والملخصات والتمارين الخاصة بهذه المادة هنا.";
+list.appendChild(p);
+show("details");
+}
+function goHome(){show("home")}
+function goSubjects(){openGrade(currentGrade)}
+</script>
+</body>
+</html>
