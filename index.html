@@ -1,40 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدرستي التفاعلية - مروان سعنون</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f0f5fa;color:#18334a}
+header{background:linear-gradient(135deg,#123653,#087e91);color:white;text-align:center;padding:28px 12px;border-bottom:5px solid #e9bd55}
+header h1{font-size:28px;margin:12px}
+.logo{font-size:42px}
+main{max-width:850px;margin:25px auto;padding:12px}
+.panel{background:white;padding:22px;border-radius:18px;box-shadow:0 5px 20px #0001;margin-bottom:20px}
+h2{color:#126078}
+.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:20px}
+button{font-family:inherit;cursor:pointer;transition:.2s}
+button:active{transform:scale(.97)}
+.grade{padding:25px 12px;border-radius:16px;background:linear-gradient(135deg,#126078,#123653);color:white;font-size:21px;font-weight:bold;min-height:130px;border:0}
+.grade span{display:block;font-size:38px;margin-bottom:10px}
+.subject{background:#edf6fa;border:2px solid #d9eaf0;color:#123653;border-radius:13px;padding:18px;font-size:18px;font-weight:bold;width:100%;text-align:right}
+.back{background:#e8eef3;color:#123653;padding:12px 18px;border-radius:10px;font-weight:bold;margin:5px;border:0}
+.lesson{display:block;width:100%;text-align:right;padding:17px;margin:12px 0;background:#fff7e5;color:#654b12;border:1px solid #f0dca8;border-radius:12px;font-size:17px;text-decoration:none;font-weight:bold}
+.content{background:#f0f7fa;border-right:4px solid #e9bd55;padding:18px;border-radius:10px;line-height:2;margin-top:15px;white-space:pre-wrap}
+.geo-box,.civ-box{background:#f0f8fc;border-radius:14px;padding:15px;margin:15px 0;line-height:2}
+.geo-box h3,.civ-box h3{color:#087e91}
+.geo-map,.civ-art{width:100%;height:auto;display:block;background:#dff3fa;border-radius:12px;margin:15px auto}
+.civ-card{background:white;border:1px solid #d9eaf0;border-radius:14px;padding:12px;margin:12px 0;text-align:center;line-height:2}
+.geo-question,.civ-question{background:#fff7e5;padding:15px;border-radius:12px;margin:15px 0;line-height:2}
+.geo-answer{background:#e7f6ed;padding:12px;border-radius:10px;margin-top:10px;display:none}
+.geo-button{background:#126078;color:white;border:0;border-radius:10px;padding:12px 20px;font-size:16px;margin-top:10px}
+.hidden{display:none!important}
+footer{text-align:center;padding:25px;color:#637b8b}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎓</div>
+<h1>مدرستي التفاعلية</h1>
+<p>فضاء التعلم والاكتشاف</p>
+<strong>إعداد المربي مروان سعنون</strong>
+</header>
+
+<main>
+<section id="home" class="panel center">
+<h2>مرحباً بكم في مدرستي</h2>
+<p>اختر مستواك الدراسي</p>
+<div class="grid">
+<button class="grade" onclick="openGrade(6)"><span>🎓</span>السنة السادسة</button>
+<button class="grade" onclick="openGrade(5)"><span>✏️</span>السنة الخامسة</button>
+</div>
+</section>
+
+<section id="subjects" class="panel hidden">
+<button class="back" onclick="goHome()">↩ الرئيسية</button>
+<h2 id="gradeTitle"></h2>
+<p>اختر المادة التعليمية:</p>
+<div id="subjectList" class="grid"></div>
+</section>
+
+<section id="details" class="panel hidden">
+<button class="back" onclick="goSubjects()">↩ المواد</button>
+<button class="back" onclick="goHome()">⌂ الرئيسية</button>
+<h2 id="subjectTitle"></h2>
+<h3>📘 الدروس والملخصات</h3>
+<div id="lessonsList"></div>
+</section>
+</main>
+
 <footer>© 2026 مدرستي التفاعلية<br>المربي مروان سعنون</footer>
 
 <script>
 const subjects={
 6:[
-["📜","التاريخ"],
-["🌍","الجغرافيا"],
-["🤝","التربية المدنية"],
-["☪️","التربية الإسلامية"],
-["📐","الرياضيات"],
-["🔬","الإيقاظ العلمي"]
+["📜","التاريخ"],["🌍","الجغرافيا"],["🤝","التربية المدنية"],
+["☪️","التربية الإسلامية"],["📐","الرياضيات"],["🔬","الإيقاظ العلمي"]
 ],
 5:[
-["📜","التاريخ"],
-["🌍","الجغرافيا"],
-["🤝","التربية المدنية"]
+["📜","التاريخ"],["🌍","الجغرافيا"],["🤝","التربية المدنية"]
 ]
 };
 
 /* دروس التاريخ للسنة الخامسة */
 const lessons={
 "التاريخ-5":[
-{
-title:"📚 الدرس الأول: الوثائق التاريخية الصامتة والمكتوبة",
-url:"5%C3%A8me-lesson-history-docs.html"
-},
-{
-title:"📜 الدرس الثاني: الحضارة القبصية",
-url:"5%C3%A8me-lesson-history-capsian.html"
-}
+{title:"📚 الدرس الأول: الوثائق التاريخية الصامتة والمكتوبة",url:"5%C3%A8me-lesson-history-docs.html"},
+{title:"📜 الدرس الثاني: الحضارة القبصية",url:"5%C3%A8me-lesson-history-capsian.html"}
 ]
 };
 
 /* دروس الجغرافيا للسنة الخامسة */
 const geographyLessons=[
-
-/* الدرس الأول */
 {
 title:"🌍 الدرس الأول: موقع البلاد التونسية",
 content:`
@@ -42,13 +99,10 @@ content:`
 <h3>🎯 الهدف من الدرس</h3>
 أن يتعرف المتعلم موقع البلاد التونسية بالنسبة إلى قارة إفريقيا والبحر الأبيض المتوسط والبلدان المجاورة.
 </div>
-
 <div class="geo-box">
 <h3>📖 1- موقع البلاد التونسية</h3>
-تقع البلاد التونسية في شمال قارة إفريقيا، وهي جزء من بلاد المغرب العربي.
-وتطل على البحر الأبيض المتوسط من الشمال والشرق.
+تقع البلاد التونسية في شمال قارة إفريقيا، وهي جزء من بلاد المغرب العربي. وتطل على البحر الأبيض المتوسط من الشمال والشرق.
 </div>
-
 <div class="geo-box">
 <h3>🗺️ 2- موقع تونس بالنسبة إلى البلدان المجاورة</h3>
 <ul>
@@ -56,11 +110,7 @@ content:`
 <li>ليبيا: تقع جنوب شرق البلاد التونسية.</li>
 <li>البحر الأبيض المتوسط: يقع شمال تونس وشرقها.</li>
 </ul>
-</div>
-
-<div class="geo-box">
-<h3>🌍 خريطة توضيحية لموقع تونس</h3>
-<svg class="geo-map" viewBox="0 0 600 390" role="img" aria-label="رسم توضيحي لموقع تونس">
+<svg class="geo-map" viewBox="0 0 600 390">
 <rect width="600" height="390" rx="15" fill="#dff3fa"/>
 <text x="300" y="35" text-anchor="middle" font-size="23" fill="#087e91" font-weight="bold">البحر الأبيض المتوسط</text>
 <path d="M0 70 L160 70 L185 105 L170 150 L190 190 L165 235 L180 290 L150 390 L0 390Z" fill="#d9d1b5" stroke="#9d9276" stroke-width="2"/>
@@ -69,12 +119,9 @@ content:`
 <text x="500" y="260" text-anchor="middle" font-size="23" fill="#5b503b">ليبيا</text>
 <path d="M270 65 L315 75 L340 105 L330 140 L350 170 L325 205 L330 240 L305 265 L285 235 L275 200 L250 175 L260 135 L245 100Z" fill="#e8c65e" stroke="#9a7622" stroke-width="3"/>
 <text x="292" y="160" text-anchor="middle" font-size="22" font-weight="bold" fill="#594314">تونس</text>
-<text x="292" y="185" text-anchor="middle" font-size="13" fill="#594314">البلاد التونسية</text>
 <text x="300" y="350" text-anchor="middle" font-size="17" fill="#5b503b">رسم توضيحي مبسط - غير مقياسي</text>
 </svg>
-<p>نلاحظ من الرسم أن تونس تقع بين الجزائر غرباً وليبيا جنوب شرق، وتطل على البحر الأبيض المتوسط شمالاً وشرقاً.</p>
 </div>
-
 <div class="geo-box">
 <h3>📌 3- أهمية موقع البلاد التونسية</h3>
 <ul>
@@ -83,22 +130,18 @@ content:`
 <li>يساعد موقعها على تنشيط المبادلات التجارية والسياحة.</li>
 </ul>
 </div>
-
 <div class="geo-box">
 <h3>📝 الاستنتاج</h3>
 تقع البلاد التونسية في شمال قارة إفريقيا، بين الجزائر غرباً وليبيا جنوب شرق، ويحدها البحر الأبيض المتوسط شمالاً وشرقاً.
 </div>
-
 <div class="geo-question">
 <h3>🧠 اختبر معلوماتك</h3>
 <p><strong>1- في أي قارة تقع البلاد التونسية؟</strong></p>
 <button class="geo-button" onclick="showAnswer('answer1')">إظهار الإجابة</button>
 <div id="answer1" class="geo-answer">تقع في قارة إفريقيا.</div>
-
 <p><strong>2- ما البلد الذي يحد تونس من الغرب؟</strong></p>
 <button class="geo-button" onclick="showAnswer('answer2')">إظهار الإجابة</button>
 <div id="answer2" class="geo-answer">الجزائر.</div>
-
 <p><strong>3- ما البحر الذي تطل عليه تونس؟</strong></p>
 <button class="geo-button" onclick="showAnswer('answer3')">إظهار الإجابة</button>
 <div id="answer3" class="geo-answer">البحر الأبيض المتوسط.</div>
@@ -106,8 +149,6 @@ content:`
 <p style="text-align:center;color:#087e91;font-weight:bold">إعداد المربي مروان سعنون</p>
 `
 },
-
-/* الدرس الثاني */
 {
 title:"🌐 الدرس الثاني: القارات والمحيطات والوحدات التضاريسية الكبرى",
 content:`
@@ -115,26 +156,16 @@ content:`
 <h3>🎯 الهدف من الدرس</h3>
 أن يتعرف المتعلم القارات والمحيطات الكبرى، ويميز أهم الوحدات التضاريسية على سطح الأرض.
 </div>
-
 <div class="geo-box">
 <h3>🌍 1- القارات</h3>
 القارة مساحة واسعة جداً من اليابسة تضم بلداناً ومناطق مختلفة.
-
 تنقسم اليابسة إلى سبع قارات:
 <ul>
-<li>آسيا.</li>
-<li>إفريقيا.</li>
-<li>أوروبا.</li>
-<li>أمريكا الشمالية.</li>
-<li>أمريكا الجنوبية.</li>
-<li>أوقيانوسيا.</li>
-<li>القارة القطبية الجنوبية.</li>
+<li>آسيا.</li><li>إفريقيا.</li><li>أوروبا.</li>
+<li>أمريكا الشمالية.</li><li>أمريكا الجنوبية.</li>
+<li>أوقيانوسيا.</li><li>القارة القطبية الجنوبية.</li>
 </ul>
-</div>
-
-<div class="geo-box">
-<h3>🗺️ رسم توضيحي للقارات</h3>
-<svg class="geo-map" viewBox="0 0 600 360" role="img" aria-label="رسم مبسط للقارات السبع">
+<svg class="geo-map" viewBox="0 0 600 360">
 <rect width="600" height="360" rx="15" fill="#bde8f5"/>
 <g fill="#80b879" stroke="#477d50" stroke-width="2">
 <path d="M65 65 L110 40 L160 55 L185 90 L160 125 L130 140 L115 190 L90 165 L70 125Z"/>
@@ -146,134 +177,367 @@ content:`
 <path d="M210 325 L275 315 L340 325 L390 315 L410 335 L350 345 L260 345Z"/>
 </g>
 <g fill="#173d55" font-size="16" font-weight="bold" text-anchor="middle">
-<text x="120" y="105">أمريكا</text>
-<text x="120" y="125">الشمالية</text>
-<text x="175" y="245">أمريكا</text>
-<text x="175" y="265">الجنوبية</text>
+<text x="120" y="105">أمريكا الشمالية</text>
+<text x="175" y="245">أمريكا الجنوبية</text>
 <text x="280" y="85">أوروبا</text>
 <text x="315" y="175">إفريقيا</text>
 <text x="445" y="95">آسيا</text>
 <text x="440" y="225">أوقيانوسيا</text>
 <text x="310" y="340">القارة القطبية الجنوبية</text>
 </g>
-<text x="300" y="25" text-anchor="middle" font-size="16" fill="#17627a">رسم تخطيطي مبسط للقارات - غير مقياسي</text>
 </svg>
-<p>تختلف القارات في مساحتها ومناخها وتضاريسها، وتحيط بها المحيطات والبحار.</p>
 </div>
-
 <div class="geo-box">
 <h3>🌊 2- المحيطات</h3>
 المحيط مساحة مائية شاسعة ومالحة تفصل بين القارات.
-
 توجد خمسة محيطات كبرى:
 <ul>
-<li>المحيط الهادئ.</li>
-<li>المحيط الأطلسي.</li>
-<li>المحيط الهندي.</li>
-<li>المحيط المتجمد الشمالي.</li>
+<li>المحيط الهادئ.</li><li>المحيط الأطلسي.</li>
+<li>المحيط الهندي.</li><li>المحيط المتجمد الشمالي.</li>
 <li>المحيط المتجمد الجنوبي.</li>
 </ul>
-</div>
-
-<div class="geo-box">
-<h3>💧 رسم توضيحي للمحيطات</h3>
-<svg class="geo-map" viewBox="0 0 600 300" role="img" aria-label="رسم توضيحي للمحيطات الخمسة">
+<svg class="geo-map" viewBox="0 0 600 300">
 <rect width="600" height="300" rx="15" fill="#bde8f5"/>
 <g fill="#176b91" font-size="21" font-weight="bold" text-anchor="middle">
 <text x="300" y="45">المحيط المتجمد الشمالي</text>
-<text x="100" y="145">المحيط</text>
-<text x="100" y="172">الهادئ</text>
-<text x="270" y="145">المحيط</text>
-<text x="270" y="172">الأطلسي</text>
-<text x="455" y="145">المحيط</text>
-<text x="455" y="172">الهندي</text>
+<text x="100" y="145">المحيط الهادئ</text>
+<text x="270" y="145">المحيط الأطلسي</text>
+<text x="455" y="145">المحيط الهندي</text>
 <text x="300" y="265">المحيط المتجمد الجنوبي</text>
 </g>
 <path d="M0 65 Q100 50 200 65 T400 65 T600 65" fill="none" stroke="#fff" stroke-width="5"/>
 <path d="M0 220 Q100 205 200 220 T400 220 T600 220" fill="none" stroke="#fff" stroke-width="5"/>
 </svg>
-<p>المحيطات الخمسة هي أكبر المساحات المائية على سطح الأرض.</p>
 </div>
-
 <div class="geo-box">
 <h3>⛰️ 3- الوحدات التضاريسية الكبرى</h3>
 التضاريس هي أشكال سطح الأرض، ومن أهمها:
-
 <h3>أ- الجبال</h3>
-مرتفعات أرضية شاهقة، تتميز بقممها وسفوحها.
-<ul>
-<li>مثال: جبال الأطلس.</li>
-</ul>
-
+مرتفعات أرضية شاهقة تتميز بقممها وسفوحها. مثال: جبال الأطلس.
 <h3>ب- الهضاب</h3>
-أراض مرتفعة نسبياً، يكون سطحها واسعاً ومستويًا أو قليل التموج.
-<ul>
-<li>مثال: هضبة البحيرات العليا بإفريقيا.</li>
-</ul>
-
+أراض مرتفعة نسبياً، سطحها واسع ومستوي أو قليل التموج.
 <h3>ج- السهول</h3>
 أراض واسعة ومنبسطة أو قليلة الانحدار، وتصلح غالباً للزراعة والعمران.
-<ul>
-<li>مثال: سهول وادي النيل.</li>
-</ul>
-</div>
-
-<div class="geo-box">
-<h3>🖼️ صورة توضيحية للوحدات التضاريسية</h3>
-<svg class="geo-map" viewBox="0 0 600 300" role="img" aria-label="رسم توضيحي للجبال والهضاب والسهول">
+<svg class="geo-map" viewBox="0 0 600 300">
 <rect width="600" height="300" rx="15" fill="#dff3fa"/>
 <rect x="0" y="220" width="600" height="80" fill="#b8dca5"/>
 <path d="M0 220 L55 185 L100 90 L145 165 L180 120 L230 220Z" fill="#8b9b8c" stroke="#586c5a" stroke-width="3"/>
 <path d="M230 220 L270 170 L370 170 L410 220Z" fill="#d5bd76" stroke="#a48b4e" stroke-width="3"/>
 <path d="M410 220 L600 220 L600 300 L410 300Z" fill="#a9d18e"/>
-<path d="M0 220 L600 220" stroke="#527d45" stroke-width="3"/>
 <g fill="#173d55" font-size="20" font-weight="bold" text-anchor="middle">
-<text x="115" y="55">الجبال</text>
-<text x="320" y="145">الهضبة</text>
-<text x="500" y="195">السهل</text>
+<text x="115" y="55">الجبال</text><text x="320" y="145">الهضبة</text><text x="500" y="195">السهل</text>
 </g>
-<g fill="#fff">
-<path d="M100 90 L85 120 L100 112 L115 125Z"/>
-<path d="M180 120 L168 145 L180 139 L192 150Z"/>
-</g>
-<text x="300" y="280" text-anchor="middle" font-size="15" fill="#315b35">رسم توضيحي مبسط للتضاريس</text>
 </svg>
 </div>
-
 <div class="geo-box">
 <h3>📝 الاستنتاج</h3>
 يتكون سطح الأرض من يابسة وماء. وتنقسم اليابسة إلى سبع قارات، وتفصل بينها خمسة محيطات كبرى. وتتنوع التضاريس إلى جبال وهضاب وسهول.
 </div>
-
 <div class="geo-question">
 <h3>🧠 اختبر معلوماتك</h3>
-
 <p><strong>1- كم عدد القارات على سطح الأرض؟</strong></p>
 <button class="geo-button" onclick="showAnswer('answer4')">إظهار الإجابة</button>
 <div id="answer4" class="geo-answer">سبع قارات.</div>
-
 <p><strong>2- ما اسم أكبر محيط؟</strong></p>
 <button class="geo-button" onclick="showAnswer('answer5')">إظهار الإجابة</button>
 <div id="answer5" class="geo-answer">المحيط الهادئ.</div>
-
 <p><strong>3- ما اسم القارة التي تقع فيها تونس؟</strong></p>
 <button class="geo-button" onclick="showAnswer('answer6')">إظهار الإجابة</button>
 <div id="answer6" class="geo-answer">قارة إفريقيا.</div>
-
 <p><strong>4- ما الفرق بين الجبل والسهل؟</strong></p>
 <button class="geo-button" onclick="showAnswer('answer7')">إظهار الإجابة</button>
 <div id="answer7" class="geo-answer">الجبل مرتفع شاهق له قمة وسفوح، أما السهل فهو أرض واسعة منبسطة أو قليلة الانحدار.</div>
-
 <p><strong>5- اذكر الوحدات التضاريسية الكبرى الثلاث.</strong></p>
 <button class="geo-button" onclick="showAnswer('answer8')">إظهار الإجابة</button>
 <div id="answer8" class="geo-answer">الجبال والهضاب والسهول.</div>
-
 </div>
-
 <p style="text-align:center;color:#087e91;font-weight:bold">إعداد المربي مروان سعنون</p>
 `
 }
+];
 
+/* دروس التربية المدنية للسنة الخامسة */
+const civicsLessons=[
+{
+title:"🤝 الدرس الأول: توزيع الأدوار داخل العائلة",
+content:`
+<div class="civ-box">
+<h3>🎯 الهدف من الدرس</h3>
+أن يتعرف المتعلم أفراد العائلة وأدوارهم، ويدرك أهمية التعاون وتقاسم المسؤوليات داخل الأسرة.
+</div>
+<div class="civ-box">
+<h3>👨‍👩‍👧‍👦 1- العائلة فضاء للتعاون والمحبة</h3>
+العائلة مجموعة من الأشخاص تجمع بينهم روابط القرابة والمحبة والتضامن. يعيش أفراد العائلة معاً ويتعاونون لتوفير حاجاتهم وتحقيق سعادتهم.
+</div>
+
+<div class="civ-card">
+<h3>👨 دور الأب</h3>
+<svg class="civ-art" viewBox="0 0 300 180">
+<rect width="300" height="180" rx="15" fill="#e8f5fa"/>
+<circle cx="150" cy="55" r="28" fill="#e9bd8b"/>
+<path d="M122 48 Q150 8 178 48" fill="#49362c"/>
+<path d="M105 155 Q110 90 150 90 Q190 90 195 155Z" fill="#28769b"/>
+<text x="150" y="172" text-anchor="middle" font-size="13" fill="#173d55">الأب</text>
+</svg>
+<ul>
+<li>المساهمة في توفير حاجات العائلة.</li>
+<li>رعاية الأبناء وتوجيههم.</li>
+<li>المشاركة في تربيتهم وتعليمهم.</li>
+<li>المساعدة في الأعمال المنزلية.</li>
+</ul>
+</div>
+
+<div class="civ-card">
+<h3>👩 دور الأم</h3>
+<svg class="civ-art" viewBox="0 0 300 180">
+<rect width="300" height="180" rx="15" fill="#fff0f3"/>
+<circle cx="150" cy="55" r="27" fill="#e9bd8b"/>
+<path d="M123 53 Q118 15 150 20 Q183 15 177 60 L168 40 L132 40Z" fill="#49362c"/>
+<path d="M105 155 Q110 90 150 90 Q190 90 195 155Z" fill="#c46b91"/>
+<text x="150" y="172" text-anchor="middle" font-size="13" fill="#7c3554">الأم</text>
+</svg>
+<ul>
+<li>رعاية أفراد العائلة.</li>
+<li>المساهمة في تربية الأبناء وتوجيههم.</li>
+<li>تنظيم شؤون المنزل بالتعاون مع بقية الأفراد.</li>
+<li>المشاركة في توفير حاجات الأسرة.</li>
+</ul>
+</div>
+
+<div class="civ-card">
+<h3>🧒 دور الأبناء</h3>
+<svg class="civ-art" viewBox="0 0 300 180">
+<rect width="300" height="180" rx="15" fill="#fff7e5"/>
+<circle cx="110" cy="55" r="22" fill="#e9bd8b"/>
+<path d="M88 48 Q110 20 132 48" fill="#49362c"/>
+<path d="M75 140 Q78 85 110 85 Q142 85 145 140Z" fill="#e4a83b"/>
+<circle cx="190" cy="60" r="20" fill="#e9bd8b"/>
+<path d="M170 52 Q190 27 210 52" fill="#49362c"/>
+<path d="M160 140 Q163 90 190 90 Q217 90 220 140Z" fill="#4b9a76"/>
+<text x="150" y="170" text-anchor="middle" font-size="13" fill="#654b12">الأبناء</text>
+</svg>
+<ul>
+<li>احترام الوالدين ومساعدتهما.</li>
+<li>المحافظة على نظافة البيت وترتيبه.</li>
+<li>الاجتهاد في الدراسة.</li>
+<li>التعاون مع الإخوة وتقاسم الأعمال المناسبة لأعمارهم.</li>
+</ul>
+</div>
+
+<div class="civ-card">
+<h3>🧹 التعاون في الأعمال المنزلية</h3>
+<svg class="civ-art" viewBox="0 0 300 180">
+<rect width="300" height="180" rx="15" fill="#eaf6e9"/>
+<path d="M35 125 L265 125" stroke="#9c805a" stroke-width="5"/>
+<rect x="70" y="75" width="160" height="48" rx="8" fill="#d7b98a"/>
+<path d="M90 75 L90 55 L210 55 L210 75" fill="#f4dfb8" stroke="#9c805a" stroke-width="3"/>
+<circle cx="115" cy="35" r="13" fill="#e9bd8b"/>
+<circle cx="185" cy="35" r="13" fill="#e9bd8b"/>
+<path d="M105 52 L95 70 M125 52 L135 70" stroke="#28769b" stroke-width="9" stroke-linecap="round"/>
+<path d="M175 52 L165 70 M195 52 L205 70" stroke="#c46b91" stroke-width="9" stroke-linecap="round"/>
+<text x="150" y="160" text-anchor="middle" font-size="15" fill="#315b35">نتعاون ونساعد بعضنا</text>
+</svg>
+<p>لا تقتصر الأعمال المنزلية على شخص واحد، بل يتعاون أفراد العائلة كل حسب قدرته وعمره.</p>
+</div>
+
+<div class="civ-box">
+<h3>📌 لماذا نتقاسم الأدوار؟</h3>
+<ul>
+<li>لتخفيف التعب عن أفراد العائلة.</li>
+<li>لنشر المحبة والتضامن.</li>
+<li>لتعلم تحمل المسؤولية.</li>
+<li>للمحافظة على النظام والنظافة.</li>
+</ul>
+</div>
+<div class="civ-box">
+<h3>📝 الاستنتاج</h3>
+تقوم الحياة العائلية السليمة على المحبة والاحترام والتعاون وتقاسم الأدوار والمسؤوليات بين جميع أفراد الأسرة.
+</div>
+<div class="civ-question">
+<h3>🧠 اختبر معلوماتك</h3>
+<p><strong>1- هل تقتصر الأعمال المنزلية على الأم وحدها؟</strong></p>
+<button class="geo-button" onclick="showAnswer('civ1')">إظهار الإجابة</button>
+<div id="civ1" class="geo-answer">لا، يتعاون جميع أفراد العائلة في الأعمال المنزلية حسب قدراتهم وأعمارهم.</div>
+<p><strong>2- اذكر واجبين من واجبات الأبناء داخل العائلة.</strong></p>
+<button class="geo-button" onclick="showAnswer('civ2')">إظهار الإجابة</button>
+<div id="civ2" class="geo-answer">احترام الوالدين ومساعدتهما، والمحافظة على نظافة البيت والاجتهاد في الدراسة.</div>
+<p><strong>3- ما فائدة التعاون داخل العائلة؟</strong></p>
+<button class="geo-button" onclick="showAnswer('civ3')">إظهار الإجابة</button>
+<div id="civ3" class="geo-answer">يساعد على تخفيف الأعباء ونشر المحبة والتضامن وتحمل المسؤولية.</div>
+<p><strong>4- هل يشارك الأبناء في ترتيب المنزل؟</strong></p>
+<button class="geo-button" onclick="showAnswer('civ4')">إظهار الإجابة</button>
+<div id="civ4" class="geo-answer">نعم، يشاركون في الأعمال المناسبة لأعمارهم وقدراتهم.</div>
+<p><strong>5- أكمل: تقوم العائلة السعيدة على المحبة و...........</strong></p>
+<button class="geo-button" onclick="showAnswer('civ5')">إظهار الإجابة</button>
+<div id="civ5" class="geo-answer">التعاون والاحترام والتضامن.</div>
+</div>
+<p style="text-align:center;color:#087e91;font-weight:bold">إعداد المربي مروان سعنون</p>
+`
+},
+
+{
+title:"🏫 الدرس الثاني: واجبات الطفل في العائلة والمدرسة",
+content:`
+<div class="civ-box">
+<h3>🎯 الهدف من الدرس</h3>
+أن يتعرف المتعلم واجباته داخل العائلة والمدرسة، ويمارس سلوكاً مسؤولاً يحترم به الآخرين ويحافظ على المحيط.
+</div>
+
+<div class="civ-box">
+<h3>👨‍👩‍👧‍👦 1- واجبات الطفل في العائلة</h3>
+الطفل فرد مهم في عائلته، وله واجبات تساعد على استقرار الأسرة وسعادتها.
+</div>
+
+<div class="civ-card">
+<h3>❤️ احترام الوالدين</h3>
+<svg class="civ-art" viewBox="0 0 300 180">
+<rect width="300" height="180" rx="15" fill="#fff0f3"/>
+<circle cx="100" cy="55" r="22" fill="#e9bd8b"/>
+<circle cx="200" cy="55" r="22" fill="#e9bd8b"/>
+<path d="M78 48 Q100 20 122 48 M178 48 Q200 20 222 48" fill="#49362c"/>
+<path d="M65 150 Q68 85 100 85 Q132 85 135 150Z" fill="#28769b"/>
+<path d="M165 150 Q168 85 200 85 Q232 85 235 150Z" fill="#c46b91"/>
+<path d="M135 110 Q150 90 165 110" fill="none" stroke="#e9bd55" stroke-width="5"/>
+<text x="150" y="172" text-anchor="middle" font-size="13" fill="#7c3554">الاحترام والمحبة</text>
+</svg>
+<ul>
+<li>احترام الوالدين والتحدث إليهما بأدب.</li>
+<li>مساعدتهما عند الحاجة.</li>
+<li>الاستماع إلى نصائحهما.</li>
+</ul>
+</div>
+
+<div class="civ-card">
+<h3>🧹 المحافظة على نظافة المنزل</h3>
+<svg class="civ-art" viewBox="0 0 300 180">
+<rect width="300" height="180" rx="15" fill="#eaf6e9"/>
+<path d="M60 135 L240 135" stroke="#8b7655" stroke-width="5"/>
+<path d="M140 35 L110 125" stroke="#9b7045" stroke-width="7" stroke-linecap="round"/>
+<path d="M85 125 L135 125 L125 145 L95 145Z" fill="#e9bd55"/>
+<rect x="190" y="95" width="40" height="42" rx="5" fill="#70a8c2"/>
+<path d="M185 95 L235 95" stroke="#376b84" stroke-width="5"/>
+<text x="150" y="170" text-anchor="middle" font-size="13" fill="#315b35">النظافة والترتيب</text>
+</svg>
+<ul>
+<li>ترتيب الغرفة والأغراض الشخصية.</li>
+<li>المحافظة على نظافة البيت.</li>
+<li>عدم إتلاف الأثاث والأشياء.</li>
+</ul>
+</div>
+
+<div class="civ-card">
+<h3>📚 الاجتهاد في الدراسة</h3>
+<svg class="civ-art" viewBox="0 0 300 180">
+<rect width="300" height="180" rx="15" fill="#fff7e5"/>
+<path d="M60 55 Q110 35 150 60 Q190 35 240 55 L240 135 Q190 115 150 140 Q110 115 60 135Z" fill="#fff" stroke="#bd9b53" stroke-width="3"/>
+<path d="M150 60 L150 140" stroke="#bd9b53" stroke-width="3"/>
+<path d="M80 80 L130 75 M80 95 L130 90 M170 75 L220 80 M170 90 L220 95" stroke="#70a8c2" stroke-width="4"/>
+<text x="150" y="165" text-anchor="middle" font-size="13" fill="#654b12">المطالعة والاجتهاد</text>
+</svg>
+<ul>
+<li>المراجعة وإنجاز الواجبات.</li>
+<li>المحافظة على الأدوات المدرسية.</li>
+<li>الالتزام بأوقات الدراسة والنوم.</li>
+</ul>
+</div>
+
+<div class="civ-box">
+<h3>🏫 2- واجبات الطفل في المدرسة</h3>
+المدرسة فضاء للتعلم والتربية والتعاون، لذلك يجب على الطفل احترام قوانينها والمحافظة على ممتلكاتها.
+</div>
+
+<div class="civ-card">
+<h3>👩‍🏫 احترام المعلم والزملاء</h3>
+<svg class="civ-art" viewBox="0 0 300 180">
+<rect width="300" height="180" rx="15" fill="#e8f5fa"/>
+<rect x="35" y="20" width="230" height="90" rx="8" fill="#74a88a"/>
+<path d="M55 45 L245 45 M55 65 L200 65" stroke="white" stroke-width="4"/>
+<circle cx="150" cy="130" r="18" fill="#e9bd8b"/>
+<path d="M125 170 Q125 145 150 145 Q175 145 175 170Z" fill="#28769b"/>
+<circle cx="90" cy="130" r="15" fill="#e9bd8b"/>
+<path d="M70 170 Q70 145 90 145 Q110 145 110 170Z" fill="#c46b91"/>
+<circle cx="210" cy="130" r="15" fill="#e9bd8b"/>
+<path d="M190 170 Q190 145 210 145 Q230 145 230 170Z" fill="#e4a83b"/>
+</svg>
+<ul>
+<li>احترام المعلم والإصغاء إليه.</li>
+<li>احترام الزملاء وعدم السخرية منهم.</li>
+<li>التعاون مع الآخرين وتجنب العنف.</li>
+</ul>
+</div>
+
+<div class="civ-card">
+<h3>✏️ المحافظة على الأدوات والممتلكات المدرسية</h3>
+<svg class="civ-art" viewBox="0 0 300 180">
+<rect width="300" height="180" rx="15" fill="#fff7e5"/>
+<rect x="65" y="35" width="170" height="100" rx="8" fill="#d5bd76" stroke="#9d8045" stroke-width="4"/>
+<path d="M150 35 L150 135" stroke="#9d8045" stroke-width="3"/>
+<path d="M90 65 L125 65 M90 85 L125 85 M175 65 L210 65 M175 85 L210 85" stroke="#fff" stroke-width="4"/>
+<text x="150" y="165" text-anchor="middle" font-size="13" fill="#654b12">نحافظ على ممتلكات المدرسة</text>
+</svg>
+<ul>
+<li>المحافظة على الطاولات والكراسي والكتب.</li>
+<li>عدم الكتابة على الجدران.</li>
+<li>المحافظة على نظافة القسم والساحة.</li>
+</ul>
+</div>
+
+<div class="civ-card">
+<h3>⏰ الانضباط والمواظبة</h3>
+<svg class="civ-art" viewBox="0 0 300 180">
+<rect width="300" height="180" rx="15" fill="#eaf6e9"/>
+<circle cx="150" cy="85" r="52" fill="white" stroke="#28769b" stroke-width="6"/>
+<path d="M150 48 L150 85 L180 100" stroke="#28769b" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="150" cy="85" r="5" fill="#28769b"/>
+<text x="150" y="165" text-anchor="middle" font-size="14" fill="#315b35">الحضور في الوقت واحترام النظام</text>
+</svg>
+<ul>
+<li>الحضور في الوقت المحدد.</li>
+<li>احترام قوانين القسم والمدرسة.</li>
+<li>إنجاز الواجبات والمشاركة في الدرس.</li>
+</ul>
+</div>
+
+<div class="civ-box">
+<h3>📌 3- لماذا نلتزم بواجباتنا؟</h3>
+<ul>
+<li>لنعيش في بيئة يسودها الاحترام والأمان.</li>
+<li>لنتعلم تحمل المسؤولية.</li>
+<li>للمحافظة على حقوقنا وحقوق الآخرين.</li>
+<li>لنجعل العائلة والمدرسة مكانين أفضل للجميع.</li>
+</ul>
+</div>
+
+<div class="civ-box">
+<h3>📝 الاستنتاج</h3>
+للطفل واجبات داخل العائلة والمدرسة. فهو يحترم والديه ومعلميه وزملاءه، ويساعد عائلته، ويجتهد في دراسته، ويحافظ على النظافة والممتلكات، ويلتزم بالنظام والانضباط.
+</div>
+
+<div class="civ-question">
+<h3>🧠 اختبر معلوماتك</h3>
+<p><strong>1- اذكر واجبين للطفل داخل العائلة.</strong></p>
+<button class="geo-button" onclick="showAnswer('civ6')">إظهار الإجابة</button>
+<div id="civ6" class="geo-answer">احترام الوالدين ومساعدتهما، والمحافظة على نظافة المنزل وترتيبه.</div>
+
+<p><strong>2- كيف يتصرف الطفل أثناء شرح المعلم؟</strong></p>
+<button class="geo-button" onclick="showAnswer('civ7')">إظهار الإجابة</button>
+<div id="civ7" class="geo-answer">يصغي إلى المعلم باهتمام ويحترمه ولا يشوش على زملائه.</div>
+
+<p><strong>3- هل يجوز الكتابة على جدران المدرسة؟</strong></p>
+<button class="geo-button" onclick="showAnswer('civ8')">إظهار الإجابة</button>
+<div id="civ8" class="geo-answer">لا، يجب المحافظة على نظافة الجدران وممتلكات المدرسة.</div>
+
+<p><strong>4- لماذا يجب الحضور إلى المدرسة في الوقت المحدد؟</strong></p>
+<button class="geo-button" onclick="showAnswer('civ9')">إظهار الإجابة</button>
+<div id="civ9" class="geo-answer">لأن احترام الوقت من مظاهر الانضباط والمسؤولية، ويساعدنا على متابعة الدروس.</div>
+
+<p><strong>5- أكمل: من واجبات الطفل في المدرسة احترام المعلم و...........</strong></p>
+<button class="geo-button" onclick="showAnswer('civ10')">إظهار الإجابة</button>
+<div id="civ10" class="geo-answer">احترام الزملاء والمحافظة على الممتلكات المدرسية.</div>
+</div>
+<p style="text-align:center;color:#087e91;font-weight:bold">إعداد المربي مروان سعنون</p>
+`
+}
 ];
 
 /* التنقل بين الصفحات */
@@ -304,13 +568,11 @@ b.textContent=item[0]+" "+item[1];
 b.onclick=()=>openSubject(item[1]);
 list.appendChild(b);
 });
-
 show("subjects");
 }
 
 function openSubject(name){
 currentSubject=name;
-
 document.getElementById("subjectTitle").textContent=
 name+" - السنة "+(currentGrade===6?"السادسة":"الخامسة");
 
@@ -324,7 +586,21 @@ const b=document.createElement("button");
 b.className="lesson";
 b.type="button";
 b.textContent=item.title+" ← افتح الدرس";
-b.onclick=()=>openGeographyLesson(index);
+b.onclick=()=>openLesson(geographyLessons,index,name);
+list.appendChild(b);
+});
+show("details");
+return;
+}
+
+/* قائمة دروس التربية المدنية للسنة الخامسة */
+if(name==="التربية المدنية" && currentGrade===5){
+civicsLessons.forEach((item,index)=>{
+const b=document.createElement("button");
+b.className="lesson";
+b.type="button";
+b.textContent=item.title+" ← افتح الدرس";
+b.onclick=()=>openLesson(civicsLessons,index,name);
 list.appendChild(b);
 });
 show("details");
@@ -333,7 +609,6 @@ return;
 
 /* قائمة دروس التاريخ */
 const available=lessons[name+"-"+currentGrade]||[];
-
 if(available.length){
 available.forEach(item=>{
 const a=document.createElement("a");
@@ -350,26 +625,24 @@ p.textContent=
 ".\n\nسيتم إضافة الدروس والملخصات والتمارين الخاصة بهذه المادة هنا.";
 list.appendChild(p);
 }
-
 show("details");
 }
 
 /* فتح الدرس المختار */
-function openGeographyLesson(index){
-const item=geographyLessons[index];
+function openLesson(collection,index,name){
+const item=collection[index];
 const list=document.getElementById("lessonsList");
-
 list.innerHTML=`
-<button class="back" onclick="openSubject('الجغرافيا')">↩ العودة إلى قائمة الدروس</button>
+<button class="back" onclick="openSubject('${name}')">↩ العودة إلى قائمة الدروس</button>
 ${item.content}
 `;
-
 document.getElementById("subjectTitle").textContent=item.title;
 show("details");
 }
 
 function showAnswer(id){
 const answer=document.getElementById(id);
+if(!answer)return;
 answer.style.display=
 answer.style.display==="block"?"none":"block";
 }
@@ -381,7 +654,7 @@ show("home");
 function goSubjects(){
 openGrade(currentGrade);
 }
-</script>
 
+</script>
 </body>
 </html>
