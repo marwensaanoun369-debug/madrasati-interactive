@@ -49,8 +49,15 @@ table{width:100%;border-collapse:collapse;margin:15px 0}
 th,td{border:1px solid #b9d4e3;padding:9px;text-align:center}
 th{background:#dff3fa}
 .small{color:#627b8d;font-size:13px}
+.lesson-image{display:block;width:100%;max-width:650px;height:auto;margin:15px auto;border-radius:14px;border:3px solid #dcecf5}
+.image-caption{text-align:center;color:#627b8d;font-size:13px;margin-top:-8px}
 footer{text-align:center;padding:20px;color:#547185;font-size:14px}
-@media(max-width:500px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:13px 7px}.hero svg{min-height:145px}}
+@media(max-width:500px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:13px 7px}
+ .hero svg{min-height:145px}
+ .panel{padding:13px}
+}
 </style>
 </head>
 <body>
@@ -85,75 +92,8 @@ footer{text-align:center;padding:20px;color:#547185;font-size:14px}
 <g transform="translate(700 195)">
  <path d="M0 0L15-48L30 0Z" fill="#ff875e"/>
  <path d="M15-48L30 0" stroke="#fff" stroke-width="3"/>
- <path d="M45 0L60-55L75 0Z" fill="#ffc844"/>
-</g>
-<g transform="translate(215 25)">
- <path d="M0 20L100 0L200 20L100 48Z" fill="#173e72"/>
- <path d="M30 28V55Q100 88 170 55V28" fill="#0879b9"/>
- <path d="M100 48V83" stroke="#173e72" stroke-width="5"/>
- <path d="M100 83L120 92" stroke="#173e72" stroke-width="5"/>
-</g>
-<text x="500" y="125" text-anchor="middle" font-size="43" font-weight="bold" fill="#075b91">مدرستي التفاعلية</text>
-<text x="500" y="163" text-anchor="middle" font-size="22" font-weight="bold" fill="#168d83">إعداد المربي مروان سعنون</text>
-<rect x="315" y="185" width="370" height="42" rx="20" fill="#0879b9"/>
-<text x="500" y="213" text-anchor="middle" font-size="19" font-weight="bold" fill="white">محتوى وفق البرامج الرسمية التونسية</text>
-<g fill="#ffbd36">
- <path d="M270 80l8 17 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3Z"/>
- <path d="M730 40l6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2Z"/>
-</g>
-</svg>
-</div>
-</header>
-
-<main>
-<section id="home" class="screen active">
-<div class="heading">🌟 اختر المستوى الدراسي</div>
-<div class="grid">
- <div class="card grade1" data-grade="1" role="button" tabindex="0"><span class="emoji">🌸</span><strong>السنة الأولى</strong></div>
- <div class="card grade2" data-grade="2" role="button" tabindex="0"><span class="emoji">⭐</span><strong>السنة الثانية</strong></div>
- <div class="card grade3" data-grade="3" role="button" tabindex="0"><span class="emoji">☁️</span><strong>السنة الثالثة</strong></div>
- <div class="card grade4" data-grade="4" role="button" tabindex="0"><span class="emoji">🦋</span><strong>السنة الرابعة</strong></div>
- <div class="card grade5" data-grade="5" role="button" tabindex="0"><span class="emoji">☀️</span><strong>السنة الخامسة</strong></div>
- <div class="card grade6" data-grade="6" role="button" tabindex="0"><span class="emoji">💎</span><strong>السنة السادسة</strong></div>
-</div>
-</section>
-
-<section id="subjects" class="screen">
-<button class="back" onclick="goHome()">↩ العودة للمستويات</button>
-<div class="heading" id="gradeTitle"></div>
-<div class="grid" id="subjectGrid"></div>
-</section>
-
-<section id="lessons" class="screen">
-<button class="back" onclick="goSubjects()">↩ العودة للمواد</button>
-<div class="heading" id="subjectTitle"></div>
-<div id="lessonList"></div>
-</section>
-
-<section id="content" class="screen">
-<button class="back" onclick="goLessons()">↩ العودة للدروس</button>
-<div class="panel">
-<h2 id="lessonTitle"></h2>
-<div id="lessonBody"></div>
-<div id="exerciseArea"></div>
-</div>
-</section>
-</main>
-
-<footer>مدرستي التفاعلية – إعداد المربي مروان سعنون</footer>
-
-<script>
-const subjects={
-1:[["الرياضيات","📐"],["الإيقاظ العلمي","🔬"],["القراءة","📖"],["الإنتاج الكتابي","✍️"],["قواعد اللغة","📝"]],
-2:[["الرياضيات","📐"],["الإيقاظ العلمي","🔬"],["القراءة","📖"],["الإنتاج الكتابي","✍️"],["قواعد اللغة","📝"]],
-3:[["الرياضيات","📐"],["الإيقاظ العلمي","🔬"],["القراءة","📖"],["الإنتاج الكتابي","✍️"],["قواعد اللغة","📝"],["الفرنسية","🇫🇷"]],
-4:[["الرياضيات","📐"],["الإيقاظ العلمي","🔬"],["القراءة","📖"],["الإنتاج الكتابي","✍️"],["قواعد اللغة","📝"],["الفرنسية","🇫🇷"],["الإنقليزية","🇬🇧"]],
-5:[["التاريخ","📜"],["الجغرافيا","🌍"],["التربية المدنية","⚖️"],["الفرنسية","🇫🇷"],["الإنقليزية","🇬🇧"]],
-6:[["التاريخ","📜"],["الجغرافيا","🌍"],["التربية المدنية","⚖️"],["التربية الإسلامية","🕌"],["الإيقاظ العلمي","🔬"],["الرياضيات","📐"],["الفرنسية","🇫🇷"],["الإنقليزية","🇬🇧"]]
-};
-
-const lessons={
-"5|التاريخ":[
+ <path 
+ "5|التاريخ":[
 {
 title:"الوثائق التاريخية الصامتة والمكتوبة",
 body:`<h3>ما الوثيقة التاريخية؟</h3>
@@ -261,78 +201,8 @@ body:`<h3>بلدان المغرب العربي</h3>
 <p>يتكون المغرب العربي من خمسة بلدان: تونس والجزائر والمغرب وليبيا وموريتانيا.</p>
 <p>يقع في الشمال الغربي من قارة إفريقيا، ويطل شمالاً على البحر الأبيض المتوسط، وغرباً على المحيط الأطلسي.</p>
 <h3>مساحة البلدان تقريبياً</h3>
-<table><tr><th>البلد</th><th>المساحة كم²</th></tr>
-<tr><td>الجزائر</td><td>2,381,741</td></tr>
-<tr><td>ليبيا</td><td>1,759,540</td></tr>
-<tr><td>موريتانيا</td><td>1,030,700</td></tr>
-<tr><td>المغرب</td><td>446,550</td></tr>
-<tr><td>تونس</td><td>163,610</td></tr></table>
-<p class="small">المساحات تقريبية، وقد تختلف الأرقام المنشورة قليلاً حسب طريقة احتساب الحدود والمساحات.</p>`,
-q:[
-["كم عدد بلدان المغرب العربي؟",["4","5","6"],1],
-["ما أكبر بلدان المغرب العربي مساحة؟",["تونس","الجزائر","المغرب"],1],
-["أين يقع المغرب العربي؟",["شمال غرب إفريقيا","جنوب آسيا","شرق أوروبا"],0]
-]},
-{
-title:"الخصائص الطبيعية للمغرب العربي",
-body:`<h3>التنوع الطبيعي</h3>
-<p>يتميز المغرب العربي بتنوع مظاهره الطبيعية، ففيه السواحل والجبال والسهول والهضاب والصحراء.</p>
-<p>تمتد جبال الأطلس في أجزاء من المنطقة، بينما تنتشر المناطق الصحراوية في الجنوب.</p>
-<p>يتنوع الغطاء النباتي حسب المناخ والتربة وتوفر المياه.</p>`,
-q:[
-["من السلاسل الجبلية بالمغرب العربي:",["الأطلس","الألب","الهيمالايا"],0],
-["تنتشر المناطق الصحراوية خاصة في:",["الشمال","الجنوب","السواحل الشمالية فقط"],1],
-["يتأثر الغطاء النباتي بـ:",["المناخ","عدد السكان فقط","الحدود السياسية فقط"],0]
-]},
-{
-title:"الخريطة المناخية للمغرب العربي",
-body:`<h3>الأقاليم المناخية</h3>
-<p>يتنوع المناخ في المغرب العربي من الشمال إلى الجنوب.</p>
-<p><b>المناخ المتوسطي:</b> يتميز بشتاء ممطر وصيف حار وجاف.</p>
-<p><b>المناخ شبه الجاف:</b> تقل فيه الأمطار مقارنة بالمناخ المتوسطي.</p>
-<p><b>المناخ الصحراوي:</b> يتميز بندرة الأمطار وارتفاع الحرارة في فترات واسعة من السنة.</p>
-<p>تساعد الخريطة المناخية على تحديد توزيع الأقاليم المناخية.</p>`,
-q:[
-["يتميز المناخ المتوسطي بـ:",["شتاء ممطر وصيف جاف","أمطار طوال السنة","ثلوج دائمة"],0],
-["من خصائص المناخ الصحراوي:",["وفرة الأمطار","ندرة الأمطار","برودة دائمة"],1],
-["تساعدنا الخريطة المناخية على معرفة:",["أنواع المناخ","عدد المدارس","الحدود البلدية فقط"],0]
-]},
-{
-title:"الخصائص التضاريسية للمغرب العربي",
-body:`<h3>أهم الوحدات التضاريسية</h3>
-<p>يتكون سطح المغرب العربي من جبال وهضاب وسهول ومناطق صحراوية.</p>
-<p>توجد سلاسل الأطلس في أجزاء من المغرب والجزائر وتونس، كما تنتشر السهول في مناطق ساحلية وداخلية.</p>
-<p>وتشغل الصحراء مساحات واسعة في الجنوب.</p>`,
-q:[
-["من الوحدات التضاريسية:",["الجبال","المحيطات","البحيرات فقط"],0],
-["توجد السهول في:",["بعض المناطق الساحلية والداخلية","القمم الجبلية فقط","أعماق البحار"],0],
-["من السلاسل الجبلية المعروفة:",["الأطلس","الأنديز","الأورال"],0]
-]},
-{
-title:"الموارد الفلاحية للمغرب العربي",
-body:`<h3>تنوع الموارد الفلاحية</h3>
-<p>تتنوع الموارد الفلاحية بالمغرب العربي، ومن أهمها الحبوب والزيتون والتمور وتربية الماشية.</p>
-<p>تنتشر زراعة الزيتون في مناطق عديدة، وتنتشر النخيل في الواحات والمناطق الصحراوية.</p>
-<p>كما تمثل الثروة السمكية مورداً مهماً في المناطق الساحلية.</p>`,
-q:[
-["من أهم الزراعات بالمغرب العربي:",["الزيتون","الأرز القطبي","الموز فقط"],0],
-["تنتشر زراعة التمور في:",["الواحات","القمم الثلجية","وسط المحيط"],0],
-["ترتبط الثروة السمكية خاصة بـ:",["المناطق الساحلية","المناطق الجبلية فقط","الصحراء الجافة"],0]
-]},
-{
-title:"الموارد الطاقية للمغرب العربي",
-body:`<h3>الموارد الطاقية</h3>
-<p>يتوفر المغرب العربي على موارد طاقية متنوعة، منها النفط والغاز الطبيعي.</p>
-<p>كما تتوفر إمكانات مهمة لإنتاج الطاقة الشمسية وطاقة الرياح.</p>
-<p>يساعد تنويع مصادر الطاقة على دعم التنمية وتقليل الاعتماد على مصدر واحد.</p>`,
-q:[
-["من مصادر الطاقة الأحفورية:",["النفط","الرياح","الشمس"],0],
-["من مصادر الطاقة المتجددة:",["الغاز الطبيعي","الطاقة الشمسية","النفط"],1],
-["يساعد تنويع مصادر الطاقة على:",["دعم التنمية","إلغاء الموارد","زيادة التبعية لمصدر واحد"],0]
-]}
-],
-
-"6|الرياضيات":[
+<table><tr><th>البلد</th><th>المساحة كم²
+ "6|الرياضيات":[
 {
 title:"الجمع والطرح في مجموعة الأعداد العشرية",
 body:`<h3>الجمع والطرح</h3>
@@ -350,11 +220,14 @@ q:[
 ]
 };
 
-let currentGrade=1,currentSubject="",currentLessonIndex=0;
+let currentGrade=1;
+let currentSubject="";
+let currentLessonIndex=0;
 
-// إصلاح أزرار المستويات وربطها مباشرة
 document.querySelectorAll("[data-grade]").forEach(card=>{
- card.addEventListener("click",()=>chooseGrade(Number(card.dataset.grade)));
+ card.addEventListener("click",()=>{
+  chooseGrade(Number(card.dataset.grade));
+ });
  card.addEventListener("keydown",event=>{
   if(event.key==="Enter" || event.key===" "){
    event.preventDefault();
@@ -363,7 +236,6 @@ document.querySelectorAll("[data-grade]").forEach(card=>{
  });
 });
 
-// إتاحة دوال التنقل لأزرار العودة
 window.chooseGrade=chooseGrade;
 window.chooseSubject=chooseSubject;
 window.openLesson=openLesson;
@@ -372,87 +244,178 @@ window.goSubjects=goSubjects;
 window.goLessons=goLessons;
 
 function showScreen(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
  document.getElementById(id).classList.add("active");
  window.scrollTo(0,0);
 }
+
 function chooseGrade(g){
  currentGrade=g;
- document.getElementById("gradeTitle").textContent="مواد السنة "+["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة"][g-1];
+
+ const gradeNames=[
+  "الأولى","الثانية","الثالثة",
+  "الرابعة","الخامسة","السادسة"
+ ];
+
+ document.getElementById("gradeTitle").textContent=
+  "مواد السنة "+gradeNames[g-1];
+
  const grid=document.getElementById("subjectGrid");
  grid.innerHTML="";
+
  subjects[g].forEach(([name,icon])=>{
   const card=document.createElement("div");
   card.className="card subject";
-  card.innerHTML='<span class="emoji">'+icon+'</span><strong>'+name+'</strong>';
-  card.addEventListener("click",()=>chooseSubject(name));
+
+  const emoji=document.createElement("span");
+  emoji.className="emoji";
+  emoji.textContent=icon;
+
+  const strong=document.createElement("strong");
+  strong.textContent=name;
+
+  card.appendChild(emoji);
+  card.appendChild(strong);
+
+  card.addEventListener("click",()=>{
+   chooseSubject(name);
+  });
+
   grid.appendChild(card);
  });
+
  showScreen("subjects");
 }
+
 function chooseSubject(name){
  currentSubject=name;
- document.getElementById("subjectTitle").textContent="السنة "+["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة"][currentGrade-1]+" – "+name;
+
+ const gradeNames=[
+  "الأولى","الثانية","الثالثة",
+  "الرابعة","الخامسة","السادسة"
+ ];
+
+ document.getElementById("subjectTitle").textContent=
+  "السنة "+gradeNames[currentGrade-1]+" – "+name;
+
  const key=currentGrade+"|"+name;
  const list=document.getElementById("lessonList");
+
  list.innerHTML="";
+
  const data=lessons[key]||[];
+
  if(!data.length){
-  list.innerHTML='<div class="panel"><h3>📚 دروس '+name+'</h3><p>سيتم إضافة الدروس والأنشطة قريباً وفق البرامج الرسمية التونسية.</p></div>';
+  list.innerHTML=
+   '<div class="panel"><h3>📚 دروس '+name+
+   '</h3><p>سيتم إضافة الدروس والأنشطة قريباً وفق البرامج الرسمية التونسية.</p></div>';
  }else{
   data.forEach((lesson,i)=>{
    const item=document.createElement("div");
    item.className="lesson-card";
    item.textContent="📘 الدرس "+(i+1)+" : "+lesson.title;
-   item.addEventListener("click",()=>openLesson(i));
+
+   item.addEventListener("click",()=>{
+    openLesson(i);
+   });
+
    list.appendChild(item);
   });
  }
+
  showScreen("lessons");
 }
+
 function openLesson(index){
+ const data=lessons[currentGrade+"|"+currentSubject];
+
+ if(!data || !data[index]){
+  alert("عذراً، لم يتم العثور على هذا الدرس.");
+  return;
+ }
+
  currentLessonIndex=index;
- const data=lessons[currentGrade+"|"+currentSubject][index];
- document.getElementById("lessonTitle").textContent=data.title;
- document.getElementById("lessonBody").innerHTML=data.body;
+
+ const lesson=data[index];
+
+ document.getElementById("lessonTitle").textContent=
+  lesson.title;
+
+ document.getElementById("lessonBody").innerHTML=
+  lesson.body;
+
  const area=document.getElementById("exerciseArea");
+
  area.innerHTML="<h3>✏️ تمارين تفاعلية</h3>";
- data.q.forEach((q,i)=>{
+
+ lesson.q.forEach((q,i)=>{
   const box=document.createElement("div");
   box.className="exercise";
+
   const title=document.createElement("strong");
   title.textContent="السؤال "+(i+1)+" : "+q[0];
+
   box.appendChild(title);
+
   const feedback=document.createElement("div");
   feedback.className="feedback";
+
   q[1].forEach((choice,j)=>{
    const btn=document.createElement("button");
+
    btn.className="answer";
    btn.textContent=choice;
+
    btn.addEventListener("click",()=>{
+    if(btn.disabled) return;
+
     if(j===q[2]){
      btn.classList.add("correct");
-     feedback.textContent="✓ أحسنت! إجابة صحيحة.";
+
+     feedback.textContent=
+      "✓ أحسنت! إجابة صحيحة.";
+
      feedback.style.color="#16833b";
-     box.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+
+     box.querySelectorAll(".answer").forEach(b=>{
+      b.disabled=true;
+     });
+
     }else{
      btn.classList.add("wrong");
      btn.disabled=true;
-     feedback.textContent="✗ إجابة غير صحيحة، حاول مرة أخرى.";
+
+     feedback.textContent=
+      "✗ إجابة غير صحيحة، حاول مرة أخرى.";
+
      feedback.style.color="#c62828";
     }
    });
+
    box.appendChild(btn);
   });
+
   box.appendChild(feedback);
   area.appendChild(box);
  });
+
  showScreen("content");
 }
-function goHome(){showScreen("home")}
-function goSubjects(){showScreen("subjects")}
-function goLessons(){showScreen("lessons")}
+
+function goHome(){
+ showScreen("home");
+}
+
+function goSubjects(){
+ showScreen("subjects");
+}
+
+function goLessons(){
+ showScreen("lessons");
+}
+
 </script>
 </body>
 </html>
-
