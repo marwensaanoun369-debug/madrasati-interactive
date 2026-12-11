@@ -7,20 +7,16 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f1f7fc;color:#263247}
-header{background:linear-gradient(135deg,#0877c9,#35c4d8);padding:14px}
-.hero{max-width:1050px;margin:auto;background:linear-gradient(120deg,#dff5ff,#fff4d9);border-radius:22px;overflow:hidden;display:flex;align-items:center;justify-content:space-around;gap:10px;padding:15px;box-shadow:0 5px 18px #003b7040}
-.hero-text{text-align:center;flex:1}
-.hero-text h1{font-size:clamp(23px,5vw,40px);color:#0876ad;margin:8px 0}
-.hero-text p{color:#315b77;font-weight:bold;margin:8px}
-.hero-art{width:min(48%,390px);height:auto}
+header{padding:14px;background:linear-gradient(135deg,#0877c9,#35c4d8)}
+.banner{display:block;width:100%;max-width:1050px;height:auto;margin:auto;border-radius:20px;box-shadow:0 5px 18px #003b7040}
 main{max-width:1100px;margin:auto;padding:15px}
 .screen{display:none}.screen.active{display:block}
 .section-title{text-align:center;color:#17629c;margin:22px 0;font-size:22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:13px}
-.grade,.subject,.lesson{border:0;border-radius:17px;padding:16px 10px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:bold;box-shadow:0 4px 10px #00000012;transition:.2s}
+.grade,.subject,.lesson{border:0;border-radius:17px;padding:16px 10px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:bold;box-shadow:0 4px 10px #0001;transition:.2s}
 .grade:hover,.subject:hover,.lesson:hover{transform:translateY(-3px);box-shadow:0 7px 15px #0002}
 .grade{min-height:135px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#263247}
-.grade-icon{font-size:40px}.grade-name{font-size:17px}
+.grade-icon{font-size:40px}
 .g1{background:#ffe6ef;border:2px solid #f4a6c4}
 .g2{background:#fff4cf;border:2px solid #f3d36c}
 .g3{background:#e5f3ff;border:2px solid #9bcdf2}
@@ -42,8 +38,8 @@ main{max-width:1100px;margin:auto;padding:15px}
 .sub-english{background:#ffe9ed;border:2px solid #eaa0ad}
 .lesson{width:100%;text-align:right;margin:8px 0;background:white;border-right:6px solid #3984c7;color:#263247}
 .lesson small{display:block;color:#718096;margin-top:7px;font-weight:normal}
-.content-card{background:white;padding:20px;border-radius:17px;box-shadow:0 3px 12px #00000012;line-height:1.9;margin-top:15px}
-.content-card h2{color:#1b5790;margin-top:0}.content-card h3{color:#2875b9}
+.content-card{background:white;padding:20px;border-radius:17px;box-shadow:0 3px 12px #0001;line-height:1.9;margin-top:15px}
+.content-card h2{color:#1b5790}.content-card h3{color:#2875b9}
 .info-box{background:#eef6ff;border-right:5px solid #3984c7;border-radius:10px;padding:12px;margin:12px 0}
 table{width:100%;border-collapse:collapse;margin:15px 0;background:white}
 th,td{border:1px solid #cbd5e1;padding:10px;text-align:center}
@@ -60,268 +56,199 @@ th{background:#e6f0fc;color:#173b70}
 .nav-btn{border:0;background:#1685c5;color:white;border-radius:10px;padding:11px 17px;font-family:inherit;font-size:14px;cursor:pointer}
 .nav-btn.secondary{background:#64748b}
 .empty{background:#fff8e6;border:1px solid #f1d58b;border-radius:12px;padding:20px;text-align:center;line-height:1.8}
-.map-box{background:#e9f4ff;border-radius:12px;padding:15px;text-align:center;margin:14px 0}
-.map-symbol{font-size:45px}
+.map-box{background:#e9f4ff;border-radius:12px;padding:15px;text-align:center;margin:14px 0;font-size:22px}
 footer{text-align:center;color:#64748b;padding:25px 10px;font-size:13px}
-@media(max-width:600px){.hero{flex-direction:column}.hero-art{width:90%;max-width:300px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-card{padding:14px}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-card{padding:14px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="hero">
- <div class="hero-text">
-  <h1>📚 مدرستي التفاعلية</h1>
-  <p>إعداد المربي مروان سعنون</p>
-  <p>نتعلّم ونكتشف ونبدع 🌟</p>
- </div>
- <svg class="hero-art" viewBox="0 0 420 260" role="img" aria-label="رسمة تعليمية لطفلين وكتاب وكرّة أرضية">
-  <circle cx="210" cy="125" r="105" fill="#fff" opacity=".65"/>
-  <circle cx="330" cy="48" r="27" fill="#ffd34f"/>
-  <path d="M320 14v-9M355 48h10M330 79v9M300 48h-9" stroke="#f4a900" stroke-width="4" stroke-linecap="round"/>
-  <ellipse cx="210" cy="226" rx="175" ry="15" fill="#9ed7e9"/>
-  <path d="M95 174 Q150 145 210 177 Q270 145 325 174 L325 219 Q265 195 210 224 Q155 195 95 219Z" fill="#fff" stroke="#3a8dc3" stroke-width="4"/>
-  <path d="M210 177V222" stroke="#3a8dc3" stroke-width="3"/>
-  <path d="M110 183q40-18 83-3M230 180q40-15 80 3" fill="none" stroke="#80c6e7" stroke-width="3"/>
-  <circle cx="210" cy="105" r="44" fill="#55c7a4" stroke="#188f83" stroke-width="4"/>
-  <path d="M183 78q-20 25 2 53M222 65q-18 27 4 75M171 104q37-18 77 0M174 126q40 15 73-3" fill="none" stroke="#fff" stroke-width="3"/>
-  <path d="M190 62l-8-22 32 9 19-12 10 25" fill="#258fc4" stroke="#176c9c" stroke-width="3"/>
-  <circle cx="105" cy="95" r="24" fill="#e9a66e"/>
-  <path d="M82 91q5-31 31-25 18 5 18 25-20-12-49 0" fill="#51382c"/>
-  <path d="M80 125q25-19 51 0l10 50H69Z" fill="#ff9d45"/>
-  <path d="M85 175l-10 30M126 175l13 30" stroke="#385f8b" stroke-width="9" stroke-linecap="round"/>
-  <circle cx="314" cy="95" r="24" fill="#f0b98d"/>
-  <path d="M290 89q5-30 30-24 18 5 19 25-22-11-49-1" fill="#493b66"/>
-  <path d="M289 125q25-19 51 0l10 50h-72Z" fill="#8c72d9"/>
-  <path d="M296 175l-10 30M337 175l13 30" stroke="#385f8b" stroke-width="9" stroke-linecap="round"/>
-  <path d="M89 70l-10-17 20 5 12-16 8 23" fill="#f6c94a"/>
-  <path d="M350 145l8-15 8 15 16 3-12 11 3 16-15-8-14 8 3-16-12-11Z" fill="#ffbd43"/>
-  <path d="M46 145l6-12 7 12 13 3-10 9 2 13-12-7-11 7 2-13-10-9Z" fill="#5bb9e9"/>
-  <path d="M170 35l5-11 6 11 12 2-9 9 2 12-11-6-11 6 2-12-9-9Z" fill="#ffbd43"/>
- </svg>
-</div>
+<img class="banner" src="data:image/webp;base64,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" alt="مدرستي التفاعلية - إعداد المربي مروان سعنون">
 </header>
 
 <main>
 <section id="home" class="screen active">
- <h2 class="section-title">🌟 اختر مستواك الدراسي 🌟</h2>
- <div class="grid">
-  <button class="grade g1" onclick="chooseGrade(1)"><span class="grade-icon">🌸</span><span class="grade-name">السنة الأولى</span></button>
-  <button class="grade g2" onclick="chooseGrade(2)"><span class="grade-icon">⭐</span><span class="grade-name">السنة الثانية</span></button>
-  <button class="grade g3" onclick="chooseGrade(3)"><span class="grade-icon">☁️</span><span class="grade-name">السنة الثالثة</span></button>
-  <button class="grade g4" onclick="chooseGrade(4)"><span class="grade-icon">🦋</span><span class="grade-name">السنة الرابعة</span></button>
-  <button class="grade g5" onclick="chooseGrade(5)"><span class="grade-icon">☀️</span><span class="grade-name">السنة الخامسة</span></button>
-  <button class="grade g6" onclick="chooseGrade(6)"><span class="grade-icon">💎</span><span class="grade-name">السنة السادسة</span></button>
- </div>
+<h2 class="section-title">🌟 اختر مستواك الدراسي 🌟</h2>
+<div class="grid">
+<button class="grade g1" onclick="chooseGrade(1)"><span class="grade-icon">🌸</span>السنة الأولى</button>
+<button class="grade g2" onclick="chooseGrade(2)"><span class="grade-icon">⭐</span>السنة الثانية</button>
+<button class="grade g3" onclick="chooseGrade(3)"><span class="grade-icon">☁️</span>السنة الثالثة</button>
+<button class="grade g4" onclick="chooseGrade(4)"><span class="grade-icon">🦋</span>السنة الرابعة</button>
+<button class="grade g5" onclick="chooseGrade(5)"><span class="grade-icon">☀️</span>السنة الخامسة</button>
+<button class="grade g6" onclick="chooseGrade(6)"><span class="grade-icon">💎</span>السنة السادسة</button>
+</div>
 </section>
 
 <section id="subjects" class="screen">
- <div class="nav-buttons"><button class="nav-btn secondary" onclick="goHome()">⌂ الرئيسية</button></div>
- <h2 class="section-title" id="subjectsTitle">مواد المستوى</h2>
- <div class="grid" id="subjectList"></div>
+<div class="nav-buttons"><button class="nav-btn secondary" onclick="goHome()">⌂ الرئيسية</button></div>
+<h2 class="section-title" id="subjectsTitle">مواد المستوى</h2>
+<div class="grid" id="subjectList"></div>
 </section>
 
 <section id="lessons" class="screen">
- <div class="nav-buttons">
-  <button class="nav-btn secondary" onclick="goSubjects()">↩ المواد</button>
-  <button class="nav-btn secondary" onclick="goHome()">⌂ الرئيسية</button>
- </div>
- <h2 class="section-title" id="lessonsTitle">قائمة الدروس</h2>
- <div id="lessonList"></div>
+<div class="nav-buttons">
+<button class="nav-btn secondary" onclick="goSubjects()">↩ المواد</button>
+<button class="nav-btn secondary" onclick="goHome()">⌂ الرئيسية</button>
+</div>
+<h2 class="section-title" id="lessonsTitle">قائمة الدروس</h2>
+<div id="lessonList"></div>
 </section>
 
 <section id="details" class="screen">
- <div class="nav-buttons">
-  <button class="nav-btn secondary" onclick="goLessons()">↩ الدروس</button>
-  <button class="nav-btn secondary" onclick="goSubjects()">المواد</button>
-  <button class="nav-btn secondary" onclick="goHome()">⌂ الرئيسية</button>
- </div>
- <div id="lessonContent"></div>
+<div class="nav-buttons">
+<button class="nav-btn secondary" onclick="goLessons()">↩ الدروس</button>
+<button class="nav-btn secondary" onclick="goSubjects()">المواد</button>
+<button class="nav-btn secondary" onclick="goHome()">⌂ الرئيسية</button>
+</div>
+<div id="lessonContent"></div>
 </section>
 </main>
 
 <footer>مدرستي التفاعلية © 2026 - إعداد المربي مروان سعنون</footer>
 
 <script>
-let currentGrade=1,currentSubject="",currentLesson=null;
+const data={
+"5":{
+"التاريخ":[
+{"title":"الوثائق التاريخية الصامتة والمكتوبة","content":"<h3>ما الوثيقة التاريخية؟</h3><p>الوثيقة التاريخية هي كل أثر يساعدنا على معرفة أحداث الماضي ودراسة حياة الإنسان في العصور السابقة.</p><div class='info-box'><b>الوثائق المكتوبة:</b> الرسائل القديمة والكتب والنقوش والمعاهدات.</div><div class='info-box'><b>الوثائق الصامتة:</b> العملات والأدوات والأواني الفخارية والمباني والآثار.</div><p>تساعدنا الوثائق التاريخية على فهم الماضي والمحافظة على الذاكرة التاريخية.</p>","questions":[["أيّ مما يلي وثيقة مكتوبة؟",["عملة قديمة","رسالة قديمة","إناء فخاري"],1],["الأواني القديمة من الوثائق:",["الصامتة","المكتوبة","الشفوية"],0],["تساعدنا الوثائق التاريخية على:",["نسيان الماضي","معرفة الماضي","تغيير التاريخ"],1]]},
+{"title":"الحضارة القبصية","content":"<p>ظهرت الحضارة القبصية في منطقة قفصة بالجنوب الغربي التونسي. عاش الإنسان القبصي على الصيد وجمع الثمار، واستعمل أدوات من الحجر والعظام.</p><div class='info-box'>من آثار الحضارة القبصية: الأدوات الحجرية وبقايا العظام والآثار القديمة.</div>","questions":[["أين ظهرت الحضارة القبصية؟",["قفصة","قرطاج","تونس العاصمة"],0],["كيف كان الإنسان القبصي يعيش؟",["بالتجارة البحرية","بالصيد وجمع الثمار","بالصناعة الحديثة"],1],["ما المادة التي استعملها في صنع أدواته؟",["البلاستيك","الزجاج","الحجر"],2]]},
+{"title":"نشأة قرطاج وتوسعها","content":"<p>نشأت قرطاج على الساحل التونسي قرب خليج تونس، وترتبط الرواية التاريخية بتأسيسها بالأميرة عليسة.</p><p>استفادت قرطاج من موقعها البحري، فازدهرت التجارة والملاحة، وتوسع نفوذها في حوض البحر الأبيض المتوسط.</p><div class='map-box'>⛵🏛️<br>قرطاج: مدينة بحرية وتجارية قديمة في تونس.</div>","questions":[["أين تأسست قرطاج؟",["على الساحل التونسي","في الصحراء","في أوروبا الشمالية"],0],["من ترتبط بها رواية تأسيس قرطاج؟",["عليسة","كليوباترا","زنوبيا"],0],["ما النشاط الذي ساعد على توسع قرطاج؟",["الرعي فقط","التجارة والملاحة","الصيد البري فقط"],1]]},
+{"title":"الإشعاع الحضاري لقرطاج","content":"<p>تميزت قرطاج بإشعاع حضاري كبير بفضل نشاطها التجاري والبحري والفلاحي والصناعي.</p><ul><li>التجارة والملاحة البحرية.</li><li>الفلاحة وغراسة الزيتون والحبوب.</li><li>الصناعات الحرفية والفخار.</li><li>الهندسة المعمارية وبناء الموانئ.</li></ul><p>امتد تأثير الحضارة القرطاجية إلى مناطق عديدة من حوض البحر الأبيض المتوسط.</p>","questions":[["من مظاهر إشعاع قرطاج:",["التجارة والملاحة","العزلة عن العالم","ترك الزراعة"],0],["من الصناعات التي اشتهرت بها قرطاج:",["الفخار","الطباعة الحديثة","صناعة الحواسيب"],0],["امتد إشعاع قرطاج في:",["المحيط المتجمد","حوض البحر المتوسط","القارة القطبية"],1]]}
+],
+"الجغرافيا":[
+{"title":"موقع البلاد التونسية","content":"<p>تقع البلاد التونسية في شمال القارة الإفريقية، وتطل شمالاً وشرقاً على البحر الأبيض المتوسط.</p><div class='info-box'><b>الحدود:</b><br>غرباً: الجزائر.<br>جنوباً وجنوباً شرقياً: ليبيا.<br>شمالاً وشرقاً: البحر الأبيض المتوسط.</div><p>يمنحها موقعها أهمية جغرافية وتجارية مميزة.</p>","questions":[["تقع تونس في:",["شمال إفريقيا","جنوب أوروبا","شرق آسيا"],0],["تطل تونس على:",["المحيط الهادئ","البحر الأبيض المتوسط","المحيط الهندي"],1],["تحد تونس من الغرب:",["مصر","الجزائر","السودان"],1]]},
+{"title":"القارات والمحيطات والوحدات التضاريسية الكبرى","content":"<h3>القارات والمحيطات</h3><p>يتكون سطح الأرض من سبع قارات وخمسة محيطات.</p><div class='info-box'>القارات: آسيا، إفريقيا، أوروبا، أمريكا الشمالية، أمريكا الجنوبية، أوقيانوسيا، القارة القطبية الجنوبية.</div><div class='info-box'>المحيطات: الهادئ، الأطلسي، الهندي، المتجمد الشمالي، المتجمد الجنوبي.</div><h3>الوحدات التضاريسية</h3><p>الجبال: مرتفعات كبيرة. الهضاب: أراض مرتفعة شبه مستوية. السهول: أراض منبسطة.</p>","questions":[["كم عدد القارات؟",["5","6","7"],2],["ما أكبر المحيطات؟",["المحيط الهادئ","المحيط الهندي","المحيط المتجمد"],0],["ما الوحدة التضاريسية المرتفعة شبه المستوية؟",["السهل","الهضبة","الوادي"],1]]}
+],
+"التربية المدنية":[
+{"title":"توزيع الأدوار داخل العائلة","content":"<p>تقوم العائلة على التعاون والتضامن بين أفرادها، ولكل فرد دور يساهم به في تنظيم الحياة الأسرية.</p><ul><li>مساعدة أفراد العائلة بعضهم بعضاً.</li><li>احترام الوالدين والإخوة.</li><li>المشاركة في ترتيب البيت والمحافظة على نظافته.</li><li>رعاية الصغار ومساعدة كبار السن.</li></ul>","questions":[["تقوم الحياة العائلية السليمة على:",["التعاون","الخصام","الأنانية"],0],["من واجبات الطفل داخل البيت:",["إهمال أغراضه","المساعدة في ترتيب البيت","رفض التعاون"],1],["يساعد توزيع الأدوار على:",["تنظيم الحياة الأسرية","زيادة الخلافات","إهمال المسؤوليات"],0]]},
+{"title":"واجبات الطفل في العائلة والمدرسة","content":"<p>للطفل حقوق يتمتع بها وواجبات يلتزم بها في العائلة والمدرسة.</p><div class='info-box'><b>في العائلة:</b> احترام الوالدين، التعاون، المحافظة على النظافة.</div><div class='info-box'><b>في المدرسة:</b> احترام المعلمين والزملاء، الاجتهاد في الدراسة، المحافظة على الأدوات والممتلكات المدرسية.</div>","questions":[["من واجبات التلميذ تجاه معلمه:",["احترامه","إزعاجه","عدم الاستماع إليه"],0],["من واجبات الطفل في العائلة:",["إهمال البيت","مساعدة أفراد العائلة","إتلاف الأغراض"],1],["المحافظة على نظافة القسم واجب:",["مدرسي","لا يخص التلميذ","خاص بالمدير فقط"],0]]}
+],
+"الفرنسية":[],"الإنقليزية":[]
+},
+"6":{
+"الجغرافيا":[
+{"title":"المغرب العربي: البلدان والموقع والمساحة","content":"<p>يقع المغرب العربي في شمال غرب القارة الإفريقية، ويتكون من خمسة بلدان هي: تونس والجزائر والمغرب وليبيا وموريتانيا.</p><p>يطل شمالاً على البحر الأبيض المتوسط، وغرباً على المحيط الأطلسي.</p><h3>مساحات بلدان المغرب العربي</h3><table><tr><th>البلد</th><th>المساحة التقريبية كم²</th></tr><tr><td>الجزائر</td><td>2,381,741</td></tr><tr><td>ليبيا</td><td>1,759,540</td></tr><tr><td>موريتانيا</td><td>1,030,700</td></tr><tr><td>المغرب</td><td>446,550</td></tr><tr><td>تونس</td><td>163,610</td></tr></table><div class='map-box'>🌍<br>بلدان المغرب العربي الخمسة</div>","questions":[["كم عدد بلدان المغرب العربي؟",["4","5","6"],1],["ما أكبر بلدان المغرب العربي مساحة؟",["تونس","الجزائر","المغرب"],1],["يقع المغرب العربي في:",["شمال غرب إفريقيا","جنوب آسيا","شرق أوروبا"],0]]},
+{"title":"الخصائص الطبيعية للمغرب العربي","content":"<p>يتنوع المشهد الطبيعي في المغرب العربي بين السواحل والجبال والسهول والهضاب والصحراء.</p><ul><li>السواحل: تمتد على البحر الأبيض المتوسط والمحيط الأطلسي.</li><li>الجبال: من أبرزها جبال الأطلس.</li><li>السهول: تنتشر خاصة في المناطق الساحلية.</li><li>الصحراء: تمتد في مساحات واسعة من الجنوب.</li></ul><p>يتنوع الغطاء النباتي حسب المناخ والتربة وتوفر المياه.</p>","questions":[["ما السلسلة الجبلية المشهورة بالمغرب العربي؟",["جبال الأطلس","جبال الألب","جبال الهملايا"],0],["تنتشر الصحراء أساساً في:",["الشمال","الجنوب","السواحل الشمالية فقط"],1],["يتأثر الغطاء النباتي بـ:",["المناخ","عدد السكان فقط","المباني"],0]]},
+{"title":"الخريطة المناخية للمغرب العربي","content":"<p>تتنوع الأقاليم المناخية بالمغرب العربي حسب الموقع والتضاريس والقرب من البحر.</p><div class='info-box'><b>المناخ المتوسطي:</b> شتاء ممطر وصيف حار جاف.</div><div class='info-box'><b>المناخ شبه الجاف:</b> أمطار قليلة وغير منتظمة.</div><div class='info-box'><b>المناخ الصحراوي:</b> جفاف وندرة الأمطار وارتفاع الحرارة.</div><p>تساعد الخريطة المناخية على تحديد توزيع الأقاليم المناخية.</p>","questions":[["يمتاز المناخ المتوسطي بـ:",["شتاء ممطر وصيف جاف","أمطار طوال السنة","جفاف دائم"],0],["من خصائص المناخ الصحراوي:",["غزارة الأمطار","الجفاف","الثلوج الدائمة"],1],["تساعد الخريطة المناخية على:",["تحديد الأقاليم المناخية","تحديد أسماء المدن فقط","قياس السكان"],0]]},
+{"title":"الخصائص التضاريسية للمغرب العربي","content":"<p>تتكون تضاريس المغرب العربي من وحدات متنوعة:</p><ul><li>الجبال: مثل جبال الأطلس.</li><li>الهضاب: أراض مرتفعة واسعة.</li><li>السهول: أراض منبسطة صالحة للزراعة.</li><li>الصحراء: مساحات واسعة في الجنوب.</li></ul>","questions":[["من أبرز السلاسل الجبلية:",["الأطلس","الأنديز","الألب"],0],["السهول هي أراض:",["منبسطة","شديدة الانحدار","مغطاة بالجليد دائماً"],0],["تمتد الصحراء أساساً في:",["جنوب المغرب العربي","الشمال الساحلي","الجزر الشمالية"],0]]},
+{"title":"الموارد الفلاحية للمغرب العربي","content":"<p>تتنوع الموارد الفلاحية في بلدان المغرب العربي حسب المناخ والتربة والمياه.</p><ul><li>الحبوب: القمح والشعير.</li><li>الأشجار المثمرة: الزيتون والتمور والحمضيات.</li><li>تربية الماشية: الأغنام والأبقار والإبل.</li><li>الصيد البحري: على السواحل.</li></ul><p>تساهم الفلاحة في توفير الغذاء ومواطن الشغل.</p>","questions":[["من أهم الأشجار المثمرة بالمغرب العربي:",["الزيتون","الصنوبر فقط","الموز فقط"],0],["تنتشر زراعة التمور في:",["الواحات","القمم الجليدية","المناطق القطبية"],0],["ينشط الصيد البحري في:",["المناطق الساحلية","قلب الصحراء","الجبال العالية"],0]]},
+{"title":"الموارد الطاقية للمغرب العربي","content":"<p>يتوفر المغرب العربي على موارد طاقية متنوعة، منها موارد تقليدية وأخرى متجددة.</p><div class='info-box'><b>الموارد التقليدية:</b> النفط والغاز الطبيعي.</div><div class='info-box'><b>الموارد المتجددة:</b> الطاقة الشمسية وطاقة الرياح.</div><p>يساعد تنويع مصادر الطاقة على دعم الاقتصاد وتقليل الاعتماد على مصدر واحد.</p>","questions":[["من الموارد الطاقية التقليدية:",["النفط","الرياح","ضوء الشمس"],0],["الطاقة الشمسية طاقة:",["متجددة","غير متجددة","معدومة"],0],["يساعد تنويع الطاقة على:",["تنويع مصادر الإنتاج","إلغاء الكهرباء","زيادة التلوث دائماً"],0]]}
+],
+"الرياضيات":[
+{"title":"الجمع والطرح في مجموعة الأعداد العشرية","content":"<h3>الجمع والطرح</h3><p>لجمع أو طرح عددين عشريين، نضع الفواصل العشرية الواحدة تحت الأخرى ثم ننجز العملية.</p><div class='info-box'><b>مثال في الجمع:</b><br>12.5 + 3.25 = 15.75</div><div class='info-box'><b>مثال في الطرح:</b><br>18.6 - 4.25 = 14.35</div><p>ننتبه إلى ترتيب الأرقام والفواصل قبل إجراء العملية.</p>","questions":[["احسب: 12.5 + 3.25",["15.75","15.25","16.75"],0],["احسب: 18.6 - 4.25",["14.25","14.35","13.35"],1],["عند جمع عددين عشريين نضع:",["الفواصل تحت بعضها","الأرقام عشوائياً","الوحدات تحت الأعشار"],0]]}
+],
+"التاريخ":[],"التربية المدنية":[],"التربية الإسلامية":[],"الإيقاظ العلمي":[],"الفرنسية":[],"الإنقليزية":[]
+}
+};
 
+let currentGrade=1,currentSubject='';
 const subjectInfo={
- "التاريخ":{icon:"📜",class:"sub-history"},
- "الجغرافيا":{icon:"🌍",class:"sub-geography"},
- "التربية المدنية":{icon:"⚖️",class:"sub-civics"},
- "التربية الإسلامية":{icon:"🕌",class:"sub-islamic"},
- "الإيقاظ العلمي":{icon:"🔬",class:"sub-science"},
- "الرياضيات":{icon:"📐",class:"sub-math"},
- "القراءة":{icon:"📖",class:"sub-reading"},
- "الإنتاج الكتابي":{icon:"✍️",class:"sub-writing"},
- "قواعد اللغة":{icon:"📝",class:"sub-language"},
- "الفرنسية":{icon:"🇫🇷",class:"sub-french"},
- "الإنقليزية":{icon:"🇬🇧",class:"sub-english"}
+"التاريخ":['📜','sub-history'],
+"الجغرافيا":['🌍','sub-geography'],
+"التربية المدنية":['⚖️','sub-civics'],
+"التربية الإسلامية":['🕌','sub-islamic'],
+"الإيقاظ العلمي":['🔬','sub-science'],
+"الرياضيات":['📐','sub-math'],
+"القراءة":['📖','sub-reading'],
+"الإنتاج الكتابي":['✍️','sub-writing'],
+"قواعد اللغة":['📝','sub-language'],
+"الفرنسية":['🇫🇷','sub-french'],
+"الإنقليزية":['🇬🇧','sub-english']
 };
 
 const gradeSubjects={
- 1:["الرياضيات","الإيقاظ العلمي","القراءة","الإنتاج الكتابي","قواعد اللغة"],
- 2:["الرياضيات","الإيقاظ العلمي","القراءة","الإنتاج الكتابي","قواعد اللغة"],
- 3:["الرياضيات","الإيقاظ العلمي","القراءة","الإنتاج الكتابي","قواعد اللغة","الفرنسية"],
- 4:["الرياضيات","الإيقاظ العلمي","القراءة","الإنتاج الكتابي","قواعد اللغة","الفرنسية","الإنقليزية"],
- 5:["التاريخ","الجغرافيا","التربية المدنية","الفرنسية","الإنقليزية"],
- 6:["التاريخ","الجغرافيا","التربية المدنية","التربية الإسلامية","الإيقاظ العلمي","الرياضيات","الفرنسية","الإنقليزية"]
+1:['الرياضيات','الإيقاظ العلمي','القراءة','الإنتاج الكتابي','قواعد اللغة'],
+2:['الرياضيات','الإيقاظ العلمي','القراءة','الإنتاج الكتابي','قواعد اللغة'],
+3:['الرياضيات','الإيقاظ العلمي','القراءة','الإنتاج الكتابي','قواعد اللغة','الفرنسية'],
+4:['الرياضيات','الإيقاظ العلمي','القراءة','الإنتاج الكتابي','قواعد اللغة','الفرنسية','الإنقليزية'],
+5:['التاريخ','الجغرافيا','التربية المدنية','الفرنسية','الإنقليزية'],
+6:['التاريخ','الجغرافيا','التربية المدنية','التربية الإسلامية','الإيقاظ العلمي','الرياضيات','الفرنسية','الإنقليزية']
 };
 
-const data={
-5:{
- "التاريخ":[
-  {title:"الوثائق التاريخية الصامتة والمكتوبة",content:`<h3>ما الوثيقة التاريخية؟</h3><p>الوثيقة التاريخية هي كل أثر يساعدنا على معرفة أحداث الماضي ودراسة حياة الإنسان في العصور السابقة.</p><div class="info-box"><b>الوثائق المكتوبة:</b> الرسائل القديمة والكتب والنقوش والمعاهدات.</div><div class="info-box"><b>الوثائق الصامتة:</b> العملات والأدوات والأواني الفخارية والمباني والآثار.</div><p>تساعدنا الوثائق التاريخية على فهم الماضي والمحافظة على الذاكرة التاريخية.</p>`,questions:[
-   {q:"أيّ مما يلي وثيقة مكتوبة؟",a:["عملة قديمة","رسالة قديمة","إناء فخاري"],c:1},
-   {q:"الأواني القديمة من الوثائق:",a:["الصامتة","المكتوبة","الشفوية"],c:0},
-   {q:"تساعدنا الوثائق التاريخية على:",a:["نسيان الماضي","معرفة الماضي","تغيير التاريخ"],c:1}]},
-  {title:"الحضارة القبصية",content:`<p>ظهرت الحضارة القبصية في منطقة قفصة بالجنوب الغربي التونسي. عاش الإنسان القبصي على الصيد وجمع الثمار، واستعمل أدوات من الحجر والعظام.</p><div class="info-box">من آثار الحضارة القبصية: الأدوات الحجرية وبقايا العظام والرسوم والآثار القديمة.</div>`,questions:[
-   {q:"أين ظهرت الحضارة القبصية؟",a:["قفصة","قرطاج","تونس العاصمة"],c:0},
-   {q:"كيف كان الإنسان القبصي يعيش؟",a:["بالتجارة البحرية","بالصيد وجمع الثمار","بالصناعة الحديثة"],c:1},
-   {q:"ما المادة التي استعملها في صنع أدواته؟",a:["البلاستيك","الزجاج","الحجر"],c:2}]},
-  {title:"نشأة قرطاج وتوسعها",content:`<p>نشأت قرطاج على الساحل التونسي قرب خليج تونس، وترتبط الرواية التاريخية بتأسيسها بالأميرة عليسة.</p><p>استفادت قرطاج من موقعها البحري، فازدهرت التجارة والملاحة، وتوسعت نفوذها في حوض البحر الأبيض المتوسط.</p><div class="map-box"><div class="map-symbol">⛵🏛️</div>قرطاج: مدينة بحرية وتجارية قديمة في تونس.</div>`,questions:[
-   {q:"أين تأسست قرطاج؟",a:["على الساحل التونسي","في الصحراء","في أوروبا الشمالية"],c:0},
-   {q:"من ترتبط بها رواية تأسيس قرطاج؟",a:["عليسة","كليوباترا","زنوبيا"],c:0},
-   {q:"ما النشاط الذي ساعد على توسع قرطاج؟",a:["الرعي فقط","التجارة والملاحة","الصيد البري فقط"],c:1}]},
-  {title:"الإشعاع الحضاري لقرطاج",content:`<p>تميزت قرطاج بإشعاع حضاري كبير بفضل نشاطها التجاري والبحري والفلاحي والصناعي.</p><ul><li>التجارة والملاحة البحرية.</li><li>الفلاحة وغراسة الزيتون والحبوب.</li><li>الصناعات الحرفية والفخار.</li><li>الهندسة المعمارية وبناء الموانئ.</li></ul><p>امتد تأثير الحضارة القرطاجية إلى مناطق عديدة من حوض البحر الأبيض المتوسط.</p>`,questions:[
-   {q:"من مظاهر إشعاع قرطاج:",a:["التجارة والملاحة","العزلة عن العالم","ترك الزراعة"],c:0},
-   {q:"من الصناعات التي اشتهرت بها قرطاج:",a:["الفخار","الطباعة الحديثة","صناعة الحواسيب"],c:0},
-   {q:"امتد إشعاع قرطاج في:",a:["المحيط المتجمد","حوض البحر المتوسط","القارة القطبية"],c:1}]}
- ],
- "الجغرافيا":[
-  {title:"موقع البلاد التونسية",content:`<p>تقع البلاد التونسية في شمال القارة الإفريقية، وتطل شمالاً وشرقاً على البحر الأبيض المتوسط.</p><div class="info-box"><b>الحدود:</b><br>غرباً: الجزائر.<br>جنوباً وجنوباً شرقياً: ليبيا.<br>شمالاً وشرقاً: البحر الأبيض المتوسط.</div><p>يمنحها موقعها أهمية جغرافية وتجارية مميزة.</p>`,questions:[
-   {q:"تقع تونس في:",a:["شمال إفريقيا","جنوب أوروبا","شرق آسيا"],c:0},
-   {q:"تطل تونس على:",a:["المحيط الهادئ","البحر الأبيض المتوسط","المحيط الهندي"],c:1},
-   {q:"تحد تونس من الغرب:",a:["مصر","الجزائر","السودان"],c:1}]},
-  {title:"القارات والمحيطات والوحدات التضاريسية الكبرى",content:`<h3>القارات والمحيطات</h3><p>يتكون سطح الأرض من سبع قارات وخمسة محيطات.</p><div class="info-box">القارات: آسيا، إفريقيا، أوروبا، أمريكا الشمالية، أمريكا الجنوبية، أوقيانوسيا، القارة القطبية الجنوبية.</div><div class="info-box">المحيطات: الهادئ، الأطلسي، الهندي، المتجمد الشمالي، المتجمد الجنوبي.</div><h3>الوحدات التضاريسية</h3><p>الجبال: مرتفعات كبيرة. الهضاب: أراض مرتفعة شبه مستوية. السهول: أراض منبسطة.</p>`,questions:[
-   {q:"كم عدد القارات؟",a:["5","6","7"],c:2},
-   {q:"ما أكبر المحيطات؟",a:["المحيط الهادئ","المحيط الهندي","المحيط المتجمد"],c:0},
-   {q:"ما الوحدة التضاريسية المرتفعة شبه المستوية؟",a:["السهل","الهضبة","الوادي"],c:1}]}
- ],
- "التربية المدنية":[
-  {title:"توزيع الأدوار داخل العائلة",content:`<p>تقوم العائلة على التعاون والتضامن بين أفرادها، ولكل فرد دور يساهم به في تنظيم الحياة الأسرية.</p><ul><li>مساعدة أفراد العائلة بعضهم بعضاً.</li><li>احترام الوالدين والإخوة.</li><li>المشاركة في ترتيب البيت والمحافظة على نظافته.</li><li>رعاية الصغار ومساعدة كبار السن.</li></ul>`,questions:[
-   {q:"تقوم الحياة العائلية السليمة على:",a:["التعاون","الخصام","الأنانية"],c:0},
-   {q:"من واجبات الطفل داخل البيت:",a:["إهمال أغراضه","المساعدة في ترتيب البيت","رفض التعاون"],c:1},
-   {q:"يساعد توزيع الأدوار على:",a:["تنظيم الحياة الأسرية","زيادة الخلافات","إهمال المسؤوليات"],c:0}]},
-  {title:"واجبات الطفل في العائلة والمدرسة",content:`<p>للطفل حقوق يتمتع بها وواجبات يلتزم بها في العائلة والمدرسة.</p><div class="info-box"><b>في العائلة:</b> احترام الوالدين، التعاون، المحافظة على النظافة.</div><div class="info-box"><b>في المدرسة:</b> احترام المعلمين والزملاء، الاجتهاد في الدراسة، المحافظة على الأدوات والممتلكات المدرسية.</div>`,questions:[
-   {q:"من واجبات التلميذ تجاه معلمه:",a:["احترامه","إزعاجه","عدم الاستماع إليه"],c:0},
-   {q:"من واجبات الطفل في العائلة:",a:["إهمال البيت","مساعدة أفراد العائلة","إتلاف الأغراض"],c:1},
-   {q:"المحافظة على نظافة القسم واجب:",a:["مدرسي","لا يخص التلميذ","خاص بالمدير فقط"],c:0}]}
- ],
- "الفرنسية":[],"الإنقليزية":[]
-},
-6:{
- "الجغرافيا":[
-  {title:"المغرب العربي: البلدان والموقع والمساحة",content:`<p>يقع المغرب العربي في شمال غرب القارة الإفريقية، ويتكون من خمسة بلدان هي: تونس والجزائر والمغرب وليبيا وموريتانيا.</p><p>يطل شمالاً على البحر الأبيض المتوسط، وغرباً على المحيط الأطلسي.</p><h3>مساحات بلدان المغرب العربي</h3><table><tr><th>البلد</th><th>المساحة التقريبية كم²</th></tr><tr><td>الجزائر</td><td>2,381,741</td></tr><tr><td>ليبيا</td><td>1,759,540</td></tr><tr><td>موريتانيا</td><td>1,030,700</td></tr><tr><td>المغرب</td><td>446,550</td></tr><tr><td>تونس</td><td>163,610</td></tr></table><div class="map-box"><div class="map-symbol">🌍</div>بلدان المغرب العربي الخمسة</div>`,questions:[
-   {q:"كم عدد بلدان المغرب العربي؟",a:["4","5","6"],c:1},
-   {q:"ما أكبر بلدان المغرب العربي مساحة؟",a:["تونس","الجزائر","المغرب"],c:1},
-   {q:"يقع المغرب العربي في:",a:["شمال غرب إفريقيا","جنوب آسيا","شرق أوروبا"],c:0}]},
-  {title:"الخصائص الطبيعية للمغرب العربي",content:`<p>يتنوع المشهد الطبيعي في المغرب العربي بين السواحل والجبال والسهول والهضاب والصحراء.</p><ul><li>السواحل: تمتد على البحر الأبيض المتوسط والمحيط الأطلسي.</li><li>الجبال: من أبرزها جبال الأطلس.</li><li>السهول: تنتشر خاصة في المناطق الساحلية.</li><li>الصحراء: تمتد في مساحات واسعة من الجنوب.</li></ul><p>يتنوع الغطاء النباتي حسب المناخ والتربة وتوفر المياه.</p>`,questions:[
-   {q:"ما السلسلة الجبلية المشهورة بالمغرب العربي؟",a:["جبال الأطلس","جبال الألب","جبال الهملايا"],c:0},
-   {q:"تنتشر الصحراء أساساً في:",a:["الشمال","الجنوب","السواحل الشمالية فقط"],c:1},
-   {q:"يتأثر الغطاء النباتي بـ:",a:["المناخ","عدد السكان فقط","المباني"],c:0}]},
-  {title:"الخريطة المناخية للمغرب العربي",content:`<p>تتنوع الأقاليم المناخية بالمغرب العربي حسب الموقع والتضاريس والقرب من البحر.</p><div class="info-box"><b>المناخ المتوسطي:</b> شتاء ممطر وصيف حار جاف.</div><div class="info-box"><b>المناخ شبه الجاف:</b> أمطار قليلة وغير منتظمة.</div><div class="info-box"><b>المناخ الصحراوي:</b> جفاف وندرة الأمطار وارتفاع الحرارة.</div><p>تساعد الخريطة المناخية على تحديد توزيع الأقاليم المناخية.</p>`,questions:[
-   {q:"يمتاز المناخ المتوسطي بـ:",a:["شتاء ممطر وصيف جاف","أمطار طوال السنة","جفاف دائم"],c:0},
-   {q:"من خصائص المناخ الصحراوي:",a:["غزارة الأمطار","الجفاف","الثلوج الدائمة"],c:1},
-   {q:"تساعد الخريطة المناخية على:",a:["تحديد الأقاليم المناخية","تحديد أسماء المدن فقط","قياس السكان"],c:0}]},
-  {title:"الخصائص التضاريسية للمغرب العربي",content:`<p>تتكون تضاريس المغرب العربي من وحدات متنوعة:</p><ul><li>الجبال: مثل جبال الأطلس.</li><li>الهضاب: أراض مرتفعة واسعة.</li><li>السهول: أراض منبسطة صالحة للزراعة.</li><li>الصحراء: مساحات واسعة في الجنوب.</li></ul>`,questions:[
-   {q:"من أبرز السلاسل الجبلية:",a:["الأطلس","الأنديز","الألب"],c:0},
-   {q:"السهول هي أراض:",a:["منبسطة","شديدة الانحدار","مغطاة بالجليد دائماً"],c:0},
-   {q:"تمتد الصحراء أساساً في:",a:["جنوب المغرب العربي","الشمال الساحلي","الجزر الشمالية"],c:0}]},
-  {title:"الموارد الفلاحية للمغرب العربي",content:`<p>تتنوع الموارد الفلاحية في بلدان المغرب العربي حسب المناخ والتربة والمياه.</p><ul><li>الحبوب: القمح والشعير.</li><li>الأشجار المثمرة: الزيتون والتمور والحمضيات.</li><li>تربية الماشية: الأغنام والأبقار والإبل.</li><li>الصيد البحري: على السواحل.</li></ul><p>تساهم الفلاحة في توفير الغذاء ومواطن الشغل.</p>`,questions:[
-   {q:"من أهم الأشجار المثمرة بالمغرب العربي:",a:["الزيتون","الصنوبر فقط","الموز فقط"],c:0},
-   {q:"تنتشر زراعة التمور في:",a:["الواحات","القمم الجليدية","المناطق القطبية"],c:0},
-   {q:"ينشط الصيد البحري في:",a:["المناطق الساحلية","قلب الصحراء","الجبال العالية"],c:0}]},
-  {title:"الموارد الطاقية للمغرب العربي",content:`<p>يتوفر المغرب العربي على موارد طاقية متنوعة، منها موارد تقليدية وأخرى متجددة.</p><div class="info-box"><b>الموارد التقليدية:</b> النفط والغاز الطبيعي.</div><div class="info-box"><b>الموارد المتجددة:</b> الطاقة الشمسية وطاقة الرياح.</div><p>يساعد تنويع مصادر الطاقة على دعم الاقتصاد وتقليل الاعتماد على مصدر واحد.</p>`,questions:[
-   {q:"من الموارد الطاقية التقليدية:",a:["النفط","الرياح","ضوء الشمس"],c:0},
-   {q:"الطاقة الشمسية طاقة:",a:["متجددة","غير متجددة","معدومة"],c:0},
-   {q:"يساعد تنويع الطاقة على:",a:["تنويع مصادر الإنتاج","إلغاء الكهرباء","زيادة التلوث دائماً"],c:0}]}
- ],
- "الرياضيات":[
-  {title:"الجمع والطرح في مجموعة الأعداد العشرية",content:`<h3>الجمع والطرح</h3><p>لجمع أو طرح عددين عشريين، نضع الفواصل العشرية الواحدة تحت الأخرى ثم ننجز العملية.</p><div class="info-box"><b>مثال في الجمع:</b><br>12.5 + 3.25 = 15.75</div><div class="info-box"><b>مثال في الطرح:</b><br>18.6 - 4.25 = 14.35</div><p>ننتبه إلى ترتيب الأرقام والفواصل قبل إجراء العملية.</p>`,questions:[
-   {q:"احسب: 12.5 + 3.25",a:["15.75","15.25","16.75"],c:0},
-   {q:"احسب: 18.6 - 4.25",a:["14.25","14.35","13.35"],c:1},
-   {q:"عند جمع عددين عشريين نضع:",a:["الفواصل تحت بعضها","الأرقام عشوائياً","الوحدات تحت الأعشار"],c:0}]}
- ],
- "التاريخ":[],"التربية المدنية":[],"التربية الإسلامية":[],"الإيقاظ العلمي":[],"الفرنسية":[],"الإنقليزية":[]
-}
-};
+const gradeNames=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'];
 
 function showScreen(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
  window.scrollTo(0,0);
 }
+
 function chooseGrade(g){
  currentGrade=g;
- document.getElementById("subjectsTitle").textContent="مواد السنة "+["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة"][g-1];
- const list=document.getElementById("subjectList");
- list.innerHTML="";
+ document.getElementById('subjectsTitle').textContent='مواد السنة '+gradeNames[g-1];
+ const list=document.getElementById('subjectList');
+ list.innerHTML='';
  gradeSubjects[g].forEach(subject=>{
-  const info=subjectInfo[subject];
-  const b=document.createElement("button");
-  b.className="subject "+info.class;
-  b.innerHTML='<span class="subject-icon">'+info.icon+'</span><span>'+subject+'</span>';
+  const info=subjectInfo[subject],b=document.createElement('button');
+  b.className='subject '+info[1];
+  b.innerHTML='<span class="subject-icon">'+info[0]+'</span><span>'+subject+'</span>';
   b.onclick=()=>chooseSubject(subject);
   list.appendChild(b);
  });
- showScreen("subjects");
+ showScreen('subjects');
 }
+
 function chooseSubject(subject){
  currentSubject=subject;
- document.getElementById("lessonsTitle").textContent=subject+" - السنة "+["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة"][currentGrade-1];
- const list=document.getElementById("lessonList");
- list.innerHTML="";
+ document.getElementById('lessonsTitle').textContent=subject+' - السنة '+gradeNames[currentGrade-1];
+ const list=document.getElementById('lessonList');
+ list.innerHTML='';
  const lessons=(data[currentGrade]&&data[currentGrade][subject])||[];
  if(!lessons.length){
   list.innerHTML='<div class="empty">📚 سيتم إضافة دروس هذه المادة قريباً.<br>نواصل إثراء مكتبتنا التعليمية.</div>';
  }else{
   lessons.forEach((lesson,i)=>{
-   const b=document.createElement("button");
-   b.className="lesson";
-   b.innerHTML="📘 الدرس "+(i+1)+" : "+lesson.title+"<small>اضغط لفتح الدرس والتمارين التفاعلية</small>";
+   const b=document.createElement('button');
+   b.className='lesson';
+   b.innerHTML='📘 الدرس '+(i+1)+' : '+lesson.title+'<small>اضغط لفتح الدرس والتمارين التفاعلية</small>';
    b.onclick=()=>openLesson(i);
    list.appendChild(b);
   });
  }
- showScreen("lessons");
+ showScreen('lessons');
 }
+
 function openLesson(index){
- const lessons=data[currentGrade][currentSubject];
- currentLesson=lessons[index];
- let html='<div class="content-card"><h2>📘 '+currentLesson.title+'</h2>'+currentLesson.content;
- if(currentLesson.questions&&currentLesson.questions.length){
-  html+='<h3>🧠 اختبر معلوماتك</h3><p>اختر الإجابة الصحيحة. يمكنك المحاولة من جديد إذا أخطأت.</p>';
-  currentLesson.questions.forEach((q,i)=>{
-   html+='<div class="quiz" id="quiz'+i+'"><div class="question">'+(i+1)+'- '+q.q+'</div>';
-   q.a.forEach((a,j)=>{
-    html+='<button class="answer" onclick="checkAnswer(this,'+(j===q.c)+',document.getElementById(\\'quiz'+i+'\\'),document.getElementById(\\'feedback'+i+'\\'))">'+a+'</button>';
+ const lesson=data[currentGrade][currentSubject][index];
+ let html='<div class="content-card"><h2>📘 '+lesson.title+'</h2>'+lesson.content;
+ if(lesson.questions&&lesson.questions.length){
+  html+='<h3>🧠 اختبر معلوماتك</h3><p>اختر الإجابة الصحيحة. إذا أخطأت يمكنك المحاولة من جديد.</p>';
+  lesson.questions.forEach((q,i)=>{
+   html+='<div class="quiz" id="quiz'+i+'"><div class="question">'+(i+1)+'- '+q[0]+'</div>';
+   q[1].forEach((answer,j)=>{
+    html+='<button class="answer" data-question="'+i+'" data-choice="'+j+'">'+answer+'</button>';
    });
    html+='<div class="feedback" id="feedback'+i+'"></div></div>';
   });
  }
  html+='</div>';
- document.getElementById("lessonContent").innerHTML=html;
- showScreen("details");
+ document.getElementById('lessonContent').innerHTML=html;
+ document.querySelectorAll('.answer').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   const qi=Number(btn.dataset.question),choice=Number(btn.dataset.choice);
+   const q=lesson.questions[qi],box=document.getElementById('quiz'+qi);
+   const feedback=document.getElementById('feedback'+qi);
+   if(btn.disabled)return;
+   if(choice===q[2]){
+    btn.classList.add('correct');
+    feedback.textContent='✓ أحسنت! إجابة صحيحة.';
+    feedback.style.color='#16833b';
+    box.querySelectorAll('.answer').forEach(b=>b.disabled=true);
+   }else{
+    btn.classList.add('wrong');
+    btn.disabled=true;
+    feedback.textContent='✗ إجابة غير صحيحة، حاول مرة أخرى.';
+    feedback.style.color='#c62828';
+   }
+  });
+ });
+ showScreen('details');
 }
-function checkAnswer(button,isCorrect,box,feedback){
- if(button.classList.contains("correct")||button.classList.contains("wrong"))return;
- if(isCorrect){
-  button.classList.add("correct");
-  feedback.textContent="✓ أحسنت! إجابة صحيحة.";
-  feedback.style.color="#16833b";
-  box.querySelectorAll(".answer").forEach(btn=>btn.disabled=true);
- }else{
-  button.classList.add("wrong");
-  button.disabled=true;
-  feedback.textContent="✗ إجابة غير صحيحة، حاول مرة أخرى.";
-  feedback.style.color="#c62828";
- }
-}
-function goHome(){showScreen("home")}
-function goSubjects(){showScreen("subjects")}
-function goLessons(){showScreen("lessons")}
+
+function goHome(){showScreen('home')}
+function goSubjects(){showScreen('subjects')}
+function goLessons(){showScreen('lessons')}
 </script>
 </body>
 </html>
-
