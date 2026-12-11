@@ -4,81 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مدرستي التفاعلية - المربي مروان سعنون</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#f1f5fb;
- color:#263247;
-}
-header{
- background:linear-gradient(135deg,#173b70,#2875b9);
- color:white;
- text-align:center;
- padding:24px 12px;
- box-shadow:0 3px 12px #0002;
-}
-header h1{margin:0 0 9px;font-size:25px}
-header p{margin:0;font-size:15px}
-main{max-width:1050px;margin:auto;padding:16px}
-.screen{display:none}
-.screen.active{display:block}
-.section-title{
- text-align:center;
- color:#173b70;
- margin:22px 0;
- font-size:22px;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
- gap:13px;
-}
-.grade,.subject,.lesson{
- border:0;
- border-radius:17px;
- padding:17px 10px;
- cursor:pointer;
- font-family:inherit;
- font-size:16px;
- font-weight:bold;
- box-shadow:0 3px 9px #00000012;
- transition:.2s;
-}
-.grade:hover,.subject:hover,.lesson:hover{
- transform:translateY(-3px);
- box-shadow:0 6px 15px #0002;
-}
-.grade{
- min-height:135px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:10px;
- color:#263247;
-}
-.grade-icon{font-size:40px}
-.grade-name{font-size:17px}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f1f7fc;color:#263247}
+header{background:linear-gradient(135deg,#0877c9,#35c4d8);padding:14px}
+.hero{max-width:1050px;margin:auto;background:linear-gradient(120deg,#dff5ff,#fff4d9);border-radius:22px;overflow:hidden;display:flex;align-items:center;justify-content:space-around;gap:10px;padding:15px;box-shadow:0 5px 18px #003b7040}
+.hero-text{text-align:center;flex:1}
+.hero-text h1{font-size:clamp(23px,5vw,40px);color:#0876ad;margin:8px 0}
+.hero-text p{color:#315b77;font-weight:bold;margin:8px}
+.hero-art{width:min(48%,390px);height:auto}
+main{max-width:1100px;margin:auto;padding:15px}
+.screen{display:none}.screen.active{display:block}
+.section-title{text-align:center;color:#17629c;margin:22px 0;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:13px}
+.grade,.subject,.lesson{border:0;border-radius:17px;padding:16px 10px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:bold;box-shadow:0 4px 10px #00000012;transition:.2s}
+.grade:hover,.subject:hover,.lesson:hover{transform:translateY(-3px);box-shadow:0 7px 15px #0002}
+.grade{min-height:135px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#263247}
+.grade-icon{font-size:40px}.grade-name{font-size:17px}
 .g1{background:#ffe6ef;border:2px solid #f4a6c4}
 .g2{background:#fff4cf;border:2px solid #f3d36c}
 .g3{background:#e5f3ff;border:2px solid #9bcdf2}
 .g4{background:#f0e9ff;border:2px solid #bba4ef}
 .g5{background:#fff0d6;border:2px solid #ffc36c}
 .g6{background:#e2f5f5;border:2px solid #81cecb}
-
-.subject{
- min-height:115px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:9px;
- color:#263247;
-}
-.subject-icon{font-size:34px}
+.subject{min-height:115px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#263247}
+.subject-icon{font-size:35px}
 .sub-history{background:#e2edff;border:2px solid #8bb3ed}
 .sub-geography{background:#e4f6e9;border:2px solid #8bc99b}
 .sub-civics{background:#fff0df;border:2px solid #f4b779}
@@ -90,159 +40,83 @@ main{max-width:1050px;margin:auto;padding:16px}
 .sub-language{background:#e9e9ff;border:2px solid #aaa9ed}
 .sub-french{background:#e7f1ff;border:2px solid #9db9ed}
 .sub-english{background:#ffe9ed;border:2px solid #eaa0ad}
-
-.lesson{
- width:100%;
- text-align:right;
- margin:8px 0;
- background:white;
- border-right:6px solid #3984c7;
- color:#263247;
-}
+.lesson{width:100%;text-align:right;margin:8px 0;background:white;border-right:6px solid #3984c7;color:#263247}
 .lesson small{display:block;color:#718096;margin-top:7px;font-weight:normal}
-.content-card{
- background:white;
- padding:20px;
- border-radius:17px;
- box-shadow:0 3px 12px #00000012;
- line-height:1.9;
- margin-top:15px;
-}
-.content-card h2{color:#1b5790;margin-top:0}
-.content-card h3{color:#2875b9}
-.info-box{
- background:#eef6ff;
- border-right:5px solid #3984c7;
- border-radius:10px;
- padding:12px;
- margin:12px 0;
-}
-table{
- width:100%;
- border-collapse:collapse;
- margin:15px 0;
- background:white;
-}
+.content-card{background:white;padding:20px;border-radius:17px;box-shadow:0 3px 12px #00000012;line-height:1.9;margin-top:15px}
+.content-card h2{color:#1b5790;margin-top:0}.content-card h3{color:#2875b9}
+.info-box{background:#eef6ff;border-right:5px solid #3984c7;border-radius:10px;padding:12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;background:white}
 th,td{border:1px solid #cbd5e1;padding:10px;text-align:center}
 th{background:#e6f0fc;color:#173b70}
-.quiz{
- background:#f8fafc;
- border:1px solid #dce4ee;
- border-radius:13px;
- padding:15px;
- margin:15px 0;
-}
+.quiz{background:#f8fafc;border:1px solid #dce4ee;border-radius:13px;padding:15px;margin:15px 0}
 .question{font-weight:bold;margin-bottom:12px}
-.answer{
- display:block;
- width:100%;
- border:1px solid #cbd5e1;
- background:white;
- border-radius:9px;
- padding:11px;
- margin:8px 0;
- text-align:right;
- font-family:inherit;
- font-size:15px;
- cursor:pointer;
-}
+.answer{display:block;width:100%;border:1px solid #cbd5e1;background:white;border-radius:9px;padding:11px;margin:8px 0;text-align:right;font-family:inherit;font-size:15px;cursor:pointer}
 .answer:hover{background:#edf5ff}
-.answer.correct{
- background:#c9f4d4;
- border:2px solid #1b9a4a;
- color:#12632f;
-}
-.answer.wrong{
- background:#ffd6d6;
- border:2px solid #d83232;
- color:#9e1717;
-}
+.answer.correct{background:#c9f4d4;border:2px solid #1b9a4a;color:#12632f}
+.answer.wrong{background:#ffd6d6;border:2px solid #d83232;color:#9e1717}
 .answer:disabled{cursor:default;opacity:1}
 .feedback{font-weight:bold;min-height:25px;margin-top:8px}
-.nav-buttons{
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin:16px 0;
-}
-.nav-btn{
- border:0;
- background:#2875b9;
- color:white;
- border-radius:10px;
- padding:11px 17px;
- font-family:inherit;
- font-size:14px;
- cursor:pointer;
-}
+.nav-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.nav-btn{border:0;background:#1685c5;color:white;border-radius:10px;padding:11px 17px;font-family:inherit;font-size:14px;cursor:pointer}
 .nav-btn.secondary{background:#64748b}
-.empty{
- background:#fff8e6;
- border:1px solid #f1d58b;
- border-radius:12px;
- padding:20px;
- text-align:center;
- line-height:1.8;
-}
-.map-box{
- background:#e9f4ff;
- border-radius:12px;
- padding:15px;
- text-align:center;
- margin:14px 0;
-}
-.map-box .map-symbol{font-size:45px}
-footer{
- text-align:center;
- color:#64748b;
- padding:25px 10px;
- font-size:13px;
-}
-@media(max-width:480px){
- header h1{font-size:21px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .content-card{padding:14px}
-}
+.empty{background:#fff8e6;border:1px solid #f1d58b;border-radius:12px;padding:20px;text-align:center;line-height:1.8}
+.map-box{background:#e9f4ff;border-radius:12px;padding:15px;text-align:center;margin:14px 0}
+.map-symbol{font-size:45px}
+footer{text-align:center;color:#64748b;padding:25px 10px;font-size:13px}
+@media(max-width:600px){.hero{flex-direction:column}.hero-art{width:90%;max-width:300px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-card{padding:14px}}
 </style>
 </head>
-
 <body>
 
 <header>
- <h1>📚 مدرستي التفاعلية</h1>
- <p>إعداد المربي مروان سعنون</p>
+<div class="hero">
+ <div class="hero-text">
+  <h1>📚 مدرستي التفاعلية</h1>
+  <p>إعداد المربي مروان سعنون</p>
+  <p>نتعلّم ونكتشف ونبدع 🌟</p>
+ </div>
+ <svg class="hero-art" viewBox="0 0 420 260" role="img" aria-label="رسمة تعليمية لطفلين وكتاب وكرّة أرضية">
+  <circle cx="210" cy="125" r="105" fill="#fff" opacity=".65"/>
+  <circle cx="330" cy="48" r="27" fill="#ffd34f"/>
+  <path d="M320 14v-9M355 48h10M330 79v9M300 48h-9" stroke="#f4a900" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="210" cy="226" rx="175" ry="15" fill="#9ed7e9"/>
+  <path d="M95 174 Q150 145 210 177 Q270 145 325 174 L325 219 Q265 195 210 224 Q155 195 95 219Z" fill="#fff" stroke="#3a8dc3" stroke-width="4"/>
+  <path d="M210 177V222" stroke="#3a8dc3" stroke-width="3"/>
+  <path d="M110 183q40-18 83-3M230 180q40-15 80 3" fill="none" stroke="#80c6e7" stroke-width="3"/>
+  <circle cx="210" cy="105" r="44" fill="#55c7a4" stroke="#188f83" stroke-width="4"/>
+  <path d="M183 78q-20 25 2 53M222 65q-18 27 4 75M171 104q37-18 77 0M174 126q40 15 73-3" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M190 62l-8-22 32 9 19-12 10 25" fill="#258fc4" stroke="#176c9c" stroke-width="3"/>
+  <circle cx="105" cy="95" r="24" fill="#e9a66e"/>
+  <path d="M82 91q5-31 31-25 18 5 18 25-20-12-49 0" fill="#51382c"/>
+  <path d="M80 125q25-19 51 0l10 50H69Z" fill="#ff9d45"/>
+  <path d="M85 175l-10 30M126 175l13 30" stroke="#385f8b" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="314" cy="95" r="24" fill="#f0b98d"/>
+  <path d="M290 89q5-30 30-24 18 5 19 25-22-11-49-1" fill="#493b66"/>
+  <path d="M289 125q25-19 51 0l10 50h-72Z" fill="#8c72d9"/>
+  <path d="M296 175l-10 30M337 175l13 30" stroke="#385f8b" stroke-width="9" stroke-linecap="round"/>
+  <path d="M89 70l-10-17 20 5 12-16 8 23" fill="#f6c94a"/>
+  <path d="M350 145l8-15 8 15 16 3-12 11 3 16-15-8-14 8 3-16-12-11Z" fill="#ffbd43"/>
+  <path d="M46 145l6-12 7 12 13 3-10 9 2 13-12-7-11 7 2-13-10-9Z" fill="#5bb9e9"/>
+  <path d="M170 35l5-11 6 11 12 2-9 9 2 12-11-6-11 6 2-12-9-9Z" fill="#ffbd43"/>
+ </svg>
+</div>
 </header>
 
 <main>
-
 <section id="home" class="screen active">
- <h2 class="section-title">اختر المستوى الدراسي</h2>
+ <h2 class="section-title">🌟 اختر مستواك الدراسي 🌟</h2>
  <div class="grid">
-  <button class="grade g1" onclick="chooseGrade(1)">
-   <span class="grade-icon">🌸</span><span class="grade-name">السنة الأولى</span>
-  </button>
-  <button class="grade g2" onclick="chooseGrade(2)">
-   <span class="grade-icon">⭐</span><span class="grade-name">السنة الثانية</span>
-  </button>
-  <button class="grade g3" onclick="chooseGrade(3)">
-   <span class="grade-icon">☁️</span><span class="grade-name">السنة الثالثة</span>
-  </button>
-  <button class="grade g4" onclick="chooseGrade(4)">
-   <span class="grade-icon">🦋</span><span class="grade-name">السنة الرابعة</span>
-  </button>
-  <button class="grade g5" onclick="chooseGrade(5)">
-   <span class="grade-icon">☀️</span><span class="grade-name">السنة الخامسة</span>
-  </button>
-  <button class="grade g6" onclick="chooseGrade(6)">
-   <span class="grade-icon">💎</span><span class="grade-name">السنة السادسة</span>
-  </button>
+  <button class="grade g1" onclick="chooseGrade(1)"><span class="grade-icon">🌸</span><span class="grade-name">السنة الأولى</span></button>
+  <button class="grade g2" onclick="chooseGrade(2)"><span class="grade-icon">⭐</span><span class="grade-name">السنة الثانية</span></button>
+  <button class="grade g3" onclick="chooseGrade(3)"><span class="grade-icon">☁️</span><span class="grade-name">السنة الثالثة</span></button>
+  <button class="grade g4" onclick="chooseGrade(4)"><span class="grade-icon">🦋</span><span class="grade-name">السنة الرابعة</span></button>
+  <button class="grade g5" onclick="chooseGrade(5)"><span class="grade-icon">☀️</span><span class="grade-name">السنة الخامسة</span></button>
+  <button class="grade g6" onclick="chooseGrade(6)"><span class="grade-icon">💎</span><span class="grade-name">السنة السادسة</span></button>
  </div>
 </section>
 
 <section id="subjects" class="screen">
- <div class="nav-buttons">
-  <button class="nav-btn secondary" onclick="goHome()">⌂ الرئيسية</button>
- </div>
+ <div class="nav-buttons"><button class="nav-btn secondary" onclick="goHome()">⌂ الرئيسية</button></div>
  <h2 class="section-title" id="subjectsTitle">مواد المستوى</h2>
  <div class="grid" id="subjectList"></div>
 </section>
@@ -264,17 +138,12 @@ footer{
  </div>
  <div id="lessonContent"></div>
 </section>
-
 </main>
 
-<footer>
- مدرستي التفاعلية © 2026 - إعداد المربي مروان سعنون
-</footer>
+<footer>مدرستي التفاعلية © 2026 - إعداد المربي مروان سعنون</footer>
 
 <script>
-let currentGrade=1;
-let currentSubject="";
-let currentLesson=null;
+let currentGrade=1,currentSubject="",currentLesson=null;
 
 const subjectInfo={
  "التاريخ":{icon:"📜",class:"sub-history"},
@@ -293,7 +162,7 @@ const subjectInfo={
 const gradeSubjects={
  1:["الرياضيات","الإيقاظ العلمي","القراءة","الإنتاج الكتابي","قواعد اللغة"],
  2:["الرياضيات","الإيقاظ العلمي","القراءة","الإنتاج الكتابي","قواعد اللغة"],
- 3:["الرياضيات","الإيقاظ العلمي","القراءة","الإنتاج الكتابي","قواعد اللغة","الفرنسية","الإنقليزية"],
+ 3:["الرياضيات","الإيقاظ العلمي","القراءة","الإنتاج الكتابي","قواعد اللغة","الفرنسية"],
  4:["الرياضيات","الإيقاظ العلمي","القراءة","الإنتاج الكتابي","قواعد اللغة","الفرنسية","الإنقليزية"],
  5:["التاريخ","الجغرافيا","التربية المدنية","الفرنسية","الإنقليزية"],
  6:["التاريخ","الجغرافيا","التربية المدنية","التربية الإسلامية","الإيقاظ العلمي","الرياضيات","الفرنسية","الإنقليزية"]
@@ -302,346 +171,141 @@ const gradeSubjects={
 const data={
 5:{
  "التاريخ":[
-  {
-   title:"الوثائق التاريخية الصامتة والمكتوبة",
-   content:`<h3>ما الوثيقة التاريخية؟</h3>
-   <p>الوثيقة التاريخية هي كل أثر يساعدنا على معرفة أحداث الماضي ودراسة حياة الإنسان في العصور السابقة.</p>
-   <div class="info-box"><b>الوثائق المكتوبة:</b> الرسائل القديمة، الكتب، النقوش، المعاهدات.</div>
-   <div class="info-box"><b>الوثائق الصامتة:</b> العملات، الأدوات، الأواني الفخارية، المباني والآثار.</div>
-   <p>تساعدنا الوثائق التاريخية على فهم الماضي والمحافظة على الذاكرة التاريخية.</p>`,
-   questions:[
-    {q:"أيّ مما يلي وثيقة مكتوبة؟",a:["عملة قديمة","رسالة قديمة","إناء فخاري"],c:1},
-    {q:"الأواني القديمة من الوثائق:",a:["الصامتة","المكتوبة","الشفوية"],c:0},
-    {q:"تساعدنا الوثائق التاريخية على:",a:["نسيان الماضي","معرفة الماضي","تغيير التاريخ"],c:1}
-   ]
-  },
-  {
-   title:"الحضارة القبصية",
-   content:`<h3>ظهور الحضارة القبصية</h3>
-   <p>ظهرت الحضارة القبصية في منطقة قفصة بالجنوب الغربي التونسي، وتعود إلى عصور ما قبل التاريخ.</p>
-   <p>اعتمد الإنسان القبصي على الصيد وجمع الثمار، واستعمل أدوات صنعها من الحجارة والعظام.</p>
-   <div class="info-box">من آثار الحضارة القبصية الأدوات الحجرية وبقايا المواقد والمساكن.</div>`,
-   questions:[
-    {q:"أين ظهرت الحضارة القبصية؟",a:["قفصة","بنزرت","تونس العاصمة"],c:0},
-    {q:"كيف كان الإنسان القبصي يحصل على غذائه؟",a:["بالتجارة البحرية","بالصيد وجمع الثمار","بالصناعة الحديثة"],c:1},
-    {q:"من الأدوات التي استعملها الإنسان القبصي:",a:["الأدوات الحجرية","الأجهزة الكهربائية","الآلات الحديثة"],c:0}
-   ]
-  },
-  {
-   title:"نشأة قرطاج وتوسعها",
-   content:`<h3>نشأة قرطاج</h3>
-   <p>نشأت قرطاج على الساحل التونسي قرب خليج تونس، وتربط الرواية التاريخية تأسيسها بالأميرة عليسة.</p>
-   <p>ساعد موقع قرطاج البحري على ازدهار التجارة والملاحة، ثم توسع نفوذها في مناطق واسعة من البحر الأبيض المتوسط.</p>
-   <div class="map-box"><div class="map-symbol">⛵</div><b>قرطاج: مدينة بحرية وتجارية بارزة في حوض المتوسط.</b></div>`,
-   questions:[
-    {q:"أين تأسست قرطاج؟",a:["على الساحل التونسي","في الصحراء","في أعماق القارة"],c:0},
-    {q:"من ترتبط بها رواية تأسيس قرطاج؟",a:["عليسة","كليوباترا","ديدون الرومانية"],c:0},
-    {q:"من أسباب توسع قرطاج:",a:["العزلة","التجارة والملاحة","قلة النشاط البحري"],c:1}
-   ]
-  },
-  {
-   title:"الإشعاع الحضاري لقرطاج",
-   content:`<h3>مظاهر الإشعاع الحضاري</h3>
-   <p>برزت قرطاج بفضل نشاطها التجاري والبحري، كما تطورت فيها الفلاحة والصناعات والحرف.</p>
-   <ul>
-    <li>التجارة مع شعوب البحر الأبيض المتوسط.</li>
-    <li>الملاحة وصناعة السفن.</li>
-    <li>الفلاحة وغراسة الزيتون والحبوب.</li>
-    <li>الصناعات الحرفية والفخار.</li>
-    <li>الهندسة والبناء.</li>
-   </ul>`,
-   questions:[
-    {q:"من الأنشطة التي اشتهرت بها قرطاج:",a:["التجارة والملاحة","العزلة","عدم استعمال البحر"],c:0},
-    {q:"صناعة الأواني الفخارية من:",a:["الصناعات الحرفية","النشاط الرياضي","النشاط المدرسي"],c:0},
-    {q:"امتد إشعاع قرطاج في:",a:["حوض البحر المتوسط","القارة القطبية فقط","المحيط المتجمد"],c:0}
-   ]
-  }
+  {title:"الوثائق التاريخية الصامتة والمكتوبة",content:`<h3>ما الوثيقة التاريخية؟</h3><p>الوثيقة التاريخية هي كل أثر يساعدنا على معرفة أحداث الماضي ودراسة حياة الإنسان في العصور السابقة.</p><div class="info-box"><b>الوثائق المكتوبة:</b> الرسائل القديمة والكتب والنقوش والمعاهدات.</div><div class="info-box"><b>الوثائق الصامتة:</b> العملات والأدوات والأواني الفخارية والمباني والآثار.</div><p>تساعدنا الوثائق التاريخية على فهم الماضي والمحافظة على الذاكرة التاريخية.</p>`,questions:[
+   {q:"أيّ مما يلي وثيقة مكتوبة؟",a:["عملة قديمة","رسالة قديمة","إناء فخاري"],c:1},
+   {q:"الأواني القديمة من الوثائق:",a:["الصامتة","المكتوبة","الشفوية"],c:0},
+   {q:"تساعدنا الوثائق التاريخية على:",a:["نسيان الماضي","معرفة الماضي","تغيير التاريخ"],c:1}]},
+  {title:"الحضارة القبصية",content:`<p>ظهرت الحضارة القبصية في منطقة قفصة بالجنوب الغربي التونسي. عاش الإنسان القبصي على الصيد وجمع الثمار، واستعمل أدوات من الحجر والعظام.</p><div class="info-box">من آثار الحضارة القبصية: الأدوات الحجرية وبقايا العظام والرسوم والآثار القديمة.</div>`,questions:[
+   {q:"أين ظهرت الحضارة القبصية؟",a:["قفصة","قرطاج","تونس العاصمة"],c:0},
+   {q:"كيف كان الإنسان القبصي يعيش؟",a:["بالتجارة البحرية","بالصيد وجمع الثمار","بالصناعة الحديثة"],c:1},
+   {q:"ما المادة التي استعملها في صنع أدواته؟",a:["البلاستيك","الزجاج","الحجر"],c:2}]},
+  {title:"نشأة قرطاج وتوسعها",content:`<p>نشأت قرطاج على الساحل التونسي قرب خليج تونس، وترتبط الرواية التاريخية بتأسيسها بالأميرة عليسة.</p><p>استفادت قرطاج من موقعها البحري، فازدهرت التجارة والملاحة، وتوسعت نفوذها في حوض البحر الأبيض المتوسط.</p><div class="map-box"><div class="map-symbol">⛵🏛️</div>قرطاج: مدينة بحرية وتجارية قديمة في تونس.</div>`,questions:[
+   {q:"أين تأسست قرطاج؟",a:["على الساحل التونسي","في الصحراء","في أوروبا الشمالية"],c:0},
+   {q:"من ترتبط بها رواية تأسيس قرطاج؟",a:["عليسة","كليوباترا","زنوبيا"],c:0},
+   {q:"ما النشاط الذي ساعد على توسع قرطاج؟",a:["الرعي فقط","التجارة والملاحة","الصيد البري فقط"],c:1}]},
+  {title:"الإشعاع الحضاري لقرطاج",content:`<p>تميزت قرطاج بإشعاع حضاري كبير بفضل نشاطها التجاري والبحري والفلاحي والصناعي.</p><ul><li>التجارة والملاحة البحرية.</li><li>الفلاحة وغراسة الزيتون والحبوب.</li><li>الصناعات الحرفية والفخار.</li><li>الهندسة المعمارية وبناء الموانئ.</li></ul><p>امتد تأثير الحضارة القرطاجية إلى مناطق عديدة من حوض البحر الأبيض المتوسط.</p>`,questions:[
+   {q:"من مظاهر إشعاع قرطاج:",a:["التجارة والملاحة","العزلة عن العالم","ترك الزراعة"],c:0},
+   {q:"من الصناعات التي اشتهرت بها قرطاج:",a:["الفخار","الطباعة الحديثة","صناعة الحواسيب"],c:0},
+   {q:"امتد إشعاع قرطاج في:",a:["المحيط المتجمد","حوض البحر المتوسط","القارة القطبية"],c:1}]}
  ],
  "الجغرافيا":[
-  {
-   title:"موقع البلاد التونسية",
-   content:`<h3>موقع تونس</h3>
-   <p>تقع البلاد التونسية في شمال القارة الإفريقية، وتطل شمالاً وشرقاً على البحر الأبيض المتوسط.</p>
-   <p>تحدها الجزائر غرباً، وليبيا جنوباً شرقياً، والبحر الأبيض المتوسط شمالاً وشرقاً.</p>
-   <div class="map-box"><div class="map-symbol">🇹🇳</div><b>تونس في شمال إفريقيا وعلى ضفاف البحر الأبيض المتوسط.</b></div>`,
-   questions:[
-    {q:"تقع تونس في:",a:["شمال إفريقيا","جنوب أوروبا","شرق آسيا"],c:0},
-    {q:"تطل تونس على:",a:["المحيط الهادئ","البحر الأبيض المتوسط","المحيط الهندي"],c:1},
-    {q:"تحد تونس من الغرب:",a:["ليبيا","الجزائر","مصر"],c:1}
-   ]
-  },
-  {
-   title:"القارات والمحيطات والوحدات التضاريسية الكبرى",
-   content:`<h3>القارات والمحيطات</h3>
-   <p>يتكون سطح الأرض من يابسة وماء. وتنقسم اليابسة إلى سبع قارات: آسيا، إفريقيا، أوروبا، أمريكا الشمالية، أمريكا الجنوبية، أوقيانوسيا، والقارة القطبية الجنوبية.</p>
-   <p>وتوجد خمسة محيطات: الهادئ، الأطلسي، الهندي، المتجمد الشمالي، والمتجمد الجنوبي.</p>
-   <h3>الوحدات التضاريسية</h3>
-   <ul><li>الجبال: مرتفعات عالية.</li><li>الهضاب: أراض مرتفعة سطحها شبه مستو.</li><li>السهول: أراض منبسطة أو قليلة الارتفاع.</li></ul>`,
-   questions:[
-    {q:"كم عدد القارات؟",a:["5","6","7"],c:2},
-    {q:"ما أكبر المحيطات؟",a:["المحيط الهادئ","المحيط الهندي","المحيط الأطلسي"],c:0},
-    {q:"الأرض المرتفعة شبه المستوية تسمى:",a:["سهلًا","هضبة","واديًا"],c:1}
-   ]
-  }
+  {title:"موقع البلاد التونسية",content:`<p>تقع البلاد التونسية في شمال القارة الإفريقية، وتطل شمالاً وشرقاً على البحر الأبيض المتوسط.</p><div class="info-box"><b>الحدود:</b><br>غرباً: الجزائر.<br>جنوباً وجنوباً شرقياً: ليبيا.<br>شمالاً وشرقاً: البحر الأبيض المتوسط.</div><p>يمنحها موقعها أهمية جغرافية وتجارية مميزة.</p>`,questions:[
+   {q:"تقع تونس في:",a:["شمال إفريقيا","جنوب أوروبا","شرق آسيا"],c:0},
+   {q:"تطل تونس على:",a:["المحيط الهادئ","البحر الأبيض المتوسط","المحيط الهندي"],c:1},
+   {q:"تحد تونس من الغرب:",a:["مصر","الجزائر","السودان"],c:1}]},
+  {title:"القارات والمحيطات والوحدات التضاريسية الكبرى",content:`<h3>القارات والمحيطات</h3><p>يتكون سطح الأرض من سبع قارات وخمسة محيطات.</p><div class="info-box">القارات: آسيا، إفريقيا، أوروبا، أمريكا الشمالية، أمريكا الجنوبية، أوقيانوسيا، القارة القطبية الجنوبية.</div><div class="info-box">المحيطات: الهادئ، الأطلسي، الهندي، المتجمد الشمالي، المتجمد الجنوبي.</div><h3>الوحدات التضاريسية</h3><p>الجبال: مرتفعات كبيرة. الهضاب: أراض مرتفعة شبه مستوية. السهول: أراض منبسطة.</p>`,questions:[
+   {q:"كم عدد القارات؟",a:["5","6","7"],c:2},
+   {q:"ما أكبر المحيطات؟",a:["المحيط الهادئ","المحيط الهندي","المحيط المتجمد"],c:0},
+   {q:"ما الوحدة التضاريسية المرتفعة شبه المستوية؟",a:["السهل","الهضبة","الوادي"],c:1}]}
  ],
  "التربية المدنية":[
-  {
-   title:"توزيع الأدوار داخل العائلة",
-   content:`<h3>التعاون داخل العائلة</h3>
-   <p>تقوم الحياة العائلية على المحبة والتعاون والاحترام وتقاسم المسؤوليات بين أفراد الأسرة.</p>
-   <ul><li>مساعدة الوالدين.</li><li>ترتيب الغرفة والمحافظة على النظافة.</li><li>رعاية الصغار واحترام الكبار.</li><li>التعاون في الأعمال المنزلية المناسبة للعمر.</li></ul>
-   <div class="info-box">التعاون يجعل الحياة العائلية أكثر تنظيماً وسعادة.</div>`,
-   questions:[
-    {q:"تقوم العائلة السليمة على:",a:["التعاون","الخصام","الأنانية"],c:0},
-    {q:"من صور المساعدة في البيت:",a:["بعثرة الأشياء","ترتيب الغرفة","إتلاف الأثاث"],c:1},
-    {q:"يساعد توزيع الأدوار على:",a:["تنظيم الحياة العائلية","زيادة الفوضى","نشر الخلاف"],c:0}
-   ]
-  },
-  {
-   title:"واجبات الطفل في العائلة والمدرسة",
-   content:`<h3>واجبات الطفل</h3>
-   <p>للطفل حقوق يتمتع بها، وعليه أيضاً واجبات يلتزم بها في العائلة والمدرسة.</p>
-   <h3>في العائلة</h3><p>احترام الوالدين، المساعدة، المحافظة على النظافة، واحترام أفراد الأسرة.</p>
-   <h3>في المدرسة</h3><p>احترام المربي والزملاء، المواظبة على الدراسة، المحافظة على الأدوات والتجهيزات، واحترام النظام الداخلي.</p>`,
-   questions:[
-    {q:"من واجبات التلميذ في المدرسة:",a:["احترام المربي","تخريب الطاولات","التغيب دون سبب"],c:0},
-    {q:"من واجبات الطفل في العائلة:",a:["إهمال الجميع","مساعدة الأسرة","إتلاف الأغراض"],c:1},
-    {q:"المحافظة على نظافة القسم:",a:["سلوك إيجابي","سلوك سلبي","أمر غير مهم"],c:0}
-   ]
-  }
- ]
+  {title:"توزيع الأدوار داخل العائلة",content:`<p>تقوم العائلة على التعاون والتضامن بين أفرادها، ولكل فرد دور يساهم به في تنظيم الحياة الأسرية.</p><ul><li>مساعدة أفراد العائلة بعضهم بعضاً.</li><li>احترام الوالدين والإخوة.</li><li>المشاركة في ترتيب البيت والمحافظة على نظافته.</li><li>رعاية الصغار ومساعدة كبار السن.</li></ul>`,questions:[
+   {q:"تقوم الحياة العائلية السليمة على:",a:["التعاون","الخصام","الأنانية"],c:0},
+   {q:"من واجبات الطفل داخل البيت:",a:["إهمال أغراضه","المساعدة في ترتيب البيت","رفض التعاون"],c:1},
+   {q:"يساعد توزيع الأدوار على:",a:["تنظيم الحياة الأسرية","زيادة الخلافات","إهمال المسؤوليات"],c:0}]},
+  {title:"واجبات الطفل في العائلة والمدرسة",content:`<p>للطفل حقوق يتمتع بها وواجبات يلتزم بها في العائلة والمدرسة.</p><div class="info-box"><b>في العائلة:</b> احترام الوالدين، التعاون، المحافظة على النظافة.</div><div class="info-box"><b>في المدرسة:</b> احترام المعلمين والزملاء، الاجتهاد في الدراسة، المحافظة على الأدوات والممتلكات المدرسية.</div>`,questions:[
+   {q:"من واجبات التلميذ تجاه معلمه:",a:["احترامه","إزعاجه","عدم الاستماع إليه"],c:0},
+   {q:"من واجبات الطفل في العائلة:",a:["إهمال البيت","مساعدة أفراد العائلة","إتلاف الأغراض"],c:1},
+   {q:"المحافظة على نظافة القسم واجب:",a:["مدرسي","لا يخص التلميذ","خاص بالمدير فقط"],c:0}]}
+ ],
+ "الفرنسية":[],"الإنقليزية":[]
 },
-
 6:{
  "الجغرافيا":[
-  {
-   title:"المغرب العربي: البلدان والموقع والمساحة",
-   content:`<h3>بلدان المغرب العربي</h3>
-   <p>يتكون المغرب العربي من خمسة بلدان هي: تونس، الجزائر، المغرب، ليبيا، وموريتانيا.</p>
-   <p>يقع في شمال غرب القارة الإفريقية، ويطل شمالاً على البحر الأبيض المتوسط وغرباً على المحيط الأطلسي.</p>
-   <h3>مساحة بلدان المغرب العربي تقريبياً</h3>
-   <table><tr><th>البلد</th><th>المساحة كم²</th></tr>
-   <tr><td>الجزائر</td><td>2,381,741</td></tr>
-   <tr><td>ليبيا</td><td>1,759,540</td></tr>
-   <tr><td>موريتانيا</td><td>1,030,700</td></tr>
-   <tr><td>المغرب</td><td>446,550</td></tr>
-   <tr><td>تونس</td><td>163,610</td></tr></table>
-   <div class="map-box"><div class="map-symbol">🌍</div><b>المغرب العربي: خمس دول في شمال غرب إفريقيا.</b></div>`,
-   questions:[
-    {q:"يتكون المغرب العربي من:",a:["3 بلدان","5 بلدان","7 بلدان"],c:1},
-    {q:"أكبر بلدان المغرب العربي مساحة:",a:["تونس","الجزائر","المغرب"],c:1},
-    {q:"يقع المغرب العربي في:",a:["شمال غرب إفريقيا","جنوب آسيا","شرق أوروبا"],c:0}
-   ]
-  },
-  {
-   title:"الخصائص الطبيعية للمغرب العربي",
-   content:`<h3>تنوع الخصائص الطبيعية</h3>
-   <p>يتميز المغرب العربي بتنوع مظاهره الطبيعية من السواحل والجبال والسهول والهضاب والصحراء.</p>
-   <ul>
-    <li>السواحل: تمتد على البحر الأبيض المتوسط والمحيط الأطلسي.</li>
-    <li>الجبال: من أبرزها جبال الأطلس.</li>
-    <li>السهول: تنتشر خاصة في المناطق الساحلية.</li>
-    <li>الصحراء: تمتد في مساحات واسعة جنوب المنطقة.</li>
-   </ul>
-   <p>ويتأثر الغطاء النباتي بالمناخ وكمية الأمطار والتربة.</p>
-   <div class="map-box"><div class="map-symbol">⛰️ 🌳 🏜️</div><b>جبال وسهول وصحراء وسواحل.</b></div>`,
-   questions:[
-    {q:"من أبرز السلاسل الجبلية:",a:["جبال الأطلس","جبال الألب فقط","جبال الهيمالايا"],c:0},
-    {q:"تنتشر الصحراء أساساً في:",a:["الشمال","الجنوب","السواحل الشمالية فقط"],c:1},
-    {q:"يتأثر الغطاء النباتي بـ:",a:["المناخ","عدد المدن فقط","وسائل النقل"],c:0}
-   ]
-  },
-  {
-   title:"الخريطة المناخية للمغرب العربي",
-   content:`<h3>الأقاليم المناخية</h3>
-   <p>تتنوع الأقاليم المناخية في المغرب العربي من الشمال إلى الجنوب.</p>
-   <table><tr><th>الإقليم المناخي</th><th>الخصائص</th></tr>
-   <tr><td>المناخ المتوسطي</td><td>شتاء معتدل وممطر وصيف حار وجاف</td></tr>
-   <tr><td>المناخ شبه الجاف</td><td>أمطار قليلة وغير منتظمة</td></tr>
-   <tr><td>المناخ الصحراوي</td><td>جفاف شديد وأمطار نادرة</td></tr></table>
-   <div class="map-box"><div class="map-symbol">☀️ 🌧️ 🏜️</div><b>تتدرج المناخات من المتوسطي شمالاً إلى الصحراوي جنوباً.</b></div>
-   <p>تساعد الخريطة المناخية على تحديد توزيع الأقاليم المناخية ومقارنتها.</p>`,
-   questions:[
-    {q:"يتميز المناخ المتوسطي بـ:",a:["شتاء ممطر وصيف جاف","أمطار طوال السنة","جفاف دائم"],c:0},
-    {q:"يسود المناخ الصحراوي:",a:["الشمال الساحلي","المناطق الصحراوية","المناطق الجبلية فقط"],c:1},
-    {q:"تساعدنا الخريطة المناخية على:",a:["تحديد الأقاليم المناخية","معرفة عدد السكان فقط","تحديد الطرق فقط"],c:0}
-   ]
-  },
-  {
-   title:"الخصائص التضاريسية للمغرب العربي",
-   content:`<h3>التضاريس</h3>
-   <p>تتنوع تضاريس المغرب العربي بين الجبال والهضاب والسهول والأحواض والصحراء.</p>
-   <ul>
-    <li>الجبال: مثل جبال الأطلس.</li>
-    <li>الهضاب: مناطق مرتفعة نسبياً وشبه مستوية.</li>
-    <li>السهول: أراض منبسطة صالحة للزراعة في مناطق عديدة.</li>
-    <li>الصحراء: مساحات واسعة في الجنوب.</li>
-   </ul>
-   <div class="map-box"><div class="map-symbol">🏔️ 🏞️ 🌾</div><b>تضاريس متنوعة من الشمال إلى الجنوب.</b></div>`,
-   questions:[
-    {q:"من مظاهر التضاريس:",a:["الجبال","الأمطار","الرياح"],c:0},
-    {q:"السهول هي أراض:",a:["منبسطة","شديدة الانحدار دائماً","مغطاة بالجليد دائماً"],c:0},
-    {q:"من أشهر السلاسل الجبلية بالمغرب العربي:",a:["الأطلس","الأنديز","الألب"],c:0}
-   ]
-  },
-  {
-   title:"الموارد الفلاحية للمغرب العربي",
-   content:`<h3>الثروات الفلاحية</h3>
-   <p>تتنوع الموارد الفلاحية في بلدان المغرب العربي حسب المناخ والتربة والموارد المائية.</p>
-   <ul>
-    <li>الحبوب مثل القمح والشعير.</li>
-    <li>الزيتون وزيت الزيتون.</li>
-    <li>التمور في الواحات.</li>
-    <li>تربية الأغنام والأبقار والإبل.</li>
-    <li>الصيد البحري على السواحل.</li>
-   </ul>
-   <p>تساهم الفلاحة في توفير الغذاء ومواطن الشغل والمواد الأولية للصناعة.</p>`,
-   questions:[
-    {q:"من المنتجات الفلاحية:",a:["الزيتون","الحديد الخام","النفط"],c:0},
-    {q:"تنتشر زراعة النخيل خاصة في:",a:["الواحات","قمم الجبال","المناطق القطبية"],c:0},
-    {q:"من الأنشطة المرتبطة بالسواحل:",a:["الصيد البحري","رعي الإبل فقط","زراعة القمح فقط"],c:0}
-   ]
-  },
-  {
-   title:"الموارد الطاقية للمغرب العربي",
-   content:`<h3>الثروات الطاقية</h3>
-   <p>يتوفر المغرب العربي على موارد طاقية متنوعة، منها موارد تقليدية وأخرى متجددة.</p>
-   <h3>الموارد التقليدية</h3>
-   <p>النفط والغاز الطبيعي والفحم في بعض المناطق.</p>
-   <h3>الطاقات المتجددة</h3>
-   <p>الطاقة الشمسية وطاقة الرياح، وهي موارد تساعد على إنتاج الطاقة مع الحد من التلوث.</p>
-   <div class="map-box"><div class="map-symbol">☀️ 🌬️ ⚡</div><b>الشمس والرياح من مصادر الطاقة المتجددة.</b></div>`,
-   questions:[
-    {q:"من الموارد الطاقية التقليدية:",a:["النفط","ضوء المصباح","الرياح"],c:0},
-    {q:"من مصادر الطاقة المتجددة:",a:["الطاقة الشمسية","النفط","الفحم"],c:0},
-    {q:"تساعد الطاقات المتجددة على:",a:["تنويع مصادر الطاقة","زيادة التلوث دائماً","إيقاف الإنتاج"],c:0}
-   ]
-  }
+  {title:"المغرب العربي: البلدان والموقع والمساحة",content:`<p>يقع المغرب العربي في شمال غرب القارة الإفريقية، ويتكون من خمسة بلدان هي: تونس والجزائر والمغرب وليبيا وموريتانيا.</p><p>يطل شمالاً على البحر الأبيض المتوسط، وغرباً على المحيط الأطلسي.</p><h3>مساحات بلدان المغرب العربي</h3><table><tr><th>البلد</th><th>المساحة التقريبية كم²</th></tr><tr><td>الجزائر</td><td>2,381,741</td></tr><tr><td>ليبيا</td><td>1,759,540</td></tr><tr><td>موريتانيا</td><td>1,030,700</td></tr><tr><td>المغرب</td><td>446,550</td></tr><tr><td>تونس</td><td>163,610</td></tr></table><div class="map-box"><div class="map-symbol">🌍</div>بلدان المغرب العربي الخمسة</div>`,questions:[
+   {q:"كم عدد بلدان المغرب العربي؟",a:["4","5","6"],c:1},
+   {q:"ما أكبر بلدان المغرب العربي مساحة؟",a:["تونس","الجزائر","المغرب"],c:1},
+   {q:"يقع المغرب العربي في:",a:["شمال غرب إفريقيا","جنوب آسيا","شرق أوروبا"],c:0}]},
+  {title:"الخصائص الطبيعية للمغرب العربي",content:`<p>يتنوع المشهد الطبيعي في المغرب العربي بين السواحل والجبال والسهول والهضاب والصحراء.</p><ul><li>السواحل: تمتد على البحر الأبيض المتوسط والمحيط الأطلسي.</li><li>الجبال: من أبرزها جبال الأطلس.</li><li>السهول: تنتشر خاصة في المناطق الساحلية.</li><li>الصحراء: تمتد في مساحات واسعة من الجنوب.</li></ul><p>يتنوع الغطاء النباتي حسب المناخ والتربة وتوفر المياه.</p>`,questions:[
+   {q:"ما السلسلة الجبلية المشهورة بالمغرب العربي؟",a:["جبال الأطلس","جبال الألب","جبال الهملايا"],c:0},
+   {q:"تنتشر الصحراء أساساً في:",a:["الشمال","الجنوب","السواحل الشمالية فقط"],c:1},
+   {q:"يتأثر الغطاء النباتي بـ:",a:["المناخ","عدد السكان فقط","المباني"],c:0}]},
+  {title:"الخريطة المناخية للمغرب العربي",content:`<p>تتنوع الأقاليم المناخية بالمغرب العربي حسب الموقع والتضاريس والقرب من البحر.</p><div class="info-box"><b>المناخ المتوسطي:</b> شتاء ممطر وصيف حار جاف.</div><div class="info-box"><b>المناخ شبه الجاف:</b> أمطار قليلة وغير منتظمة.</div><div class="info-box"><b>المناخ الصحراوي:</b> جفاف وندرة الأمطار وارتفاع الحرارة.</div><p>تساعد الخريطة المناخية على تحديد توزيع الأقاليم المناخية.</p>`,questions:[
+   {q:"يمتاز المناخ المتوسطي بـ:",a:["شتاء ممطر وصيف جاف","أمطار طوال السنة","جفاف دائم"],c:0},
+   {q:"من خصائص المناخ الصحراوي:",a:["غزارة الأمطار","الجفاف","الثلوج الدائمة"],c:1},
+   {q:"تساعد الخريطة المناخية على:",a:["تحديد الأقاليم المناخية","تحديد أسماء المدن فقط","قياس السكان"],c:0}]},
+  {title:"الخصائص التضاريسية للمغرب العربي",content:`<p>تتكون تضاريس المغرب العربي من وحدات متنوعة:</p><ul><li>الجبال: مثل جبال الأطلس.</li><li>الهضاب: أراض مرتفعة واسعة.</li><li>السهول: أراض منبسطة صالحة للزراعة.</li><li>الصحراء: مساحات واسعة في الجنوب.</li></ul>`,questions:[
+   {q:"من أبرز السلاسل الجبلية:",a:["الأطلس","الأنديز","الألب"],c:0},
+   {q:"السهول هي أراض:",a:["منبسطة","شديدة الانحدار","مغطاة بالجليد دائماً"],c:0},
+   {q:"تمتد الصحراء أساساً في:",a:["جنوب المغرب العربي","الشمال الساحلي","الجزر الشمالية"],c:0}]},
+  {title:"الموارد الفلاحية للمغرب العربي",content:`<p>تتنوع الموارد الفلاحية في بلدان المغرب العربي حسب المناخ والتربة والمياه.</p><ul><li>الحبوب: القمح والشعير.</li><li>الأشجار المثمرة: الزيتون والتمور والحمضيات.</li><li>تربية الماشية: الأغنام والأبقار والإبل.</li><li>الصيد البحري: على السواحل.</li></ul><p>تساهم الفلاحة في توفير الغذاء ومواطن الشغل.</p>`,questions:[
+   {q:"من أهم الأشجار المثمرة بالمغرب العربي:",a:["الزيتون","الصنوبر فقط","الموز فقط"],c:0},
+   {q:"تنتشر زراعة التمور في:",a:["الواحات","القمم الجليدية","المناطق القطبية"],c:0},
+   {q:"ينشط الصيد البحري في:",a:["المناطق الساحلية","قلب الصحراء","الجبال العالية"],c:0}]},
+  {title:"الموارد الطاقية للمغرب العربي",content:`<p>يتوفر المغرب العربي على موارد طاقية متنوعة، منها موارد تقليدية وأخرى متجددة.</p><div class="info-box"><b>الموارد التقليدية:</b> النفط والغاز الطبيعي.</div><div class="info-box"><b>الموارد المتجددة:</b> الطاقة الشمسية وطاقة الرياح.</div><p>يساعد تنويع مصادر الطاقة على دعم الاقتصاد وتقليل الاعتماد على مصدر واحد.</p>`,questions:[
+   {q:"من الموارد الطاقية التقليدية:",a:["النفط","الرياح","ضوء الشمس"],c:0},
+   {q:"الطاقة الشمسية طاقة:",a:["متجددة","غير متجددة","معدومة"],c:0},
+   {q:"يساعد تنويع الطاقة على:",a:["تنويع مصادر الإنتاج","إلغاء الكهرباء","زيادة التلوث دائماً"],c:0}]}
  ],
  "الرياضيات":[
-  {
-   title:"الجمع والطرح في مجموعة الأعداد العشرية",
-   content:`<h3>الجمع والطرح</h3>
-   <p>لإنجاز عملية جمع أو طرح عددين عشريين، نضع الفاصلتين العشريتين الواحدة تحت الأخرى ثم ننجز العملية.</p>
-   <div class="info-box"><b>مثال في الجمع:</b><br>12.5 + 3.25 = 15.75</div>
-   <div class="info-box"><b>مثال في الطرح:</b><br>18.6 - 4.25 = 14.35</div>
-   <p>نضيف أصفاراً عند الحاجة للمحافظة على ترتيب الأرقام.</p>`,
-   questions:[
-    {q:"احسب: 12.5 + 3.25",a:["15.75","15.25","16.75"],c:0},
-    {q:"احسب: 18.6 - 4.25",a:["14.25","14.35","15.35"],c:1},
-    {q:"عند ترتيب العملية نضع:",a:["الفواصل تحت بعضها","الأرقام عشوائياً","الوحدات تحت العشرات فقط"],c:0}
-   ]
-  }
- ]
-},
-
-1:{},2:{},3:{},4:{}
-};
-
-// إضافة مواد دون دروس إلى بقية المستويات
-function getLessons(grade,subject){
- return (data[grade] && data[grade][subject]) || [];
+  {title:"الجمع والطرح في مجموعة الأعداد العشرية",content:`<h3>الجمع والطرح</h3><p>لجمع أو طرح عددين عشريين، نضع الفواصل العشرية الواحدة تحت الأخرى ثم ننجز العملية.</p><div class="info-box"><b>مثال في الجمع:</b><br>12.5 + 3.25 = 15.75</div><div class="info-box"><b>مثال في الطرح:</b><br>18.6 - 4.25 = 14.35</div><p>ننتبه إلى ترتيب الأرقام والفواصل قبل إجراء العملية.</p>`,questions:[
+   {q:"احسب: 12.5 + 3.25",a:["15.75","15.25","16.75"],c:0},
+   {q:"احسب: 18.6 - 4.25",a:["14.25","14.35","13.35"],c:1},
+   {q:"عند جمع عددين عشريين نضع:",a:["الفواصل تحت بعضها","الأرقام عشوائياً","الوحدات تحت الأعشار"],c:0}]}
+ ],
+ "التاريخ":[],"التربية المدنية":[],"التربية الإسلامية":[],"الإيقاظ العلمي":[],"الفرنسية":[],"الإنقليزية":[]
 }
+};
 
 function showScreen(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  window.scrollTo(0,0);
 }
-
-function chooseGrade(grade){
- currentGrade=grade;
- document.getElementById("subjectsTitle").textContent="مواد السنة "+grade;
+function chooseGrade(g){
+ currentGrade=g;
+ document.getElementById("subjectsTitle").textContent="مواد السنة "+["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة"][g-1];
  const list=document.getElementById("subjectList");
  list.innerHTML="";
- gradeSubjects[grade].forEach(subject=>{
+ gradeSubjects[g].forEach(subject=>{
   const info=subjectInfo[subject];
-  const btn=document.createElement("button");
-  btn.className="subject "+info.class;
-  btn.innerHTML='<span class="subject-icon">'+info.icon+'</span><span>'+subject+'</span>';
-  btn.onclick=()=>chooseSubject(subject);
-  list.appendChild(btn);
+  const b=document.createElement("button");
+  b.className="subject "+info.class;
+  b.innerHTML='<span class="subject-icon">'+info.icon+'</span><span>'+subject+'</span>';
+  b.onclick=()=>chooseSubject(subject);
+  list.appendChild(b);
  });
  showScreen("subjects");
 }
-
 function chooseSubject(subject){
  currentSubject=subject;
- document.getElementById("lessonsTitle").textContent=subject+" - السنة "+currentGrade;
+ document.getElementById("lessonsTitle").textContent=subject+" - السنة "+["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة"][currentGrade-1];
  const list=document.getElementById("lessonList");
  list.innerHTML="";
- const lessons=getLessons(currentGrade,subject);
-
- if(lessons.length===0){
-  const box=document.createElement("div");
-  box.className="empty";
-  box.innerHTML="<h3>📘 "+subject+"</h3><p>سيتم إضافة الدروس والأنشطة التفاعلية لهذه المادة قريباً.</p><p>نرحب بكم في مدرستي التفاعلية.</p>";
-  list.appendChild(box);
+ const lessons=(data[currentGrade]&&data[currentGrade][subject])||[];
+ if(!lessons.length){
+  list.innerHTML='<div class="empty">📚 سيتم إضافة دروس هذه المادة قريباً.<br>نواصل إثراء مكتبتنا التعليمية.</div>';
  }else{
-  lessons.forEach((lesson,index)=>{
-   const btn=document.createElement("button");
-   btn.className="lesson";
-   btn.innerHTML="📖 الدرس "+(index+1)+" : "+lesson.title+
-    "<small>اضغط لفتح الدرس والتمارين التفاعلية</small>";
-   btn.onclick=()=>openLesson(index);
-   list.appendChild(btn);
+  lessons.forEach((lesson,i)=>{
+   const b=document.createElement("button");
+   b.className="lesson";
+   b.innerHTML="📘 الدرس "+(i+1)+" : "+lesson.title+"<small>اضغط لفتح الدرس والتمارين التفاعلية</small>";
+   b.onclick=()=>openLesson(i);
+   list.appendChild(b);
   });
  }
  showScreen("lessons");
 }
-
 function openLesson(index){
- const lessons=getLessons(currentGrade,currentSubject);
+ const lessons=data[currentGrade][currentSubject];
  currentLesson=lessons[index];
- if(!currentLesson)return;
-
- const area=document.getElementById("lessonContent");
- area.innerHTML=`
-  <div class="content-card">
-   <h2>📘 ${currentLesson.title}</h2>
-   <p><b>المستوى:</b> السنة ${currentGrade}</p>
-   <p><b>المادة:</b> ${currentSubject}</p>
-   <hr>
-   ${currentLesson.content}
-   <hr>
-   <h2>✏️ أتدرب وأتثبت من مكتسباتي</h2>
-   <p>اختر الإجابة الصحيحة. إذا أخطأت يمكنك المحاولة من جديد.</p>
-   <div id="quizArea"></div>
-  </div>`;
- renderQuiz(currentLesson.questions);
+ let html='<div class="content-card"><h2>📘 '+currentLesson.title+'</h2>'+currentLesson.content;
+ if(currentLesson.questions&&currentLesson.questions.length){
+  html+='<h3>🧠 اختبر معلوماتك</h3><p>اختر الإجابة الصحيحة. يمكنك المحاولة من جديد إذا أخطأت.</p>';
+  currentLesson.questions.forEach((q,i)=>{
+   html+='<div class="quiz" id="quiz'+i+'"><div class="question">'+(i+1)+'- '+q.q+'</div>';
+   q.a.forEach((a,j)=>{
+    html+='<button class="answer" onclick="checkAnswer(this,'+(j===q.c)+',document.getElementById(\\'quiz'+i+'\\'),document.getElementById(\\'feedback'+i+'\\'))">'+a+'</button>';
+   });
+   html+='<div class="feedback" id="feedback'+i+'"></div></div>';
+  });
+ }
+ html+='</div>';
+ document.getElementById("lessonContent").innerHTML=html;
  showScreen("details");
 }
-
-function renderQuiz(questions){
- const area=document.getElementById("quizArea");
- area.innerHTML="";
- questions.forEach((q,index)=>{
-  const box=document.createElement("div");
-  box.className="quiz";
-  const title=document.createElement("div");
-  title.className="question";
-  title.textContent=(index+1)+". "+q.q;
-  box.appendChild(title);
-
-  const feedback=document.createElement("div");
-  feedback.className="feedback";
-
-  q.a.forEach((answer,i)=>{
-   const btn=document.createElement("button");
-   btn.className="answer";
-   btn.textContent=answer;
-   btn.onclick=()=>checkAnswer(btn,i===q.c,box,feedback);
-   box.appendChild(btn);
-  });
-
-  box.appendChild(feedback);
-  area.appendChild(box);
- });
-}
-
 function checkAnswer(button,isCorrect,box,feedback){
- if(button.classList.contains("correct") || button.classList.contains("wrong"))return;
-
+ if(button.classList.contains("correct")||button.classList.contains("wrong"))return;
  if(isCorrect){
   button.classList.add("correct");
   feedback.textContent="✓ أحسنت! إجابة صحيحة.";
@@ -654,11 +318,9 @@ function checkAnswer(button,isCorrect,box,feedback){
   feedback.style.color="#c62828";
  }
 }
-
 function goHome(){showScreen("home")}
 function goSubjects(){showScreen("subjects")}
 function goLessons(){showScreen("lessons")}
-
 </script>
 </body>
 </html>
