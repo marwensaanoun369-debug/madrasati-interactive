@@ -405,7 +405,7 @@ function openLesson(index){
  showScreen("content");
 }
 
-/* إنشاء التمارين */
+/* إنشاء التمارين - تصحيح تدريجي */
 
 function buildQuiz(questions){
  const area=document.getElementById("quizArea");
@@ -434,21 +434,22 @@ function buildQuiz(questions){
    button.textContent=answer;
 
    button.onclick=()=>{
-    if(block.dataset.answered==="yes")return;
-
-    block.dataset.answered="yes";
+    /* لا نسمح بإعادة الضغط على الخيار الذي تمت تجربته */
+    if(button.classList.contains("wrong") ||
+       button.classList.contains("correct")){
+     return;
+    }
 
     if(j===q[2]){
+     /* الأخضر يظهر فقط عند اختيار الإجابة الصحيحة */
      button.classList.add("correct");
      feedback.textContent="✓ إجابة صحيحة، أحسنت!";
      feedback.style.color="#16833b";
     }else{
+     /* الإجابة الخاطئة تصبح حمراء فقط */
      button.classList.add("wrong");
-     feedback.textContent="✗ إجابة غير صحيحة. الإجابة الصحيحة: "+q[1][q[2]];
+     feedback.textContent="✗ إجابة غير صحيحة، حاول مرة أخرى.";
      feedback.style.color="#bd3030";
-
-     const buttons=block.querySelectorAll(".answer");
-     buttons[q[2]].classList.add("correct");
     }
    };
 
@@ -486,4 +487,3 @@ if ("serviceWorker" in navigator) {
 </script>
 </body>
 </html>
-
