@@ -4,20 +4,77 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مدرستي التفاعلية - المربي مروان سعنون</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#edf6fc;color:#19364c}
-header{padding:14px;background:linear-gradient(120deg,#0879b9,#16b9a9);border-bottom:5px solid #ffcf55}
-.hero{max-width:1000px;margin:auto;background:linear-gradient(120deg,#dff7ff,#fff4c9);border-radius:20px;overflow:hidden}
-.hero svg{display:block;width:100%;height:auto;max-height:270px}
-main{max-width:1000px;margin:18px auto;padding:12px}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#edf6fc;
+ color:#19364c;
+}
+header{
+ padding:14px;
+ background:linear-gradient(120deg,#0879b9,#16b9a9);
+ border-bottom:5px solid #ffcf55;
+}
+.hero{
+ max-width:1000px;
+ margin:auto;
+ background:linear-gradient(120deg,#dff7ff,#fff4c9);
+ border-radius:20px;
+ overflow:hidden;
+ box-shadow:0 8px 25px #123b5522;
+}
+.hero svg{
+ display:block;
+ width:100%;
+ height:auto;
+ max-height:270px;
+}
+main{
+ max-width:1000px;
+ margin:18px auto;
+ padding:12px;
+}
 .screen{display:none}
 .screen.active{display:block}
-.heading{text-align:center;color:#0879b9;font-size:23px;margin:18px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:13px}
-.card{border:2px solid #e0edf5;border-radius:18px;padding:17px 9px;text-align:center;cursor:pointer;background:white;box-shadow:0 4px 12px #173d5b12;transition:.2s;min-height:115px}
-.card:hover{transform:translateY(-3px);border-color:#20b5ad}
-.emoji{font-size:38px;display:block;margin-bottom:9px}
+.heading{
+ text-align:center;
+ color:#0879b9;
+ font-size:23px;
+ margin:18px 0;
+}
+.subtitle{
+ text-align:center;
+ color:#55758a;
+ line-height:1.9;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+ gap:13px;
+}
+.card{
+ border:2px solid #e0edf5;
+ border-radius:18px;
+ padding:17px 9px;
+ text-align:center;
+ cursor:pointer;
+ background:white;
+ box-shadow:0 4px 12px #173d5b12;
+ transition:.2s;
+ min-height:115px;
+}
+.card:hover{
+ transform:translateY(-3px);
+ border-color:#20b5ad;
+}
+.emoji{
+ font-size:38px;
+ display:block;
+ margin-bottom:9px;
+}
 .card strong{font-size:16px}
 .grade1{background:#fff0f6;border-color:#ffc4dd}
 .grade2{background:#fff9df;border-color:#ffe28a}
@@ -31,27 +88,119 @@ main{max-width:1000px;margin:18px auto;padding:12px}
 .subject:nth-child(6n+4){background:#f4edff}
 .subject:nth-child(6n+5){background:#e7fbfa}
 .subject:nth-child(6n){background:#fff0f2}
-.panel{background:white;padding:19px;border-radius:17px;box-shadow:0 4px 15px #18334d12;margin:14px 0;line-height:1.9}
+.panel{
+ background:white;
+ padding:19px;
+ border-radius:17px;
+ box-shadow:0 4px 15px #18334d12;
+ margin:14px 0;
+ line-height:1.9;
+}
 h2,h3{color:#0879b9}
 p{line-height:1.9}
-.lesson-card{background:#f1f8ff;padding:15px;border-radius:13px;margin:12px 0;border-right:5px solid #16a9b2;cursor:pointer;font-weight:bold}
+.lesson-card{
+ background:#f1f8ff;
+ padding:15px;
+ border-radius:13px;
+ margin:12px 0;
+ border-right:5px solid #16a9b2;
+ cursor:pointer;
+ font-weight:bold;
+}
 .lesson-card:hover{background:#e1f5ff}
-button{border:0;border-radius:12px;padding:11px 18px;margin:5px;font-family:inherit;font-size:15px;cursor:pointer;background:#087fba;color:white}
+button{
+ border:0;
+ border-radius:12px;
+ padding:11px 18px;
+ margin:5px;
+ font-family:inherit;
+ font-size:15px;
+ cursor:pointer;
+ background:#087fba;
+ color:white;
+}
 button:hover{filter:brightness(.94)}
 .back{background:#607d8b}
-.answer{display:block;width:100%;text-align:right;margin:9px 0;background:#edf5fa;color:#18334d;border:2px solid #d4e5ef}
-.answer.wrong{background:#ffdada;color:#a50000;border-color:#e53935}
-.answer.correct{background:#d7f8df;color:#126b2c;border-color:#25a447}
+.answer{
+ display:block;
+ width:100%;
+ text-align:right;
+ margin:9px 0;
+ background:#edf5fa;
+ color:#18334d;
+ border:2px solid #d4e5ef;
+}
+.answer.wrong{
+ background:#ffdada;
+ color:#a50000;
+ border-color:#e53935;
+}
+.answer.correct{
+ background:#d7f8df;
+ color:#126b2c;
+ border-color:#25a447;
+}
 .answer:disabled{cursor:default;opacity:1}
-.feedback{font-weight:bold;margin-top:12px;min-height:28px}
-.exercise{background:#f7fbff;padding:15px;border-radius:14px;margin:15px 0;border:1px solid #dcecf5}
-table{width:100%;border-collapse:collapse;margin:15px 0}
-th,td{border:1px solid #b9d4e3;padding:9px;text-align:center}
+.feedback{
+ font-weight:bold;
+ margin-top:12px;
+ min-height:28px;
+}
+.exercise{
+ background:#f7fbff;
+ padding:15px;
+ border-radius:14px;
+ margin:15px 0;
+ border:1px solid #dcecf5;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin:15px 0;
+ background:white;
+}
+th,td{
+ border:1px solid #b9d4e3;
+ padding:9px;
+ text-align:center;
+}
 th{background:#dff3fa}
 .small{color:#627b8d;font-size:13px}
-.lesson-image{display:block;width:100%;max-width:650px;height:auto;margin:15px auto;border-radius:14px;border:3px solid #dcecf5}
-.image-caption{text-align:center;color:#627b8d;font-size:13px;margin-top:-8px}
-footer{text-align:center;padding:20px;color:#547185;font-size:14px}
+.lesson-image{
+ display:block;
+ width:100%;
+ max-width:650px;
+ height:auto;
+ margin:15px auto;
+ border-radius:14px;
+ border:3px solid #dcecf5;
+}
+.image-caption{
+ text-align:center;
+ color:#627b8d;
+ font-size:13px;
+ margin-top:-8px;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#547185;
+ font-size:14px;
+}
+.top-actions{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:5px;
+ margin:15px 0;
+}
+.brand{
+ text-align:center;
+ padding:10px;
+ color:#075d87;
+ font-weight:bold;
+ font-size:19px;
+}
 @media(max-width:500px){
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .card{padding:13px 7px}
@@ -60,10 +209,13 @@ footer{text-align:center;padding:20px;color:#547185;font-size:14px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="hero">
-<svg viewBox="0 0 1000 270" role="img" aria-label="مدرستي التفاعلية، محتوى تعليمي وفق البرامج الرسمية التونسية">
+<svg viewBox="0 0 1000 270" role="img"
+ aria-label="مدرستي التفاعلية">
 <defs>
  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
   <stop offset="0" stop-color="#c9f3ff"/>
@@ -76,152 +228,580 @@ footer{text-align:center;padding:20px;color:#547185;font-size:14px}
 </defs>
 <rect width="1000" height="270" fill="url(#bg)"/>
 <circle cx="90" cy="48" r="28" fill="#ffcf4b"/>
-<path d="M80 12l10-12 10 12M40 48H20M140 48h20" stroke="#ffcf4b" stroke-width="5" stroke-linecap="round"/>
+<path d="M80 12l10-12 10 12M40 48H20M140 48h20"
+ stroke="#ffcf4b" stroke-width="5" stroke-linecap="round"/>
+
 <g transform="translate(55 105)">
- <path d="M0 60 Q65 15 130 60 L130 145 Q65 105 0 145Z" fill="#fff" stroke="#1685b7" stroke-width="5"/>
- <path d="M130 60 Q195 15 260 60 L260 145 Q195 105 130 145Z" fill="#e5f7ff" stroke="#1685b7" stroke-width="5"/>
+ <path d="M0 60 Q65 15 130 60 L130 145 Q65 105 0 145Z"
+ fill="url(#book)" stroke="#1685b7" stroke-width="5"/>
+ <path d="M130 60 Q195 15 260 60 L260 145 Q195 105 130 145Z"
+ fill="#e5f7ff" stroke="#1685b7" stroke-width="5"/>
  <path d="M130 60V145" stroke="#1685b7" stroke-width="4"/>
- <path d="M20 80Q65 53 108 80M20 100Q65 75 108 100M152 80Q195 53 240 80M152 100Q195 75 240 100" stroke="#80b9d5" stroke-width="4" fill="none"/>
+ <path d="M20 80Q65 53 108 80M20 100Q65 75 108 100
+ M152 80Q195 53 240 80M152 100Q195 75 240 100"
+ stroke="#80b9d5" stroke-width="4" fill="none"/>
 </g>
+
 <g transform="translate(790 70)">
- <circle cx="70" cy="65" r="55" fill="#40c5a8" stroke="#1685b7" stroke-width="5"/>
- <path d="M25 60Q60 35 90 55Q110 70 120 45M55 15Q35 60 55 110M85 15Q110 60 85 110" fill="none" stroke="#e8fff3" stroke-width="7"/>
+ <circle cx="70" cy="65" r="55" fill="#40c5a8"
+ stroke="#1685b7" stroke-width="5"/>
+ <path d="M25 60Q60 35 90 55Q110 70 120 45
+ M55 15Q35 60 55 110M85 15Q110 60 85 110"
+ fill="none" stroke="#e8fff3" stroke-width="7"/>
  <path d="M15 65H125" stroke="#e8fff3" stroke-width="5"/>
 </g>
+
 <g transform="translate(700 195)">
  <path d="M0 0L15-48L30 0Z" fill="#ff875e"/>
  <path d="M15-48L30 0" stroke="#fff" stroke-width="3"/>
- <path 
- "5|التاريخ":[
+</g>
+
+<text x="500" y="75" text-anchor="middle"
+ font-size="37" font-weight="bold" fill="#075d87">
+ مدرستي التفاعلية
+</text>
+<text x="500" y="115" text-anchor="middle"
+ font-size="23" fill="#167f91">
+ نتعلم ونكتشف ونبدع
+</text>
+<text x="500" y="235" text-anchor="middle"
+ font-size="20" font-weight="bold" fill="#805b16">
+ إعداد المربي مروان سعنون
+</text>
+</svg>
+</div>
+</header>
+
+<main>
+
+<!-- الصفحة الرئيسية -->
+<section id="home" class="screen active">
+ <h2 class="heading">📚 اختر المستوى الدراسي</h2>
+ <p class="subtitle">
+ مرحباً بك في مدرستي التفاعلية
+ <br>
+ محتوى تعليمي وأنشطة وتمارين تفاعلية
+ </p>
+
+ <div class="grid">
+  <div class="card grade1" data-grade="1" tabindex="0">
+   <span class="emoji">🌸</span>
+   <strong>السنة الأولى</strong>
+  </div>
+  <div class="card grade2" data-grade="2" tabindex="0">
+   <span class="emoji">⭐</span>
+   <strong>السنة الثانية</strong>
+  </div>
+  <div class="card grade3" data-grade="3" tabindex="0">
+   <span class="emoji">🎒</span>
+   <strong>السنة الثالثة</strong>
+  </div>
+  <div class="card grade4" data-grade="4" tabindex="0">
+   <span class="emoji">📗</span>
+   <strong>السنة الرابعة</strong>
+  </div>
+  <div class="card grade5" data-grade="5" tabindex="0">
+   <span class="emoji">☀️</span>
+   <strong>السنة الخامسة</strong>
+  </div>
+  <div class="card grade6" data-grade="6" tabindex="0">
+   <span class="emoji">🏆</span>
+   <strong>السنة السادسة</strong>
+  </div>
+ </div>
+</section>
+
+<!-- صفحة المواد -->
+<section id="subjects" class="screen">
+ <div class="top-actions">
+  <button class="back" onclick="goHome()">↩ العودة للمستويات</button>
+ </div>
+ <h2 id="gradeTitle" class="heading">مواد المستوى</h2>
+ <div id="subjectGrid" class="grid"></div>
+</section>
+
+<!-- صفحة الدروس -->
+<section id="lessons" class="screen">
+ <div class="top-actions">
+  <button class="back" onclick="goSubjects()">↩ العودة للمواد</button>
+  <button onclick="goHome()">⌂ الرئيسية</button>
+ </div>
+ <h2 id="subjectTitle" class="heading">الدروس</h2>
+ <div id="lessonList"></div>
+</section>
+
+<!-- صفحة محتوى الدرس -->
+<section id="content" class="screen">
+ <div class="top-actions">
+  <button class="back" onclick="goLessons()">↩ العودة للدروس</button>
+  <button onclick="goSubjects()">المواد</button>
+  <button onclick="goHome()">⌂ الرئيسية</button>
+ </div>
+ <div class="panel">
+  <h2 id="lessonTitle" class="heading"></h2>
+  <div id="lessonBody"></div>
+ </div>
+ <div class="panel">
+  <div id="exerciseArea"></div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ مدرستي التفاعلية – المربي مروان سعنون
+ <br>
+ <span class="small">محتوى تعليمي موجه إلى تلاميذ المرحلة الابتدائية</span>
+</footer>
+
+<script>
+ // المواد الدراسية حسب المستوى
+const subjects = {
+ 1:[
+  ["الرياضيات","🔢"],
+  ["إيقاظ علمي","🔬"],
+  ["قراءة","📖"],
+  ["إنتاج كتابي","✍️"],
+  ["قواعد اللغة","📝"]
+ ],
+ 2:[
+  ["الرياضيات","🔢"],
+  ["إيقاظ علمي","🔬"],
+  ["قراءة","📖"],
+  ["إنتاج كتابي","✍️"],
+  ["قواعد اللغة","📝"]
+ ],
+ 3:[
+  ["الرياضيات","🔢"],
+  ["إيقاظ علمي","🔬"],
+  ["قراءة","📖"],
+  ["إنتاج كتابي","✍️"],
+  ["قواعد اللغة","📝"],
+  ["الفرنسية","🇫🇷"]
+ ],
+ 4:[
+  ["الرياضيات","🔢"],
+  ["إيقاظ علمي","🔬"],
+  ["قراءة","📖"],
+  ["إنتاج كتابي","✍️"],
+  ["قواعد اللغة","📝"],
+  ["الفرنسية","🇫🇷"],
+  ["الإنقليزية","🇬🇧"]
+ ],
+ 5:[
+  ["الرياضيات","🔢"],
+  ["إيقاظ علمي","🔬"],
+  ["العربية","📚"],
+  ["الفرنسية","🇫🇷"],
+  ["الإنقليزية","🇬🇧"],
+  ["التاريخ","🏛️"],
+  ["الجغرافيا","🌍"],
+  ["التربية المدنية","🤝"],
+  ["التربية الإسلامية","🕌"]
+ ],
+ 6:[
+  ["الرياضيات","🔢"],
+  ["إيقاظ علمي","🔬"],
+  ["العربية","📚"],
+  ["الفرنسية","🇫🇷"],
+  ["الإنقليزية","🇬🇧"],
+  ["التاريخ","🏛️"],
+  ["الجغرافيا","🌍"],
+  ["التربية المدنية","🤝"],
+  ["التربية الإسلامية","🕌"]
+ ]
+};
+
+// قاعدة بيانات الدروس
+const lessons = {
+
+"5|التاريخ":[
 {
 title:"الوثائق التاريخية الصامتة والمكتوبة",
-body:`<h3>ما الوثيقة التاريخية؟</h3>
+body:`
+<h3>ما الوثيقة التاريخية؟</h3>
 <p>الوثيقة التاريخية هي كل أثر يساعدنا على معرفة أحداث الماضي وحياة الإنسان في العصور السابقة.</p>
 <h3>أنواع الوثائق التاريخية</h3>
 <p><b>الوثائق المكتوبة:</b> الرسائل القديمة والكتب والنقوش والاتفاقيات.</p>
 <p><b>الوثائق الصامتة:</b> الأواني الفخارية والنقود والأدوات والمباني والآثار.</p>
-<p>تساعدنا الوثائق على فهم الماضي والتعرّف إلى حياة الأجداد.</p>`,
+<p>تساعدنا الوثائق على فهم الماضي والتعرّف إلى حياة الأجداد.</p>
+`,
 q:[
 ["أيّ مما يلي وثيقة مكتوبة؟",["قطعة نقدية","رسالة قديمة","إناء فخاري"],1],
 ["الأواني القديمة من الوثائق:",["الصامتة","المكتوبة","الشفوية"],0],
 ["تساعدنا الوثائق التاريخية على:",["نسيان الماضي","معرفة الماضي","تغيير التاريخ"],1]
-]},
+]
+},
 {
 title:"الحضارة القبصية",
-body:`<h3>ظهور الحضارة القبصية</h3>
-<p>ظهرت الحضارة القبصية في المنطقة المحيطة بقفصة بالجنوب الغربي التونسي.</p>
+body:`
+<h3>ظهور الحضارة القبصية</h3>
+<p>ظهرت الحضارة القبصية في المنطقة المحيطة بقفصة بالجنوب الغربي التونسي، وتعود إلى عصور ما قبل التاريخ.</p>
 <h3>حياة الإنسان القبصي</h3>
 <p>اعتمد الإنسان القبصي على الصيد وجمع الثمار، واستعمل الأدوات المصنوعة من الحجر والعظام.</p>
-<p>ترك آثاراً تساعدنا على معرفة نمط عيشه، ومنها الأدوات وبقايا مواقد النار.</p>`,
+<p>ترك آثاراً تساعدنا على معرفة نمط عيشه، ومنها الأدوات وبقايا مواقد النار.</p>
+`,
 q:[
 ["أين ظهرت الحضارة القبصية؟",["قفصة","بنزرت","طبرقة"],0],
 ["كيف كان الإنسان القبصي يحصل على غذائه؟",["بالتجارة البحرية","بالصيد وجمع الثمار","بالصناعة الحديثة"],1],
 ["من أدوات الإنسان القبصي:",["البلاستيك","الزجاج الحديث","الحجر"],2]
-]},
+]
+},
 {
 title:"نشأة قرطاج وتوسعها",
-body:`<h3>نشأة قرطاج</h3>
-<p>نشأت قرطاج على الساحل التونسي قرب خليج تونس. وترتبط الرواية التقليدية بتأسيسها بالأميرة أليسا.</p>
+body:`
+<h3>نشأة قرطاج</h3>
+<p>نشأت قرطاج على الساحل التونسي قرب خليج تونس. وترتبط الرواية التقليدية بتأسيسها بالأميرة أليسا، المعروفة أيضاً باسم عليسة.</p>
+<p>ساعدها موقعها البحري على أن تصبح مدينة تجارية مهمة.</p>
 <h3>توسع قرطاج</h3>
-<p>استفادت قرطاج من موقعها البحري، فازدهرت التجارة والملاحة، وتوسّع نفوذها في مناطق من حوض البحر الأبيض المتوسط.</p>`,
+<p>استفادت قرطاج من موقعها البحري، فازدهرت التجارة والملاحة، وتوسّع نفوذها في مناطق من حوض البحر الأبيض المتوسط.</p>
+<p>أنشأت علاقات تجارية مع شعوب عديدة، وأقامت مراكز وموانئ ساعدتها على تنمية قوتها الاقتصادية والبحرية.</p>
+`,
 q:[
 ["أين تأسست قرطاج؟",["على الساحل التونسي","في الصحراء","في وسط أوروبا"],0],
 ["من الشخصية المرتبطة تقليدياً بتأسيس قرطاج؟",["عليسة","حنبعل","يوغرطة"],0],
 ["ما النشاط الذي ساعد على توسع قرطاج؟",["الرعي فقط","التجارة البحرية","الصيد البري فقط"],1]
-]},
+]
+},
 {
 title:"الإشعاع الحضاري لقرطاج",
-body:`<h3>مظاهر الإشعاع الحضاري</h3>
+body:`
+<h3>مظاهر الإشعاع الحضاري</h3>
 <p>تميّزت قرطاج بتطور التجارة والملاحة البحرية والفلاحة والصناعات المختلفة.</p>
 <p>برع القرطاجيون في صناعة الفخار والمعادن، واهتموا بالبناء والعمران.</p>
-<p>امتد إشعاع قرطاج إلى مناطق واسعة من حوض البحر الأبيض المتوسط.</p>`,
+<p>كما عُرفوا بتنظيم الموانئ والأساطيل البحرية وتطوير أساليب الإنتاج الفلاحي.</p>
+<h3>انتشار التأثير القرطاجي</h3>
+<p>امتد إشعاع قرطاج إلى مناطق واسعة من حوض البحر الأبيض المتوسط، وأصبحت من أبرز المدن القديمة في المنطقة.</p>
+`,
 q:[
 ["من مظاهر إشعاع قرطاج:",["التجارة والملاحة","العزلة التامة","ترك الزراعة"],0],
 ["من الصناعات القرطاجية:",["الفخار","الطائرات","الحواسيب"],0],
 ["امتد إشعاع قرطاج في:",["المحيط الهادئ","حوض البحر الأبيض المتوسط","القطب الجنوبي"],1]
-]}
+]
+}
 ],
+
 "5|الجغرافيا":[
 {
 title:"موقع البلاد التونسية",
-body:`<h3>الموقع الجغرافي</h3>
+body:`
+<h3>الموقع الجغرافي</h3>
 <p>تقع البلاد التونسية في شمال القارة الإفريقية، وتطل شمالاً وشرقاً على البحر الأبيض المتوسط.</p>
 <p>تحدّها الجزائر غرباً، وليبيا جنوباً شرقياً.</p>
-<p>يمنحها موقعها أهمية في التواصل والتبادل مع بلدان البحر الأبيض المتوسط.</p>`,
+<p>يمنحها موقعها أهمية في التواصل والتبادل مع بلدان البحر الأبيض المتوسط.</p>
+`,
 q:[
 ["تقع تونس في:",["شمال إفريقيا","جنوب أوروبا","شرق آسيا"],0],
 ["تطل تونس على:",["المحيط الهادئ","البحر الأبيض المتوسط","المحيط الهندي"],1],
 ["تحد تونس غرباً:",["ليبيا","الجزائر","مصر"],1]
-]},
+]
+},
 {
 title:"القارات والمحيطات والوحدات التضاريسية الكبرى",
-body:`<h3>القارات والمحيطات</h3>
+body:`
+<h3>القارات والمحيطات</h3>
 <p>يتكون العالم من سبع قارات: إفريقيا، آسيا، أوروبا، أمريكا الشمالية، أمريكا الجنوبية، أوقيانوسيا، والقارة القطبية الجنوبية.</p>
 <p>وتوجد خمسة محيطات: الهادئ، الأطلسي، الهندي، المتجمد الشمالي، والمتجمد الجنوبي.</p>
 <h3>الوحدات التضاريسية</h3>
-<p><b>الجبال:</b> مرتفعات كبيرة.</p><p><b>الهضاب:</b> أراض مرتفعة سطحها شبه مستو.</p><p><b>السهول:</b> أراض منبسطة أو قليلة التموج.</p>`,
+<p><b>الجبال:</b> مرتفعات كبيرة وشديدة الانحدار.</p>
+<p><b>الهضاب:</b> أراض مرتفعة سطحها شبه مستو.</p>
+<p><b>السهول:</b> أراض منبسطة أو قليلة التموج.</p>
+`,
 q:[
 ["كم عدد القارات؟",["5","6","7"],2],
 ["ما أكبر المحيطات؟",["الهادئ","الهندي","الأطلسي"],0],
 ["الهضاب هي:",["أراض منخفضة جداً","أراض مرتفعة شبه مستوية","بحار واسعة"],1]
-]}
+]
+}
 ],
+
 "5|التربية المدنية":[
 {
 title:"توزيع الأدوار داخل العائلة",
-body:`<h3>التعاون داخل العائلة</h3>
+body:`
+<h3>التعاون داخل العائلة</h3>
 <p>تقوم الحياة العائلية على التعاون وتقاسم المسؤوليات بين أفراد الأسرة.</p>
 <p>يساهم كل فرد في أعمال تناسب سنه وقدرته، مثل ترتيب البيت ومساعدة الآخرين واحترام أفراد العائلة.</p>
-<p>يساعد التعاون على نشر المحبة وتنظيم الحياة الأسرية.</p>`,
+<p>يساعد التعاون على نشر المحبة وتنظيم الحياة الأسرية.</p>
+`,
 q:[
 ["تقوم الحياة العائلية السليمة على:",["التعاون","الخصام","الأنانية"],0],
 ["من صور التعاون:",["إهمال البيت","مساعدة أفراد العائلة","رفض المساعدة"],1],
 ["يساهم توزيع الأدوار في:",["الفوضى","تنظيم الحياة العائلية","زيادة الخلافات"],1]
-]},
+]
+},
 {
 title:"واجبات الطفل في العائلة والمدرسة",
-body:`<h3>واجبات الطفل في العائلة</h3>
+body:`
+<h3>واجبات الطفل في العائلة</h3>
 <p>احترام الوالدين، ومساعدة أفراد الأسرة، والمحافظة على النظام والنظافة.</p>
 <h3>واجبات الطفل في المدرسة</h3>
-<p>احترام المربين والزملاء، والاجتهاد في الدراسة، والمحافظة على أدوات المدرسة ونظافة القسم.</p>`,
+<p>احترام المربين والزملاء، والاجتهاد في الدراسة، والمحافظة على أدوات المدرسة ونظافة القسم.</p>
+`,
 q:[
 ["من واجبات الطفل في المدرسة:",["احترام المربي","إتلاف الأدوات","التشويش"],0],
 ["من واجبات الطفل في العائلة:",["إهمال الأسرة","مساعدة أفرادها","رفض التعاون"],1],
 ["المحافظة على نظافة القسم:",["سلوك إيجابي","سلوك سلبي","أمر غير مهم"],0]
-]}
+]
+}
 ],
+
 "6|الجغرافيا":[
 {
 title:"المغرب العربي: البلدان والموقع والمساحة",
-body:`<h3>بلدان المغرب العربي</h3>
+body:`
+<h3>بلدان المغرب العربي</h3>
 <p>يتكون المغرب العربي من خمسة بلدان: تونس والجزائر والمغرب وليبيا وموريتانيا.</p>
 <p>يقع في الشمال الغربي من قارة إفريقيا، ويطل شمالاً على البحر الأبيض المتوسط، وغرباً على المحيط الأطلسي.</p>
 <h3>مساحة البلدان تقريبياً</h3>
-<table><tr><th>البلد</th><th>المساحة كم²
- "6|الرياضيات":[
+<table>
+<tr><th>البلد</th><th>المساحة (كم²)</th></tr>
+<tr><td>الجزائر</td><td>2,381,741</td></tr>
+<tr><td>ليبيا</td><td>1,759,540</td></tr>
+<tr><td>موريتانيا</td><td>1,030,700</td></tr>
+<tr><td>المغرب</td><td>446,550</td></tr>
+<tr><td>تونس</td><td>163,610</td></tr>
+</table>
+<p class="small">المساحات تقريبية، وقد تختلف بعض الأرقام حسب طريقة احتساب الحدود والمساحات المتنازع عليها.</p>
+<h3>أهمية الموقع</h3>
+<p>يتميز المغرب العربي بموقع استراتيجي يربط بين إفريقيا وأوروبا، ويطل على البحر الأبيض المتوسط والمحيط الأطلسي.</p>
+`,
+q:[
+["كم عدد بلدان المغرب العربي؟",["ثلاثة","أربعة","خمسة"],2],
+["أكبر بلدان المغرب العربي مساحة هو:",["تونس","الجزائر","المغرب"],1],
+["يقع المغرب العربي في:",["شمال غرب إفريقيا","شرق آسيا","جنوب أمريكا"],0],
+["يطل المغرب العربي على:",["البحر الأبيض المتوسط والمحيط الأطلسي","المحيط الهندي فقط","المحيط الهادئ"],0]
+]
+},
+{
+title:"الخصائص الطبيعية للمغرب العربي",
+body:`
+<h3>تنوع الخصائص الطبيعية</h3>
+<p>يتميز المغرب العربي بتنوع مظاهره الطبيعية، من جبال وسهول وهضاب وصحارٍ، كما تتنوع موارده المائية والغطاء النباتي فيه.</p>
+<h3>المناخ والغطاء النباتي</h3>
+<p>يسود المناخ المتوسطي في المناطق الشمالية، حيث تكون الأمطار أوفر والغطاء النباتي أكثر كثافة.</p>
+<p>أما المناطق الداخلية والجنوبية فتتسم بالجفاف وقلة الأمطار، وتنتشر فيها النباتات المتأقلمة مع الظروف الصحراوية.</p>
+<h3>الموارد المائية</h3>
+<p>توجد الأنهار والأودية والبحيرات والسدود، وتختلف وفرة المياه من منطقة إلى أخرى.</p>
+`,
+q:[
+["تكون الأمطار أوفر عادة في:",["الشمال المتوسطي","الصحراء","المناطق الأشد جفافاً"],0],
+["من مظاهر التنوع الطبيعي:",["الجبال والسهول والصحارى","المباني فقط","الموانئ فقط"],0],
+["تقل الأمطار غالباً في:",["المناطق الصحراوية","السواحل الشمالية","المناطق الرطبة"],0]
+]
+},
+{
+title:"الخريطة المناخية للمغرب العربي",
+body:`
+<h3>الأقاليم المناخية</h3>
+<p>تتنوع الأقاليم المناخية في المغرب العربي بسبب اختلاف الموقع والتضاريس والقرب أو البعد عن البحر.</p>
+<table>
+<tr><th>الإقليم</th><th>الخصائص</th></tr>
+<tr><td>المناخ المتوسطي</td><td>شتاء معتدل ممطر وصيف حار جاف</td></tr>
+<tr><td>المناخ شبه الجاف</td><td>أمطار قليلة وغير منتظمة</td></tr>
+<tr><td>المناخ الصحراوي</td><td>جفاف شديد وأمطار نادرة</td></tr>
+</table>
+<h3>قراءة الخريطة المناخية</h3>
+<p>نحدد موقع الإقليم على الخريطة، ثم نلاحظ ألوان المفتاح لنتعرف إلى نوع المناخ، ونقارن بين المناطق الشمالية والداخلية والجنوبية.</p>
+`,
+q:[
+["يمتاز المناخ المتوسطي بـ:",["شتاء ممطر وصيف جاف","أمطار طوال السنة","جفاف دائم"],0],
+["المناخ الصحراوي يتميز بـ:",["أمطار غزيرة","جفاف وأمطار نادرة","ثلوج دائمة"],1],
+["يساعد مفتاح الخريطة على:",["فهم دلالات الألوان","حذف أسماء البلدان","تغيير التضاريس"],0]
+]
+},
+{
+title:"الخصائص التضاريسية للمغرب العربي",
+body:`
+<h3>تنوع التضاريس</h3>
+<p>تتنوع تضاريس المغرب العربي بين الجبال والسهول والهضاب والصحارى.</p>
+<table>
+<tr><th>المظهر التضاريسي</th><th>خصائصه</th></tr>
+<tr><td>الجبال</td><td>مرتفعات ذات قمم ومنحدرات</td></tr>
+<tr><td>السهول</td><td>أراض منبسطة صالحة للزراعة في مناطق عديدة</td></tr>
+<tr><td>الهضاب</td><td>أراض مرتفعة ذات سطح شبه مستو</td></tr>
+<tr><td>الصحراء</td><td>مجالات واسعة يغلب عليها الجفاف</td></tr>
+</table>
+<h3>أهمية التضاريس</h3>
+<p>تؤثر التضاريس في توزيع السكان والأنشطة الاقتصادية وطرق النقل واستغلال الأراضي.</p>
+`,
+q:[
+["الأرض المنبسطة تسمى:",["سهلًا","جبلًا","قمة"],0],
+["الأرض المرتفعة شبه المستوية تسمى:",["واديًا","هضبة","بحيرة"],1],
+["تؤثر التضاريس في:",["توزيع السكان والأنشطة","عدد القارات","تعاقب الليل والنهار"],0]
+]
+}
+],
+
+"6|الرياضيات":[
 {
 title:"الجمع والطرح في مجموعة الأعداد العشرية",
-body:`<h3>الجمع والطرح</h3>
+body:`
+<h3>الجمع والطرح</h3>
 <p>لجمع عددين عشريين أو طرحهما، نرتب الأعداد عمودياً مع وضع الفاصلتين العشريتين في نفس العمود.</p>
 <h3>مثال في الجمع</h3>
 <p>12.5 + 3.25 = 15.75</p>
 <h3>مثال في الطرح</h3>
 <p>18.6 - 4.25 = 14.35</p>
-<p>نضيف صفراً عند الحاجة حتى يتساوى عدد الأرقام بعد الفاصلة.</p>`,
+<p>نضيف صفراً عند الحاجة حتى يتساوى عدد الأرقام بعد الفاصلة.</p>
+`,
 q:[
 ["12.5 + 3.25 = ؟",["15.75","15.25","16.75"],0],
 ["18.6 - 4.25 = ؟",["14.25","14.35","13.35"],1],
 ["عند ترتيب الأعداد العشرية نضع:",["الفواصل في نفس العمود","الأرقام عشوائياً","الوحدات في عمود واحد دائماً"],0]
-]}
+]
+}
+],
+ "6|التاريخ":[
+{
+title:"الصراع العثماني الإسباني على تونس",
+body:`
+<h3>1. وضع البلاد التونسية في بداية القرن السادس عشر</h3>
+<p>كانت تونس في بداية القرن السادس عشر تحت حكم الدولة الحفصية، وقد عرفت ضعفاً واضطراباً سياسياً. وأصبحت البلاد مطمعاً للقوى المتنافسة في البحر الأبيض المتوسط، وخاصة الدولة العثمانية وإسبانيا.</p>
+
+<h3>2. أهمية موقع تونس</h3>
+<p>تتميز تونس بموقع استراتيجي في وسط البحر الأبيض المتوسط، لذلك سعت القوى المتنافسة إلى السيطرة عليها للاستفادة من موانئها وموقعها البحري.</p>
+
+<div style="background:#edf6fc;border-radius:14px;padding:12px;margin:15px 0;text-align:center">
+ <svg viewBox="0 0 600 220" style="width:100%;height:auto" role="img" aria-label="رسم توضيحي لموقع تونس بين ضفتي المتوسط">
+  <rect width="600" height="220" rx="12" fill="#d9f1fa"/>
+  <path d="M0 0H600V62Q520 85 450 60T300 60T150 60T0 65Z" fill="#8acb9b"/>
+  <path d="M0 220H600V155Q500 130 420 160T260 155T100 165T0 150Z" fill="#e6d49a"/>
+  <path d="M300 65Q330 95 310 125L330 153L290 160L270 125L280 95Z" fill="#f2c66d" stroke="#987a35" stroke-width="2"/>
+  <circle cx="300" cy="112" r="7" fill="#d64545"/>
+  <text x="300" y="25" text-anchor="middle" font-size="20" fill="#175b78" font-weight="bold">البحر الأبيض المتوسط</text>
+  <text x="85" y="45" text-anchor="middle" font-size="17" fill="#215d37">إسبانيا</text>
+  <text x="300" y="190" text-anchor="middle" font-size="20" fill="#78551a" font-weight="bold">شمال إفريقيا</text>
+  <text x="390" y="112" font-size="18" fill="#7b4c17">تونس</text>
+  <path d="M130 75L260 105" stroke="#d34d3d" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M470 180L330 125" stroke="#1677aa" stroke-width="3" stroke-dasharray="7 5"/>
+ </svg>
+ <p class="small">رسم مبسط للتوضيح، وليس خريطة جغرافية دقيقة.</p>
+</div>
+
+<h3>3. دخول العثمانيين إلى تونس سنة 1534</h3>
+<p>في سنة 1534 دخل خير الدين بربروس تونس بمساندة الدولة العثمانية، وتمكن من إخضاعها لفترة قصيرة. وقد أثار ذلك قلق إسبانيا التي كانت تسعى إلى المحافظة على نفوذها في غرب البحر الأبيض المتوسط.</p>
+
+<h3>4. الحملة الإسبانية سنة 1535</h3>
+<p>شنّ الإمبراطور شارل الخامس حملة عسكرية على تونس سنة 1535، وتمكن الإسبان من السيطرة عليها. وأعادوا السلطان الحفصي الموالي لهم إلى الحكم، مع فرض نفوذهم على البلاد.</p>
+
+<h3>5. استمرار الصراع واسترجاع تونس سنة 1574</h3>
+<p>لم ينته الصراع بعد الحملة الإسبانية، بل استمر التنافس بين العثمانيين والإسبان. وفي سنة 1574 تمكنت القوات العثمانية من استرجاع تونس بعد معارك وحصار، وانتهى بذلك الحكم الحفصي وبدأ الحكم العثماني المباشر.</p>
+
+<h3>الجدول الزمني لأبرز الأحداث</h3>
+<table>
+<tr><th>السنة</th><th>الحدث</th></tr>
+<tr><td>1534</td><td>دخول خير الدين بربروس إلى تونس</td></tr>
+<tr><td>1535</td><td>سيطرة الإسبان على تونس</td></tr>
+<tr><td>1574</td><td>استرجاع العثمانيين لتونس ونهاية الحكم الحفصي</td></tr>
+</table>
+
+<h3>نتائج الصراع</h3>
+<ul>
+<li>تراجع الحكم الحفصي وانتهاؤه سنة 1574.</li>
+<li>انتصاب الحكم العثماني المباشر في تونس.</li>
+<li>تغير الوضع السياسي والعسكري للبلاد.</li>
+<li>تعزز ارتباط تونس بالدولة العثمانية.</li>
+</ul>
+`,
+q:[
+["ما الدولة التي كانت تحكم تونس في بداية القرن السادس عشر؟",["الدولة الحفصية","الدولة المرابطية","الدولة الفاطمية"],0],
+["من القائد العثماني الذي دخل تونس سنة 1534؟",["حنبعل","خير الدين بربروس","صلاح الدين الأيوبي"],1],
+["في أي سنة سيطر الإسبان على تونس؟",["1534","1535","1574"],1],
+["من قاد الحملة الإسبانية على تونس سنة 1535؟",["شارل الخامس","عثمان داي","خير الدين بربروس"],0],
+["في أي سنة استرجع العثمانيون تونس؟",["1535","1540","1574"],2],
+["ما النتيجة السياسية لاسترجاع تونس سنة 1574؟",["عودة الحكم الحفصي","نهاية الحكم الحفصي وبداية الحكم العثماني المباشر","احتلال إسبانيا الدائم لتونس"],1]
+]
+},
+{
+title:"الهجرة الأندلسية إلى البلاد التونسية ونتائجها",
+body:`
+<h3>1. من هم الأندلسيون؟</h3>
+<p>الأندلسيون هم المسلمون الذين عاشوا في الأندلس، وهي مناطق من شبه الجزيرة الإيبيرية. وبعد سقوط غرناطة سنة 1492، تعرض المسلمون هناك لضغوط دينية وسياسية متزايدة.</p>
+<p>أُجبر عدد منهم على التنصر، وعُرفوا باسم الموريسكيين، ثم تعرضوا للطرد من إسبانيا في موجات متتالية.</p>
+
+<h3>2. أسباب الهجرة الأندلسية</h3>
+<ul>
+<li>الاضطهاد الديني والسياسي الذي تعرض له المسلمون في إسبانيا.</li>
+<li>إجبار كثير منهم على التخلي عن دينهم وعاداتهم.</li>
+<li>قرار طرد الموريسكيين من إسبانيا، وخاصة ابتداء من سنة 1609.</li>
+<li>بحث العائلات عن مكان آمن يحفظ دينها وحياتها وممتلكاتها.</li>
+</ul>
+
+<h3>3. استقبال الأندلسيين في البلاد التونسية</h3>
+<p>استقبلت البلاد التونسية أعداداً من المهاجرين الأندلسيين، وبدأ استقبال بعضهم في عهد عثمان داي، وتواصلت الهجرة والاستقرار في عهد الحكام الذين جاؤوا بعده.</p>
+<p>وقد وجد المهاجرون في تونس مجالاً للاستقرار والعمل، وأسهموا في تنشيط الحياة الاقتصادية والاجتماعية.</p>
+
+<h3>4. مناطق استقرارهم</h3>
+<p>استقر الأندلسيون في عدد من المدن والقرى التونسية، ومنها تستور وسليمان وقلعة الأندلس، كما استقر بعضهم في العاصمة ومناطق أخرى.</p>
+
+<div style="background:#f2f8ff;border:1px solid #d5e8f4;border-radius:14px;padding:12px;margin:15px 0">
+ <h3 style="text-align:center">تستور: من مظاهر التأثير الأندلسي</h3>
+ <svg viewBox="0 0 600 235" style="width:100%;height:auto" role="img" aria-label="رسم توضيحي لمدينة أندلسية ومئذنة">
+  <rect width="600" height="235" rx="12" fill="#e8f4fa"/>
+  <circle cx="500" cy="40" r="23" fill="#ffd66b"/>
+  <path d="M0 190H600V235H0Z" fill="#c6b48d"/>
+  <g fill="#f0d7aa" stroke="#a98658" stroke-width="2">
+   <rect x="55" y="105" width="100" height="85"/>
+   <rect x="175" y="120" width="100" height="70"/>
+   <rect x="395" y="110" width="120" height="80"/>
+  </g>
+  <g fill="#8b5d3b">
+   <path d="M85 190V145Q105 115 125 145V190Z"/>
+   <path d="M205 190V150Q225 125 245 150V190Z"/>
+   <path d="M430 190V150Q455 120 480 150V190Z"/>
+  </g>
+  <g>
+   <rect x="305" y="65" width="42" height="125" fill="#d7b77f" stroke="#987448" stroke-width="3"/>
+   <rect x="300" y="58" width="52" height="15" fill="#b38c58"/>
+   <rect x="311" y="30" width="30" height="28" fill="#d7b77f" stroke="#987448" stroke-width="2"/>
+   <path d="M311 30L326 8L341 30Z" fill="#b38c58"/>
+   <circle cx="326" cy="16" r="3" fill="#ffd75b"/>
+   <rect x="317" y="85" width="18" height="30" fill="#8b5d3b"/>
+  </g>
+  <text x="300" y="220" text-anchor="middle" font-size="17" fill="#654a2e">رسم تخيلي لعمارة ذات طابع أندلسي</text>
+ </svg>
+ <p class="small">رسم توضيحي تعليمي، وليس صورة فوتوغرافية لمعلم أثري.</p>
+</div>
+
+<h3>5. نتائج الهجرة الأندلسية</h3>
+<table>
+<tr><th>المجال</th><th>أبرز المساهمات</th></tr>
+<tr><td>الفلاحة</td><td>تطوير أساليب الري والعناية بالبساتين وزراعة الأشجار والخضر</td></tr>
+<tr><td>الصناعة والحرف</td><td>تنشيط بعض الصناعات والحرف التقليدية</td></tr>
+<tr><td>العمران</td><td>المساهمة في بناء الأحياء والمنازل وتطوير بعض المدن</td></tr>
+<tr><td>الثقافة</td><td>إثراء العادات والفنون والموسيقى والحياة الثقافية</td></tr>
+</table>
+
+<h3>6. خلاصة الدرس</h3>
+<p>كانت الهجرة الأندلسية حدثاً مهماً في تاريخ البلاد التونسية، فقد استقبلت تونس مهاجرين فرّوا من الاضطهاد والطرد، وأسهم هؤلاء في تنشيط الفلاحة والحرف والعمران والثقافة، فتركوا أثراً واضحاً في المجتمع التونسي.</p>
+`,
+q:[
+["ما المقصود بالموريسكيين؟",["المسلمون الذين أُجبر كثير منهم على التنصر في إسبانيا","سكان شمال إفريقيا قديماً","التجار الأوروبيون"],0],
+["ما الحدث الذي ارتبط ببداية طرد الموريسكيين على نطاق واسع؟",["قرار الطرد سنة 1609","فتح قرطاج","الحملة الإسبانية سنة 1535"],0],
+["من الحكام الذين بدأ في عهدهم استقبال بعض المهاجرين الأندلسيين؟",["عثمان داي","شارل الخامس","حنبعل"],0],
+["من المدن التونسية التي استقر بها أندلسيون؟",["تستور","القيروان فقط","قرطاج القديمة فقط"],0],
+["من نتائج الهجرة الأندلسية:",["تنشيط الفلاحة والحرف","تراجع جميع الصناعات","اختفاء المدن"],0],
+["ساهم الأندلسيون في تطوير:",["الري والبساتين","الملاحة الفضائية","الصناعة الحديثة فقط"],0]
+]
+}
 ]
 };
-let currentGrade=1;
+ let currentGrade=1;
 let currentSubject="";
 let currentLessonIndex=0;
+
+const gradeNames=[
+ "الأولى","الثانية","الثالثة",
+ "الرابعة","الخامسة","السادسة"
+];
+
+// ربط بطاقات المستويات بأزرار الدخول
 document.querySelectorAll("[data-grade]").forEach(card=>{
  card.addEventListener("click",()=>{
   chooseGrade(Number(card.dataset.grade));
  });
+
  card.addEventListener("keydown",event=>{
   if(event.key==="Enter" || event.key===" "){
    event.preventDefault();
@@ -229,135 +809,270 @@ document.querySelectorAll("[data-grade]").forEach(card=>{
   }
  });
 });
+
+// إظهار الصفحة المطلوبة
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(screen=>{
+  screen.classList.remove("active");
+ });
+
+ const target=document.getElementById(id);
+
+ if(target){
+  target.classList.add("active");
+ }
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// الدخول إلى مستوى دراسي
+function chooseGrade(g){
+ if(!subjects[g]){
+  alert("المستوى غير متوفر.");
+  return;
+ }
+
+ currentGrade=g;
+
+ document.getElementById("gradeTitle").textContent=
+  "مواد السنة "+gradeNames[g-1];
+
+ const grid=document.getElementById("subjectGrid");
+ grid.innerHTML="";
+
+ subjects[g].forEach(([name,icon])=>{
+  const card=document.createElement("div");
+  card.className="card subject";
+  card.tabIndex=0;
+
+  const emoji=document.createElement("span");
+  emoji.className="emoji";
+  emoji.textContent=icon;
+
+  const strong=document.createElement("strong");
+  strong.textContent=name;
+
+  card.appendChild(emoji);
+  card.appendChild(strong);
+
+  card.addEventListener("click",()=>{
+   chooseSubject(name);
+  });
+
+  card.addEventListener("keydown",event=>{
+   if(event.key==="Enter" || event.key===" "){
+    event.preventDefault();
+    chooseSubject(name);
+   }
+  });
+
+  grid.appendChild(card);
+ });
+
+ showScreen("subjects");
+}
+
+// الدخول إلى مادة
+function chooseSubject(name){
+ currentSubject=name;
+
+ document.getElementById("subjectTitle").textContent=
+  "السنة "+gradeNames[currentGrade-1]+" – "+name;
+
+ const key=currentGrade+"|"+name;
+ const list=document.getElementById("lessonList");
+
+ list.innerHTML="";
+
+ const data=lessons[key]||[];
+
+ if(!data.length){
+  list.innerHTML=`
+   <div class="panel">
+    <h3>📚 دروس ${name}</h3>
+    <p>
+     سيتم إضافة الدروس والأنشطة قريباً وفق البرامج
+     الرسمية التونسية.
+    </p>
+   </div>`;
+ }else{
+  data.forEach((lesson,index)=>{
+   const item=document.createElement("div");
+   item.className="lesson-card";
+   item.textContent=
+    "📘 الدرس "+(index+1)+" : "+lesson.title;
+
+   item.addEventListener("click",()=>{
+    openLesson(index);
+   });
+
+   list.appendChild(item);
+  });
+ }
+
+ showScreen("lessons");
+}
+
+// فتح درس
+function openLesson(index){
+ const data=lessons[currentGrade+"|"+currentSubject];
+
+ if(!data || !data[index]){
+  alert("عذراً، لم يتم العثور على هذا الدرس.");
+  return;
+ }
+
+ currentLessonIndex=index;
+
+ const lesson=data[index];
+
+ document.getElementById("lessonTitle").textContent=
+  lesson.title;
+
+ document.getElementById("lessonBody").innerHTML=
+  lesson.body;
+
+ renderExercises(lesson);
+
+ showScreen("content");
+}
+
+// إنشاء التمارين
+function renderExercises(lesson){
+ const area=document.getElementById("exerciseArea");
+
+ area.innerHTML="";
+
+ const heading=document.createElement("h3");
+ heading.textContent="✏️ تمارين تفاعلية";
+ area.appendChild(heading);
+
+ const instruction=document.createElement("p");
+ instruction.className="small";
+ instruction.textContent=
+  "اختر الإجابة المناسبة. يمكنك المحاولة مجدداً عند الخطأ.";
+ area.appendChild(instruction);
+
+ let score=0;
+ let answered=0;
+
+ const scoreBox=document.createElement("div");
+ scoreBox.className="panel";
+ scoreBox.style.background="#eaf7ff";
+ scoreBox.textContent=
+  "عدد الإجابات الصحيحة: 0 من "+lesson.q.length;
+
+ area.appendChild(scoreBox);
+
+ lesson.q.forEach((q,i)=>{
+  const box=document.createElement("div");
+  box.className="exercise";
+
+  const title=document.createElement("strong");
+  title.textContent=
+   "السؤال "+(i+1)+" : "+q[0];
+
+  box.appendChild(title);
+
+  const feedback=document.createElement("div");
+  feedback.className="feedback";
+
+  let completed=false;
+
+  q[1].forEach((choice,j)=>{
+   const btn=document.createElement("button");
+   btn.className="answer";
+   btn.textContent=choice;
+
+   btn.addEventListener("click",()=>{
+    if(completed || btn.disabled) return;
+
+    if(j===q[2]){
+     btn.classList.add("correct");
+
+     feedback.textContent=
+      "✓ أحسنت! إجابة صحيحة.";
+
+     feedback.style.color="#16833b";
+
+     completed=true;
+     score++;
+     answered++;
+
+     box.querySelectorAll(".answer").forEach(button=>{
+      button.disabled=true;
+     });
+
+     scoreBox.textContent=
+      "عدد الإجابات الصحيحة: "+score+
+      " من "+lesson.q.length+
+      " — أتممت "+answered+" من "+lesson.q.length+" أسئلة.";
+
+     if(answered===lesson.q.length){
+      const result=document.createElement("div");
+      result.className="panel";
+      result.style.background="#dff8e5";
+      result.style.textAlign="center";
+
+      result.innerHTML=
+       "<h3>🎉 انتهيت من التمرين!</h3>"+
+       "<p>نتيجتك: <b>"+score+
+       " / "+lesson.q.length+"</b></p>";
+
+      area.appendChild(result);
+     }
+
+    }else{
+     btn.classList.add("wrong");
+     btn.disabled=true;
+
+     feedback.textContent=
+      "✗ إجابة غير صحيحة، حاول مرة أخرى.";
+
+     feedback.style.color="#c62828";
+    }
+   });
+
+   box.appendChild(btn);
+  });
+
+  box.appendChild(feedback);
+  area.appendChild(box);
+ });
+
+ const retry=document.createElement("button");
+ retry.textContent="🔄 إعادة التمرين";
+ retry.addEventListener("click",()=>{
+  renderExercises(lesson);
+  area.scrollIntoView({behavior:"smooth"});
+ });
+
+ area.appendChild(retry);
+}
+
+// العودة إلى الصفحة الرئيسية
+function goHome(){
+ showScreen("home");
+}
+
+// العودة إلى المواد
+function goSubjects(){
+ showScreen("subjects");
+}
+
+// العودة إلى قائمة الدروس
+function goLessons(){
+ showScreen("lessons");
+}
+
+// إتاحة الوظائف للأزرار
 window.chooseGrade=chooseGrade;
 window.chooseSubject=chooseSubject;
 window.openLesson=openLesson;
 window.goHome=goHome;
 window.goSubjects=goSubjects;
 window.goLessons=goLessons;
-function showScreen(id){
- document.querySelectorAll(".screen").forEach(s=>{
-  s.classList.remove("active");
- });
- document.getElementById(id).classList.add("active");
- window.scrollTo(0,0);
-}
-function chooseGrade(g){
- currentGrade=g;
- const gradeNames=[
-  "الأولى","الثانية","الثالثة",
-  "الرابعة","الخامسة","السادسة"
- ];
- document.getElementById("gradeTitle").textContent=
-  "مواد السنة "+gradeNames[g-1];
- const grid=document.getElementById("subjectGrid");
- grid.innerHTML="";
- subjects[g].forEach(([name,icon])=>{
-  const card=document.createElement("div");
-  card.className="card subject";
-  const emoji=document.createElement("span");
-  emoji.className="emoji";
-  emoji.textContent=icon;
-  const strong=document.createElement("strong");
-  strong.textContent=name;
-  card.appendChild(emoji);
-  card.appendChild(strong);
-  card.addEventListener("click",()=>{
-   chooseSubject(name);
-  });
-  grid.appendChild(card);
- });
- showScreen("subjects");
-}
-function chooseSubject(name){
- currentSubject=name;
- const gradeNames=[
-  "الأولى","الثانية","الثالثة",
-  "الرابعة","الخامسة","السادسة"
- ]
- document.getElementById("subjectTitle").textContent=
-  "السنة "+gradeNames[currentGrade-1]+" – "+name;
- const key=currentGrade+"|"+name;
- const list=document.getElementById("lessonList");
- list.innerHTML="";
- const data=lessons[key]||[];
- if(!data.length){
-  list.innerHTML=
-   '<div class="panel"><h3>📚 دروس '+name+
-   '</h3><p>سيتم إضافة الدروس والأنشطة قريباً وفق البرامج الرسمية التونسية.</p></div>';
- }else
-  data.forEach((lesson,i)=>{
-   const item=document.createElement("div");
-   item.className="lesson-card";
-   item.textContent="📘 الدرس "+(i+1)+" : "+lesson.title;
-   item.addEventListener("click",()=>{
-    openLesson(i);
-   });
-   list.appendChild(item);
-  });
- }
- showScreen("lessons");
-}
-function openLesson(index){
- const data=lessons[currentGrade+"|"+currentSubject];
- if(!data || !data[index]){
-  alert("عذراً، لم يتم العثور على هذا الدرس.");
-  return;
- }
- currentLessonIndex=index;
- const lesson=data[index];
- document.getElementById("lessonTitle").textContent=
-  lesson.title;
- document.getElementById("lessonBody").innerHTML=
-  lesson.body;
- const area=document.getElementById("exerciseArea");
- area.innerHTML="<h3>✏️ تمارين تفاعلية</h3>";
- lesson.q.forEach((q,i)=>{
-  const box=document.createElement("div");
-  box.className="exercise";
-  const title=document.createElement("strong");
-  title.textContent="السؤال "+(i+1)+" : "+q[0];
-  box.appendChild(title);
-  const feedback=document.createElement("div");
-  feedback.className="feedback";
-  q[1].forEach((choice,j)=>{
-   const btn=document.createElement("button");
-   btn.className="answer";
-   btn.textContent=choice;
-   btn.addEventListener("click",()=>{
-    if(btn.disabled) return;
-    if(j===q[2]){
-     btn.classList.add("correct");
-     feedback.textContent=
-      "✓ أحسنت! إجابة صحيحة.";
-     feedback.style.color="#16833b";
-     box.querySelectorAll(".answer").forEach(b=>{
-      b.disabled=true;
-     });
-    }else{
-     btn.classList.add("wrong");
-     btn.disabled=true;
-     feedback.textContent=
-      "✗ إجابة غير صحيحة، حاول مرة أخرى.";
-     feedback.style.color="#c62828";
-    }
-   });
-   box.appendChild(btn);
-  });
-  box.appendChild(feedback);
-  area.appendChild(box);
- });
- showScreen("content");
-}
-function goHome(){
- showScreen("home");
-}
-function goSubjects(){
- showScreen("subjects");
-}
-function goLessons(){
- showScreen("lessons");
-}
+
 </script>
 </body>
 </html>
