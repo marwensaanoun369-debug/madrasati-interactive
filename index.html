@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مدرستي التفاعلية - المربي مروان سعنون</title>
 
+<!-- ربط التطبيق بملف manifest -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#19364c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مدرستي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -570,7 +579,6 @@ const lessons = {
   ["بدأ الطرد الواسع للموريسكيين سنة:",["1609","1535","1574"],0]
  ]
  }
-
 ]
 
 };
@@ -760,6 +768,20 @@ function buildQuiz(questions){
 /* بدء التطبيق */
 
 buildGrades();
+
+/* تسجيل Service Worker */
+
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", function() {
+  navigator.serviceWorker.register("./sw.js")
+   .then(function(registration) {
+    console.log("تم تسجيل التطبيق بنجاح:", registration.scope);
+   })
+   .catch(function(error) {
+    console.error("تعذر تسجيل Service Worker:", error);
+   });
+ });
+}
 
 </script>
 </body>
