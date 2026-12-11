@@ -109,12 +109,12 @@ footer{text-align:center;padding:20px;color:#547185;font-size:14px}
 <section id="home" class="screen active">
 <div class="heading">🌟 اختر المستوى الدراسي</div>
 <div class="grid">
- <div class="card grade1" onclick="chooseGrade(1)"><span class="emoji">🌸</span><strong>السنة الأولى</strong></div>
- <div class="card grade2" onclick="chooseGrade(2)"><span class="emoji">⭐</span><strong>السنة الثانية</strong></div>
- <div class="card grade3" onclick="chooseGrade(3)"><span class="emoji">☁️</span><strong>السنة الثالثة</strong></div>
- <div class="card grade4" onclick="chooseGrade(4)"><span class="emoji">🦋</span><strong>السنة الرابعة</strong></div>
- <div class="card grade5" onclick="chooseGrade(5)"><span class="emoji">☀️</span><strong>السنة الخامسة</strong></div>
- <div class="card grade6" onclick="chooseGrade(6)"><span class="emoji">💎</span><strong>السنة السادسة</strong></div>
+ <div class="card grade1" data-grade="1" role="button" tabindex="0"><span class="emoji">🌸</span><strong>السنة الأولى</strong></div>
+ <div class="card grade2" data-grade="2" role="button" tabindex="0"><span class="emoji">⭐</span><strong>السنة الثانية</strong></div>
+ <div class="card grade3" data-grade="3" role="button" tabindex="0"><span class="emoji">☁️</span><strong>السنة الثالثة</strong></div>
+ <div class="card grade4" data-grade="4" role="button" tabindex="0"><span class="emoji">🦋</span><strong>السنة الرابعة</strong></div>
+ <div class="card grade5" data-grade="5" role="button" tabindex="0"><span class="emoji">☀️</span><strong>السنة الخامسة</strong></div>
+ <div class="card grade6" data-grade="6" role="button" tabindex="0"><span class="emoji">💎</span><strong>السنة السادسة</strong></div>
 </div>
 </section>
 
@@ -352,6 +352,25 @@ q:[
 
 let currentGrade=1,currentSubject="",currentLessonIndex=0;
 
+// إصلاح أزرار المستويات وربطها مباشرة
+document.querySelectorAll("[data-grade]").forEach(card=>{
+ card.addEventListener("click",()=>chooseGrade(Number(card.dataset.grade)));
+ card.addEventListener("keydown",event=>{
+  if(event.key==="Enter" || event.key===" "){
+   event.preventDefault();
+   chooseGrade(Number(card.dataset.grade));
+  }
+ });
+});
+
+// إتاحة دوال التنقل لأزرار العودة
+window.chooseGrade=chooseGrade;
+window.chooseSubject=chooseSubject;
+window.openLesson=openLesson;
+window.goHome=goHome;
+window.goSubjects=goSubjects;
+window.goLessons=goLessons;
+
 function showScreen(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  document.getElementById(id).classList.add("active");
@@ -366,7 +385,7 @@ function chooseGrade(g){
   const card=document.createElement("div");
   card.className="card subject";
   card.innerHTML='<span class="emoji">'+icon+'</span><strong>'+name+'</strong>';
-  card.onclick=()=>chooseSubject(name);
+  card.addEventListener("click",()=>chooseSubject(name));
   grid.appendChild(card);
  });
  showScreen("subjects");
@@ -385,7 +404,7 @@ function chooseSubject(name){
    const item=document.createElement("div");
    item.className="lesson-card";
    item.textContent="📘 الدرس "+(i+1)+" : "+lesson.title;
-   item.onclick=()=>openLesson(i);
+   item.addEventListener("click",()=>openLesson(i));
    list.appendChild(item);
   });
  }
@@ -410,7 +429,7 @@ function openLesson(index){
    const btn=document.createElement("button");
    btn.className="answer";
    btn.textContent=choice;
-   btn.onclick=()=>{
+   btn.addEventListener("click",()=>{
     if(j===q[2]){
      btn.classList.add("correct");
      feedback.textContent="✓ أحسنت! إجابة صحيحة.";
@@ -422,7 +441,7 @@ function openLesson(index){
      feedback.textContent="✗ إجابة غير صحيحة، حاول مرة أخرى.";
      feedback.style.color="#c62828";
     }
-   };
+   });
    box.appendChild(btn);
   });
   box.appendChild(feedback);
@@ -436,3 +455,4 @@ function goLessons(){showScreen("lessons")}
 </script>
 </body>
 </html>
+
