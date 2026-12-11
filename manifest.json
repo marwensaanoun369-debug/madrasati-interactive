@@ -1,0 +1,21 @@
+{
+  "name": "مدرستي التفاعلية",
+  "short_name": "مدرستي",
+  "description": "منصة تعليمية تفاعلية للمربي مروان سعنون",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#edf6fc",
+  "theme_color": "#19364c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
