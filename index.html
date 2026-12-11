@@ -61,7 +61,6 @@ footer{text-align:center;padding:20px;color:#547185;font-size:14px}
 </style>
 </head>
 <body>
-
 <header>
 <div class="hero">
 <svg viewBox="0 0 1000 270" role="img" aria-label="مدرستي التفاعلية، محتوى تعليمي وفق البرامج الرسمية التونسية">
@@ -142,7 +141,6 @@ q:[
 ["امتد إشعاع قرطاج في:",["المحيط الهادئ","حوض البحر الأبيض المتوسط","القطب الجنوبي"],1]
 ]}
 ],
-
 "5|الجغرافيا":[
 {
 title:"موقع البلاد التونسية",
@@ -168,7 +166,6 @@ q:[
 ["الهضاب هي:",["أراض منخفضة جداً","أراض مرتفعة شبه مستوية","بحار واسعة"],1]
 ]}
 ],
-
 "5|التربية المدنية":[
 {
 title:"توزيع الأدوار داخل العائلة",
@@ -193,7 +190,6 @@ q:[
 ["المحافظة على نظافة القسم:",["سلوك إيجابي","سلوك سلبي","أمر غير مهم"],0]
 ]}
 ],
-
 "6|الجغرافيا":[
 {
 title:"المغرب العربي: البلدان والموقع والمساحة",
@@ -219,11 +215,9 @@ q:[
 ]}
 ]
 };
-
 let currentGrade=1;
 let currentSubject="";
 let currentLessonIndex=0;
-
 document.querySelectorAll("[data-grade]").forEach(card=>{
  card.addEventListener("click",()=>{
   chooseGrade(Number(card.dataset.grade));
@@ -235,14 +229,12 @@ document.querySelectorAll("[data-grade]").forEach(card=>{
   }
  });
 });
-
 window.chooseGrade=chooseGrade;
 window.chooseSubject=chooseSubject;
 window.openLesson=openLesson;
 window.goHome=goHome;
 window.goSubjects=goSubjects;
 window.goLessons=goLessons;
-
 function showScreen(id){
  document.querySelectorAll(".screen").forEach(s=>{
   s.classList.remove("active");
@@ -250,172 +242,122 @@ function showScreen(id){
  document.getElementById(id).classList.add("active");
  window.scrollTo(0,0);
 }
-
 function chooseGrade(g){
  currentGrade=g;
-
  const gradeNames=[
   "الأولى","الثانية","الثالثة",
   "الرابعة","الخامسة","السادسة"
  ];
-
  document.getElementById("gradeTitle").textContent=
   "مواد السنة "+gradeNames[g-1];
-
  const grid=document.getElementById("subjectGrid");
  grid.innerHTML="";
-
  subjects[g].forEach(([name,icon])=>{
   const card=document.createElement("div");
   card.className="card subject";
-
   const emoji=document.createElement("span");
   emoji.className="emoji";
   emoji.textContent=icon;
-
   const strong=document.createElement("strong");
   strong.textContent=name;
-
   card.appendChild(emoji);
   card.appendChild(strong);
-
   card.addEventListener("click",()=>{
    chooseSubject(name);
   });
-
   grid.appendChild(card);
  });
-
  showScreen("subjects");
 }
-
 function chooseSubject(name){
  currentSubject=name;
-
  const gradeNames=[
   "الأولى","الثانية","الثالثة",
   "الرابعة","الخامسة","السادسة"
- ];
-
+ ]
  document.getElementById("subjectTitle").textContent=
   "السنة "+gradeNames[currentGrade-1]+" – "+name;
-
  const key=currentGrade+"|"+name;
  const list=document.getElementById("lessonList");
-
  list.innerHTML="";
-
  const data=lessons[key]||[];
-
  if(!data.length){
   list.innerHTML=
    '<div class="panel"><h3>📚 دروس '+name+
    '</h3><p>سيتم إضافة الدروس والأنشطة قريباً وفق البرامج الرسمية التونسية.</p></div>';
- }else{
+ }else
   data.forEach((lesson,i)=>{
    const item=document.createElement("div");
    item.className="lesson-card";
    item.textContent="📘 الدرس "+(i+1)+" : "+lesson.title;
-
    item.addEventListener("click",()=>{
     openLesson(i);
    });
-
    list.appendChild(item);
   });
  }
-
  showScreen("lessons");
 }
-
 function openLesson(index){
  const data=lessons[currentGrade+"|"+currentSubject];
-
  if(!data || !data[index]){
   alert("عذراً، لم يتم العثور على هذا الدرس.");
   return;
  }
-
  currentLessonIndex=index;
-
  const lesson=data[index];
-
  document.getElementById("lessonTitle").textContent=
   lesson.title;
-
  document.getElementById("lessonBody").innerHTML=
   lesson.body;
-
  const area=document.getElementById("exerciseArea");
-
  area.innerHTML="<h3>✏️ تمارين تفاعلية</h3>";
-
  lesson.q.forEach((q,i)=>{
   const box=document.createElement("div");
   box.className="exercise";
-
   const title=document.createElement("strong");
   title.textContent="السؤال "+(i+1)+" : "+q[0];
-
   box.appendChild(title);
-
   const feedback=document.createElement("div");
   feedback.className="feedback";
-
   q[1].forEach((choice,j)=>{
    const btn=document.createElement("button");
-
    btn.className="answer";
    btn.textContent=choice;
-
    btn.addEventListener("click",()=>{
     if(btn.disabled) return;
-
     if(j===q[2]){
      btn.classList.add("correct");
-
      feedback.textContent=
       "✓ أحسنت! إجابة صحيحة.";
-
      feedback.style.color="#16833b";
-
      box.querySelectorAll(".answer").forEach(b=>{
       b.disabled=true;
      });
-
     }else{
      btn.classList.add("wrong");
      btn.disabled=true;
-
      feedback.textContent=
       "✗ إجابة غير صحيحة، حاول مرة أخرى.";
-
      feedback.style.color="#c62828";
     }
    });
-
    box.appendChild(btn);
   });
-
   box.appendChild(feedback);
   area.appendChild(box);
  });
-
  showScreen("content");
 }
-
 function goHome(){
  showScreen("home");
 }
-
 function goSubjects(){
  showScreen("subjects");
 }
-
 function goLessons(){
  showScreen("lessons");
 }
-
 </script>
 </body>
 </html>
