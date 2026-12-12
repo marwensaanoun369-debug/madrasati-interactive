@@ -237,8 +237,66 @@ footer{
  <br>المربي مروان سعنون
 </footer>
 
-<!-- تحميل الدروس من الملف المستقل -->
+<!-- تحميل ملف الدروس القديم -->
 <script src="./lessons.js"></script>
+
+<!-- الاحتفاظ بنسخة من الدروس القديمة قبل تحميل الملفات الجديدة -->
+<script>
+window.__legacyLessons = JSON.parse(
+ JSON.stringify(window.lessons || {})
+);
+</script>
+
+<!-- تحميل ملفات المستويات -->
+<script src="./niveau2.js"></script>
+<script src="./niveau5.js"></script>
+<script src="./niveau6.js"></script>
+
+<!-- دمج الدروس القديمة والجديدة دون تكرار -->
+<script>
+(function(){
+
+ const oldLessons = window.__legacyLessons || {};
+ const newLessons = window.lessons || {};
+
+ function normalizeTitle(title){
+  return String(title || "")
+   .replace(/\s+/g,"")
+   .replace(/و?نتائجها$/,"");
+ }
+
+ const keys = new Set([
+  ...Object.keys(oldLessons),
+  ...Object.keys(newLessons)
+ ]);
+
+ keys.forEach(function(key){
+
+  const combined = [];
+  const seen = new Set();
+
+  const newList = newLessons[key] || [];
+  const oldList = oldLessons[key] || [];
+
+  [...newList,...oldList].forEach(function(lesson){
+
+   const normalized = normalizeTitle(lesson.title);
+
+   if(!seen.has(normalized)){
+    seen.add(normalized);
+    combined.push(lesson);
+   }
+
+  });
+
+  window.lessons[key] = combined;
+
+ });
+
+ delete window.__legacyLessons;
+
+})();
+</script>
 
 <script>
 /* المستويات والمواد */
@@ -281,7 +339,7 @@ const subjects = {
  ]
 };
 
-/* قراءة الدروس من الملف الخارجي */
+/* قراءة الدروس بعد دمج الملفات */
 const lessons = window.lessons || {};
 
 /* متغيرات التنقل */
@@ -360,7 +418,12 @@ function chooseGrade(grade){
 
 function chooseSubject(subject){
  currentSubject=subject;
- const key=currentGrade+"|"+subject;
+
+ /* معالجة اختلاف تسمية رياضيات السنة السادسة */
+ const key = (currentGrade===6 && subject==="رياضيات")
+  ? "6|الرياضيات"
+  : currentGrade+"|"+subject;
+
  currentLessons=lessons[key]||[];
 
  document.getElementById("lessonsTitle").textContent=
@@ -434,19 +497,16 @@ function buildQuiz(questions){
    button.textContent=answer;
 
    button.onclick=()=>{
-    /* لا نسمح بإعادة الضغط على الخيار الذي تمت تجربته */
     if(button.classList.contains("wrong") ||
        button.classList.contains("correct")){
      return;
     }
 
     if(j===q[2]){
-     /* الأخضر يظهر فقط عند اختيار الإجابة الصحيحة */
      button.classList.add("correct");
      feedback.textContent="✓ إجابة صحيحة، أحسنت!";
      feedback.style.color="#16833b";
     }else{
-     /* الإجابة الخاطئة تصبح حمراء فقط */
      button.classList.add("wrong");
      feedback.textContent="✗ إجابة غير صحيحة، حاول مرة أخرى.";
      feedback.style.color="#bd3030";
