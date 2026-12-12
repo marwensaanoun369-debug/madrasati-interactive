@@ -14,44 +14,20 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Tahoma,Arial,sans-serif;
- background:linear-gradient(135deg,#edf5ff,#f9f4e9);
- color:#19344b;
-}
-header{
- background:linear-gradient(135deg,#101b31,#263d5d);
- color:#fff;padding:20px 12px;text-align:center;
- border-bottom:5px solid #d6ae55;
- box-shadow:0 4px 15px #0003;
-}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#edf5ff,#f9f4e9);color:#19344b}
+header{background:linear-gradient(135deg,#101b31,#263d5d);color:#fff;padding:20px 12px;text-align:center;border-bottom:5px solid #d6ae55;box-shadow:0 4px 15px #0003}
 header h1{margin:0;font-size:25px;color:#f6d889}
 header p{margin:9px 0 0;font-size:14px}
-nav{
- display:flex;flex-wrap:wrap;justify-content:center;
- gap:8px;padding:12px;background:#fff;
- box-shadow:0 3px 10px #0001;
-}
-nav button,.back-btn{
- border:0;border-radius:10px;padding:10px 15px;
- background:#243c5b;color:white;font-size:14px;cursor:pointer;
-}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;background:#fff;box-shadow:0 3px 10px #0001}
+nav button,.back-btn{border:0;border-radius:10px;padding:10px 15px;background:#243c5b;color:white;font-size:14px;cursor:pointer}
 nav button:hover,.back-btn:hover{background:#c99d3d}
 main{max-width:1100px;margin:auto;padding:16px}
 .screen{display:none}
 .screen.active{display:block}
 .heading{text-align:center;color:#203d60;margin:12px 0 22px;font-size:23px}
 .subheading{text-align:center;color:#8b6725;margin:8px 0 20px}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:15px;
-}
-.tile{
- border:1px solid #e2d5b7;border-radius:18px;
- padding:18px 10px;background:linear-gradient(145deg,#fff,#f7f0df);
- box-shadow:0 5px 13px #172b4618;text-align:center;
- cursor:pointer;transition:.2s;min-height:125px;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.tile{border:1px solid #e2d5b7;border-radius:18px;padding:18px 10px;background:linear-gradient(145deg,#fff,#f7f0df);box-shadow:0 5px 13px #172b4618;text-align:center;cursor:pointer;transition:.2s;min-height:125px}
 .tile:hover{transform:translateY(-4px);box-shadow:0 8px 18px #172b4630}
 .tile .symbol{font-size:40px;display:block;margin-bottom:10px}
 .tile strong{font-size:16px;color:#243e5e}
@@ -69,16 +45,9 @@ main{max-width:1100px;margin:auto;padding:16px}
 .subject-islamic{border-bottom:5px solid #299c79}
 .subject-french{border-bottom:5px solid #647cc9}
 .subject-english{border-bottom:5px solid #d36b73}
-.panel{
- background:#fff;border-radius:16px;padding:18px;
- margin:12px 0;box-shadow:0 4px 15px #00000012;line-height:1.9;
-}
+.panel{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 4px 15px #00000012;line-height:1.9}
 .panel h3{color:#9b742c;margin-top:0}
-.lesson-card{
- background:#fff;padding:16px;border-radius:14px;margin:12px 0;
- border-right:5px solid #d3a74e;
- box-shadow:0 3px 10px #0001;cursor:pointer;
-}
+.lesson-card{background:#fff;padding:16px;border-radius:14px;margin:12px 0;border-right:5px solid #d3a74e;box-shadow:0 3px 10px #0001;cursor:pointer}
 .lesson-card:hover{background:#fff9e9}
 .lesson-card strong{color:#254563}
 .lesson-content{line-height:2;font-size:17px}
@@ -87,31 +56,17 @@ main{max-width:1100px;margin:auto;padding:16px}
 .lesson-content td,.lesson-content th{border:1px solid #b9c9d7;padding:9px}
 .lesson-content th{background:#e8eff7}
 .quiz-question{background:#f2f7fc;border-radius:13px;padding:15px;margin:16px 0}
-.answer{
- display:block;width:100%;text-align:right;margin:8px 0;padding:12px;
- border:1px solid #cbd8e4;border-radius:10px;background:white;
- cursor:pointer;font-size:15px;
-}
+.answer{display:block;width:100%;text-align:right;margin:8px 0;padding:12px;border:1px solid #cbd8e4;border-radius:10px;background:white;cursor:pointer;font-size:15px}
 .answer.correct{background:#d8f5df;border-color:#209a43;color:#12652a}
 .answer.wrong{background:#ffe0e0;border-color:#d33;color:#a00}
 .feedback{font-weight:bold;margin-top:8px}
-.action-btn{
- background:#c99d3d;color:#172b43;border:0;border-radius:10px;
- padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px;
-}
+.action-btn{background:#c99d3d;color:#172b43;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px}
 .action-btn:hover{background:#e2bd69}
 footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;padding:18px}
 .small-note{font-size:13px;color:#66798b;text-align:center}
-.activity-box{
- background:linear-gradient(145deg,#f0fbfa,#fff);
- border:2px solid #b8e2dc;border-radius:16px;padding:16px;margin:18px 0;
-}
+.activity-box{background:linear-gradient(145deg,#f0fbfa,#fff);border:2px solid #b8e2dc;border-radius:16px;padding:16px;margin:18px 0}
 .activity-box h3{color:#167d75}
-.activity-item,.activity-choice{
- display:block;width:100%;padding:12px;margin:8px 0;
- border:1px solid #b9d5d3;border-radius:11px;
- background:#fff;text-align:center;font-size:16px;cursor:pointer;color:#19344b;
-}
+.activity-item,.activity-choice{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #b9d5d3;border-radius:11px;background:#fff;text-align:center;font-size:16px;cursor:pointer;color:#19344b}
 .activity-item:hover,.activity-choice:hover{background:#e5f7f4}
 .activity-item.selected{background:#d8f2ed;border:2px solid #159688}
 .activity-item.done{background:#d8f5df;border:2px solid #209a43}
@@ -125,147 +80,446 @@ footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;paddin
 .activity-order{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
 .activity-order button{padding:10px;border:1px solid #cbd8e4;border-radius:9px;background:#fff;cursor:pointer}
 .category-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 18px}
-.category-tab{
- border:1px solid #c8ad70;border-radius:20px;padding:9px 15px;
- background:#fff;color:#29435e;cursor:pointer;font-size:14px;
-}
+.category-tab{border:1px solid #c8ad70;border-radius:20px;padding:9px 15px;background:#fff;color:#29435e;cursor:pointer;font-size:14px}
 .category-tab.active{background:#243c5b;color:#fff;border-color:#243c5b}
 @media(max-width:500px){
- header h1{font-size:20px}
- .heading{font-size:20px}
- .tile{min-height:110px;padding:13px 7px}
- .tile .symbol{font-size:34px}
- .activity-pair{grid-template-columns:1fr}
+header h1{font-size:20px}
+.heading{font-size:20px}
+.tile{min-height:110px;padding:13px 7px}
+.tile .symbol{font-size:34px}
+.activity-pair{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 <header>
- <h1>📚 مدرستي التفاعلية</h1>
- <p>فضاء التعلم والاكتشاف والنجاح</p>
- <p><strong>إعداد المربي مروان سعنون</strong></p>
+<h1>📚 مدرستي التفاعلية</h1>
+<p>فضاء التعلم والاكتشاف والنجاح</p>
+<p><strong>إعداد المربي مروان سعنون</strong></p>
 </header>
 
 <nav>
- <button onclick="goHome()">🏠 الرئيسية</button>
- <button onclick="goSubjects()">📘 المواد</button>
- <button onclick="goLessons()">📖 الدروس</button>
+<button onclick="goHome()">🏠 الرئيسية</button>
+<button onclick="goSubjects()">📘 المواد</button>
+<button onclick="goLessons()">📖 الدروس</button>
 </nav>
 
 <main>
 <section id="home" class="screen active">
- <h2 class="heading">🌟 اختر مستواك الدراسي</h2>
- <p class="subheading">من السنة الأولى إلى السنة السادسة ابتدائي</p>
- <div class="grid" id="gradesGrid"></div>
+<h2 class="heading">🌟 اختر مستواك الدراسي</h2>
+<p class="subheading">من السنة الأولى إلى السنة السادسة ابتدائي</p>
+<div class="grid" id="gradesGrid"></div>
 </section>
 
 <section id="subjects" class="screen">
- <button class="back-btn" onclick="goHome()">↩ العودة إلى المستويات</button>
- <h2 class="heading" id="subjectsTitle">مواد المستوى</h2>
- <div class="grid" id="subjectsGrid"></div>
+<button class="back-btn" onclick="goHome()">↩ العودة إلى المستويات</button>
+<h2 class="heading" id="subjectsTitle">مواد المستوى</h2>
+<div class="grid" id="subjectsGrid"></div>
 </section>
 
 <section id="lessons" class="screen">
- <button class="back-btn" onclick="goSubjects()">↩ العودة إلى المواد</button>
- <h2 class="heading" id="lessonsTitle">قائمة الدروس</h2>
- <div id="categoryTabs" class="category-tabs" style="display:none"></div>
- <div id="lessonsList"></div>
+<button class="back-btn" onclick="goSubjects()">↩ العودة إلى المواد</button>
+<h2 class="heading" id="lessonsTitle">قائمة الدروس</h2>
+<div id="categoryTabs" class="category-tabs" style="display:none"></div>
+<div id="lessonsList"></div>
 </section>
 
 <section id="content" class="screen">
- <button class="back-btn" onclick="goLessons()">↩ العودة إلى الدروس</button>
- <h2 class="heading" id="contentTitle">عنوان الدرس</h2>
- <div class="panel"><div id="lessonBody" class="lesson-content"></div></div>
- <div id="quizArea" class="panel"></div>
- <div id="activityArea" class="panel"></div>
- <div style="text-align:center">
-  <button class="action-btn" onclick="goLessons()">📚 بقية الدروس</button>
-  <button class="action-btn" onclick="goHome()">🏠 الرئيسية</button>
- </div>
+<button class="back-btn" onclick="goLessons()">↩ العودة إلى الدروس</button>
+<h2 class="heading" id="contentTitle">عنوان الدرس</h2>
+<div class="panel"><div id="lessonBody" class="lesson-content"></div></div>
+<div id="quizArea" class="panel"></div>
+<div id="activityArea" class="panel"></div>
+<div style="text-align:center">
+<button class="action-btn" onclick="goLessons()">📚 بقية الدروس</button>
+<button class="action-btn" onclick="goHome()">🏠 الرئيسية</button>
+</div>
 </section>
 </main>
 
 <footer>
- مدرستي التفاعلية © 2026
- <br>المربي مروان سعنون
+مدرستي التفاعلية © 2026
+<br>المربي مروان سعنون
 </footer>
 
-<!-- تحميل ملفات الدروس -->
+<!-- تحميل الدروس القديمة -->
 <script src="./lessons.js"></script>
 <script>
 window.__legacyLessons=JSON.parse(JSON.stringify(window.lessons||{}));
 </script>
 
-<!-- السنة الأولى -->
-<script src="./niveau1.js"></script>
-
-<!-- بقية المستويات -->
+<!-- تحميل بقية المستويات -->
 <script src="./niveau2.js"></script>
 <script src="./niveau5.js"></script>
 <script src="./niveau6.js"></script>
 <script src="./qawaed6.js"></script>
 
-<!-- دمج الدروس دون حذف المحتوى القديم -->
+<!-- =================================================
+     دروس السنة الأولى مدمجة مباشرة داخل index.html
+================================================== -->
+<script>
+window.lessons=window.lessons||{};
+
+(function(){
+
+function makeLesson(title,symbol,color,content,quiz){
+return {
+ title:title,
+ body:`
+ <div style="direction:rtl;text-align:right;line-height:2.1;font-size:18px;color:#20364f">
+ <div style="background:${color};border:2px solid #d6b56d;border-radius:16px;padding:16px;text-align:center;margin-bottom:18px">
+ <div style="font-size:55px">${symbol}</div>
+ <h2 style="margin:5px 0;color:#20364f">${title}</h2>
+ <div style="font-size:14px;color:#77633e">السنة الأولى ابتدائي</div>
+ </div>
+ ${content}
+ <div style="background:#fff7df;border-right:5px solid #d6a52c;border-radius:10px;padding:12px;margin-top:18px">
+ ⭐ تذكّر: تعلّم خطوة خطوة، وفكّر جيدًا قبل الإجابة.
+ </div>
+ </div>`,
+ quiz:quiz
+};
+}
+
+function section(title,text){
+return `<div style="margin:14px 0;padding:13px;background:#f4f7fb;border-radius:12px;border:1px solid #dce5ef">
+<h3 style="color:#1e5275;margin:0 0 8px">${title}</h3>${text}</div>`;
+}
+
+const math=[
+makeLesson("الأعداد من 0 إلى 5","🔢","#e8f3fc",
+section("أتعرف الأعداد","الأعداد تساعدنا على العدّ ومعرفة عدد الأشياء حولنا.")+
+section("أقرأ وأعدّ","<div style='font-size:32px;text-align:center'>0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣</div>🍎 = 1 تفاحة<br>🍎🍎 = 2<br>🍎🍎🍎 = 3<br>🍎🍎🍎🍎 = 4<br>🍎🍎🍎🍎🍎 = 5")+
+section("أربط العدد بالكمية","العدد 2 يمثّل شيئين، والعدد 4 يمثّل أربعة أشياء."),
+[
+["كم تفاحة؟ 🍎🍎🍎",["2","3","4"],1],
+["ما العدد الذي يأتي بعد 3؟",["2","4","5"],1],
+["ما العدد الذي يمثّل لا شيء؟",["0","1","2"],0],
+["كم إصبعًا في يد واحدة؟",["3","4","5"],2]
+]),
+
+makeLesson("الأعداد من 6 إلى 9","🧮","#eaf5ed",
+section("أتعرف الأعداد","نتعلم اليوم الأعداد 6 و7 و8 و9.")+
+section("أعدّ وألاحظ","<div style='font-size:32px;text-align:center'>6️⃣ 7️⃣ 8️⃣ 9️⃣</div>🍓🍓🍓🍓🍓🍓 = 6<br>⭐️⭐️⭐️⭐️⭐️⭐️⭐️ = 7<br>⚽⚽⚽⚽⚽⚽⚽⚽ = 8<br>🌼🌼🌼🌼🌼🌼🌼🌼🌼 = 9")+
+section("أكمل السلسلة","6 ثم 7 ثم 8 ثم 9."),
+[
+["ما العدد بعد 6؟",["5","7","8"],1],
+["ما العدد الذي يسبق 9؟",["7","8","6"],1],
+["كم نجمة؟ ⭐️⭐️⭐️⭐️⭐️⭐️⭐️",["6","7","8"],1],
+["ما أكبر عدد؟",["6","8","9"],2]
+]),
+
+makeLesson("المقارنة والترتيب","⚖️","#fff1dc",
+section("أقارن بين مجموعتين","نستعمل: أكثر من، أقل من، يساوي.")+
+section("أمثلة","🍎🍎🍎 أقل من 🍎🍎🍎🍎<br>3 أقل من 4<br>⭐️⭐️⭐️ يساوي 🌼🌼🌼")+
+section("السابق والتالي","العدد السابق يأتي قبل العدد، والعدد التالي يأتي بعده."),
+[
+["أيهما أكبر: 3 أم 5؟",["3","5","متساويان"],1],
+["ما العدد السابق لـ 4؟",["3","5","6"],0],
+["ما العدد التالي لـ 7؟",["6","8","9"],1],
+["أكمل: 2، 3، ...، 5",["1","4","6"],1]
+]),
+
+makeLesson("الأشكال الهندسية والمواقع","🔺","#f4eafb",
+section("أتعرف الأشكال","🔺 مثلث: له ثلاثة أضلاع.<br>🟦 مربع: له أربعة أضلاع متساوية.<br>▭ مستطيل: له أربعة أضلاع.<br>⚪ دائرة: شكل مستدير.")+
+section("أحدد المواقع","فوق: الشمس فوق البيت ☀️🏠<br>تحت: القط تحت الطاولة 🐈<br>يمين ويسار: أستعملهما لتحديد مكان الأشياء.")+
+section("ألاحظ محيطي","أبحث في القسم عن شيء دائري وشيء مربع وشيء مستطيل."),
+[
+["كم ضلعًا للمثلث؟",["2","3","4"],1],
+["أي شكل مستدير؟",["مربع","مثلث","دائرة"],2],
+["كم ضلعًا للمربع؟",["3","4","5"],1],
+["أين توجد الشمس في الرسم؟",["فوق البيت","تحت البيت","داخل البيت"],0]
+])
+];
+
+const science=[
+makeLesson("جسم الإنسان والحواس الخمس","🧒","#e4f5ef",
+section("أتعرف جسمي","يتكوّن جسمي من الرأس والجذع والذراعين والساقين.")+
+section("حواسي الخمس","👁️ العين: الرؤية.<br>👂 الأذن: السمع.<br>👃 الأنف: الشم.<br>👅 اللسان: الذوق.<br>✋ الجلد: اللمس.")+
+section("أحافظ على حواسي","لا أضع أشياء حادة في أذني، ولا أنظر مباشرة إلى الشمس، وأحافظ على نظافة جسمي."),
+[
+["بأي عضو نرى؟",["العين","الأذن","الأنف"],0],
+["بأي عضو نسمع؟",["اللسان","الأذن","اليد"],1],
+["ما حاسة تمييز الروائح؟",["الشم","اللمس","السمع"],0],
+["بأي عضو نتذوق؟",["العين","اللسان","الأذن"],1]
+]),
+
+makeLesson("النظافة والصحة","🧼","#e8f2ff",
+section("أحافظ على نظافة جسمي","🧼 أغسل يديّ بالماء والصابون.<br>🪥 أنظف أسناني.<br>🚿 أستحم بانتظام.<br>👕 أرتدي ملابس نظيفة.")+
+section("متى أغسل يديّ؟","قبل الأكل، وبعد استعمال المرحاض، وبعد اللعب، وعندما تتسخان.")+
+section("عادات صحية","أنام مبكرًا، وأتناول غذاء متنوعًا، وأمارس الحركة واللعب."),
+[
+["بماذا نغسل أيدينا؟",["بالتراب","بالماء والصابون","بالزيت"],1],
+["متى أنظف أسناني؟",["بانتظام","مرة في الشهر","لا أنظفها"],0],
+["أي عادة تحافظ على الصحة؟",["السهر دائمًا","الغذاء المتنوع","إهمال النظافة"],1],
+["ماذا أفعل قبل الأكل؟",["أغسل يديّ","ألعب بالتراب","أهمل النظافة"],0]
+]),
+
+makeLesson("النباتات وأجزاؤها","🌱","#e9f6e4",
+section("أتعرف النبتة","تتكوّن النبتة من أجزاء تساعدها على النمو.")+
+section("أجزاء النبتة","<div style='font-size:60px;text-align:center'>🌳</div><b>الجذر - الساق - الأوراق - الزهرة - الثمرة</b>")+
+section("وظائف الأجزاء","الجذر يثبت النبتة ويمتص الماء.<br>الساق يحمل الأوراق والأزهار.<br>الأوراق تساعد النبتة على صنع غذائها.<br>الثمرة قد تحتوي على بذور.")+
+section("ماذا تحتاج النبتة؟","تحتاج إلى الماء والهواء والضوء والتربة المناسبة."),
+[
+["أي جزء يثبت النبتة؟",["الجذر","الزهرة","الثمرة"],0],
+["ماذا تحتاج النبتة للنمو؟",["الماء والضوء","الحجارة فقط","الظلام دائمًا"],0],
+["أين نجد البذور غالبًا؟",["في الثمرة","في الهواء","في الماء"],0],
+["أي جزء يحمل الأوراق؟",["الساق","الجذر","البذرة"],0]
+]),
+
+makeLesson("الحيوانات وبيئات عيشها","🐾","#fff2e2",
+section("أتعرف الحيوانات","تعيش الحيوانات في أوساط مختلفة، منها اليابسة والماء والهواء.")+
+section("حيوانات أليفة وبرية","🐈 القط حيوان أليف.<br>🐕 الكلب حيوان أليف.<br>🦁 الأسد حيوان بري.<br>🐘 الفيل حيوان بري.")+
+section("أحترم الحيوانات","أوفر للحيوان الغذاء والماء، ولا أؤذيه، ولا أقترب من الحيوان البري."),
+[
+["أين يعيش السمك؟",["في الماء","في الصحراء","على الأشجار"],0],
+["أي حيوان أليف؟",["القط","الأسد","النمر"],0],
+["أي حيوان بري؟",["الدجاجة","الأسد","القطة"],1],
+["كيف أتعامل مع الحيوانات؟",["أؤذيها","أرفق بها","أحرمها من الماء"],1]
+])
+];
+
+const reading=[
+makeLesson("أقرأ كلمات من محيطي","📖","#e8f1ff",
+section("أقرأ وأفهم","أقرأ الكلمات بهدوء، وألاحظ الحروف التي تتكوّن منها.")+
+section("كلمات أقرؤها","<div style='font-size:30px;text-align:center;color:#245b83'>بَابٌ - بَيْتٌ - أُمٌّ - أَبٌ</div>")+
+section("أقرأ الجمل","هذا بيتٌ.<br>هذه أمّي.<br>أبي في البيت.")+
+section("أفهم ما أقرأ","أحاول معرفة معنى الكلمة أو الجملة، وأربطها بما أعرفه."),
+[
+["ما معنى كلمة أمّي؟",["والدتي","صديقي","معلّمي"],0],
+["أكمل: هذا ...",["بيت","يشرب","يلعب"],0],
+["من أفراد العائلة؟",["الأم","الكرسي","القلم"],0],
+["أين نجد الباب؟",["في البيت","في السماء","في البحر"],0]
+]),
+
+makeLesson("أقرأ نصًا قصيرًا: أسرتي","👨‍👩‍👧","#fff1e7",
+section("النص","<div style='background:#fff;padding:15px;border-radius:12px;font-size:21px'>أنا سامي. أعيش مع أسرتي. أحب أمي وأبي. أساعدهما في ترتيب البيت.</div>")+
+section("أفهم النص","سامي طفل يعيش مع أسرته، ويحب والديه ويساعدهما.")+
+section("أجيب شفويًا","من هو الطفل؟<br>مع من يعيش؟<br>كيف يساعد والديه؟"),
+[
+["ما اسم الطفل؟",["سامي","علي","كريم"],0],
+["مع من يعيش سامي؟",["مع أسرته","وحده","في المدرسة"],0],
+["ماذا يفعل سامي؟",["يساعد والديه","يهدم البيت","يهمل أسرته"],0],
+["هل يحب سامي والديه؟",["نعم","لا","لا نعرف"],0]
+]),
+
+makeLesson("أقرأ نصًا قصيرًا: في المدرسة","🏫","#eaf5ee",
+section("النص","<div style='background:#fff;padding:15px;border-radius:12px;font-size:21px'>ذهبت مريم إلى المدرسة. دخلت القسم. فتحت كتابها وجلست في مكانها. استمعت إلى المعلمة.</div>")+
+section("أفهم النص","مريم تلميذة تحترم المدرسة وتستعد للتعلم.")+
+section("ألاحظ الكلمات","مدرسة - قسم - كتاب - معلمة."),
+[
+["إلى أين ذهبت مريم؟",["المدرسة","السوق","الشاطئ"],0],
+["ماذا فتحت مريم؟",["كتابها","نافذتها","حقيبتها"],0],
+["من استمعت إليه؟",["المعلمة","البائع","الطبيب"],0],
+["أين جلست مريم؟",["في مكانها","في الشارع","في الحديقة"],0]
+]),
+
+makeLesson("أقرأ نصًا قصيرًا: في الحديقة","🌷","#f1eafa",
+section("النص","<div style='background:#fff;padding:15px;border-radius:12px;font-size:21px'>خرجت ليلى إلى الحديقة. شاهدت أزهارًا جميلة وفراشات ملونة. سقت النبتة بالماء.</div>")+
+section("أفهم النص","ليلى تحب الطبيعة، وقد سقت النبتة بالماء.")+
+section("أجيب","أين ذهبت ليلى؟<br>ماذا شاهدت؟<br>بماذا سقت النبتة؟"),
+[
+["أين ذهبت ليلى؟",["إلى الحديقة","إلى البحر","إلى المستشفى"],0],
+["ماذا شاهدت؟",["أزهارًا وفراشات","سيارات","أسماكًا"],0],
+["بماذا سقت النبتة؟",["بالماء","بالزيت","بالعصير"],0],
+["هل اهتمت ليلى بالنبتة؟",["نعم","لا","لا نعرف"],0]
+])
+];
+
+const writing=[
+makeLesson("أكتب اسمي وأتعرف نفسي","✍️","#fceaf3",
+section("أتعلم تقديم نفسي","أستعمل كلمات بسيطة للتعريف بنفسي.")+
+section("أكمل الجمل","اسمي ............<br>عمري ............ سنوات.<br>أدرس في السنة الأولى.")+
+section("أتدرب على الكتابة","أكتب اسمي بخط واضح، وأترك مسافة بين الكلمات."),
+[
+["بماذا أبدأ التعريف بنفسي؟",["اسمي...","السماء...","الكرسي..."],0],
+["أكمل: أنا ...",["تلميذ","تفاحة","قلم"],0],
+["أين أدرس؟",["في المدرسة","في البحر","في السوق"],0],
+["ماذا أستعمل للكتابة؟",["القلم","الملعقة","الكرة"],0]
+]),
+
+makeLesson("أكوّن جملة مفيدة","📝","#e9f2ff",
+section("ما الجملة؟","الجملة كلمات مرتبة تعطينا معنى مفهومًا.")+
+section("أمثلة","أنا أحب أمي.<br>يلعب الطفل بالكرة.<br>تشرق الشمس صباحًا.")+
+section("أرتب أفكاري","أختار كلمات مناسبة، ثم أرتبها لأكوّن جملة مفيدة.")+
+section("أنتج جملة","أكتب جملة عن أسرتي أو مدرستي أو لعبتي المفضلة."),
+[
+["أي عبارة جملة مفيدة؟",["الطفل يلعب.","في إلى.","قلم فوق."],0],
+["أكمل: تشرق ...",["الشمس","الحذاء","القلم"],0],
+["أكمل: أشرب ...",["الماء","الكتاب","الحقيبة"],0],
+["أي جملة تعبّر عن المدرسة؟",["أتعلم في المدرسة.","أسبح في القلم.","أنام في الكتاب."],0]
+]),
+
+makeLesson("أصف صورة بجمل بسيطة","🖼️","#fff1dc",
+section("ألاحظ الصورة","<div style='text-align:center;font-size:65px'>👧 🌳 ⚽ 🌞</div>")+
+section("أصف ما أراه","أرى طفلة في الحديقة.<br>الطفلة تلعب بالكرة.<br>الشمس مشرقة.")+
+section("أتعلم الوصف","أستعمل كلمات مثل: جميل، كبير، صغير، أخضر، نظيف.")+
+section("نشاط كتابي","أكتب جملتين تصفان صورة الحديقة."),
+[
+["ماذا أستعمل لوصف شيء؟",["كلمات مناسبة","أعداد فقط","حروف عشوائية"],0],
+["ما لون العشب غالبًا؟",["أخضر","أزرق","أسود"],0],
+["أكمل: الطفلة ... بالكرة.",["تلعب","تشرب","تنام"],0],
+["أي كلمة تصف حجمًا؟",["كبير","يكتب","يجري"],0]
+]),
+
+makeLesson("أكتب عن يومي في المدرسة","🎒","#e9f5e9",
+section("مراحل يومي","🌅 أستيقظ صباحًا.<br>🎒 أذهب إلى المدرسة.<br>📚 أتعلم وأقرأ.<br>🏠 أعود إلى البيت.")+
+section("كلمات الترتيب","أولًا، ثم، بعد ذلك، أخيرًا.")+
+section("أكتب فقرة قصيرة","أستيقظ صباحًا. ثم أذهب إلى المدرسة. أتعلم مع أصدقائي. أخيرًا أعود إلى البيت.")+
+section("نشاطي","أكتب ثلاث جمل عن يومي في المدرسة."),
+[
+["متى أذهب إلى المدرسة عادة؟",["صباحًا","منتصف الليل","قبل النوم"],0],
+["ماذا أفعل في القسم؟",["أتعلم","أهدم","أصرخ"],0],
+["أي كلمة تفيد الترتيب؟",["ثم","تفاحة","كرسي"],0],
+["أين أعود بعد المدرسة؟",["إلى البيت","إلى البحر","إلى القمر"],0]
+])
+];
+
+const language=[
+makeLesson("أتعرف الحرف والصوت","🔤","#eee8fa",
+section("ما الحرف؟","الحروف علامات نكتب بها الكلمات، ولكل حرف صوت نسمعه عند النطق.")+
+section("حروف وكلمات","<div style='font-size:40px;text-align:center;color:#65449b'>أ - ب - ت - م - س</div>ب: بَاب<br>م: مَاء<br>س: سَمَك<br>ت: تُفّاح")+
+section("أتدرب","أنطق الحرف بوضوح، وأبحث عن كلمات تبدأ به."),
+[
+["بأي حرف تبدأ كلمة باب؟",["ب","م","س"],0],
+["بأي حرف تبدأ كلمة سمك؟",["ت","س","أ"],1],
+["أي كلمة تبدأ بحرف الميم؟",["ماء","باب","تفاح"],0],
+["أيّها حرف؟",["ب","بيت","باب"],0]
+]),
+
+makeLesson("أميز بين الحرف والكلمة","🧩","#e8f4fc",
+section("أتعلم الفرق","الحرف جزء من الكلمة، والكلمة تتكوّن من حرف أو أكثر ولها معنى.")+
+section("أمثلة","<div style='font-size:28px;text-align:center'>ب ← حرف<br>بَاب ← كلمة<br>قَلَم ← كلمة</div>")+
+section("أصنف","م: حرف.<br>ماء: كلمة.<br>س: حرف.<br>سمك: كلمة."),
+[
+["أيّها حرف واحد؟",["م","ماء","مدرسة"],0],
+["أيّها كلمة؟",["ب","س","بيت"],2],
+["ممّ تتكوّن الكلمة؟",["من حروف","من صور فقط","من ألوان فقط"],0],
+["«قلم» ماذا تمثل؟",["كلمة","حرفًا واحدًا","عددًا"],0]
+]),
+
+makeLesson("أتعرف المقطع والكلمة","🔠","#f5eafa",
+section("أتعلم النطق","نستطيع تقسيم بعض الكلمات عند النطق إلى مقاطع صوتية.")+
+section("أمثلة","<div style='font-size:26px;text-align:center'>مَدْرَسَة<br>مَدْ / رَ / سَة</div>")+
+section("أتدرب","أنطق الكلمات ببطء: كِتاب، قَلَم، بَيْت، مَدْرَسَة."),
+[
+["ماذا أفعل لأتعرف المقاطع؟",["أنطق الكلمة ببطء","أغلق أذني","أحذف الحروف"],0],
+["أيّها كلمة؟",["كتاب","ك","ب"],0],
+["الكلمة تتكون من ...",["حروف","صور فقط","أرقام فقط"],0],
+["ما الكلمة التي نكتب بها؟",["قلم","شجرة","بحر"],0]
+]),
+
+makeLesson("أتعرف الجملة وعلامة الوقف","✏️","#fff1df",
+section("ما الجملة؟","الجملة مجموعة كلمات مرتبة تعطينا معنى تامًا.")+
+section("أمثلة","أحب مدرستي.<br>يلعب الطفل.<br>تطير العصفورة.")+
+section("علامة نهاية الجملة","نستعمل النقطة (.) في نهاية الجملة الخبرية عند الكتابة.")+
+section("ألاحظ الفرق","أحب أمي. ← جملة مفيدة.<br>أمي في ← كلام غير مكتمل."),
+[
+["أيّها جملة مفيدة؟",["أحب مدرستي.","في إلى.","قلم على."],0],
+["ماذا نضع في نهاية الجملة الخبرية؟",["النقطة","الفاصلة فقط","لا شيء دائمًا"],0],
+["أكمل: العصفورة ...",["تطير","قلم","نافذة"],0],
+["هل «في البيت» وحدها جملة تامة؟",["لا","نعم دائمًا","إنها عدد"],0]
+])
+];
+
+// تسجيل دروس السنة الأولى
+window.lessons["1|رياضيات"]=math;
+window.lessons["1|إيقاظ علمي"]=science;
+window.lessons["1|قراءة"]=reading;
+window.lessons["1|إنتاج كتابي"]=writing;
+window.lessons["1|قواعد اللغة"]=language;
+
+})();
+</script>
+
+<!-- دمج الدروس الجديدة مع القديمة دون حذفها -->
 <script>
 (function(){
- const oldLessons=window.__legacyLessons||{};
- const newLessons=window.lessons||{};
- function normalizeTitle(title){
-  return String(title||"").replace(/\s+/g,"").replace(/و?نتائجها$/,"");
- }
- const keys=new Set([...Object.keys(oldLessons),...Object.keys(newLessons)]);
- keys.forEach(function(key){
-  const combined=[];
-  const seen=new Set();
-  [...(newLessons[key]||[]),...(oldLessons[key]||[])].forEach(function(lesson){
-   const normalized=normalizeTitle(lesson.title);
-   if(!seen.has(normalized)){
-    seen.add(normalized);
-    combined.push(lesson);
-   }
-  });
-  window.lessons[key]=combined;
- });
- delete window.__legacyLessons;
+const oldLessons=window.__legacyLessons||{};
+const newLessons=window.lessons||{};
+
+function normalizeTitle(title){
+return String(title||"").replace(/\s+/g,"").replace(/و?نتائجها$/,"");
+}
+
+const keys=new Set([...Object.keys(oldLessons),...Object.keys(newLessons)]);
+
+keys.forEach(function(key){
+const combined=[];
+const seen=new Set();
+
+[...(newLessons[key]||[]),...(oldLessons[key]||[])].forEach(function(lesson){
+const normalized=normalizeTitle(lesson.title);
+if(!seen.has(normalized)){
+seen.add(normalized);
+combined.push(lesson);
+}
+});
+
+window.lessons[key]=combined;
+});
+
+delete window.__legacyLessons;
 })();
 </script>
 
 <script>
 const subjects={
- 1:[
-  ["رياضيات","🔢","math"],["إيقاظ علمي","🔬","science"],
-  ["قراءة","📖","reading"],["إنتاج كتابي","✍️","writing"],["قواعد اللغة","📝","language"]
- ],
- 2:[
-  ["رياضيات","🔢","math"],["إيقاظ علمي","🔬","science"],
-  ["قراءة","📖","reading"],["إنتاج كتابي","✍️","writing"],["قواعد اللغة","📝","language"]
- ],
- 3:[
-  ["رياضيات","🔢","math"],["إيقاظ علمي","🔬","science"],
-  ["قراءة","📖","reading"],["إنتاج كتابي","✍️","writing"],
-  ["قواعد اللغة","📝","language"],["الفرنسية","🇫🇷","french"]
- ],
- 4:[
-  ["رياضيات","🔢","math"],["إيقاظ علمي","🔬","science"],
-  ["قراءة","📖","reading"],["إنتاج كتابي","✍️","writing"],
-  ["قواعد اللغة","📝","language"],["الفرنسية","🇫🇷","french"],
-  ["الإنجليزية","🇬🇧","english"]
- ],
- 5:[
-  ["رياضيات","🔢","math"],["إيقاظ علمي","🔬","science"],
-  ["العربية","📚","language"],["الفرنسية","🇫🇷","french"],
-  ["الإنجليزية","🇬🇧","english"],["التاريخ","🏺","history"],
-  ["الجغرافيا","🌍","geography"],["التربية المدنية","⚖️","civic"],
-  ["التربية الإسلامية","🕌","islamic"]
- ],
- 6:[
-  ["رياضيات","🔢","math"],["إيقاظ علمي","🔬","science"],
-  ["العربية","📚","language"],["قواعد اللغة","📝","language"],
-  ["الفرنسية","🇫🇷","french"],["الإنجليزية","🇬🇧","english"],
-  ["التاريخ","🏺","history"],["الجغرافيا","🌍","geography"],
-  ["التربية المدنية","⚖️","civic"],["التربية الإسلامية","🕌","islamic"]
- ]
+1:[
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["قراءة","📖","reading"],
+["إنتاج كتابي","✍️","writing"],
+["قواعد اللغة","📝","language"]
+],
+2:[
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["قراءة","📖","reading"],
+["إنتاج كتابي","✍️","writing"],
+["قواعد اللغة","📝","language"]
+],
+3:[
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["قراءة","📖","reading"],
+["إنتاج كتابي","✍️","writing"],
+["قواعد اللغة","📝","language"],
+["الفرنسية","🇫🇷","french"]
+],
+4:[
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["قراءة","📖","reading"],
+["إنتاج كتابي","✍️","writing"],
+["قواعد اللغة","📝","language"],
+["الفرنسية","🇫🇷","french"],
+["الإنجليزية","🇬🇧","english"]
+],
+5:[
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["العربية","📚","language"],
+["الفرنسية","🇫🇷","french"],
+["الإنجليزية","🇬🇧","english"],
+["التاريخ","🏺","history"],
+["الجغرافيا","🌍","geography"],
+["التربية المدنية","⚖️","civic"],
+["التربية الإسلامية","🕌","islamic"]
+],
+6:[
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["العربية","📚","language"],
+["قواعد اللغة","📝","language"],
+["الفرنسية","🇫🇷","french"],
+["الإنجليزية","🇬🇧","english"],
+["التاريخ","🏺","history"],
+["الجغرافيا","🌍","geography"],
+["التربية المدنية","⚖️","civic"],
+["التربية الإسلامية","🕌","islamic"]
+]
 };
 
 const lessons=window.lessons||{};
@@ -276,357 +530,356 @@ let currentLessons=[];
 let currentCategory="الكل";
 
 const gradeNames={
- 1:"السنة الأولى ابتدائي",
- 2:"السنة الثانية ابتدائي",
- 3:"السنة الثالثة ابتدائي",
- 4:"السنة الرابعة ابتدائي",
- 5:"السنة الخامسة ابتدائي",
- 6:"السنة السادسة ابتدائي"
+1:"السنة الأولى ابتدائي",
+2:"السنة الثانية ابتدائي",
+3:"السنة الثالثة ابتدائي",
+4:"السنة الرابعة ابتدائي",
+5:"السنة الخامسة ابتدائي",
+6:"السنة السادسة ابتدائي"
 };
 
 function showScreen(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo({top:0,behavior:"smooth"});
 }
 function goHome(){showScreen("home")}
 function goSubjects(){showScreen("subjects")}
 function goLessons(){showScreen("lessons")}
 
 function buildGrades(){
- const grid=document.getElementById("gradesGrid");
- grid.innerHTML="";
- const icons={1:"🌸",2:"⭐",3:"🎈",4:"🎓",5:"☀️",6:"🏆"};
- for(let i=1;i<=6;i++){
-  const card=document.createElement("div");
-  card.className="tile "+(i===1?"grade-1":i===2?"grade-2":i===5?"grade-5":"");
-  card.innerHTML=`<span class="symbol">${icons[i]}</span><strong>${gradeNames[i]}</strong>`;
-  card.onclick=()=>chooseGrade(i);
-  grid.appendChild(card);
- }
+const grid=document.getElementById("gradesGrid");
+grid.innerHTML="";
+const icons={1:"🌸",2:"⭐",3:"🎈",4:"🎓",5:"☀️",6:"🏆"};
+for(let i=1;i<=6;i++){
+const card=document.createElement("div");
+card.className="tile "+(i===1?"grade-1":i===2?"grade-2":i===5?"grade-5":"");
+card.innerHTML=`<span class="symbol">${icons[i]}</span><strong>${gradeNames[i]}</strong>`;
+card.onclick=()=>chooseGrade(i);
+grid.appendChild(card);
+}
 }
 
 function chooseGrade(grade){
- currentGrade=grade;
- document.getElementById("subjectsTitle").textContent="مواد "+gradeNames[grade];
- const grid=document.getElementById("subjectsGrid");
- grid.innerHTML="";
- subjects[grade].forEach(subject=>{
-  const name=subject[0],symbol=subject[1],style=subject[2];
-  const card=document.createElement("div");
-  card.className="tile subject-"+style;
-  card.innerHTML=`<span class="symbol">${symbol}</span><strong>${name}</strong>`;
-  card.onclick=()=>chooseSubject(name);
-  grid.appendChild(card);
- });
- showScreen("subjects");
+currentGrade=grade;
+document.getElementById("subjectsTitle").textContent="مواد "+gradeNames[grade];
+const grid=document.getElementById("subjectsGrid");
+grid.innerHTML="";
+subjects[grade].forEach(subject=>{
+const name=subject[0],symbol=subject[1],style=subject[2];
+const card=document.createElement("div");
+card.className="tile subject-"+style;
+card.innerHTML=`<span class="symbol">${symbol}</span><strong>${name}</strong>`;
+card.onclick=()=>chooseSubject(name);
+grid.appendChild(card);
+});
+showScreen("subjects");
 }
 
 function chooseSubject(subject){
- currentSubject=subject;
- currentCategory="الكل";
- const key=(currentGrade===6&&subject==="رياضيات")?"6|الرياضيات":currentGrade+"|"+subject;
- currentLessons=lessons[key]||[];
- document.getElementById("lessonsTitle").textContent=subject+" - "+gradeNames[currentGrade];
- renderCategoryTabs();
- renderLessonList();
- showScreen("lessons");
+currentSubject=subject;
+currentCategory="الكل";
+const key=(currentGrade===6&&subject==="رياضيات")?"6|الرياضيات":currentGrade+"|"+subject;
+currentLessons=lessons[key]||[];
+document.getElementById("lessonsTitle").textContent=subject+" - "+gradeNames[currentGrade];
+renderCategoryTabs();
+renderLessonList();
+showScreen("lessons");
 }
 
 function renderCategoryTabs(){
- const tabs=document.getElementById("categoryTabs");
- const enabled=currentGrade===6&&currentSubject==="قواعد اللغة";
- tabs.style.display=enabled?"flex":"none";
- tabs.innerHTML="";
- if(!enabled)return;
- ["الكل","النحو","الصرف والتصريف","التراكيب"].forEach(category=>{
-  const button=document.createElement("button");
-  button.className="category-tab"+(currentCategory===category?" active":"");
-  button.textContent=category;
-  button.onclick=()=>{
-   currentCategory=category;
-   renderCategoryTabs();
-   renderLessonList();
-  };
-  tabs.appendChild(button);
- });
+const tabs=document.getElementById("categoryTabs");
+const enabled=currentGrade===6&&currentSubject==="قواعد اللغة";
+tabs.style.display=enabled?"flex":"none";
+tabs.innerHTML="";
+if(!enabled)return;
+["الكل","النحو","الصرف والتصريف","التراكيب"].forEach(category=>{
+const button=document.createElement("button");
+button.className="category-tab"+(currentCategory===category?" active":"");
+button.textContent=category;
+button.onclick=()=>{
+currentCategory=category;
+renderCategoryTabs();
+renderLessonList();
+};
+tabs.appendChild(button);
+});
 }
 
 function renderLessonList(){
- const list=document.getElementById("lessonsList");
- list.innerHTML="";
- const filtered=currentLessons.map((lesson,index)=>({lesson,index}))
-  .filter(item=>currentCategory==="الكل"||item.lesson.category===currentCategory);
- if(filtered.length===0){
-  list.innerHTML=`<div class="panel"><h3>📘 ${currentSubject}</h3><p>لم تتم إضافة دروس في هذا التصنيف بعد.</p></div>`;
-  return;
- }
- filtered.forEach((item,displayIndex)=>{
-  const card=document.createElement("div");
-  card.className="lesson-card";
-  card.innerHTML=`<strong>📖 الدرس ${displayIndex+1}: ${item.lesson.title}</strong><p>${item.lesson.category||currentSubject} — اضغط لفتح الدرس والتمارين التفاعلية</p>`;
-  card.onclick=()=>openLesson(item.index);
-  list.appendChild(card);
- });
+const list=document.getElementById("lessonsList");
+list.innerHTML="";
+const filtered=currentLessons.map((lesson,index)=>({lesson,index}))
+.filter(item=>currentCategory==="الكل"||item.lesson.category===currentCategory);
+
+if(filtered.length===0){
+list.innerHTML=`<div class="panel"><h3>📘 ${currentSubject}</h3><p>لم تتم إضافة دروس في هذا التصنيف بعد.</p></div>`;
+return;
 }
 
-/* المؤثرات الصوتية */
+filtered.forEach((item,displayIndex)=>{
+const card=document.createElement("div");
+card.className="lesson-card";
+card.innerHTML=`<strong>📖 الدرس ${displayIndex+1}: ${item.lesson.title}</strong><p>${item.lesson.category||currentSubject} — اضغط لفتح الدرس والتمارين التفاعلية</p>`;
+card.onclick=()=>openLesson(item.index);
+list.appendChild(card);
+});
+}
+
 function playFeedback(correct){
- try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)return;
-  const ctx=new AudioCtx(),now=ctx.currentTime;
-  const oscillator=ctx.createOscillator(),gain=ctx.createGain();
-  oscillator.connect(gain);gain.connect(ctx.destination);
-  gain.gain.setValueAtTime(.001,now);
-  gain.gain.exponentialRampToValueAtTime(.15,now+.03);
-  gain.gain.exponentialRampToValueAtTime(.001,now+.35);
-  oscillator.type=correct?"sine":"triangle";
-  oscillator.frequency.setValueAtTime(correct?660:220,now);
-  oscillator.frequency.setValueAtTime(correct?880:165,now+.13);
-  oscillator.start(now);oscillator.stop(now+.36);
-  oscillator.onended=()=>ctx.close();
- }catch(e){}
+try{
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+if(!AudioCtx)return;
+const ctx=new AudioCtx(),now=ctx.currentTime;
+const oscillator=ctx.createOscillator(),gain=ctx.createGain();
+oscillator.connect(gain);gain.connect(ctx.destination);
+gain.gain.setValueAtTime(.001,now);
+gain.gain.exponentialRampToValueAtTime(.15,now+.03);
+gain.gain.exponentialRampToValueAtTime(.001,now+.35);
+oscillator.type=correct?"sine":"triangle";
+oscillator.frequency.setValueAtTime(correct?660:220,now);
+oscillator.frequency.setValueAtTime(correct?880:165,now+.13);
+oscillator.start(now);oscillator.stop(now+.36);
+oscillator.onended=()=>ctx.close();
+}catch(e){}
 }
 
 function openLesson(index){
- currentLessonIndex=index;
- const lesson=currentLessons[index];
- document.getElementById("contentTitle").textContent=lesson.title;
- document.getElementById("lessonBody").innerHTML=lesson.body||"";
- buildQuiz(lesson.quiz||[]);
- buildActivity(lesson.activity||null);
- showScreen("content");
+currentLessonIndex=index;
+const lesson=currentLessons[index];
+document.getElementById("contentTitle").textContent=lesson.title;
+document.getElementById("lessonBody").innerHTML=lesson.body||"";
+buildQuiz(lesson.quiz||[]);
+buildActivity(lesson.activity||null);
+showScreen("content");
 }
 
-/* التمارين */
 function buildQuiz(questions){
- const area=document.getElementById("quizArea");
- area.innerHTML="<h3>✏️ اختبر معلوماتك</h3>";
- if(!questions.length){
-  area.innerHTML+="<p>لا توجد تمارين مضافة لهذا الدرس حاليا.</p>";
-  return;
- }
- questions.forEach((q,i)=>{
-  const block=document.createElement("div");
-  block.className="quiz-question";
-  const title=document.createElement("strong");
-  title.textContent=(i+1)+". "+q[0];
-  block.appendChild(title);
-  const feedback=document.createElement("div");
-  feedback.className="feedback";
-  let answered=false;
-  q[1].forEach((answer,j)=>{
-   const button=document.createElement("button");
-   button.className="answer";
-   button.textContent=answer;
-   button.onclick=()=>{
-    if(answered)return;
-    if(j===q[2]){
-     answered=true;
-     button.classList.add("correct");
-     feedback.textContent="✓ إجابة صحيحة، أحسنت!";
-     feedback.style.color="#16833b";
-     playFeedback(true);
-    }else{
-     button.classList.add("wrong");
-     feedback.textContent="✗ إجابة غير صحيحة، حاول مرة أخرى.";
-     feedback.style.color="#bd3030";
-     playFeedback(false);
-    }
-   };
-   block.appendChild(button);
-  });
-  block.appendChild(feedback);
-  area.appendChild(block);
- });
- const reset=document.createElement("button");
- reset.className="action-btn";
- reset.textContent="🔄 إعادة التمارين";
- reset.onclick=()=>buildQuiz(questions);
- area.appendChild(reset);
+const area=document.getElementById("quizArea");
+area.innerHTML="<h3>✏️ اختبر معلوماتك</h3>";
+if(!questions.length){
+area.innerHTML+="<p>لا توجد تمارين مضافة لهذا الدرس حاليا.</p>";
+return;
+}
+questions.forEach((q,i)=>{
+const block=document.createElement("div");
+block.className="quiz-question";
+const title=document.createElement("strong");
+title.textContent=(i+1)+". "+q[0];
+block.appendChild(title);
+const feedback=document.createElement("div");
+feedback.className="feedback";
+let answered=false;
+q[1].forEach((answer,j)=>{
+const button=document.createElement("button");
+button.className="answer";
+button.textContent=answer;
+button.onclick=()=>{
+if(answered)return;
+if(j===q[2]){
+answered=true;
+button.classList.add("correct");
+feedback.textContent="✓ إجابة صحيحة، أحسنت!";
+feedback.style.color="#16833b";
+playFeedback(true);
+}else{
+button.classList.add("wrong");
+feedback.textContent="✗ إجابة غير صحيحة، حاول مرة أخرى.";
+feedback.style.color="#bd3030";
+playFeedback(false);
+}
+};
+block.appendChild(button);
+});
+block.appendChild(feedback);
+area.appendChild(block);
+});
+const reset=document.createElement("button");
+reset.className="action-btn";
+reset.textContent="🔄 إعادة التمارين";
+reset.onclick=()=>buildQuiz(questions);
+area.appendChild(reset);
 }
 
-/* الأنشطة التفاعلية */
 function buildActivity(activity){
- const area=document.getElementById("activityArea");
- area.innerHTML="";
- if(!activity)return;
+const area=document.getElementById("activityArea");
+area.innerHTML="";
+if(!activity)return;
 
- const box=document.createElement("div");
- box.className="activity-box";
- const heading=document.createElement("h3");
- heading.textContent="🎯 نشاط تطبيقي: "+activity.title;
- box.appendChild(heading);
+const box=document.createElement("div");
+box.className="activity-box";
+const heading=document.createElement("h3");
+heading.textContent="🎯 نشاط تطبيقي: "+activity.title;
+box.appendChild(heading);
 
- const feedback=document.createElement("div");
- feedback.className="activity-feedback";
- feedback.setAttribute("aria-live","polite");
+const feedback=document.createElement("div");
+feedback.className="activity-feedback";
+feedback.setAttribute("aria-live","polite");
 
- function message(text,good){
-  feedback.textContent=text;
-  feedback.style.color=good?"#16833b":"#bd3030";
- }
+function message(text,good){
+feedback.textContent=text;
+feedback.style.color=good?"#16833b":"#bd3030";
+}
 
- if(activity.type==="classify"){
-  let selected=null;
-  const categoryNames=activity.categories||activity.groups||[];
-  const groups=document.createElement("div");
+if(activity.type==="classify"){
+let selected=null;
+const categoryNames=activity.categories||activity.groups||[];
+const groups=document.createElement("div");
 
-  categoryNames.forEach(group=>{
-   const section=document.createElement("div");
-   section.className="activity-group";
-   const h=document.createElement("h4");
-   h.textContent=group;
-   section.appendChild(h);
-   const target=document.createElement("button");
-   target.className="activity-choice";
-   target.textContent="ضع العنصر هنا";
-   target.onclick=()=>{
-    if(!selected)return;
-    if(selected.correct===group){
-     selected.button.classList.add("done");
-     selected.button.disabled=true;
-     target.textContent+=" ✓ "+selected.text;
-     message("أحسنت! تصنيف صحيح 🌟",true);
-     playFeedback(true);
-     selected=null;
-    }else{
-     message("حاول مرة أخرى، فكّر جيدا.",false);
-     playFeedback(false);
-    }
-   };
-   section.appendChild(target);
-   groups.appendChild(section);
-  });
+categoryNames.forEach(group=>{
+const section=document.createElement("div");
+section.className="activity-group";
+const h=document.createElement("h4");
+h.textContent=group;
+section.appendChild(h);
+const target=document.createElement("button");
+target.className="activity-choice";
+target.textContent="ضع العنصر هنا";
+target.onclick=()=>{
+if(!selected)return;
+if(selected.correct===group){
+selected.button.classList.add("done");
+selected.button.disabled=true;
+target.textContent+=" ✓ "+selected.text;
+message("أحسنت! تصنيف صحيح 🌟",true);
+playFeedback(true);
+selected=null;
+}else{
+message("حاول مرة أخرى، فكّر جيدا.",false);
+playFeedback(false);
+}
+};
+section.appendChild(target);
+groups.appendChild(section);
+});
 
-  const items=document.createElement("div");
-  activity.items.forEach(item=>{
-   const itemText=Array.isArray(item)?item[0]:item.text;
-   const itemCategory=Array.isArray(item)?item[1]:item.category;
-   const button=document.createElement("button");
-   button.className="activity-item";
-   button.textContent=itemText;
-   button.onclick=()=>{
-    if(button.disabled)return;
-    if(selected)selected.button.classList.remove("selected");
-    selected={button,text:itemText,correct:itemCategory};
-    button.classList.add("selected");
-    message("اختر المجموعة المناسبة لهذا العنصر.",true);
-   };
-   items.appendChild(button);
-  });
-  box.appendChild(items);
-  box.appendChild(groups);
- }
+const items=document.createElement("div");
+activity.items.forEach(item=>{
+const itemText=Array.isArray(item)?item[0]:item.text;
+const itemCategory=Array.isArray(item)?item[1]:item.category;
+const button=document.createElement("button");
+button.className="activity-item";
+button.textContent=itemText;
+button.onclick=()=>{
+if(button.disabled)return;
+if(selected)selected.button.classList.remove("selected");
+selected={button,text:itemText,correct:itemCategory};
+button.classList.add("selected");
+message("اختر المجموعة المناسبة لهذا العنصر.",true);
+};
+items.appendChild(button);
+});
+box.appendChild(items);
+box.appendChild(groups);
+}
 
- if(activity.type==="match"){
-  const form=document.createElement("div");
-  activity.pairs.forEach(pair=>{
-   const row=document.createElement("div");
-   row.className="activity-pair";
-   const label=document.createElement("span");
-   label.textContent=pair[0];
-   const select=document.createElement("select");
-   select.className="activity-select";
-   select.dataset.answer=pair[1];
-   const empty=document.createElement("option");
-   empty.value="";
-   empty.textContent="اختر الإجابة";
-   select.appendChild(empty);
-   activity.pairs.forEach(p=>{
-    const option=document.createElement("option");
-    option.value=p[1];option.textContent=p[1];
-    select.appendChild(option);
-   });
-   row.appendChild(label);row.appendChild(select);form.appendChild(row);
-  });
-  const check=document.createElement("button");
-  check.className="action-btn";
-  check.textContent="تحقق من التوصيل";
-  check.onclick=()=>{
-   let all=true;
-   form.querySelectorAll("select").forEach(s=>{if(s.value!==s.dataset.answer)all=false});
-   message(all?"ممتاز! جميع التوصيلات صحيحة 🎉":"بعض التوصيلات تحتاج إلى مراجعة.",all);
-   playFeedback(all);
-  };
-  box.appendChild(form);box.appendChild(check);
- }
+if(activity.type==="match"){
+const form=document.createElement("div");
+activity.pairs.forEach(pair=>{
+const row=document.createElement("div");
+row.className="activity-pair";
+const label=document.createElement("span");
+label.textContent=pair[0];
+const select=document.createElement("select");
+select.className="activity-select";
+select.dataset.answer=pair[1];
+const empty=document.createElement("option");
+empty.value="";
+empty.textContent="اختر الإجابة";
+select.appendChild(empty);
+activity.pairs.forEach(p=>{
+const option=document.createElement("option");
+option.value=p[1];option.textContent=p[1];
+select.appendChild(option);
+});
+row.appendChild(label);row.appendChild(select);form.appendChild(row);
+});
+const check=document.createElement("button");
+check.className="action-btn";
+check.textContent="تحقق من التوصيل";
+check.onclick=()=>{
+let all=true;
+form.querySelectorAll("select").forEach(s=>{if(s.value!==s.dataset.answer)all=false});
+message(all?"ممتاز! جميع التوصيلات صحيحة 🎉":"بعض التوصيلات تحتاج إلى مراجعة.",all);
+playFeedback(all);
+};
+box.appendChild(form);box.appendChild(check);
+}
 
- if(activity.type==="order"){
-  let order=[...activity.items];
-  const list=document.createElement("div");
-  list.className="activity-order";
-  function draw(){
-   list.innerHTML="";
-   order.forEach((item,index)=>{
-    const button=document.createElement("button");
-    button.textContent=(index+1)+"- "+item;
-    button.onclick=()=>{
-     const next=(index+1)%order.length;
-     [order[index],order[next]]=[order[next],order[index]];
-     draw();
-    };
-    list.appendChild(button);
-   });
-  }
-  draw();
-  const note=document.createElement("p");
-  note.textContent="اضغط على عنصر لتبديله مع العنصر الذي يليه حتى تحصل على الترتيب الصحيح.";
-  const check=document.createElement("button");
-  check.className="action-btn";
-  check.textContent="تحقق من الترتيب";
-  check.onclick=()=>{
-   const correct=activity.answer||activity.items;
-   const good=order.every((v,i)=>v===correct[i]);
-   message(good?"ترتيب ممتاز! أحسنت 🎉":"ليس هذا الترتيب الصحيح بعد. حاول مجددا.",good);
-   playFeedback(good);
-  };
-  box.appendChild(note);box.appendChild(list);box.appendChild(check);
- }
+if(activity.type==="order"){
+let order=[...activity.items];
+const list=document.createElement("div");
+list.className="activity-order";
+function draw(){
+list.innerHTML="";
+order.forEach((item,index)=>{
+const button=document.createElement("button");
+button.textContent=(index+1)+"- "+item;
+button.onclick=()=>{
+const next=(index+1)%order.length;
+[order[index],order[next]]=[order[next],order[index]];
+draw();
+};
+list.appendChild(button);
+});
+}
+draw();
+const note=document.createElement("p");
+note.textContent="اضغط على عنصر لتبديله مع العنصر الذي يليه حتى تحصل على الترتيب الصحيح.";
+const check=document.createElement("button");
+check.className="action-btn";
+check.textContent="تحقق من الترتيب";
+check.onclick=()=>{
+const correct=activity.answer||activity.items;
+const good=order.every((v,i)=>v===correct[i]);
+message(good?"ترتيب ممتاز! أحسنت 🎉":"ليس هذا الترتيب الصحيح بعد. حاول مجددا.",good);
+playFeedback(good);
+};
+box.appendChild(note);box.appendChild(list);box.appendChild(check);
+}
 
- if(activity.type==="meal"){
-  const chosen=new Set();
-  const list=document.createElement("div");
-  activity.items.forEach(item=>{
-   const button=document.createElement("button");
-   button.className="activity-item";
-   button.textContent=item[0];
-   button.onclick=()=>{
-    if(chosen.has(item[0])){
-     chosen.delete(item[0]);button.classList.remove("done");
-    }else{
-     chosen.add(item[0]);button.classList.add("done");
-    }
-   };
-   list.appendChild(button);
-  });
-  const check=document.createElement("button");
-  check.className="action-btn";
-  check.textContent="تحقق من الاختيارات";
-  check.onclick=()=>{
-   const selected=activity.items.filter(item=>chosen.has(item[0]));
-   const groups=new Set(selected.map(item=>item[1]));
-   const good=groups.size===activity.groups.length;
-   message(good?"اختيارات ممتازة! أحسنت 👏":"حاول أن تختار من المجموعات المطلوبة.",good);
-   playFeedback(good);
-  };
-  box.appendChild(list);box.appendChild(check);
- }
+if(activity.type==="meal"){
+const chosen=new Set();
+const list=document.createElement("div");
+activity.items.forEach(item=>{
+const button=document.createElement("button");
+button.className="activity-item";
+button.textContent=item[0];
+button.onclick=()=>{
+if(chosen.has(item[0])){
+chosen.delete(item[0]);button.classList.remove("done");
+}else{
+chosen.add(item[0]);button.classList.add("done");
+}
+};
+list.appendChild(button);
+});
+const check=document.createElement("button");
+check.className="action-btn";
+check.textContent="تحقق من الاختيارات";
+check.onclick=()=>{
+const selected=activity.items.filter(item=>chosen.has(item[0]));
+const groups=new Set(selected.map(item=>item[1]));
+const good=groups.size===activity.groups.length;
+message(good?"اختيارات ممتازة! أحسنت 👏":"حاول أن تختار من المجموعات المطلوبة.",good);
+playFeedback(good);
+};
+box.appendChild(list);box.appendChild(check);
+}
 
- box.appendChild(feedback);
- area.appendChild(box);
+box.appendChild(feedback);
+area.appendChild(box);
 }
 
 /* تشغيل التطبيق */
 buildGrades();
 
 if("serviceWorker" in navigator){
- window.addEventListener("load",function(){
-  navigator.serviceWorker.register("./sw.js")
-   .then(registration=>console.log("تم تسجيل التطبيق:",registration.scope))
-   .catch(error=>console.error("تعذر تسجيل Service Worker:",error));
- });
+window.addEventListener("load",function(){
+navigator.serviceWorker.register("./sw.js")
+.then(registration=>console.log("تم تسجيل التطبيق:",registration.scope))
+.catch(error=>console.error("تعذر تسجيل Service Worker:",error));
+});
 }
 </script>
 </body>
