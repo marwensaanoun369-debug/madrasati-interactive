@@ -45,6 +45,9 @@ main{max-width:1100px;margin:auto;padding:16px}
 .subject-islamic{border-bottom:5px solid #299c79}
 .subject-french{border-bottom:5px solid #647cc9}
 .subject-english{border-bottom:5px solid #d36b73}
+.subject-technology{border-bottom:5px solid #4c9a9a}
+.subject-music{border-bottom:5px solid #b47bc4}
+.subject-art{border-bottom:5px solid #d58b62}
 .panel{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 4px 15px #00000012;line-height:1.9}
 .panel h3{color:#9b742c;margin-top:0}
 .lesson-card{background:#fff;padding:16px;border-radius:14px;margin:12px 0;border-right:5px solid #d3a74e;box-shadow:0 3px 10px #0001;cursor:pointer}
@@ -151,10 +154,8 @@ window.__legacyLessons=JSON.parse(JSON.stringify(window.lessons||{}));
 </script>
 
 <script src="./niveau2.js"></script>
-
-<!-- ملف دروس السنة الثالثة الجديد -->
 <script src="./niveau3.js"></script>
-
+<script src="./niveau4.js"></script>
 <script src="./niveau5.js"></script>
 <script src="./niveau6.js"></script>
 <script src="./qawaed6.js"></script>
@@ -477,11 +478,16 @@ const subjects={
 4:[
 ["رياضيات","🔢","math"],
 ["إيقاظ علمي","🔬","science"],
+["العربية","📚","language"],
 ["قراءة","📖","reading"],
 ["إنتاج كتابي","✍️","writing"],
 ["قواعد اللغة","📝","language"],
 ["الفرنسية","🇫🇷","french"],
-["الإنجليزية","🇬🇧","english"]
+["الإنجليزية","🇬🇧","english"],
+["التربية التكنولوجية","🛠️","technology"],
+["التربية الإسلامية","🕌","islamic"],
+["التربية الموسيقية","🎵","music"],
+["التربية التشكيلية","🎨","art"]
 ],
 5:[
 ["رياضيات","🔢","math"],
@@ -562,14 +568,31 @@ grid.appendChild(card);
 showScreen("subjects");
 }
 
-/* الدالة المعدلة: إضافة فيديو التاريخ للسنة الخامسة */
+/* اختيار المادة وقراءة الدروس */
 function chooseSubject(subject){
 currentSubject=subject;
 currentCategory="الكل";
 
-const key=(currentGrade===6&&subject==="رياضيات")
-?"6|الرياضيات"
-:currentGrade+"|"+subject;
+let key=currentGrade+"|"+subject;
+
+if(currentGrade===4){
+const aliases={
+"العربية":"4|العربية",
+"رياضيات":"4|رياضيات",
+"إيقاظ علمي":"4|إيقاظ علمي",
+"قراءة":"4|قراءة",
+"إنتاج كتابي":"4|إنتاج كتابي",
+"قواعد اللغة":"4|قواعد اللغة",
+"الفرنسية":"4|الفرنسية",
+"التربية التكنولوجية":"4|التربية التكنولوجية",
+"التربية الإسلامية":"4|التربية الإسلامية",
+"التربية الموسيقية":"4|التربية الموسيقية",
+"التربية التشكيلية":"4|التربية التشكيلية"
+};
+key=aliases[subject]||key;
+}
+
+if(currentGrade===6&&subject==="رياضيات")key="6|الرياضيات";
 
 currentLessons=[...(lessons[key]||[])];
 
@@ -581,12 +604,10 @@ body:`
 <div class="video-box">
 <h3>🎬 شاهد الفيديو وتعلّم</h3>
 <p>تابع الفيديو التالي، ثم أجب عن الأسئلة والأنشطة الموجودة في الدروس.</p>
-
 <video controls playsinline preload="metadata">
 <source src="./tarikh5.mp4" type="video/mp4">
 متصفحك لا يدعم تشغيل الفيديو.
 </video>
-
 <p>يمكنك تكبير الفيديو ومشاهدته بملء الشاشة.</p>
 </div>
 `,
@@ -898,3 +919,4 @@ navigator.serviceWorker.register("./sw.js")
 </script>
 </body>
 </html>
+
