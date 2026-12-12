@@ -82,6 +82,8 @@ footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;paddin
 .category-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 18px}
 .category-tab{border:1px solid #c8ad70;border-radius:20px;padding:9px 15px;background:#fff;color:#29435e;cursor:pointer;font-size:14px}
 .category-tab.active{background:#243c5b;color:#fff;border-color:#243c5b}
+.video-frame{width:100%;max-width:850px;display:block;margin:15px auto;border-radius:15px;background:#000;box-shadow:0 5px 18px #0003}
+.video-panel{background:linear-gradient(145deg,#fff8e8,#fff);border:2px solid #d6b56d;border-radius:16px;padding:16px;text-align:center}
 @media(max-width:500px){
 header h1{font-size:20px}
 .heading{font-size:20px}
@@ -143,21 +145,17 @@ header h1{font-size:20px}
 <br>المربي مروان سعنون
 </footer>
 
-<!-- تحميل الدروس القديمة -->
+<!-- تحميل الدروس والملفات السابقة -->
 <script src="./lessons.js"></script>
 <script>
 window.__legacyLessons=JSON.parse(JSON.stringify(window.lessons||{}));
 </script>
-
-<!-- تحميل بقية المستويات -->
 <script src="./niveau2.js"></script>
 <script src="./niveau5.js"></script>
 <script src="./niveau6.js"></script>
 <script src="./qawaed6.js"></script>
 
-<!-- =================================================
-     دروس السنة الأولى مدمجة مباشرة داخل index.html
-================================================== -->
+<!-- دروس السنة الأولى المدمجة -->
 <script>
 window.lessons=window.lessons||{};
 
@@ -165,20 +163,20 @@ window.lessons=window.lessons||{};
 
 function makeLesson(title,symbol,color,content,quiz){
 return {
- title:title,
- body:`
- <div style="direction:rtl;text-align:right;line-height:2.1;font-size:18px;color:#20364f">
- <div style="background:${color};border:2px solid #d6b56d;border-radius:16px;padding:16px;text-align:center;margin-bottom:18px">
- <div style="font-size:55px">${symbol}</div>
- <h2 style="margin:5px 0;color:#20364f">${title}</h2>
- <div style="font-size:14px;color:#77633e">السنة الأولى ابتدائي</div>
- </div>
- ${content}
- <div style="background:#fff7df;border-right:5px solid #d6a52c;border-radius:10px;padding:12px;margin-top:18px">
- ⭐ تذكّر: تعلّم خطوة خطوة، وفكّر جيدًا قبل الإجابة.
- </div>
- </div>`,
- quiz:quiz
+title:title,
+body:`
+<div style="direction:rtl;text-align:right;line-height:2.1;font-size:18px;color:#20364f">
+<div style="background:${color};border:2px solid #d6b56d;border-radius:16px;padding:16px;text-align:center;margin-bottom:18px">
+<div style="font-size:55px">${symbol}</div>
+<h2 style="margin:5px 0;color:#20364f">${title}</h2>
+<div style="font-size:14px;color:#77633e">السنة الأولى ابتدائي</div>
+</div>
+${content}
+<div style="background:#fff7df;border-right:5px solid #d6a52c;border-radius:10px;padding:12px;margin-top:18px">
+⭐ تذكّر: تعلّم خطوة خطوة، وفكّر جيدًا قبل الإجابة.
+</div>
+</div>`,
+quiz:quiz
 };
 }
 
@@ -198,7 +196,6 @@ section("أربط العدد بالكمية","العدد 2 يمثّل شيئين
 ["ما العدد الذي يمثّل لا شيء؟",["0","1","2"],0],
 ["كم إصبعًا في يد واحدة؟",["3","4","5"],2]
 ]),
-
 makeLesson("الأعداد من 6 إلى 9","🧮","#eaf5ed",
 section("أتعرف الأعداد","نتعلم اليوم الأعداد 6 و7 و8 و9.")+
 section("أعدّ وألاحظ","<div style='font-size:32px;text-align:center'>6️⃣ 7️⃣ 8️⃣ 9️⃣</div>🍓🍓🍓🍓🍓🍓 = 6<br>⭐️⭐️⭐️⭐️⭐️⭐️⭐️ = 7<br>⚽⚽⚽⚽⚽⚽⚽⚽ = 8<br>🌼🌼🌼🌼🌼🌼🌼🌼🌼 = 9")+
@@ -209,7 +206,6 @@ section("أكمل السلسلة","6 ثم 7 ثم 8 ثم 9."),
 ["كم نجمة؟ ⭐️⭐️⭐️⭐️⭐️⭐️⭐️",["6","7","8"],1],
 ["ما أكبر عدد؟",["6","8","9"],2]
 ]),
-
 makeLesson("المقارنة والترتيب","⚖️","#fff1dc",
 section("أقارن بين مجموعتين","نستعمل: أكثر من، أقل من، يساوي.")+
 section("أمثلة","🍎🍎🍎 أقل من 🍎🍎🍎🍎<br>3 أقل من 4<br>⭐️⭐️⭐️ يساوي 🌼🌼🌼")+
@@ -220,7 +216,6 @@ section("السابق والتالي","العدد السابق يأتي قبل �
 ["ما العدد التالي لـ 7؟",["6","8","9"],1],
 ["أكمل: 2، 3، ...، 5",["1","4","6"],1]
 ]),
-
 makeLesson("الأشكال الهندسية والمواقع","🔺","#f4eafb",
 section("أتعرف الأشكال","🔺 مثلث: له ثلاثة أضلاع.<br>🟦 مربع: له أربعة أضلاع متساوية.<br>▭ مستطيل: له أربعة أضلاع.<br>⚪ دائرة: شكل مستدير.")+
 section("أحدد المواقع","فوق: الشمس فوق البيت ☀️🏠<br>تحت: القط تحت الطاولة 🐈<br>يمين ويسار: أستعملهما لتحديد مكان الأشياء.")+
@@ -244,7 +239,6 @@ section("أحافظ على حواسي","لا أضع أشياء حادة في أ�
 ["ما حاسة تمييز الروائح؟",["الشم","اللمس","السمع"],0],
 ["بأي عضو نتذوق؟",["العين","اللسان","الأذن"],1]
 ]),
-
 makeLesson("النظافة والصحة","🧼","#e8f2ff",
 section("أحافظ على نظافة جسمي","🧼 أغسل يديّ بالماء والصابون.<br>🪥 أنظف أسناني.<br>🚿 أستحم بانتظام.<br>👕 أرتدي ملابس نظيفة.")+
 section("متى أغسل يديّ؟","قبل الأكل، وبعد استعمال المرحاض، وبعد اللعب، وعندما تتسخان.")+
@@ -255,7 +249,6 @@ section("عادات صحية","أنام مبكرًا، وأتناول غذاء �
 ["أي عادة تحافظ على الصحة؟",["السهر دائمًا","الغذاء المتنوع","إهمال النظافة"],1],
 ["ماذا أفعل قبل الأكل؟",["أغسل يديّ","ألعب بالتراب","أهمل النظافة"],0]
 ]),
-
 makeLesson("النباتات وأجزاؤها","🌱","#e9f6e4",
 section("أتعرف النبتة","تتكوّن النبتة من أجزاء تساعدها على النمو.")+
 section("أجزاء النبتة","<div style='font-size:60px;text-align:center'>🌳</div><b>الجذر - الساق - الأوراق - الزهرة - الثمرة</b>")+
@@ -267,7 +260,6 @@ section("ماذا تحتاج النبتة؟","تحتاج إلى الماء وا�
 ["أين نجد البذور غالبًا؟",["في الثمرة","في الهواء","في الماء"],0],
 ["أي جزء يحمل الأوراق؟",["الساق","الجذر","البذرة"],0]
 ]),
-
 makeLesson("الحيوانات وبيئات عيشها","🐾","#fff2e2",
 section("أتعرف الحيوانات","تعيش الحيوانات في أوساط مختلفة، منها اليابسة والماء والهواء.")+
 section("حيوانات أليفة وبرية","🐈 القط حيوان أليف.<br>🐕 الكلب حيوان أليف.<br>🦁 الأسد حيوان بري.<br>🐘 الفيل حيوان بري.")+
@@ -292,7 +284,6 @@ section("أفهم ما أقرأ","أحاول معرفة معنى الكلمة أ
 ["من أفراد العائلة؟",["الأم","الكرسي","القلم"],0],
 ["أين نجد الباب؟",["في البيت","في السماء","في البحر"],0]
 ]),
-
 makeLesson("أقرأ نصًا قصيرًا: أسرتي","👨‍👩‍👧","#fff1e7",
 section("النص","<div style='background:#fff;padding:15px;border-radius:12px;font-size:21px'>أنا سامي. أعيش مع أسرتي. أحب أمي وأبي. أساعدهما في ترتيب البيت.</div>")+
 section("أفهم النص","سامي طفل يعيش مع أسرته، ويحب والديه ويساعدهما.")+
@@ -303,7 +294,6 @@ section("أجيب شفويًا","من هو الطفل؟<br>مع من يعيش؟<
 ["ماذا يفعل سامي؟",["يساعد والديه","يهدم البيت","يهمل أسرته"],0],
 ["هل يحب سامي والديه؟",["نعم","لا","لا نعرف"],0]
 ]),
-
 makeLesson("أقرأ نصًا قصيرًا: في المدرسة","🏫","#eaf5ee",
 section("النص","<div style='background:#fff;padding:15px;border-radius:12px;font-size:21px'>ذهبت مريم إلى المدرسة. دخلت القسم. فتحت كتابها وجلست في مكانها. استمعت إلى المعلمة.</div>")+
 section("أفهم النص","مريم تلميذة تحترم المدرسة وتستعد للتعلم.")+
@@ -314,7 +304,6 @@ section("ألاحظ الكلمات","مدرسة - قسم - كتاب - معلمة
 ["من استمعت إليه؟",["المعلمة","البائع","الطبيب"],0],
 ["أين جلست مريم؟",["في مكانها","في الشارع","في الحديقة"],0]
 ]),
-
 makeLesson("أقرأ نصًا قصيرًا: في الحديقة","🌷","#f1eafa",
 section("النص","<div style='background:#fff;padding:15px;border-radius:12px;font-size:21px'>خرجت ليلى إلى الحديقة. شاهدت أزهارًا جميلة وفراشات ملونة. سقت النبتة بالماء.</div>")+
 section("أفهم النص","ليلى تحب الطبيعة، وقد سقت النبتة بالماء.")+
@@ -338,7 +327,6 @@ section("أتدرب على الكتابة","أكتب اسمي بخط واضح، 
 ["أين أدرس؟",["في المدرسة","في البحر","في السوق"],0],
 ["ماذا أستعمل للكتابة؟",["القلم","الملعقة","الكرة"],0]
 ]),
-
 makeLesson("أكوّن جملة مفيدة","📝","#e9f2ff",
 section("ما الجملة؟","الجملة كلمات مرتبة تعطينا معنى مفهومًا.")+
 section("أمثلة","أنا أحب أمي.<br>يلعب الطفل بالكرة.<br>تشرق الشمس صباحًا.")+
@@ -350,7 +338,6 @@ section("أنتج جملة","أكتب جملة عن أسرتي أو مدرستي
 ["أكمل: أشرب ...",["الماء","الكتاب","الحقيبة"],0],
 ["أي جملة تعبّر عن المدرسة؟",["أتعلم في المدرسة.","أسبح في القلم.","أنام في الكتاب."],0]
 ]),
-
 makeLesson("أصف صورة بجمل بسيطة","🖼️","#fff1dc",
 section("ألاحظ الصورة","<div style='text-align:center;font-size:65px'>👧 🌳 ⚽ 🌞</div>")+
 section("أصف ما أراه","أرى طفلة في الحديقة.<br>الطفلة تلعب بالكرة.<br>الشمس مشرقة.")+
@@ -362,7 +349,6 @@ section("نشاط كتابي","أكتب جملتين تصفان صورة الح�
 ["أكمل: الطفلة ... بالكرة.",["تلعب","تشرب","تنام"],0],
 ["أي كلمة تصف حجمًا؟",["كبير","يكتب","يجري"],0]
 ]),
-
 makeLesson("أكتب عن يومي في المدرسة","🎒","#e9f5e9",
 section("مراحل يومي","🌅 أستيقظ صباحًا.<br>🎒 أذهب إلى المدرسة.<br>📚 أتعلم وأقرأ.<br>🏠 أعود إلى البيت.")+
 section("كلمات الترتيب","أولًا، ثم، بعد ذلك، أخيرًا.")+
@@ -387,7 +373,6 @@ section("أتدرب","أنطق الحرف بوضوح، وأبحث عن كلما�
 ["أي كلمة تبدأ بحرف الميم؟",["ماء","باب","تفاح"],0],
 ["أيّها حرف؟",["ب","بيت","باب"],0]
 ]),
-
 makeLesson("أميز بين الحرف والكلمة","🧩","#e8f4fc",
 section("أتعلم الفرق","الحرف جزء من الكلمة، والكلمة تتكوّن من حرف أو أكثر ولها معنى.")+
 section("أمثلة","<div style='font-size:28px;text-align:center'>ب ← حرف<br>بَاب ← كلمة<br>قَلَم ← كلمة</div>")+
@@ -398,7 +383,6 @@ section("أصنف","م: حرف.<br>ماء: كلمة.<br>س: حرف.<br>سمك: �
 ["ممّ تتكوّن الكلمة؟",["من حروف","من صور فقط","من ألوان فقط"],0],
 ["«قلم» ماذا تمثل؟",["كلمة","حرفًا واحدًا","عددًا"],0]
 ]),
-
 makeLesson("أتعرف المقطع والكلمة","🔠","#f5eafa",
 section("أتعلم النطق","نستطيع تقسيم بعض الكلمات عند النطق إلى مقاطع صوتية.")+
 section("أمثلة","<div style='font-size:26px;text-align:center'>مَدْرَسَة<br>مَدْ / رَ / سَة</div>")+
@@ -409,7 +393,6 @@ section("أتدرب","أنطق الكلمات ببطء: كِتاب، قَلَم�
 ["الكلمة تتكون من ...",["حروف","صور فقط","أرقام فقط"],0],
 ["ما الكلمة التي نكتب بها؟",["قلم","شجرة","بحر"],0]
 ]),
-
 makeLesson("أتعرف الجملة وعلامة الوقف","✏️","#fff1df",
 section("ما الجملة؟","الجملة مجموعة كلمات مرتبة تعطينا معنى تامًا.")+
 section("أمثلة","أحب مدرستي.<br>يلعب الطفل.<br>تطير العصفورة.")+
@@ -423,7 +406,6 @@ section("ألاحظ الفرق","أحب أمي. ← جملة مفيدة.<br>أم
 ])
 ];
 
-// تسجيل دروس السنة الأولى
 window.lessons["1|رياضيات"]=math;
 window.lessons["1|إيقاظ علمي"]=science;
 window.lessons["1|قراءة"]=reading;
@@ -576,12 +558,41 @@ grid.appendChild(card);
 showScreen("subjects");
 }
 
+/* اختيار المادة وإضافة الفيديو للسنة الخامسة في التاريخ */
 function chooseSubject(subject){
 currentSubject=subject;
 currentCategory="الكل";
-const key=(currentGrade===6&&subject==="رياضيات")?"6|الرياضيات":currentGrade+"|"+subject;
-currentLessons=lessons[key]||[];
-document.getElementById("lessonsTitle").textContent=subject+" - "+gradeNames[currentGrade];
+
+const key=(currentGrade===6&&subject==="رياضيات")
+?"6|الرياضيات"
+:currentGrade+"|"+subject;
+
+currentLessons=[...(lessons[key]||[])];
+
+// لا نضيف الفيديو إلا عند اختيار التاريخ في السنة الخامسة
+if(currentGrade===5 && subject==="التاريخ"){
+currentLessons.push({
+title:"🎬 فيديو التاريخ للسنة الخامسة",
+body:`
+<div class="video-panel">
+<div style="font-size:52px">🏺🎬</div>
+<h3 style="color:#8b6725">فيديو التاريخ للسنة الخامسة</h3>
+<p>شاهد الفيديو بتركيز، ثم ناقش أهم المعلومات والأحداث التي تعلّمتها.</p>
+<video class="video-frame" controls playsinline preload="metadata">
+<source src="./tarikh5.mp4" type="video/mp4">
+متصفحك لا يدعم تشغيل الفيديو.
+</video>
+<p style="font-weight:bold;color:#8b6725">إعداد المربي مروان سعنون</p>
+<p class="small-note">يمكنك إيقاف الفيديو أو إعادة مشاهدته عند الحاجة.</p>
+</div>
+`,
+quiz:[]
+});
+}
+
+document.getElementById("lessonsTitle").textContent=
+subject+" - "+gradeNames[currentGrade];
+
 renderCategoryTabs();
 renderLessonList();
 showScreen("lessons");
@@ -620,7 +631,7 @@ return;
 filtered.forEach((item,displayIndex)=>{
 const card=document.createElement("div");
 card.className="lesson-card";
-card.innerHTML=`<strong>📖 الدرس ${displayIndex+1}: ${item.lesson.title}</strong><p>${item.lesson.category||currentSubject} — اضغط لفتح الدرس والتمارين التفاعلية</p>`;
+card.innerHTML=`<strong>${item.lesson.title.startsWith("🎬")?"":"📖 الدرس "+(displayIndex+1)+": "}${item.lesson.title}</strong><p>${item.lesson.category||currentSubject} — اضغط لفتح الدرس والتمارين التفاعلية</p>`;
 card.onclick=()=>openLesson(item.index);
 list.appendChild(card);
 });
@@ -884,4 +895,3 @@ navigator.serviceWorker.register("./sw.js")
 </script>
 </body>
 </html>
-
