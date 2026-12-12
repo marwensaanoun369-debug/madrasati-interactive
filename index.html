@@ -82,8 +82,8 @@ footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;paddin
 .category-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 18px}
 .category-tab{border:1px solid #c8ad70;border-radius:20px;padding:9px 15px;background:#fff;color:#29435e;cursor:pointer;font-size:14px}
 .category-tab.active{background:#243c5b;color:#fff;border-color:#243c5b}
-.video-frame{width:100%;max-width:850px;display:block;margin:15px auto;border-radius:15px;background:#000;box-shadow:0 5px 18px #0003}
-.video-panel{background:linear-gradient(145deg,#fff8e8,#fff);border:2px solid #d6b56d;border-radius:16px;padding:16px;text-align:center}
+.video-box{background:#f4f7fb;border:2px solid #d6ae55;border-radius:16px;padding:15px;margin:15px 0;text-align:center}
+.video-box video{display:block;width:100%;max-width:900px;margin:15px auto;border-radius:12px;background:#000}
 @media(max-width:500px){
 header h1{font-size:20px}
 .heading{font-size:20px}
@@ -145,17 +145,17 @@ header h1{font-size:20px}
 <br>المربي مروان سعنون
 </footer>
 
-<!-- تحميل الدروس والملفات السابقة -->
 <script src="./lessons.js"></script>
 <script>
 window.__legacyLessons=JSON.parse(JSON.stringify(window.lessons||{}));
 </script>
+
 <script src="./niveau2.js"></script>
 <script src="./niveau5.js"></script>
 <script src="./niveau6.js"></script>
 <script src="./qawaed6.js"></script>
 
-<!-- دروس السنة الأولى المدمجة -->
+<!-- دروس السنة الأولى -->
 <script>
 window.lessons=window.lessons||{};
 
@@ -415,7 +415,7 @@ window.lessons["1|قواعد اللغة"]=language;
 })();
 </script>
 
-<!-- دمج الدروس الجديدة مع القديمة دون حذفها -->
+<!-- دمج الدروس القديمة والجديدة -->
 <script>
 (function(){
 const oldLessons=window.__legacyLessons||{};
@@ -558,7 +558,7 @@ grid.appendChild(card);
 showScreen("subjects");
 }
 
-/* اختيار المادة وإضافة الفيديو للسنة الخامسة في التاريخ */
+/* الدالة المعدلة: إضافة فيديو التاريخ للسنة الخامسة */
 function chooseSubject(subject){
 currentSubject=subject;
 currentCategory="الكل";
@@ -569,21 +569,21 @@ const key=(currentGrade===6&&subject==="رياضيات")
 
 currentLessons=[...(lessons[key]||[])];
 
-// لا نضيف الفيديو إلا عند اختيار التاريخ في السنة الخامسة
 if(currentGrade===5 && subject==="التاريخ"){
 currentLessons.push({
-title:"🎬 فيديو التاريخ للسنة الخامسة",
+title:"🎬 فيديو: درس التاريخ",
+category:"التاريخ",
 body:`
-<div class="video-panel">
-<div style="font-size:52px">🏺🎬</div>
-<h3 style="color:#8b6725">فيديو التاريخ للسنة الخامسة</h3>
-<p>شاهد الفيديو بتركيز، ثم ناقش أهم المعلومات والأحداث التي تعلّمتها.</p>
-<video class="video-frame" controls playsinline preload="metadata">
+<div class="video-box">
+<h3>🎬 شاهد الفيديو وتعلّم</h3>
+<p>تابع الفيديو التالي، ثم أجب عن الأسئلة والأنشطة الموجودة في الدروس.</p>
+
+<video controls playsinline preload="metadata">
 <source src="./tarikh5.mp4" type="video/mp4">
 متصفحك لا يدعم تشغيل الفيديو.
 </video>
-<p style="font-weight:bold;color:#8b6725">إعداد المربي مروان سعنون</p>
-<p class="small-note">يمكنك إيقاف الفيديو أو إعادة مشاهدته عند الحاجة.</p>
+
+<p>يمكنك تكبير الفيديو ومشاهدته بملء الشاشة.</p>
 </div>
 `,
 quiz:[]
@@ -631,7 +631,7 @@ return;
 filtered.forEach((item,displayIndex)=>{
 const card=document.createElement("div");
 card.className="lesson-card";
-card.innerHTML=`<strong>${item.lesson.title.startsWith("🎬")?"":"📖 الدرس "+(displayIndex+1)+": "}${item.lesson.title}</strong><p>${item.lesson.category||currentSubject} — اضغط لفتح الدرس والتمارين التفاعلية</p>`;
+card.innerHTML=`<strong>📖 الدرس ${displayIndex+1}: ${item.lesson.title}</strong><p>${item.lesson.category||currentSubject} — اضغط لفتح الدرس والتمارين التفاعلية</p>`;
 card.onclick=()=>openLesson(item.index);
 list.appendChild(card);
 });
@@ -882,7 +882,6 @@ box.appendChild(feedback);
 area.appendChild(box);
 }
 
-/* تشغيل التطبيق */
 buildGrades();
 
 if("serviceWorker" in navigator){
