@@ -613,8 +613,9 @@ function goHome(){showScreen("home")}
 function goSubjects(){showScreen("subjects")}
 function goLessons(){showScreen("lessons")}
 
-// مكتبة فيديوهات تعليمية مضافة مسبقًا. فيديوهات YouTube تُعرض داخل التطبيق
-// وتتطلب اتصالًا بالإنترنت، أمّا tarikh5.mp4 فيعمل محليًا إذا كان الملف في المستودع.
+// مكتبة الفيديوهات المضمّنة في التطبيق.
+// الملفات المحلية تعمل دون إنترنت إذا كانت موجودة فعلًا في مستودع التطبيق.
+// فيديوهات YouTube تبقى متصلة بالإنترنت ولا يمكن اعتبارها فيديوهات دون إنترنت.
 const BUNDLED_VIDEO_LIBRARY = [
  {id:"tarikh5",grade:5,subject:"التاريخ",title:"فيديو تعليمي في التاريخ – السنة الخامسة",lesson:"دروس التاريخ للسنة الخامسة",language:"العربية",local:"./tarikh5.mp4",size:10550126},
  {id:"history-capsian-5",grade:5,subject:"التاريخ",title:"التموقع في الزمن والحضارة القبصية",lesson:"الحضارة القبصية في تونس وما قبل التاريخ",language:"العربية",youtubeId:"2C1s5cUT-Jc",sourceTitle:"قناة امازان – مراجعة تاريخ السنة الخامسة"},
@@ -625,90 +626,23 @@ const BUNDLED_VIDEO_LIBRARY = [
  {id:"french-poem-5",grade:5,subject:"الفرنسية",title:"Poème : L’école",lesson:"Lecture et mémorisation – L’école",language:"الفرنسية",youtubeId:"4meLNKEaZy4",sourceTitle:"عالم ريحانة وإياد – Français 5ème année"},
  {id:"french-conversation-6",grade:6,subject:"الفرنسية",title:"Conversation – Module 2",lesson:"Conversation et poésie",language:"الفرنسية",youtubeId:"kAzJ_iigCic",sourceTitle:"Français du primaire – 6ème année"}
 ];
-const VIDEO_DB_NAME = "madrasati-offline-media";
-const VIDEO_STORE = "videos";
-let activeLocalVideoUrl = null;
-let currentVideoObjectUrl = null;
-
-function openVideoDB(){
- return new Promise((resolve,reject)=>{
-  if(!("indexedDB" in window)){reject(new Error("المتصفح لا يدعم التخزين المحلي للفيديوهات"));return;}
-  const request=indexedDB.open(VIDEO_DB_NAME,1);
-  request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(VIDEO_STORE))db.createObjectStore(VIDEO_STORE,{keyPath:"id"});};
-  request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>reject(request.error||new Error("تعذر فتح مكتبة الفيديوهات"));
- });
-}
-async function videoDBRequest(mode,action){
- const db=await openVideoDB();
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(VIDEO_STORE,mode);const store=tx.objectStore(VIDEO_STORE);let req;
-  try{req=action(store);}catch(error){db.close();reject(error);return;}
-  if(req){req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);}
-  tx.oncomplete=()=>db.close();tx.onerror=()=>reject(tx.error||new Error("تعذر حفظ الفيديو"));
- });
-}
-async function getSavedVideos(){return (await videoDBRequest("readonly",store=>store.getAll()))||[];}
-async function saveVideoRecord(record){return videoDBRequest("readwrite",store=>store.put(record));}
-async function deleteVideoRecord(id){return videoDBRequest("readwrite",store=>store.delete(id));}
 function languageForSubject(subject){
- const value=String(subject||"").trim();
- if(value.includes("إنجليزية")||value.includes("الإنجليزية")||value.toLowerCase()==="english")return "الإنجليزية";
- if(value.includes("فرنسية")||value.includes("الفرنسية")||value.toLowerCase()==="french")return "الفرنسية";
+ const value=String(subject||"").trim().toLowerCase();
+ if(value.includes("إنجليزية")||value.includes("الإنجليزية")||value==="english")return "الإنجليزية";
+ if(value.includes("فرنسية")||value.includes("الفرنسية")||value==="french")return "الفرنسية";
  return "العربية";
 }
 function allowedVideoLanguage(video){
- const expected=languageForSubject(video.subject);
- const actual=String(video.language||"").trim();
- return actual===expected;
+ return String(video.language||"").trim()===languageForSubject(video.subject);
 }
-function videoLanguageNotice(subject){
- const language=languageForSubject(subject);
- return language==="الإنجليزية"?"يجب أن يكون النطق باللغة الإنجليزية فقط.":language==="الفرنسية"?"يجب أن يكون النطق باللغة الفرنسية فقط.":"يجب أن يكون النطق باللغة العربية فقط.";
-}
-function makeVideoImportPanel(){
- const panel=document.createElement("section");panel.className="panel";
- const heading=document.createElement("h3");heading.textContent="إضافة فيديوهات محفوظة على الجهاز";
- const help=document.createElement("p");help.textContent="اختر ملف فيديو من هاتفك (MP4 أو WebM). سيُحفظ داخل مكتبة التطبيق على هذا الجهاز، ويمكن تشغيله لاحقًا دون إنترنت ودون فتح أي موقع خارجي. يجب أن تكون لغة النطق مطابقة للغة المادة.";
- const form=document.createElement("form");form.id="offlineVideoForm";form.style.cssText="display:grid;gap:10px";
- const title=document.createElement("input");title.required=true;title.placeholder="عنوان الفيديو أو اسم الدرس";title.className="activity-select";
- const lesson=document.createElement("input");lesson.required=true;lesson.placeholder="عنوان الدرس المرتبط بالفيديو";lesson.className="activity-select";
- const grade=document.createElement("select");grade.className="activity-select";for(let n=1;n<=6;n++){const o=document.createElement("option");o.value=String(n);o.textContent=gradeNames[n];grade.appendChild(o);}
- const subject=document.createElement("select");subject.className="activity-select";
- ["إيقاظ علمي","الرياضيات","العربية","قواعد اللغة","التاريخ","الجغرافيا","التربية المدنية","التربية الإسلامية","الإنجليزية","الفرنسية"].forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;subject.appendChild(o);});
- const language=document.createElement("input");language.className="activity-select";language.readOnly=true;language.value="لغة النطق: "+languageForSubject(subject.value);
- const languageHint=document.createElement("p");languageHint.className="small-note";languageHint.textContent=videoLanguageNotice(subject.value);
- subject.addEventListener("change",()=>{language.value="لغة النطق: "+languageForSubject(subject.value);languageHint.textContent=videoLanguageNotice(subject.value);});
- const file=document.createElement("input");file.type="file";file.accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogv";file.required=true;
- const submit=document.createElement("button");submit.type="submit";submit.className="action-btn";submit.textContent="حفظ الفيديو داخل التطبيق";
- const status=document.createElement("p");status.className="small-note";status.setAttribute("aria-live","polite");
- form.append(title,lesson,grade,subject,language,languageHint,file,submit,status);
- form.addEventListener("submit",async event=>{
-  event.preventDefault();const selected=file.files&&file.files[0];if(!selected)return;
-  if(!selected.type.startsWith("video/")){status.textContent="الملف المختار ليس فيديو صالحًا.";return;}
-  if(selected.size>700*1024*1024){status.textContent="حجم الفيديو يتجاوز 700 ميغابايت؛ اختر ملفًا أصغر.";return;}
-  const record={id:"video-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),title:title.value.trim(),lesson:lesson.value.trim(),grade:Number(grade.value),subject:subject.value,language:languageForSubject(subject.value),fileName:selected.name,mimeType:selected.type||"video/mp4",size:selected.size,blob:selected,createdAt:Date.now()};
-  submit.disabled=true;status.textContent="جارٍ حفظ الفيديو على الجهاز…";
-  try{await saveVideoRecord(record);status.textContent="تم حفظ الفيديو. أصبح متاحًا دون إنترنت على هذا الجهاز.";form.reset();language.value=languageForSubject(subject.value);await renderSavedVideoLibrary();}
-  catch(error){status.textContent="تعذر الحفظ. قد تكون مساحة التخزين غير كافية على الجهاز.";}
-  finally{submit.disabled=false;}
- });
- panel.append(heading,help,form);return panel;
-}
-async function renderSavedVideoLibrary(){
+function renderSavedVideoLibrary(){
  const list=document.getElementById("featureHubList");if(!list)return;
- list.replaceChildren(makeVideoImportPanel());
+ list.replaceChildren();
  const intro=document.createElement("div");intro.className="panel";
- intro.innerHTML="<h3>📚 مكتبة الفيديوهات حسب المستوى والمادة</h3><p>تظهر هنا الفيديوهات المضمّنة في ملفات التطبيق والفيديوهات التي تحفظها من جهازك. العربية لبقية المواد، والإنجليزية لمادة الإنجليزية، والفرنسية لمادة الفرنسية. لا تُعرض أي مادة بفيديو مخالف للغة النطق المحددة.</p>";
+ intro.innerHTML="<h3>📚 مكتبة الفيديوهات حسب المستوى والمادة</h3><p>تظهر عناوين الدروس والفيديوهات المطابقة للغة كل مادة. لا توجد في هذه المكتبة أزرار لإضافة الفيديوهات أو حفظها أو حذفها.</p><p class=\"small-note\">الفيديو المحلي يعمل دون إنترنت عند وجود ملفه داخل التطبيق. أما فيديوهات YouTube فتحتاج إلى اتصال بالإنترنت.</p>";
  list.appendChild(intro);
- let saved=[];
- try{saved=await getSavedVideos();}
- catch(error){const msg=document.createElement("p");msg.textContent="تعذر الوصول إلى مكتبة الفيديوهات المحلية في هذا المتصفح.";list.appendChild(msg);return;}
- const bundled=BUNDLED_VIDEO_LIBRARY.filter(allowedVideoLanguage);
- const validSaved=saved.filter(allowedVideoLanguage);
- const all=[...bundled.map(v=>({...v,_source:"bundled"})),...validSaved.map(v=>({...v,_source:"saved"}))]
+ const all=BUNDLED_VIDEO_LIBRARY.filter(allowedVideoLanguage)
   .sort((a,b)=>(a.grade-b.grade)||a.subject.localeCompare(b.subject,"ar")||a.title.localeCompare(b.title,"ar"));
- if(!all.length){const empty=document.createElement("div");empty.className="panel";empty.textContent="لا توجد فيديوهات مطابقة للغة المادة حاليًا. أضف ملفات الفيديو المناسبة من النموذج أعلاه لتعمل داخل التطبيق دون إنترنت.";list.appendChild(empty);return;}
  const groups=new Map();
  all.forEach(video=>{const key=video.grade+"|"+video.subject;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(video);});
  groups.forEach((items,key)=>{
@@ -721,30 +655,15 @@ async function renderSavedVideoLibrary(){
    const card=document.createElement("article");card.className="video-card";
    const h=document.createElement("h3");h.textContent="🎞️ "+video.title;
    const lesson=document.createElement("p");lesson.textContent="الدرس: "+video.lesson;
-   const lang=document.createElement("p");lang.textContent="لغة النطق: "+video.language;
-   const play=document.createElement("button");play.type="button";play.textContent="▶ تشغيل داخل التطبيق";
-   if(video._source==="bundled")play.addEventListener("click",()=>playBundledVideo(video));
-   else play.addEventListener("click",()=>playOfflineVideo(video));
-   card.append(h,lesson,lang);
-   if(video._source==="saved"){
-    const size=document.createElement("p");size.className="video-source";size.textContent=(Number(video.size||0)/1048576).toFixed(1)+" ميغابايت — محفوظ على الجهاز";card.appendChild(size);
-   }else if(video.youtubeId){
-    const source=document.createElement("p");source.className="video-source";source.textContent=(video.sourceTitle||"فيديو تعليمي")+" — تشغيل عبر الإنترنت داخل التطبيق";card.appendChild(source);
-   }else{
-    const source=document.createElement("p");source.className="video-source";source.textContent="ملف فيديو محلي ضمن مستودع التطبيق — يعمل دون إنترنت إذا توفر الملف";card.appendChild(source);
-   }
-   card.appendChild(play);
-   if(video._source==="saved"){
-    const remove=document.createElement("button");remove.type="button";remove.textContent="حذف الفيديو";
-    remove.addEventListener("click",async()=>{if(!confirm("هل تريد حذف هذا الفيديو من الجهاز؟"))return;await deleteVideoRecord(video.id);await renderSavedVideoLibrary();});
-    card.appendChild(remove);
-   }
-   grid.appendChild(card);
+   const play=document.createElement("button");play.type="button";play.textContent="▶ تشغيل الفيديو";
+   play.addEventListener("click",()=>playBundledVideo(video));
+   const source=document.createElement("p");source.className="video-source";
+   source.textContent=video.youtubeId?"يتطلب اتصالًا بالإنترنت — المصدر: "+(video.sourceTitle||"YouTube"):"ملف محلي داخل التطبيق — يعمل دون إنترنت عند توفره";
+   card.append(h,lesson,play,source);grid.appendChild(card);
   });
   section.append(heading,language,grid);list.appendChild(section);
  });
 }
-
 function playBundledVideo(video){
  const host=document.getElementById("videoPlayerHost");host.replaceChildren();
  const panel=document.createElement("section");panel.className="video-player-panel";
@@ -752,29 +671,18 @@ function playBundledVideo(video){
  const note=document.createElement("p");
  let player;
  if(video.youtubeId){
-  note.textContent="فيديو تعليمي يُعرض داخل التطبيق عبر مشغّل YouTube. يتطلب اتصالًا بالإنترنت. لغة النطق: "+video.language;
+  note.textContent="هذا الفيديو يُعرض من مصدره الأصلي عبر YouTube، ولذلك يحتاج إلى الإنترنت. لغة النطق: "+video.language;
   player=document.createElement("iframe");
   player.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(video.youtubeId)+"?rel=0&playsinline=1";
-  player.title=video.title;player.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";player.allowFullscreen=true;player.referrerPolicy="strict-origin-when-cross-origin";
+  player.title=video.title;player.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";player.allowFullscreen=true;player.referrerPolicy="strict-origin-when-cross-origin";
   player.style.cssText="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000";
-  const fallback=document.createElement("a");fallback.href="https://www.youtube.com/watch?v="+encodeURIComponent(video.youtubeId);fallback.target="_blank";fallback.rel="noopener noreferrer";fallback.textContent="إذا لم يعمل المشغّل داخل التطبيق، افتح الفيديو على YouTube";fallback.style.cssText="display:inline-block;margin:8px;color:#24415f;font-weight:bold";panel.appendChild(fallback);
  }else{
-  note.textContent="يُشغّل هذا الفيديو من ملف موجود داخل تطبيق مدرستي التفاعلية. لغة النطق: "+video.language;
-  player=document.createElement("video");player.controls=true;player.preload="metadata";player.playsInline=true;player.src=video.local;player.style.cssText="width:100%;max-height:65vh;background:#000;border-radius:12px";
-  player.addEventListener("error",()=>{note.textContent="تعذر تشغيل ملف الفيديو. تحقق من رفع الملف بالاسم tarikh5.mp4 إلى جذر مستودع التطبيق، ثم أعد تحميل الصفحة.";});
+  note.textContent="يُشغّل هذا الفيديو من ملف محلي داخل التطبيق. لا يحتاج إلى الإنترنت إذا كان الملف موجودًا. لغة النطق: "+video.language;
+  player=document.createElement("video");player.controls=true;player.controlsList="nodownload noplaybackrate";player.disablePictureInPicture=true;player.preload="metadata";player.playsInline=true;player.src=video.local;player.style.cssText="width:100%;max-height:65vh;background:#000;border-radius:12px";
+  player.addEventListener("contextmenu",event=>event.preventDefault());
+  player.addEventListener("error",()=>{note.textContent="تعذر العثور على ملف الفيديو المحلي tarikh5.mp4 في مستودع التطبيق.";});
  }
  const close=document.createElement("button");close.type="button";close.className="action-btn";close.textContent="إغلاق المشغل";close.addEventListener("click",()=>{if(player.tagName==="VIDEO"){player.pause();player.removeAttribute("src");player.load();}else{player.src="about:blank";}host.replaceChildren();});
- panel.append(title,note,player,close);host.appendChild(panel);panel.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function playOfflineVideo(video){
- const host=document.getElementById("videoPlayerHost");host.replaceChildren();
- if(currentVideoObjectUrl){URL.revokeObjectURL(currentVideoObjectUrl);currentVideoObjectUrl=null;}
- currentVideoObjectUrl=URL.createObjectURL(video.blob);
- const panel=document.createElement("section");panel.className="video-player-panel";
- const title=document.createElement("h3");title.textContent="▶ "+video.title;
- const note=document.createElement("p");note.textContent="يعمل هذا الفيديو من النسخة المحفوظة داخل جهازك. لا يحتاج إلى الإنترنت ولا يتصل بموقع خارجي. لغة النطق: "+video.language;
- const player=document.createElement("video");player.controls=true;player.preload="metadata";player.playsInline=true;player.src=currentVideoObjectUrl;player.style.cssText="width:100%;max-height:65vh;background:#000;border-radius:12px";
- const close=document.createElement("button");close.type="button";close.className="action-btn";close.textContent="إغلاق المشغل";close.addEventListener("click",()=>{player.pause();player.removeAttribute("src");player.load();URL.revokeObjectURL(currentVideoObjectUrl);currentVideoObjectUrl=null;host.replaceChildren();});
  panel.append(title,note,player,close);host.appendChild(panel);panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
@@ -782,7 +690,7 @@ function openFeatureHub(kind){
  if(kind==="games"){showScreen("games");initGameCenter();return;}
  const config={
   tests:{title:"📝 اختباراتي",description:"اختر درسًا للإجابة عن أسئلته واختبار معلوماتك."},
-  videos:{title:"🎬 فيديوهاتي التعليمية",description:"فيديوهات محفوظة داخل التطبيق وتعمل دون إنترنت. العربية لبقية المواد، والإنجليزية لمادة الإنجليزية، والفرنسية لمادة الفرنسية."}
+  videos:{title:"🎬 فيديوهاتي التعليمية",description:"فيديوهات تعليمية مرتبة حسب المادة والدرس، مع احترام لغة النطق المقررة لكل مادة."}
  };
  const selected=config[kind];if(!selected)return;
  document.getElementById("featureHubTitle").textContent=selected.title;
