@@ -95,6 +95,29 @@ footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;paddin
 .category-tab.active{background:#243c5b;color:#fff;border-color:#243c5b}
 .video-box{background:#f4f7fb;border:2px solid #d6ae55;border-radius:16px;padding:15px;margin:15px 0;text-align:center}
 .video-box video{display:block;width:100%;max-width:900px;margin:15px auto;border-radius:12px;background:#000}
+
+/* فضاء الألعاب التعليمية */
+.games-screen{background:linear-gradient(145deg,#f7fbff,#fff9e9);border:1px solid #e7d6ad;border-radius:20px;padding:14px;margin:12px 0}
+.game-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#203a59;color:#fff;border-radius:14px;padding:12px;margin:12px 0}
+.game-toolbar label{font-weight:bold}.game-toolbar select{padding:10px;border-radius:9px;border:1px solid #d6ae55;background:#fff;color:#19344b;min-width:150px;font:inherit}
+.game-catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:16px 0}
+.game-card{border:2px solid #e2d2aa;border-radius:17px;padding:15px 10px;background:linear-gradient(145deg,#fff,#f7f0df);min-height:145px;text-align:center;cursor:pointer;color:#203a59;font:inherit;box-shadow:0 4px 12px #172b4612;transition:.2s}
+.game-card:hover{transform:translateY(-4px);border-color:#c99d3d;box-shadow:0 8px 18px #172b4625}
+.game-card .game-emoji{display:block;font-size:38px;margin-bottom:8px}.game-card strong{display:block;font-size:16px}.game-card small{display:block;color:#68798a;margin-top:7px;line-height:1.6}
+.game-arena{background:#fff;border:2px solid #d9bd7c;border-radius:18px;padding:16px;margin:15px 0;box-shadow:0 5px 16px #172b4610;min-height:220px}
+.game-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-around;margin:10px 0}.game-stat{background:#f2f6fa;border-radius:12px;padding:8px 13px;text-align:center;min-width:85px}.game-stat b{display:block;color:#9a7027;font-size:20px}
+.game-prompt{text-align:center;font-size:19px;font-weight:bold;color:#243e5e;line-height:1.8;margin:15px 0}
+.game-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px;margin:14px 0}
+.game-choice{border:2px solid #d6dfeb;background:#f8fbff;border-radius:13px;padding:13px 9px;font:inherit;font-size:16px;cursor:pointer;color:#203a59;min-height:55px}
+.game-choice:hover{background:#fff5d9;border-color:#c99d3d}.game-choice.good{background:#dcf5df;border-color:#23944a}.game-choice.bad{background:#ffe3e3;border-color:#cf4444}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:600px;margin:15px auto}
+.memory-card{min-height:78px;border:2px solid #c9b47e;border-radius:12px;background:linear-gradient(145deg,#243e5e,#172b43);color:#fff;font-size:23px;cursor:pointer;padding:8px;overflow-wrap:anywhere}
+.memory-card.open,.memory-card.matched{background:#fff8e7;color:#203a59;border-color:#c99d3d;font-size:16px;font-weight:bold}.memory-card.matched{background:#def5e4;border-color:#26934b}
+.game-feedback{min-height:34px;text-align:center;font-weight:bold;padding:9px;border-radius:10px;margin:10px 0;color:#31536c}
+.game-progress{height:10px;background:#e9eef4;border-radius:20px;overflow:hidden;margin:10px 0}.game-progress span{display:block;height:100%;background:linear-gradient(90deg,#d5a43e,#f0d27c);width:0;transition:width .25s}
+.game-end{text-align:center;padding:18px;background:#fff8e7;border-radius:14px;border:1px dashed #c99d3d}.game-end .big-star{font-size:46px}
+@media(max-width:430px){.memory-grid{gap:6px}.memory-card{min-height:65px;font-size:19px;padding:5px}.game-arena{padding:11px}.game-toolbar select{width:100%}}
+
 @media(max-width:500px){
 header h1{font-size:20px}
 .heading{font-size:20px}
@@ -135,6 +158,21 @@ header h1{font-size:20px}
 <h2 class="heading" id="featureHubTitle">فضاء التعلم</h2>
 <p class="subheading" id="featureHubDescription"></p>
 <div id="featureHubList"></div>
+</section>
+
+<section id="games" class="screen">
+<button class="back-btn" type="button" onclick="goHome()">↩ العودة إلى الرئيسية</button>
+<h2 class="heading">🎮 مدينة الألعاب التعليمية</h2>
+<p class="subheading">العب، اكتشف، اجمع النجوم، وتعلّم بطريقة مختلفة!</p>
+<div class="games-screen">
+<div class="game-toolbar">
+<label for="gameGrade">المستوى الدراسي</label><select id="gameGrade" onchange="refreshGameCatalog()"></select>
+<label for="gameSubject">المادة</label><select id="gameSubject" onchange="refreshGameCatalog()"></select>
+</div>
+<div class="game-stats"><div class="game-stat">⭐ رصيد النجوم<b id="gameTotalStars">0</b></div><div class="game-stat">🏅 ألعاب مكتملة<b id="gameCompleted">0</b></div></div>
+<div id="gameCatalog" class="game-catalog"></div>
+<div id="gameArena" class="game-arena" style="display:none"></div>
+</div>
 </section>
 
 <section id="subjects" class="screen">
@@ -566,6 +604,11 @@ function goSubjects(){showScreen("subjects")}
 function goLessons(){showScreen("lessons")}
 
 function openFeatureHub(kind){
+if(kind==="games"){
+showScreen("games");
+initGameCenter();
+return;
+}
 const config={
 games:{title:"🎮 ألعاب تعليمية",description:"اختر نشاطًا تفاعليًا وتعلّم باللعب.",test:lesson=>!!(lesson&&lesson.activity&&typeof lesson.activity==="object")},
 tests:{title:"📝 اختباراتي",description:"اختر درسًا للإجابة عن أسئلته واختبار معلوماتك.",test:lesson=>Array.isArray(lesson&&lesson.quiz)&&lesson.quiz.length>0},
@@ -618,6 +661,61 @@ list.appendChild(empty);
 }
 showScreen("featureHub");
 }
+
+// ==================== محرك الألعاب التعليمية ====================
+let gameCenterReady=false,gameStars=0,gameCompleted=0,gameTimer=null,activeGameCleanup=null;
+const gameModes=[
+{id:"memory",icon:"🧠",name:"ذاكرة الأبطال",desc:"اقلب البطاقات واكتشف الأزواج المتطابقة."},
+{id:"order",icon:"🧩",name:"رتّب واكتشف",desc:"أعد ترتيب المراحل أو الكلمات لتصل إلى الحل."},
+{id:"odd",icon:"🕵️",name:"المتسلّل الغريب",desc:"اكتشف العنصر الذي لا ينتمي إلى المجموعة."},
+{id:"treasure",icon:"🗝️",name:"مغامرة الكنز",desc:"اجتز ثلاث بوابات وافتح صندوق الكنز."},
+{id:"maze",icon:"🚀",name:"طريق النجوم",desc:"اختر المسار الصحيح واجمع النجوم حتى النهاية."},
+{id:"speed",icon:"⚡",name:"تحدّي السرعة",desc:"اجمع أكبر عدد من النقاط قبل انتهاء الوقت."}
+];
+const gameData={
+math:{pairs:[["٣ + ٢","٥"],["٤ × ٢","٨"],["نصف ١٠","٥"],["مربع","٤ أضلاع متساوية"],["مثلث","٣ أضلاع"]],orders:[["١","٢","٣","٤","٥"],["قراءة المعطيات","اختيار العملية","إنجاز الحساب","كتابة الجواب"],["النقطة","القطعة","الضلع","المضلع"]],odd:[["تفاحة","موزة","برتقالة","قلم",3],["مربع","مثلث","دائرة","قطة",3],["٢","٤","٦","٩",3]]},
+science:{pairs:[["العين","الإبصار"],["الأذن","السمع"],["الجذر","يمتص الماء"],["الرئتان","التنفس"],["القلب","ضخ الدم"]],orders:[["بذرة","إنبات","نبتة صغيرة","نبتة مكتملة"],["دخول الهواء","وصوله إلى الرئتين","تبادل الغازات","خروج الهواء"],["غسل اليدين","تنظيف الأسنان","ترتيب الأدوات","المحافظة على النظافة"]],odd:[["العين","الأذن","الأنف","الكرسي",3],["الجذر","الساق","الورقة","الحذاء",3],["الماء","الهواء","الضوء","البلاستيك",3]]},
+language:{pairs:[["اسم","إنسان أو مكان أو شيء"],["فعل","يدل على حدث"],["فاعل","من قام بالفعل"],["مبتدأ","اسم تبدأ به الجملة الاسمية"],["نقطة","علامة نهاية الجملة"]],orders:[["الكلمات","تكوين جملة","معنى تام","نقطة"],["حرف","مقطع","كلمة","جملة"],["أقرأ النص","أفهم المعنى","أحدد الفكرة","أعبّر" ]],odd:[["اسم","فعل","حرف","موزة",3],["كتاب","قلم","دفتر","يجري",3],["النقطة","الفاصلة","علامة الاستفهام","نافذة",3]]},
+history:{pairs:[["قرطاج","مدينة تاريخية تونسية"],["حنبعل","قائد قرطاجي"],["الأغالبة","دولة إسلامية بإفريقية"],["القيروان","مدينة أسسها عقبة بن نافع"],["الأندلسيون","هاجروا إلى تونس"]],orders:[["العهد القديم","العهد الوسيط","العهد الحديث","العصر المعاصر"],["الاستعداد","الحدث","النتائج","التغيّرات"],["قراءة الوثيقة","تحديد الزمان","تحديد المكان","استخلاص المعلومة"]],odd:[["قرطاج","القيروان","تونس","باريس",3],["حنبعل","عقبة بن نافع","ابن خلدون","نبتة",3],["مصدر تاريخي","وثيقة","نقش","ممحاة",3]]},
+geography:{pairs:[["الشمال","أعلى الخريطة"],["البوصلة","تحديد الاتجاهات"],["المقياس","المسافة على الخريطة"],["البحر المتوسط","شمال تونس"],["الصحراء","جنوب تونس"]],orders:[["الشمال","الوسط","الجنوب"],["تحديد العنوان","قراءة المفتاح","فهم الرموز","استخلاص المعلومة"],["الكرة الأرضية","القارة","الدولة","المدينة"]],odd:[["تونس","الجزائر","ليبيا","اليابان",3],["شمال","جنوب","شرق","ممحاة",3],["خريطة","مفتاح","مقياس","ملعقة",3]]},
+civic:{pairs:[["الحق","ما أستحقه"],["الواجب","ما يجب عليّ"],["الحوار","تبادل الآراء باحترام"],["التعاون","العمل مع الآخرين"],["القانون","ينظم الحياة"]],orders:[["أستمع للآخر","أنتظر دوري","أعبّر بهدوء","أحترم الرأي"],["أحافظ على النظافة","أحترم الملك العام","أساعد غيري","ألتزم بالقانون"]],odd:[["التعاون","التضامن","الاحترام","العنف",3],["الحق","الواجب","المسؤولية","الفوضى",3],["الحوار","الإنصات","التسامح","السخرية",3]]},
+islamic:{pairs:[["الصدق","قول الحقيقة"],["الأمانة","حفظ الحقوق"],["الوضوء","طهارة للصلاة"],["الصلاة","عبادة"],["الرحمة","الرفق بالآخرين"]],orders:[["النية","الوضوء","استقبال القبلة","الصلاة"],["أحترم والديّ","أساعدهما","أطيعهما في الخير","أدعو لهما"]],odd:[["الصدق","الأمانة","الرحمة","الكذب",3],["الصلاة","الوضوء","الزكاة","اللعب",3],["التعاون","الإحسان","الرفق","الإيذاء",3]]},
+reading:{pairs:[["عنوان النص","يدل على موضوعه"],["الشخصية","من يشارك في الأحداث"],["المكان","أين تقع الأحداث"],["الفكرة","ما يدور حوله النص"],["النهاية","آخر الأحداث"]],orders:[["أقرأ العنوان","أقرأ النص","أحدد الشخصيات","أستخرج الفكرة"],["ألاحظ الصورة","أصف ما أراه","أكوّن جملة","أراجع كتابتي"]],odd:[["شخصية","مكان","حدث","مقص",3],["عنوان","فقرة","جملة","مطرقة",3],["يقرأ","يكتب","يرسم","طاولة",3]]}
+};
+function gameSubjectType(subject){const x=String(subject||"");if(/رياضيات/.test(x))return"math";if(/إيقاظ|علوم/.test(x))return"science";if(/تاريخ/.test(x))return"history";if(/جغرافيا/.test(x))return"geography";if(/مدنية/.test(x))return"civic";if(/إسلامية/.test(x))return"islamic";if(/قراءة/.test(x))return"reading";if(/عربية|قواعد|إنتاج|لغة|فرنسية|إنجليزية/.test(x))return"language";return"language";}
+function selectedGamePack(){const subject=document.getElementById("gameSubject").value;const type=subject==="الكل"?"all":gameSubjectType(subject);if(type!=="all")return gameData[type]||gameData.language;return gameData;}
+function initGameCenter(){
+const grade=document.getElementById("gameGrade"),subject=document.getElementById("gameSubject");
+if(!gameCenterReady){grade.innerHTML="";for(let i=1;i<=6;i++){const o=document.createElement("option");o.value=i;o.textContent=gradeNames[i];grade.appendChild(o);}grade.value=String(currentGrade||1);gameCenterReady=true;}
+fillGameSubjects();refreshGameCatalog();updateGameStats();
+}
+function fillGameSubjects(){const sel=document.getElementById("gameSubject"),g=Number(document.getElementById("gameGrade").value||1);sel.innerHTML="";const all=document.createElement("option");all.value="الكل";all.textContent="كل المواد";sel.appendChild(all);(subjects[g]||[]).forEach(item=>{const o=document.createElement("option");o.value=item[0];o.textContent=item[0];sel.appendChild(o);});}
+function refreshGameCatalog(){if(!gameCenterReady)return;const g=document.getElementById("gameGrade");if(g.dataset.last!==g.value){g.dataset.last=g.value;fillGameSubjects();}const catalog=document.getElementById("gameCatalog");catalog.replaceChildren();document.getElementById("gameArena").style.display="none";gameModes.forEach(mode=>{const b=document.createElement("button");b.type="button";b.className="game-card";const icon=document.createElement("span");icon.className="game-emoji";icon.textContent=mode.icon;const title=document.createElement("strong");title.textContent=mode.name;const desc=document.createElement("small");desc.textContent=mode.desc;b.append(icon,title,desc);b.onclick=()=>startMiniGame(mode.id);catalog.appendChild(b);});}
+function updateGameStats(){document.getElementById("gameTotalStars").textContent=String(gameStars);document.getElementById("gameCompleted").textContent=String(gameCompleted);}
+function stopMiniGame(){if(gameTimer){clearInterval(gameTimer);gameTimer=null;}if(activeGameCleanup){activeGameCleanup();activeGameCleanup=null;}}
+function gameArenaBase(title,subtitle){stopMiniGame();const arena=document.getElementById("gameArena");arena.style.display="block";arena.replaceChildren();const top=document.createElement("div");top.style.display="flex";top.style.flexWrap="wrap";top.style.justifyContent="space-between";top.style.alignItems="center";const h=document.createElement("h3");h.textContent=title;h.style.margin="4px 0";const back=document.createElement("button");back.type="button";back.className="back-btn";back.textContent="↩ قائمة الألعاب";back.onclick=()=>{stopMiniGame();arena.style.display="none";};top.append(h,back);arena.appendChild(top);const p=document.createElement("p");p.className="small-note";p.textContent=subtitle;arena.appendChild(p);return arena;}
+function shuffleGame(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function gameFeedback(arena,msg,good){let f=arena.querySelector(".game-feedback");if(!f){f=document.createElement("div");f.className="game-feedback";arena.appendChild(f);}f.textContent=msg;f.style.color=good?"#16813b":"#a65a20";}
+function finishMiniGame(arena,score,total){stopMiniGame();const earned=score>=total?3:score>=Math.ceil(total*.6)?2:1;gameStars+=earned;gameCompleted++;updateGameStats();const box=document.createElement("div");box.className="game-end";const star=document.createElement("div");star.className="big-star";star.textContent="⭐".repeat(earned);const title=document.createElement("h3");title.textContent="أحسنت! أنهيت اللعبة";const detail=document.createElement("p");detail.textContent="نتيجتك: "+score+" من "+total+" — ربحت "+earned+" نجوم.";const again=document.createElement("button");again.type="button";again.className="action-btn";again.textContent="🔄 العب من جديد";again.onclick=()=>{const id=arena.dataset.game;startMiniGame(id);};box.append(star,title,detail,again);arena.appendChild(box);}
+function startMiniGame(id){const grade=Number(document.getElementById("gameGrade").value||1),subject=document.getElementById("gameSubject").value;const mode=gameModes.find(x=>x.id===id);const arena=gameArenaBase(mode.name,gradeNames[grade]+" — "+subject);arena.dataset.game=id;const type=subject==="الكل"?"all":gameSubjectType(subject);const pack=type==="all"?gameData:gameData[type]||gameData.language;
+if(id==="memory")runMemoryGame(arena,pack);
+else if(id==="order")runOrderGame(arena,pack);
+else if(id==="odd")runOddGame(arena,pack);
+else if(id==="treasure")runTreasureGame(arena,pack);
+else if(id==="maze")runMazeGame(arena,pack);
+else if(id==="speed")runSpeedGame(arena,grade,pack);
+arena.scrollIntoView({behavior:"smooth",block:"start"});}
+function flatPairs(pack){if(pack.pairs)return pack.pairs;return Object.values(pack).flatMap(x=>x.pairs||[]);}
+function flatOrders(pack){if(pack.orders)return pack.orders;return Object.values(pack).flatMap(x=>x.orders||[]);}
+function flatOdds(pack){if(pack.odd)return pack.odd;return Object.values(pack).flatMap(x=>x.odd||[]);}
+function runMemoryGame(arena,pack){const pairs=shuffleGame(flatPairs(pack)).slice(0,6);const cards=shuffleGame(pairs.flatMap((p,i)=>[{id:i,text:p[0]},{id:i,text:p[1]}]));let opened=[],matched=0,moves=0,locked=false;const stats=document.createElement("div");stats.className="game-stats";const count=document.createElement("div");count.className="game-stat";count.textContent="الأزواج المكتشفة: 0 / "+pairs.length;const move=document.createElement("div");move.className="game-stat";move.textContent="المحاولات: 0";stats.append(count,move);const grid=document.createElement("div");grid.className="memory-grid";cards.forEach((card,index)=>{const b=document.createElement("button");b.type="button";b.className="memory-card";b.textContent="؟";b.setAttribute("aria-label","بطاقة مخفية");b.onclick=()=>{if(locked||b.classList.contains("matched")||opened.some(o=>o.index===index))return;b.classList.add("open");b.textContent=card.text;opened.push({index,card,b});if(opened.length===2){moves++;move.textContent="المحاولات: "+moves;locked=true;if(opened[0].card.id===opened[1].card.id){opened.forEach(o=>{o.b.classList.remove("open");o.b.classList.add("matched");});matched++;count.textContent="الأزواج المكتشفة: "+matched+" / "+pairs.length;opened=[];locked=false;playFeedback(true);if(matched===pairs.length)finishMiniGame(arena,matched,pairs.length);}else{const pair=opened;setTimeout(()=>{pair.forEach(o=>{o.b.classList.remove("open");o.b.textContent="؟";});opened=[];locked=false;},750);}}};grid.appendChild(b);});arena.append(stats,grid);}
+function runOrderGame(arena,pack){const correct=[...(flatOrders(pack).filter(x=>x.length>=3)[0]||["أولًا","ثم","بعد ذلك","أخيرًا"])];const seq=shuffleGame(correct);let chosen=null,tries=0;const prompt=document.createElement("div");prompt.className="game-prompt";prompt.textContent="بدّل البطاقات المتجاورة حتى تعيدها إلى ترتيبها الصحيح.";const list=document.createElement("div");list.className="game-options";function draw(){list.replaceChildren();seq.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="game-choice"+(chosen===i?" good":"");b.textContent=(i+1)+". "+v;b.onclick=()=>{if(chosen===null){chosen=i;draw();}else{[seq[chosen],seq[i]]=[seq[i],seq[chosen]];chosen=null;tries++;draw();}};list.appendChild(b);});}const check=document.createElement("button");check.type="button";check.className="action-btn";check.textContent="تحقق من الترتيب";check.onclick=()=>{const ok=seq.every((v,i)=>v===correct[i]);gameFeedback(arena,ok?"ترتيب رائع! لقد اكتشفت التسلسل الصحيح.":"لم يكتمل الترتيب بعد. واصل التبديل!",ok);if(ok)finishMiniGame(arena,1,1);};draw();arena.append(prompt,list,check);}
+function runOddGame(arena,pack){const data=shuffleGame(flatOdds(pack))[0]||["كتاب","قلم","دفتر","تفاحة",3];const oddIndex=data[4],items=shuffleGame(data.slice(0,4).map((v,i)=>({v,odd:i===oddIndex})));const prompt=document.createElement("div");prompt.className="game-prompt";prompt.textContent="هناك عنصر تسلّل إلى المجموعة! اكتشفه قبل أن يهرب.";const list=document.createElement("div");list.className="game-options";let done=false;items.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="game-choice";b.textContent=item.v;b.onclick=()=>{if(done)return;if(item.odd){done=true;b.classList.add("good");gameFeedback(arena,"أحسنت! كشفت العنصر الغريب 🕵️",true);finishMiniGame(arena,1,1);}else{b.classList.add("bad");b.disabled=true;gameFeedback(arena,"هذا العنصر ينتمي إلى المجموعة. ابحث عن المتسلّل الآخر!",false);}};list.appendChild(b);});arena.append(prompt,list);}
+function makeGateData(pack){const p=flatPairs(pack);return shuffleGame(p).slice(0,3).map((pair)=>({clue:"ابحث عن البطاقة التي تكمل: "+pair[0],answer:pair[1],choices:shuffleGame([pair[1],...(shuffleGame(p.filter(x=>x[1]!==pair[1]).map(x=>x[1])).slice(0,2))])}));}
+function runTreasureGame(arena,pack){const gates=makeGateData(pack);let step=0,score=0;const progress=document.createElement("div");progress.className="game-progress";const bar=document.createElement("span");progress.appendChild(bar);const prompt=document.createElement("div");prompt.className="game-prompt";const list=document.createElement("div");list.className="game-options";function draw(){prompt.textContent="🗝️ البوابة "+(step+1)+" من 3 — "+gates[step].clue;bar.style.width=(step/3*100)+"%";list.replaceChildren();gates[step].choices.forEach(choice=>{const b=document.createElement("button");b.type="button";b.className="game-choice";b.textContent=choice;b.onclick=()=>{if(choice===gates[step].answer){score++;step++;playFeedback(true);if(step===3){bar.style.width="100%";const msg=document.createElement("div");msg.className="game-prompt";msg.textContent="🎉 فُتح الكنز! وجدت المعرفة والنجوم!";arena.appendChild(msg);finishMiniGame(arena,score,3);}else draw();}else{b.classList.add("bad");gameFeedback(arena,"البوابة لم تفتح بعد. جرّب بطاقة أخرى.",false);playFeedback(false);}};list.appendChild(b);});}arena.append(progress,prompt,list);draw();}
+function runMazeGame(arena,pack){const route=[0,1,5,9,10,14,15];let step=0,lives=3,finished=false;const prompt=document.createElement("div");prompt.className="game-prompt";prompt.textContent="انطلق من 🚩 إلى ⭐ عبر الخانات المتجاورة. تجنّب الطرق المسدودة!";const stats=document.createElement("div");stats.className="game-stats";const progress=document.createElement("div");progress.className="game-stat";const life=document.createElement("div");life.className="game-stat";stats.append(progress,life);const grid=document.createElement("div");grid.style.display="grid";grid.style.gridTemplateColumns="repeat(4,minmax(0,1fr))";grid.style.gap="8px";grid.style.maxWidth="430px";grid.style.margin="14px auto";const cells=[];function update(){progress.textContent="التقدّم: "+step+" / "+(route.length-1);life.textContent="المحاولات: "+"❤️".repeat(lives);cells.forEach((b,i)=>{b.textContent=i===0?"🚩":i===15?"⭐":route.slice(0,step+1).includes(i)?"🟩":"❔";b.style.background=route.slice(0,step+1).includes(i)?"#def5e4":"#f2f6fb";b.style.borderColor=route.slice(0,step+1).includes(i)?"#26934b":"#cbd8e4";});}for(let i=0;i<16;i++){const b=document.createElement("button");b.type="button";b.className="game-choice";b.style.minHeight="62px";b.textContent=i===0?"🚩":"❔";b.onclick=()=>{if(finished)return;if(i===route[step+1]){step++;playFeedback(true);update();if(step===route.length-1){finished=true;gameFeedback(arena,"وصلت إلى الكنز! لقد وجدت طريق النجوم 🏆",true);finishMiniGame(arena,3,3);}}else{lives--;playFeedback(false);gameFeedback(arena,"طريق مسدود! جرّب خانة مجاورة أخرى.",false);life.textContent="المحاولات: "+"❤️".repeat(lives);if(lives<=0){finished=true;gameFeedback(arena,"انتهت المحاولات. حاول مرة أخرى لتكتشف الطريق!",false);finishMiniGame(arena,0,3);}}};cells.push(b);grid.appendChild(b);}arena.append(prompt,stats,grid);update();}
+function runSpeedGame(arena,grade,pack){let score=0,left=30,round=0,locked=false;const subject=document.getElementById("gameSubject").value;const isMath=subject!=="الكل"&&gameSubjectType(subject)==="math";const pairs=flatPairs(pack);const stats=document.createElement("div");stats.className="game-stats";const points=document.createElement("div");points.className="game-stat";points.textContent="النقاط: 0";const time=document.createElement("div");time.className="game-stat";time.textContent="الوقت: 30 ثانية";stats.append(points,time);const prompt=document.createElement("div");prompt.className="game-prompt";const list=document.createElement("div");list.className="game-options";const feedback=document.createElement("div");feedback.className="game-feedback";function question(){locked=false;round++;let answer,opts;if(isMath){let a,b;if(grade<=2){a=1+Math.floor(Math.random()*5);b=1+Math.floor(Math.random()*4);answer=a+b;prompt.textContent=a+" + "+b+" = ؟";}else if(grade<=4){a=2+Math.floor(Math.random()*9);b=2+Math.floor(Math.random()*8);answer=a*b;prompt.textContent=a+" × "+b+" = ؟";}else{a=10+Math.floor(Math.random()*30);b=2+Math.floor(Math.random()*9);answer=a-b;prompt.textContent=a+" − "+b+" = ؟";}opts=shuffleGame([String(answer),String(answer+1+Math.floor(Math.random()*3)),String(Math.max(0,answer-1-Math.floor(Math.random()*3)))]);}else{const pair=pairs[Math.floor(Math.random()*pairs.length)]||["التعاون","العمل مع الآخرين"];answer=pair[1];prompt.textContent="⚡ بسرعة: ما معنى «"+pair[0]+"»؟";opts=shuffleGame([answer,...shuffleGame(pairs.filter(x=>x[1]!==answer).map(x=>x[1])).slice(0,2)]);}list.replaceChildren();opts.forEach(v=>{const btn=document.createElement("button");btn.type="button";btn.className="game-choice";btn.textContent=String(v);btn.onclick=()=>{if(locked||left<=0)return;locked=true;if(String(v)===String(answer)){score++;points.textContent="النقاط: "+score;feedback.textContent="⚡ رائع! إجابة خاطفة.";feedback.style.color="#16813b";playFeedback(true);}else{feedback.textContent="حاول بسرعة في الجولة التالية!";feedback.style.color="#a65a20";playFeedback(false);}question();};list.appendChild(btn);});}arena.append(stats,prompt,list,feedback);question();gameTimer=setInterval(()=>{left--;time.textContent="الوقت: "+left+" ثانية";if(left<=0){stopMiniGame();list.replaceChildren();finishMiniGame(arena,score,Math.max(3,Math.round(round*.6)));}},1000);}
+// ================== نهاية محرك الألعاب ==================
 
 function buildGrades(){
 const grid=document.getElementById("gradesGrid");
