@@ -245,17 +245,17 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 <h2 class="heading">🌟 اختر مستواك الدراسي</h2>
 <p class="subheading">من السنة الأولى إلى السنة السادسة ابتدائي</p>
 <div class="feature-grid" aria-label="فضاءات تعليمية إضافية">
-<button type="button" class="feature-tile guide-tile" onclick="openFeatureHub('guide')"><span class="symbol">🗺️</span><strong>خارطة التطبيق ودليل الاستخدام</strong></button>
-<button type="button" class="feature-tile map-tile" onclick="openFeatureHub('tunisia')"><span class="symbol">🇹🇳</span><strong>خريطة تونس التفاعلية</strong></button>
-<button type="button" class="feature-tile" onclick="openFeatureHub('games')"><span class="symbol">🎮</span><strong>ألعاب تعليمية</strong></button>
-<button type="button" class="feature-tile" onclick="openFeatureHub('tests')"><span class="symbol">📝</span><strong>اختباراتي</strong></button>
-<button type="button" class="feature-tile" onclick="openFeatureHub('videos')"><span class="symbol">🎬</span><strong>فيديوهاتي التعليمية</strong></button>
-<button type="button" class="feature-tile" onclick="openFeatureHub('challenge')"><span class="symbol">⚡</span><strong>تحدي اليوم</strong></button>
-<button type="button" class="feature-tile" onclick="openFeatureHub('review')"><span class="symbol">🧠</span><strong>مراجعتي الذكية</strong></button>
-<button type="button" class="feature-tile" onclick="openFeatureHub('mathlab')"><span class="symbol">📐</span><strong>مختبر الرياضيات</strong></button>
-<button type="button" class="feature-tile" onclick="openFeatureHub('awards')"><span class="symbol">🏆</span><strong>جوائزي وشهاداتي</strong></button>
-<button type="button" class="feature-tile" onclick="openFeatureHub('reading')"><span class="symbol">📚</span><strong>ركن القراءة والاستماع</strong></button>
-<button type="button" class="feature-tile" onclick="openFeatureHub('teacher')"><span class="symbol">👩‍🏫</span><strong>فضاء المربي</strong></button>
+<button type="button" class="feature-tile guide-tile" data-feature="guide"><span class="symbol">🗺️</span><strong>خارطة التطبيق ودليل الاستخدام</strong></button>
+<button type="button" class="feature-tile map-tile" data-feature="tunisia"><span class="symbol">🇹🇳</span><strong>خريطة تونس التفاعلية</strong></button>
+<button type="button" class="feature-tile" data-feature="games"><span class="symbol">🎮</span><strong>ألعاب تعليمية</strong></button>
+<button type="button" class="feature-tile" data-feature="tests"><span class="symbol">📝</span><strong>اختباراتي</strong></button>
+<button type="button" class="feature-tile" data-feature="videos"><span class="symbol">🎬</span><strong>فيديوهاتي التعليمية</strong></button>
+<button type="button" class="feature-tile" data-feature="challenge"><span class="symbol">⚡</span><strong>تحدي اليوم</strong></button>
+<button type="button" class="feature-tile" data-feature="review"><span class="symbol">🧠</span><strong>مراجعتي الذكية</strong></button>
+<button type="button" class="feature-tile" data-feature="mathlab"><span class="symbol">📐</span><strong>مختبر الرياضيات</strong></button>
+<button type="button" class="feature-tile" data-feature="awards"><span class="symbol">🏆</span><strong>جوائزي وشهاداتي</strong></button>
+<button type="button" class="feature-tile" data-feature="reading"><span class="symbol">📚</span><strong>ركن القراءة والاستماع</strong></button>
+<button type="button" class="feature-tile" data-feature="teacher"><span class="symbol">👩‍🏫</span><strong>فضاء المربي</strong></button>
 </div>
 <div class="grid" id="gradesGrid"></div>
 </section>
@@ -1171,4 +1171,6 @@ feedback.textContent="✗ إجابة غير صحيحة، حاول اختيار �
 block.appendChild(feedback);area.appendChild(block);
 });
 const reset=document.createElement("button");reset.type="button";reset.className="action-btn";reset.textContent="🔄 إعادة التمرين من البداية";reset.onclick=()=>buildQuiz(questions);area.appendChild(reset);
-timerValue.tex
+timerValue.textContent=timeLeft+" ث";
+window.__lessonQuizTimer=setInterval(()=>{
+if(finished){stopTimer();return;}timeLeft--;timerValue.textContent=timeLeft+
