@@ -134,6 +134,48 @@ header h1{font-size:20px}
 .tile .symbol{font-size:34px}
 .activity-pair{grid-template-columns:1fr}
 }
+
+/* تحسين بصري شامل للصفحات والتمارين */
+:root{--navy:#172d49;--gold:#c99d3d;--ink:#243e5e;--soft:#f4f7fb;--green:#198447;--red:#c83b3b}
+body{background:radial-gradient(circle at top right,#fff 0,#edf4fb 42%,#f8f1df 100%);background-attachment:fixed}
+header{position:relative;overflow:hidden;background:linear-gradient(125deg,#101b31 0%,#243f62 62%,#345778 100%);padding:25px 14px 22px}
+header:after{content:"✦";position:absolute;left:7%;top:4px;font-size:76px;color:#f5d889;opacity:.12;pointer-events:none}
+nav{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid #e6dfce}
+nav button,.back-btn,.action-btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);box-shadow:0 5px 13px #172b4622}
+.heading{position:relative;padding-bottom:12px;font-weight:800}
+.heading:after{content:"";display:block;width:76px;height:4px;border-radius:8px;background:linear-gradient(90deg,#d7b45e,#f0dda7);margin:10px auto 0}
+.tile,.feature-tile,.lesson-card,.panel,.games-screen{border:1px solid #e6dfd0;box-shadow:0 7px 22px #1a345012}
+.tile,.feature-tile{position:relative;overflow:hidden}
+.tile:focus-visible,.feature-tile:focus-visible,.lesson-card:focus-visible,.answer:focus-visible{outline:3px solid #d6ae55;outline-offset:3px}
+.tile:hover,.feature-tile:hover,.lesson-card:hover{transform:translateY(-3px);box-shadow:0 11px 25px #172b4620}
+.panel{border-radius:20px;padding:clamp(14px,3vw,24px)}
+.lesson-card{transition:.2s;border-radius:16px;border-right-width:6px}
+.lesson-card p{color:#718094;margin-bottom:0;line-height:1.8}
+#contentTitle{background:linear-gradient(120deg,#fff,#fff8e7);border:1px solid #ead9ad;border-radius:16px;padding:14px;box-shadow:0 5px 16px #172b4610}
+.quiz-question{background:linear-gradient(145deg,#f8fbff,#edf4fb);border:1px solid #dce6f0;border-radius:17px;padding:16px;margin:16px 0;box-shadow:0 3px 10px #1b34500b}
+.quiz-question>strong{display:block;color:#233e5c;font-size:17px;line-height:1.8;margin-bottom:9px}
+.answer{transition:background .18s,border-color .18s,transform .18s;min-height:48px;line-height:1.7}
+.answer:hover:not(:disabled){background:#fff8e8;border-color:#c99d3d;transform:translateX(-2px)}
+.answer.correct{background:#d9f5e2!important;border:2px solid #209a4b!important;color:#12652d!important;font-weight:800}
+.answer.wrong{background:#ffe3e3!important;border:2px solid #d33!important;color:#a00!important}
+.answer:disabled{cursor:default;opacity:1}
+.feedback{min-height:30px;padding:7px 10px;border-radius:10px;line-height:1.7}
+.quiz-dashboard{background:linear-gradient(120deg,#203a59,#315779);color:#fff;border-radius:18px;padding:15px;margin:14px 0 18px;box-shadow:0 7px 18px #172b4620}
+.quiz-dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.quiz-metric{background:#ffffff17;border:1px solid #ffffff25;border-radius:12px;padding:10px 5px}
+.quiz-metric b{display:block;font-size:23px;color:#f7d98c;margin-top:4px}
+.quiz-progress{height:10px;background:#ffffff35;border-radius:20px;overflow:hidden;margin-top:12px}
+.quiz-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0d27c,#fff0bd);transition:width .25s}
+.quiz-result{background:linear-gradient(145deg,#fff9e8,#fff);border:2px solid #d8b65f;border-radius:18px;padding:18px;margin:18px 0;text-align:center;box-shadow:0 7px 20px #172b4612}
+.quiz-result .result-score{font-size:34px;font-weight:900;color:#203d60;margin:8px 0}
+.quiz-result .result-stars{font-size:28px;letter-spacing:4px;margin:6px}
+.quiz-result .result-track{height:12px;background:#e9edf2;border-radius:20px;overflow:hidden;margin:12px 0}
+.quiz-result .result-track span{display:block;height:100%;background:linear-gradient(90deg,#c99d3d,#f1d98e);width:0}
+.quiz-result p{margin:6px 0;color:#52667b}
+.activity-box{box-shadow:0 6px 18px #1a345010}
+@media(max-width:500px){.quiz-dashboard-grid{gap:5px}.quiz-metric{font-size:12px;padding:8px 3px}.quiz-metric b{font-size:20px}.quiz-question{padding:12px}.answer{font-size:14px}}
+
 </style>
 </head>
 
@@ -923,51 +965,62 @@ showScreen("content");
 
 function buildQuiz(questions){
 const area=document.getElementById("quizArea");
-area.innerHTML="<h3>✏️ اختبر معلوماتك</h3>";
-if(!questions.length){
-area.innerHTML+="<p>لا توجد تمارين مضافة لهذا الدرس حاليا.</p>";
-return;
+area.replaceChildren();
+const heading=document.createElement("h3");
+heading.textContent="✏️ اختبر معلوماتك";
+area.appendChild(heading);
+const valid=questions.filter(q=>Array.isArray(q)&&Array.isArray(q[1])&&q[1].length>0&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length);
+if(!valid.length){
+const empty=document.createElement("p");empty.textContent="لا توجد تمارين مضافة لهذا الدرس حاليا.";area.appendChild(empty);return;
 }
-questions.forEach((q,i)=>{
-if(!Array.isArray(q)||!Array.isArray(q[1])||q[1].length===0||!Number.isInteger(q[2])||q[2]<0||q[2]>=q[1].length)return;
-const block=document.createElement("div");
-block.className="quiz-question";
-const title=document.createElement("strong");
-title.textContent=(i+1)+". "+q[0];
-block.appendChild(title);
-const feedback=document.createElement("div");
-feedback.className="feedback";
-let answered=false;
+let correctCount=0,wrongAttempts=0,completed=0;
+const dashboard=document.createElement("div");dashboard.className="quiz-dashboard";
+const metrics=document.createElement("div");metrics.className="quiz-dashboard-grid";
+function metric(label){const item=document.createElement("div");item.className="quiz-metric";const name=document.createElement("span");name.textContent=label;const value=document.createElement("b");value.textContent="0";item.append(name,value);metrics.appendChild(item);return value;}
+const correctValue=metric("إجابات صحيحة"),wrongValue=metric("محاولات خاطئة"),doneValue=metric("أسئلة مكتملة");
+const progress=document.createElement("div");progress.className="quiz-progress";const progressFill=document.createElement("span");progress.appendChild(progressFill);
+dashboard.append(metrics,progress);area.appendChild(dashboard);
+const result=document.createElement("div");result.className="quiz-result";result.hidden=true;area.appendChild(result);
+function update(){
+correctValue.textContent=String(correctCount);wrongValue.textContent=String(wrongAttempts);doneValue.textContent=completed+"/"+valid.length;
+progressFill.style.width=(completed/valid.length*100)+"%";
+if(completed===valid.length){
+const percent=Math.round(correctCount/valid.length*100);
+const stars=percent===100?"⭐⭐⭐":percent>=70?"⭐⭐":"⭐";
+result.hidden=false;result.replaceChildren();
+const title=document.createElement("h3");title.textContent="🏆 انتهيت من التمرين!";
+const star=document.createElement("div");star.className="result-stars";star.textContent=stars;
+const score=document.createElement("div");score.className="result-score";score.textContent=correctCount+" / "+valid.length;
+const summary=document.createElement("p");summary.textContent="إجابات صحيحة من مجموع الأسئلة";
+const track=document.createElement("div");track.className="result-track";const fill=document.createElement("span");fill.style.width=percent+"%";track.appendChild(fill);
+const pct=document.createElement("p");pct.textContent="نسبة النجاح: "+percent+"%  •  المحاولات الخاطئة: "+wrongAttempts;
+const encouragement=document.createElement("p");encouragement.textContent=percent===100?"رائع! إجابات كاملة، واصل التألق 🌟":percent>=70?"أحسنت! أداء جيد، واصل التقدم 👏":"لا تستسلم، راجع الدرس وأعد المحاولة 💪";
+result.append(title,star,score,summary,track,pct,encouragement);
+}
+}
+valid.forEach((q,i)=>{
+const block=document.createElement("div");block.className="quiz-question";
+const title=document.createElement("strong");title.textContent="السؤال "+(i+1)+" من "+valid.length+": "+q[0];block.appendChild(title);
+const feedback=document.createElement("div");feedback.className="feedback";feedback.setAttribute("aria-live","polite");
+let solved=false;
 q[1].forEach((answer,j)=>{
-const button=document.createElement("button");
-button.type="button";
-button.className="answer";
-button.textContent=answer;
+const button=document.createElement("button");button.type="button";button.className="answer";button.textContent=answer;
 button.onclick=()=>{
-if(answered)return;
+if(solved)return;
 if(j===q[2]){
-answered=true;
-button.classList.add("correct");
-feedback.textContent="✓ إجابة صحيحة، أحسنت!";
-feedback.style.color="#16833b";
-playFeedback(true);
+solved=true;correctCount++;completed++;button.classList.add("correct");
+block.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+feedback.textContent="✓ إجابة صحيحة، أحسنت!";feedback.style.color="#16833b";feedback.style.background="#e8f8ed";playFeedback(true);update();
 }else{
-button.classList.add("wrong");
-feedback.textContent="✗ إجابة غير صحيحة، حاول مرة أخرى.";
-feedback.style.color="#bd3030";
-playFeedback(false);
+wrongAttempts++;button.classList.add("wrong");button.disabled=true;
+feedback.textContent="✗ إجابة غير صحيحة، حاول اختيار إجابة أخرى.";feedback.style.color="#bd3030";feedback.style.background="#fff0f0";playFeedback(false);update();
 }
-};
-block.appendChild(button);
+};block.appendChild(button);
 });
-block.appendChild(feedback);
-area.appendChild(block);
+block.appendChild(feedback);area.appendChild(block);
 });
-const reset=document.createElement("button");
-reset.className="action-btn";
-reset.textContent="🔄 إعادة التمارين";
-reset.onclick=()=>buildQuiz(questions);
-area.appendChild(reset);
+const reset=document.createElement("button");reset.type="button";reset.className="action-btn";reset.textContent="🔄 إعادة التمرين من البداية";reset.onclick=()=>buildQuiz(questions);area.appendChild(reset);
+update();
 }
 
 function buildActivity(activity){
