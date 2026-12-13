@@ -127,6 +127,31 @@ footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;paddin
 .game-end{text-align:center;padding:18px;background:#fff8e7;border-radius:14px;border:1px dashed #c99d3d}.game-end .big-star{font-size:46px}
 @media(max-width:430px){.memory-grid{gap:6px}.memory-card{min-height:65px;font-size:19px;padding:5px}.game-arena{padding:11px}.game-toolbar select{width:100%}}
 
+/* بالونات المستويات المتحركة */
+#gradesGrid{align-items:start;gap:22px;padding:12px 4px 26px}
+.balloon-tile{background:transparent!important;border:0!important;box-shadow:none!important;min-height:190px!important;padding:4px!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:visible}
+.balloon-tile:hover{transform:translateY(-3px)!important}
+.balloon{--balloon:#ef7890;position:relative;width:104px;height:126px;border-radius:52% 48% 48% 52% / 48% 48% 52% 52%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:37px;text-shadow:0 2px 3px #0003;background:radial-gradient(circle at 30% 24%,#ffffffa8 0 7%,transparent 24%),linear-gradient(135deg,color-mix(in srgb,var(--balloon),white 20%),var(--balloon) 65%,color-mix(in srgb,var(--balloon),black 14%));box-shadow:inset -8px -10px 16px #0002,0 9px 16px #20364b24;animation:balloonFloat 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.balloon:before{content:"";position:absolute;bottom:-7px;left:calc(50% - 6px);width:12px;height:12px;background:var(--balloon);clip-path:polygon(0 0,100% 0,50% 100%)}
+.balloon:after{content:"";position:absolute;top:100%;left:50%;height:49px;border-left:1.5px solid #8796a5;transform:rotate(3deg);transform-origin:top}
+.balloon-tile:nth-child(6n+1) .balloon{--balloon:#ec6684;animation-delay:-.4s}
+.balloon-tile:nth-child(6n+2) .balloon{--balloon:#6d9fe8;animation-delay:-1.1s}
+.balloon-tile:nth-child(6n+3) .balloon{--balloon:#36b9a4;animation-delay:-1.8s}
+.balloon-tile:nth-child(6n+4) .balloon{--balloon:#a77ad9;animation-delay:-.8s}
+.balloon-tile:nth-child(6n+5) .balloon{--balloon:#e9a63c;animation-delay:-1.5s}
+.balloon-tile:nth-child(6n+6) .balloon{--balloon:#5db8d5;animation-delay:-2.2s}
+.balloon-tile strong{display:block;margin-top:43px;color:#243e5e;background:#ffffffdf;border:1px solid #e4d5b5;border-radius:22px;padding:7px 13px;box-shadow:0 3px 9px #172b4615}
+.balloon-tile.is-held .balloon{animation-play-state:paused;transform:translateY(0) rotate(0)}
+.balloon-tile.is-held .balloon:after{transform:rotate(0)}
+@keyframes balloonFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+.quiz-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff8e8;border:1px solid #e1c77f;border-radius:13px;padding:10px 14px;margin:12px 0;color:#5d4920;font-weight:bold}
+.quiz-timer strong{font-size:22px;font-variant-numeric:tabular-nums}
+.quiz-timer.urgent{background:#fff0f0;border-color:#e39a9a;color:#a32b2b}
+.activity-timer{display:flex;justify-content:space-between;align-items:center;background:#fff8e8;border:1px solid #e1c77f;border-radius:12px;padding:9px 13px;margin:10px 0;font-weight:bold;color:#604b20}
+.activity-timer strong{font-size:21px;font-variant-numeric:tabular-nums}
+.quiz-metric b{font-size:22px}
+@media(max-width:500px){.balloon{width:88px;height:108px;font-size:32px}.balloon-tile{min-height:170px!important}.balloon-tile strong{margin-top:38px;font-size:13px}.quiz-timer{font-size:13px}}
+
 @media(max-width:500px){
 header h1{font-size:20px}
 .heading{font-size:20px}
@@ -175,6 +200,13 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 .quiz-result p{margin:6px 0;color:#52667b}
 .activity-box{box-shadow:0 6px 18px #1a345010}
 @media(max-width:500px){.quiz-dashboard-grid{gap:5px}.quiz-metric{font-size:12px;padding:8px 3px}.quiz-metric b{font-size:20px}.quiz-question{padding:12px}.answer{font-size:14px}}
+/* تأكيد ظهور البالونات وخيوطها فوق حدود البطاقات */
+#gradesGrid .balloon-tile{overflow:visible!important;min-height:220px!important}
+#gradesGrid .balloon-tile .balloon{overflow:visible}
+#gradesGrid .balloon-tile strong{margin-top:43px}
+.quiz-dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.activity-timer.urgent{background:#fff0f0;border-color:#e39a9a;color:#a32b2b}
+@media(max-width:500px){.quiz-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#gradesGrid .balloon-tile{min-height:205px!important}}
 
 </style>
 </head>
@@ -647,6 +679,10 @@ const gradeNames={
 function showScreen(id){
 const target=document.getElementById(id);
 if(!target)return;
+if(id!=="content"){
+if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
+if(window.__lessonActivityTimer){clearInterval(window.__lessonActivityTimer);window.__lessonActivityTimer=null;}
+}
 document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));
 target.classList.add("active");
 window.scrollTo({top:0,behavior:"smooth"});
@@ -821,12 +857,16 @@ function runSpeedGame(arena,grade,pack){let score=0,left=30,round=0,locked=false
 function buildGrades(){
 const grid=document.getElementById("gradesGrid");
 grid.innerHTML="";
-const icons={1:"🌸",2:"⭐",3:"🎈",4:"🎓",5:"☀️",6:"🏆"};
+const icons={1:"🌸",2:"⭐",3:"📚",4:"✏️",5:"☀️",6:"🏆"};
 for(let i=1;i<=6;i++){
 const card=document.createElement("button");
-card.type="button";card.className="tile "+(i===1?"grade-1":i===2?"grade-2":i===5?"grade-5":"");
-card.innerHTML=`<span class="symbol">${icons[i]}</span><strong>${gradeNames[i]}</strong>`;
-card.onclick=()=>chooseGrade(i);
+card.type="button";card.className="tile balloon-tile";
+card.setAttribute("aria-label","الدخول إلى "+gradeNames[i]);
+card.innerHTML=`<span class="balloon" aria-hidden="true">${icons[i]}</span><strong>${gradeNames[i]}</strong>`;
+card.onclick=()=>{
+card.classList.add("is-held");
+setTimeout(()=>chooseGrade(i),180);
+};
 grid.appendChild(card);
 }
 }
@@ -952,6 +992,28 @@ oscillator.onended=()=>ctx.close();
 }catch(e){}
 }
 
+
+function playApplause(){
+// تصفيق قصير يُضاف إلى النغمة الأصلية ولا يستبدلها.
+try{
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+if(!AudioCtx)return;
+const ctx=new AudioCtx();
+const master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination);
+const duration=.95,rate=ctx.sampleRate;
+const buffer=ctx.createBuffer(1,Math.floor(rate*.075),rate);
+const data=buffer.getChannelData(0);
+for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,2);
+[0,.13,.29,.43,.61,.76].forEach((delay,index)=>{
+const source=ctx.createBufferSource();source.buffer=buffer;
+const filter=ctx.createBiquadFilter();filter.type="bandpass";filter.frequency.value=850+(index%3)*380;filter.Q.value=.7;
+const gain=ctx.createGain();gain.gain.setValueAtTime(.001,ctx.currentTime+delay);gain.gain.linearRampToValueAtTime(.42,ctx.currentTime+delay+.008);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+delay+.085);
+source.connect(filter);filter.connect(gain);gain.connect(master);source.start(ctx.currentTime+delay);
+});
+setTimeout(()=>ctx.close().catch(()=>{}),1200);
+}catch(e){}
+}
+
 function openLesson(index){
 const lesson=currentLessons[index];
 if(!lesson)return;
@@ -964,55 +1026,62 @@ showScreen("content");
 }
 
 function buildQuiz(questions){
+if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
 const area=document.getElementById("quizArea");
 area.replaceChildren();
-const heading=document.createElement("h3");
-heading.textContent="✏️ اختبر معلوماتك";
-area.appendChild(heading);
+const heading=document.createElement("h3");heading.textContent="✏️ اختبر معلوماتك";area.appendChild(heading);
 const valid=questions.filter(q=>Array.isArray(q)&&Array.isArray(q[1])&&q[1].length>0&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length);
-if(!valid.length){
-const empty=document.createElement("p");empty.textContent="لا توجد تمارين مضافة لهذا الدرس حاليا.";area.appendChild(empty);return;
-}
-let correctCount=0,wrongAttempts=0,completed=0;
+if(!valid.length){const empty=document.createElement("p");empty.textContent="لا توجد تمارين مضافة لهذا الدرس حاليا.";area.appendChild(empty);return;}
+let correctCount=0,wrongAttempts=0,completed=0,firstTryCorrect=0,timeLeft=30,finished=false;
 const dashboard=document.createElement("div");dashboard.className="quiz-dashboard";
 const metrics=document.createElement("div");metrics.className="quiz-dashboard-grid";
 function metric(label){const item=document.createElement("div");item.className="quiz-metric";const name=document.createElement("span");name.textContent=label;const value=document.createElement("b");value.textContent="0";item.append(name,value);metrics.appendChild(item);return value;}
-const correctValue=metric("إجابات صحيحة"),wrongValue=metric("محاولات خاطئة"),doneValue=metric("أسئلة مكتملة");
+const correctValue=metric("إجابات صحيحة"),wrongValue=metric("محاولات خاطئة"),doneValue=metric("أسئلة مكتملة"),starValue=metric("نجوم من أول مرة");
 const progress=document.createElement("div");progress.className="quiz-progress";const progressFill=document.createElement("span");progress.appendChild(progressFill);
 dashboard.append(metrics,progress);area.appendChild(dashboard);
+const timer=document.createElement("div");timer.className="quiz-timer";timer.innerHTML="<span>⏱️ الوقت المتبقي للمجموعة</span><strong>30 ث</strong>";area.appendChild(timer);
+const timerValue=timer.querySelector("strong");
 const result=document.createElement("div");result.className="quiz-result";result.hidden=true;area.appendChild(result);
+const questionStates=[];
+function stopTimer(){if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}}
 function update(){
-correctValue.textContent=String(correctCount);wrongValue.textContent=String(wrongAttempts);doneValue.textContent=completed+"/"+valid.length;
+correctValue.textContent=String(correctCount);wrongValue.textContent=String(wrongAttempts);doneValue.textContent=completed+"/"+valid.length;starValue.textContent=String(firstTryCorrect)+" ⭐";
 progressFill.style.width=(completed/valid.length*100)+"%";
-if(completed===valid.length){
+if(completed===valid.length)finish(false);
+}
+function finish(byTimeout){
+if(finished)return;finished=true;stopTimer();
+if(byTimeout){questionStates.forEach(state=>{if(!state.solved){state.solved=true;completed++;state.buttons.forEach(b=>b.disabled=true);state.feedback.textContent="انتهى الوقت قبل إكمال هذا السؤال.";state.feedback.style.color="#a65a20";}});}
+doneValue.textContent=completed+"/"+valid.length;progressFill.style.width=(completed/valid.length*100)+"%";
 const percent=Math.round(correctCount/valid.length*100);
-const stars=percent===100?"⭐⭐⭐":percent>=70?"⭐⭐":"⭐";
+const stars=firstTryCorrect;
 result.hidden=false;result.replaceChildren();
-const title=document.createElement("h3");title.textContent="🏆 انتهيت من التمرين!";
-const star=document.createElement("div");star.className="result-stars";star.textContent=stars;
+const title=document.createElement("h3");title.textContent=byTimeout?"⏰ انتهى الوقت!":"🏆 انتهيت من التمرين!";
+const star=document.createElement("div");star.className="result-stars";star.textContent=stars?"⭐".repeat(Math.min(stars,20)):"☆";
 const score=document.createElement("div");score.className="result-score";score.textContent=correctCount+" / "+valid.length;
 const summary=document.createElement("p");summary.textContent="إجابات صحيحة من مجموع الأسئلة";
+const earned=document.createElement("p");earned.textContent="النجوم المكتسبة: "+stars+" ⭐ (تُمنح فقط للإجابة الصحيحة من المحاولة الأولى)";
 const track=document.createElement("div");track.className="result-track";const fill=document.createElement("span");fill.style.width=percent+"%";track.appendChild(fill);
 const pct=document.createElement("p");pct.textContent="نسبة النجاح: "+percent+"%  •  المحاولات الخاطئة: "+wrongAttempts;
 const encouragement=document.createElement("p");encouragement.textContent=percent===100?"رائع! إجابات كاملة، واصل التألق 🌟":percent>=70?"أحسنت! أداء جيد، واصل التقدم 👏":"لا تستسلم، راجع الدرس وأعد المحاولة 💪";
-result.append(title,star,score,summary,track,pct,encouragement);
-}
+result.append(title,star,score,summary,earned,track,pct,encouragement);
 }
 valid.forEach((q,i)=>{
 const block=document.createElement("div");block.className="quiz-question";
 const title=document.createElement("strong");title.textContent="السؤال "+(i+1)+" من "+valid.length+": "+q[0];block.appendChild(title);
 const feedback=document.createElement("div");feedback.className="feedback";feedback.setAttribute("aria-live","polite");
-let solved=false;
+const state={solved:false,hadWrong:false,buttons:[],feedback};questionStates.push(state);
 q[1].forEach((answer,j)=>{
-const button=document.createElement("button");button.type="button";button.className="answer";button.textContent=answer;
+const button=document.createElement("button");button.type="button";button.className="answer";button.textContent=answer;state.buttons.push(button);
 button.onclick=()=>{
-if(solved)return;
+if(finished||state.solved||button.disabled)return;
 if(j===q[2]){
-solved=true;correctCount++;completed++;button.classList.add("correct");
-block.querySelectorAll(".answer").forEach(b=>b.disabled=true);
-feedback.textContent="✓ إجابة صحيحة، أحسنت!";feedback.style.color="#16833b";feedback.style.background="#e8f8ed";playFeedback(true);update();
+state.solved=true;correctCount++;completed++;button.classList.add("correct");state.buttons.forEach(b=>b.disabled=true);
+if(!state.hadWrong){firstTryCorrect++;playApplause();}
+feedback.textContent=state.hadWrong?"✓ صحيح! أحسنت، لكن النجمة تُمنح للإجابة الصحيحة من أول محاولة.":"✓ إجابة صحيحة من أول مرة! تستحق نجمة وتصفيقًا 👏";
+feedback.style.color="#16833b";feedback.style.background="#e8f8ed";playFeedback(true);update();
 }else{
-wrongAttempts++;button.classList.add("wrong");button.disabled=true;
+state.hadWrong=true;wrongAttempts++;button.classList.add("wrong");button.disabled=true;
 feedback.textContent="✗ إجابة غير صحيحة، حاول اختيار إجابة أخرى.";feedback.style.color="#bd3030";feedback.style.background="#fff0f0";playFeedback(false);update();
 }
 };block.appendChild(button);
@@ -1020,10 +1089,17 @@ feedback.textContent="✗ إجابة غير صحيحة، حاول اختيار �
 block.appendChild(feedback);area.appendChild(block);
 });
 const reset=document.createElement("button");reset.type="button";reset.className="action-btn";reset.textContent="🔄 إعادة التمرين من البداية";reset.onclick=()=>buildQuiz(questions);area.appendChild(reset);
+timerValue.textContent=timeLeft+" ث";
+window.__lessonQuizTimer=setInterval(()=>{
+if(finished){stopTimer();return;}timeLeft--;timerValue.textContent=timeLeft+" ث";
+if(timeLeft<=10)timer.classList.add("urgent");
+if(timeLeft<=0)finish(true);
+},1000);
 update();
 }
 
 function buildActivity(activity){
+if(window.__lessonActivityTimer){clearInterval(window.__lessonActivityTimer);window.__lessonActivityTimer=null;}
 const area=document.getElementById("activityArea");
 area.innerHTML="";
 if(!activity)return;
@@ -1192,7 +1268,16 @@ playFeedback(good);
 box.appendChild(list);box.appendChild(check);
 }
 box.appendChild(feedback);
-area.appendChild(box);
+const activityTimer=document.createElement("div");activityTimer.className="activity-timer";activityTimer.innerHTML="<span>⏱️ الوقت المتبقي للنشاط</span><strong>30 ث</strong>";
+area.appendChild(activityTimer);area.appendChild(box);
+let activitySeconds=30;
+const activityTimerValue=activityTimer.querySelector("strong");
+if(window.__lessonActivityTimer)clearInterval(window.__lessonActivityTimer);
+window.__lessonActivityTimer=setInterval(()=>{
+activitySeconds--;activityTimerValue.textContent=activitySeconds+" ث";
+if(activitySeconds<=10)activityTimer.classList.add("urgent");
+if(activitySeconds<=0){clearInterval(window.__lessonActivityTimer);window.__lessonActivityTimer=null;box.querySelectorAll("button,select").forEach(control=>control.disabled=true);message("⏰ انتهى وقت النشاط. افتح النشاط من جديد لإعادة المحاولة.",false);}
+},1000);
 }
 
 buildGrades();
