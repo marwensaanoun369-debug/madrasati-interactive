@@ -614,10 +614,18 @@ function goSubjects(){showScreen("subjects")}
 function goLessons(){showScreen("lessons")}
 
 const VIDEO_LIBRARY = [
- {id:"water-cycle",grade:6,subject:"إيقاظ علمي",title:"دورة الماء في الطبيعة",description:"فيديو توضيحي من NASA عن انتقال الماء بين سطح الأرض والغلاف الجوي.",local:"./videos/water-cycle.ogv",remote:"https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Water_Cycle.ogv",source:"NASA / Wikimedia Commons",license:"ملكية عامة – NASA",language:"الإنجليزية",lesson:"الماء ودورته في الطبيعة"},
- {id:"respiration",grade:6,subject:"إيقاظ علمي",title:"الجهاز التنفسي",description:"شرح مرئي لأعضاء الجهاز التنفسي وعملية تبادل الغازات.",local:"./videos/respiratory-system.webm",remote:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Anatomy_of_the_respiratory_system.webm",source:"Osmosis / Wikimedia Commons",license:"CC BY-SA 4.0",language:"الإنجليزية",lesson:"التنفس"},
- {id:"carthage",grade:5,subject:"التاريخ",title:"قرطاج المدينة الفينيقية",description:"إعادة بناء مرئية لمدينة قرطاج القديمة.",local:"./videos/carthage.webm",remote:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Karthago,_Ph%C3%B6nizische_Gro%C3%9Fstadt_(CC_BY-SA_4.0).webm",source:"ZDF / Wikimedia Commons",license:"CC BY-SA 4.0",language:"الألمانية (مشهد بصري)",lesson:"الحضارة القرطاجية"}
+ {id:"water-cycle",grade:1,subject:"إيقاظ علمي",title:"أهمية الماء ومصادره ودورة الماء في الطبيعة",description:"شرح باللغة العربية حول أهمية الماء ومصادره ومراحل دورة الماء، مناسب لتلاميذ الابتدائي.",page:"https://examens.tn/video/%D8%AA%D8%AD%D9%85%D9%8A%D9%84-%D8%A8%D8%AD%D8%AB-%D8%A3%D9%87%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D8%A1-%D9%85%D8%B5%D8%A7%D8%AF%D8%B1-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87-%D8%A7%D9%84%D8%B9/",source:"Examens.tn",license:"مشاهدة عبر صفحة المصدر",language:"العربية",lesson:"الماء في الطبيعة",mode:"page"},
+ {id:"respiration",grade:5,subject:"إيقاظ علمي",title:"الجهاز التنفسي لدى الإنسان",description:"فيديو تعليمي باللغة العربية يشرح أعضاء الجهاز التنفسي ووظائفها وعملية التنفس.",page:"https://examens.tn/video/%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D8%B3%D9%8A-%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D8%B3-%D9%84%D8%AF%D9%89-%D8%A7%D9%84%D8%A5%D9%86%D8%B3/",source:"Examens.tn",license:"مشاهدة عبر صفحة المصدر",language:"العربية",lesson:"الجهاز التنفسي",mode:"page"},
+ {id:"carthage",grade:5,subject:"التاريخ",title:"حضارة قرطاج البونية",description:"درس مصور باللغة العربية حول نشأة قرطاج وموقعها وتوسعها وحضارتها.",page:"https://examens.tn/video/%D8%A8%D8%AD%D8%AB-%D8%AD%D9%88%D9%84-%D9%82%D8%B1%D8%B7%D8%A7%D8%AC-%D8%A7%D9%84%D8%A8%D9%88%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3/",source:"Examens.tn",license:"مشاهدة عبر صفحة المصدر",language:"العربية",lesson:"الحضارة القرطاجية",mode:"page"}
 ];
+
+function videoLanguageAllowed(video){
+ const subject=String(video.subject||"").trim();
+ const language=String(video.language||"").trim();
+ if(subject==="الإنجليزية")return language==="الإنجليزية";
+ if(subject==="الفرنسية")return language==="الفرنسية";
+ return language==="العربية";
+}
 
 function openFeatureHub(kind){
  if(kind==="games"){
@@ -625,7 +633,7 @@ function openFeatureHub(kind){
  }
  const config={
   tests:{title:"📝 اختباراتي",description:"اختر درسًا للإجابة عن أسئلته واختبار معلوماتك.",test:lesson=>Array.isArray(lesson&&lesson.quiz)&&lesson.quiz.length>0},
-  videos:{title:"🎬 فيديوهاتي التعليمية",description:"فيديوهات مرتبطة بالدروس. يمكن تشغيل النسخة المحلية دون إنترنت بعد إضافتها إلى مجلد videos في المستودع."}
+  videos:{title:"🎬 فيديوهاتي التعليمية",description:"فيديوهات تعليمية مرتبطة بالدروس. لغة الفيديو تتبع لغة المادة: العربية لبقية المواد، والإنجليزية لمادة الإنجليزية، والفرنسية لمادة الفرنسية."}
  };
  const selected=config[kind];if(!selected)return;
  document.getElementById("featureHubTitle").textContent=selected.title;
@@ -634,17 +642,16 @@ function openFeatureHub(kind){
  const playerHost=document.getElementById("videoPlayerHost");playerHost.replaceChildren();
  if(kind==="videos"){
   const grid=document.createElement("div");grid.className="video-library";
-  VIDEO_LIBRARY.forEach(video=>{
+  VIDEO_LIBRARY.filter(videoLanguageAllowed).forEach(video=>{
    const card=document.createElement("article");card.className="video-card";
    const h=document.createElement("h3");h.textContent="🎞️ "+video.title;
    const meta=document.createElement("p");meta.textContent=gradeNames[video.grade]+" — "+video.subject+" — "+video.lesson;
    const desc=document.createElement("p");desc.textContent=video.description;
    const lic=document.createElement("p");lic.className="video-source";lic.textContent="المصدر: "+video.source+" | الترخيص: "+video.license+" | اللغة: "+video.language;
    const play=document.createElement("button");play.type="button";play.textContent="▶ مشاهدة الفيديو";play.addEventListener("click",()=>playLibraryVideo(video));
-   const save=document.createElement("button");save.type="button";save.textContent="⬇ حفظ دون إنترنت";save.addEventListener("click",()=>cacheLocalVideo(video,save));
-   const source=document.createElement("a");source.href=video.remote;source.target="_blank";source.rel="noopener";source.textContent="فتح المصدر";
-   const offline=document.createElement("p");offline.className="offline-note";offline.textContent="التشغيل دون إنترنت يتطلب وجود ملف الفيديو المحلي في مجلد videos بالمستودع.";
-   card.append(h,meta,desc,lic,play,save,source,offline);grid.appendChild(card);
+   const source=document.createElement("a");source.href=video.page;source.target="_blank";source.rel="noopener noreferrer";source.textContent="فتح صفحة الفيديو";
+   const offline=document.createElement("p");offline.className="offline-note";offline.textContent="يتطلب الاتصال بالإنترنت حاليًا. يمكن إضافة نسخة محلية مرخّصة لاحقًا لتشغيلها دون إنترنت.";
+   card.append(h,meta,desc,lic,play,source,offline);grid.appendChild(card);
   });
   list.appendChild(grid);
  }else{
@@ -681,15 +688,12 @@ function playLibraryVideo(video){
  const host=document.getElementById("videoPlayerHost");host.replaceChildren();
  const panel=document.createElement("section");panel.className="video-player-panel";
  const title=document.createElement("h3");title.textContent="▶ "+video.title;
- const note=document.createElement("p");note.textContent="يحاول التطبيق تشغيل الملف المحلي أولًا؛ وإذا لم يكن موجودًا ينتقل إلى المصدر على الإنترنت.";
- const player=document.createElement("video");player.controls=true;player.playsInline=true;player.preload="metadata";
- const local=document.createElement("source");local.src=video.local;local.type=video.local.endsWith(".webm")?"video/webm":"video/ogg";
- const remote=document.createElement("source");remote.src=video.remote;
- player.append(local,remote);
- player.addEventListener("error",()=>{if(player.dataset.remoteTried==="1")return;player.dataset.remoteTried="1";player.src=video.remote;player.load();});
- const credit=document.createElement("p");credit.className="video-source";credit.textContent="المصدر: "+video.source+" — "+video.license;
- const close=document.createElement("button");close.type="button";close.className="action-btn";close.textContent="إغلاق المشغل";close.onclick=()=>{player.pause();host.replaceChildren();};
- panel.append(title,note,player,credit,close);host.appendChild(panel);panel.scrollIntoView({behavior:"smooth",block:"start"});
+ const note=document.createElement("p");note.textContent="لغة هذا الفيديو: "+video.language+". يفتح الفيديو من مصدره الأصلي للمحافظة على حقوق النشر.";
+ const frame=document.createElement("iframe");frame.src=video.page;frame.title=video.title;frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;frame.style.cssText="width:100%;min-height:420px;border:0;border-radius:12px;background:#f4f7fb";
+ const source=document.createElement("a");source.href=video.page;source.target="_blank";source.rel="noopener noreferrer";source.textContent="إذا لم يظهر الفيديو هنا، اضغط لمشاهدته في موقع المصدر";source.style.cssText="display:block;margin:12px 0;color:#24466a;font-weight:bold";
+ const credit=document.createElement("p");credit.className="video-source";credit.textContent="المصدر: "+video.source+" — اللغة: "+video.language;
+ const close=document.createElement("button");close.type="button";close.className="action-btn";close.textContent="إغلاق المشغل";close.onclick=()=>{frame.src="about:blank";host.replaceChildren();};
+ panel.append(title,note,frame,source,credit,close);host.appendChild(panel);panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 // ==================== محرك الألعاب التعليمية ====================
