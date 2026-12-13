@@ -613,27 +613,131 @@ function goHome(){showScreen("home")}
 function goSubjects(){showScreen("subjects")}
 function goLessons(){showScreen("lessons")}
 
-const VIDEO_LIBRARY = [
- {id:"water-cycle",grade:1,subject:"إيقاظ علمي",title:"أهمية الماء ومصادره ودورة الماء في الطبيعة",description:"شرح باللغة العربية حول أهمية الماء ومصادره ومراحل دورة الماء، مناسب لتلاميذ الابتدائي.",page:"https://examens.tn/video/%D8%AA%D8%AD%D9%85%D9%8A%D9%84-%D8%A8%D8%AD%D8%AB-%D8%A3%D9%87%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D8%A1-%D9%85%D8%B5%D8%A7%D8%AF%D8%B1-%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87-%D8%A7%D9%84%D8%B9/",source:"Examens.tn",license:"مشاهدة عبر صفحة المصدر",language:"العربية",lesson:"الماء في الطبيعة",mode:"page"},
- {id:"respiration",grade:5,subject:"إيقاظ علمي",title:"الجهاز التنفسي لدى الإنسان",description:"فيديو تعليمي باللغة العربية يشرح أعضاء الجهاز التنفسي ووظائفها وعملية التنفس.",page:"https://examens.tn/video/%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D8%B3%D9%8A-%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D8%B3-%D9%84%D8%AF%D9%89-%D8%A7%D9%84%D8%A5%D9%86%D8%B3/",source:"Examens.tn",license:"مشاهدة عبر صفحة المصدر",language:"العربية",lesson:"الجهاز التنفسي",mode:"page"},
- {id:"carthage",grade:5,subject:"التاريخ",title:"حضارة قرطاج البونية",description:"درس مصور باللغة العربية حول نشأة قرطاج وموقعها وتوسعها وحضارتها.",page:"https://examens.tn/video/%D8%A8%D8%AD%D8%AB-%D8%AD%D9%88%D9%84-%D9%82%D8%B1%D8%B7%D8%A7%D8%AC-%D8%A7%D9%84%D8%A8%D9%88%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3/",source:"Examens.tn",license:"مشاهدة عبر صفحة المصدر",language:"العربية",lesson:"الحضارة القرطاجية",mode:"page"}
+// مكتبة فيديوهات محلية: لا تستعمل صفحات خارجية أو مشغلات مضمنة من مواقع أخرى.
+const BUNDLED_VIDEO_LIBRARY = [
+ {id:"tarikh5",grade:5,subject:"التاريخ",title:"فيديو تعليمي في التاريخ – السنة الخامسة",lesson:"دروس التاريخ للسنة الخامسة",language:"العربية",local:"./tarikh5.mp4",size:10550126}
 ];
+const VIDEO_DB_NAME = "madrasati-offline-media";
+const VIDEO_STORE = "videos";
+let activeLocalVideoUrl = null;
+let currentVideoObjectUrl = null;
 
-function videoLanguageAllowed(video){
- const subject=String(video.subject||"").trim();
- const language=String(video.language||"").trim();
- if(subject==="الإنجليزية")return language==="الإنجليزية";
- if(subject==="الفرنسية")return language==="الفرنسية";
- return language==="العربية";
+function openVideoDB(){
+ return new Promise((resolve,reject)=>{
+  if(!("indexedDB" in window)){reject(new Error("المتصفح لا يدعم التخزين المحلي للفيديوهات"));return;}
+  const request=indexedDB.open(VIDEO_DB_NAME,1);
+  request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(VIDEO_STORE))db.createObjectStore(VIDEO_STORE,{keyPath:"id"});};
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error||new Error("تعذر فتح مكتبة الفيديوهات"));
+ });
+}
+async function videoDBRequest(mode,action){
+ const db=await openVideoDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(VIDEO_STORE,mode);const store=tx.objectStore(VIDEO_STORE);let req;
+  try{req=action(store);}catch(error){db.close();reject(error);return;}
+  if(req){req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);}
+  tx.oncomplete=()=>db.close();tx.onerror=()=>reject(tx.error||new Error("تعذر حفظ الفيديو"));
+ });
+}
+async function getSavedVideos(){return (await videoDBRequest("readonly",store=>store.getAll()))||[];}
+async function saveVideoRecord(record){return videoDBRequest("readwrite",store=>store.put(record));}
+async function deleteVideoRecord(id){return videoDBRequest("readwrite",store=>store.delete(id));}
+function languageForSubject(subject){
+ if(subject==="الإنجليزية")return "الإنجليزية";
+ if(subject==="الفرنسية")return "الفرنسية";
+ return "العربية";
+}
+function allowedVideoLanguage(video){return String(video.language||"")===languageForSubject(String(video.subject||""));}
+function makeVideoImportPanel(){
+ const panel=document.createElement("section");panel.className="panel";
+ const heading=document.createElement("h3");heading.textContent="إضافة فيديوهات محفوظة على الجهاز";
+ const help=document.createElement("p");help.textContent="اختر ملف فيديو من هاتفك (MP4 أو WebM). سيُحفظ داخل مكتبة التطبيق على هذا الجهاز، ويمكن تشغيله لاحقًا دون إنترنت ودون فتح أي موقع خارجي. يجب أن تكون لغة النطق مطابقة للغة المادة.";
+ const form=document.createElement("form");form.id="offlineVideoForm";form.style.cssText="display:grid;gap:10px";
+ const title=document.createElement("input");title.required=true;title.placeholder="عنوان الفيديو أو اسم الدرس";title.className="activity-select";
+ const lesson=document.createElement("input");lesson.required=true;lesson.placeholder="عنوان الدرس المرتبط بالفيديو";lesson.className="activity-select";
+ const grade=document.createElement("select");grade.className="activity-select";for(let n=1;n<=6;n++){const o=document.createElement("option");o.value=String(n);o.textContent=gradeNames[n];grade.appendChild(o);}
+ const subject=document.createElement("select");subject.className="activity-select";
+ ["إيقاظ علمي","الرياضيات","العربية","قواعد اللغة","التاريخ","الجغرافيا","التربية المدنية","التربية الإسلامية","الإنجليزية","الفرنسية"].forEach(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;subject.appendChild(o);});
+ const language=document.createElement("input");language.className="activity-select";language.readOnly=true;language.value=languageForSubject(subject.value);
+ subject.addEventListener("change",()=>{language.value=languageForSubject(subject.value);});
+ const file=document.createElement("input");file.type="file";file.accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogv";file.required=true;
+ const submit=document.createElement("button");submit.type="submit";submit.className="action-btn";submit.textContent="حفظ الفيديو داخل التطبيق";
+ const status=document.createElement("p");status.className="small-note";status.setAttribute("aria-live","polite");
+ form.append(title,lesson,grade,subject,language,file,submit,status);
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();const selected=file.files&&file.files[0];if(!selected)return;
+  if(!selected.type.startsWith("video/")){status.textContent="الملف المختار ليس فيديو صالحًا.";return;}
+  if(selected.size>700*1024*1024){status.textContent="حجم الفيديو يتجاوز 700 ميغابايت؛ اختر ملفًا أصغر.";return;}
+  const record={id:"video-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),title:title.value.trim(),lesson:lesson.value.trim(),grade:Number(grade.value),subject:subject.value,language:languageForSubject(subject.value),fileName:selected.name,mimeType:selected.type||"video/mp4",size:selected.size,blob:selected,createdAt:Date.now()};
+  submit.disabled=true;status.textContent="جارٍ حفظ الفيديو على الجهاز…";
+  try{await saveVideoRecord(record);status.textContent="تم حفظ الفيديو. أصبح متاحًا دون إنترنت على هذا الجهاز.";form.reset();language.value=languageForSubject(subject.value);await renderSavedVideoLibrary();}
+  catch(error){status.textContent="تعذر الحفظ. قد تكون مساحة التخزين غير كافية على الجهاز.";}
+  finally{submit.disabled=false;}
+ });
+ panel.append(heading,help,form);return panel;
+}
+async function renderSavedVideoLibrary(){
+ const list=document.getElementById("featureHubList");if(!list)return;
+ list.replaceChildren(makeVideoImportPanel());
+ const heading=document.createElement("h3");heading.textContent="الفيديوهات الموجودة في التطبيق";list.appendChild(heading);
+ const bundled=BUNDLED_VIDEO_LIBRARY.filter(allowedVideoLanguage);
+ if(bundled.length){
+  const bundledGrid=document.createElement("div");bundledGrid.className="video-library";
+  bundled.forEach(video=>{
+   const card=document.createElement("article");card.className="video-card";
+   const h=document.createElement("h3");h.textContent="🎞️ "+video.title;
+   const meta=document.createElement("p");meta.textContent=gradeNames[video.grade]+" — "+video.subject+" — "+video.lesson;
+   const lang=document.createElement("p");lang.textContent="لغة النطق: "+video.language+" | ملف مضمّن في التطبيق";
+   const play=document.createElement("button");play.type="button";play.textContent="▶ تشغيل دون موقع خارجي";play.addEventListener("click",()=>playBundledVideo(video));
+   card.append(h,meta,lang,play);bundledGrid.appendChild(card);
+  });
+  list.appendChild(bundledGrid);
+ }
+ const savedHeading=document.createElement("h3");savedHeading.textContent="فيديوهات أضفتها من جهازك";list.appendChild(savedHeading);
+ let videos=[];try{videos=await getSavedVideos();}catch(error){const msg=document.createElement("p");msg.textContent="تعذر الوصول إلى مكتبة الفيديوهات المحلية في هذا المتصفح.";list.appendChild(msg);return;}
+ videos=videos.filter(allowedVideoLanguage).sort((a,b)=>(a.grade-b.grade)||a.subject.localeCompare(b.subject,"ar")||a.title.localeCompare(b.title,"ar"));
+ if(!videos.length){const empty=document.createElement("div");empty.className="panel";empty.textContent="لا توجد فيديوهات إضافية محفوظة من جهازك حاليًا. الفيديو المضمّن أعلاه متاح للتشغيل داخل التطبيق.";list.appendChild(empty);return;}
+ const grid=document.createElement("div");grid.className="video-library";
+ videos.forEach(video=>{
+  const card=document.createElement("article");card.className="video-card";
+  const h=document.createElement("h3");h.textContent="🎞️ "+video.title;
+  const meta=document.createElement("p");meta.textContent=gradeNames[video.grade]+" — "+video.subject+" — "+video.lesson;
+  const lang=document.createElement("p");lang.textContent="لغة النطق: "+video.language+" | محفوظ على الجهاز";
+  const size=document.createElement("p");size.className="video-source";size.textContent=(video.size/1048576).toFixed(1)+" ميغابايت";
+  const play=document.createElement("button");play.type="button";play.textContent="▶ تشغيل داخل التطبيق";play.addEventListener("click",()=>playOfflineVideo(video));
+  const remove=document.createElement("button");remove.type="button";remove.textContent="حذف الفيديو";remove.addEventListener("click",async()=>{if(!confirm("هل تريد حذف هذا الفيديو من الجهاز؟"))return;await deleteVideoRecord(video.id);await renderSavedVideoLibrary();});
+  card.append(h,meta,lang,size,play,remove);grid.appendChild(card);
+ });
+ list.appendChild(grid);
+}
+function playBundledVideo(video){
+ const host=document.getElementById("videoPlayerHost");host.replaceChildren();
+ const panel=document.createElement("section");panel.className="video-player-panel";
+ const title=document.createElement("h3");title.textContent="▶ "+video.title;
+ const note=document.createElement("p");note.textContent="يُشغّل هذا الفيديو من ملف موجود داخل تطبيق مدرستي التفاعلية، وليس من موقع خارجي. لغة النطق: "+video.language;
+ const player=document.createElement("video");player.controls=true;player.preload="metadata";player.playsInline=true;player.src=video.local;player.style.cssText="width:100%;max-height:65vh;background:#000;border-radius:12px";
+ player.addEventListener("error",()=>{note.textContent="تعذر تحميل ملف الفيديو. تحقق من وجود tarikh5.mp4 في جذر مستودع التطبيق ثم افتح التطبيق متصلًا بالإنترنت مرة واحدة ليُحفظ للتشغيل دون اتصال.";});
+ const close=document.createElement("button");close.type="button";close.className="action-btn";close.textContent="إغلاق المشغل";close.addEventListener("click",()=>{player.pause();player.removeAttribute("src");player.load();host.replaceChildren();});
+ panel.append(title,note,player,close);host.appendChild(panel);panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function playOfflineVideo(video){
+ const host=document.getElementById("videoPlayerHost");host.replaceChildren();
+ if(currentVideoObjectUrl){URL.revokeObjectURL(currentVideoObjectUrl);currentVideoObjectUrl=null;}
+ currentVideoObjectUrl=URL.createObjectURL(video.blob);
+ const panel=document.createElement("section");panel.className="video-player-panel";
+ const title=document.createElement("h3");title.textContent="▶ "+video.title;
+ const note=document.createElement("p");note.textContent="يعمل هذا الفيديو من النسخة المحفوظة داخل جهازك. لا يحتاج إلى الإنترنت ولا يتصل بموقع خارجي. لغة النطق: "+video.language;
+ const player=document.createElement("video");player.controls=true;player.preload="metadata";player.playsInline=true;player.src=currentVideoObjectUrl;player.style.cssText="width:100%;max-height:65vh;background:#000;border-radius:12px";
+ const close=document.createElement("button");close.type="button";close.className="action-btn";close.textContent="إغلاق المشغل";close.addEventListener("click",()=>{player.pause();player.removeAttribute("src");player.load();URL.revokeObjectURL(currentVideoObjectUrl);currentVideoObjectUrl=null;host.replaceChildren();});
+ panel.append(title,note,player,close);host.appendChild(panel);panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function openFeatureHub(kind){
- if(kind==="games"){
-  showScreen("games");initGameCenter();return;
- }
+ if(kind==="games"){showScreen("games");initGameCenter();return;}
  const config={
-  tests:{title:"📝 اختباراتي",description:"اختر درسًا للإجابة عن أسئلته واختبار معلوماتك.",test:lesson=>Array.isArray(lesson&&lesson.quiz)&&lesson.quiz.length>0},
-  videos:{title:"🎬 فيديوهاتي التعليمية",description:"فيديوهات تعليمية مرتبطة بالدروس. لغة الفيديو تتبع لغة المادة: العربية لبقية المواد، والإنجليزية لمادة الإنجليزية، والفرنسية لمادة الفرنسية."}
+  tests:{title:"📝 اختباراتي",description:"اختر درسًا للإجابة عن أسئلته واختبار معلوماتك."},
+  videos:{title:"🎬 فيديوهاتي التعليمية",description:"فيديوهات محفوظة داخل التطبيق وتعمل دون إنترنت. العربية لبقية المواد، والإنجليزية لمادة الإنجليزية، والفرنسية لمادة الفرنسية."}
  };
  const selected=config[kind];if(!selected)return;
  document.getElementById("featureHubTitle").textContent=selected.title;
@@ -641,19 +745,7 @@ function openFeatureHub(kind){
  const list=document.getElementById("featureHubList");list.replaceChildren();
  const playerHost=document.getElementById("videoPlayerHost");playerHost.replaceChildren();
  if(kind==="videos"){
-  const grid=document.createElement("div");grid.className="video-library";
-  VIDEO_LIBRARY.filter(videoLanguageAllowed).forEach(video=>{
-   const card=document.createElement("article");card.className="video-card";
-   const h=document.createElement("h3");h.textContent="🎞️ "+video.title;
-   const meta=document.createElement("p");meta.textContent=gradeNames[video.grade]+" — "+video.subject+" — "+video.lesson;
-   const desc=document.createElement("p");desc.textContent=video.description;
-   const lic=document.createElement("p");lic.className="video-source";lic.textContent="المصدر: "+video.source+" | الترخيص: "+video.license+" | اللغة: "+video.language;
-   const play=document.createElement("button");play.type="button";play.textContent="▶ مشاهدة الفيديو";play.addEventListener("click",()=>playLibraryVideo(video));
-   const source=document.createElement("a");source.href=video.page;source.target="_blank";source.rel="noopener noreferrer";source.textContent="فتح صفحة الفيديو";
-   const offline=document.createElement("p");offline.className="offline-note";offline.textContent="يتطلب الاتصال بالإنترنت حاليًا. يمكن إضافة نسخة محلية مرخّصة لاحقًا لتشغيلها دون إنترنت.";
-   card.append(h,meta,desc,lic,play,source,offline);grid.appendChild(card);
-  });
-  list.appendChild(grid);
+  renderSavedVideoLibrary();
  }else{
   let count=0;
   Object.keys(lessons).forEach(key=>{
@@ -661,7 +753,7 @@ function openFeatureHub(kind){
    if(!Number.isInteger(grade)||grade<1||grade>6)return;
    const collection=Array.isArray(lessons[key])?lessons[key]:[];
    collection.forEach((lesson,index)=>{
-    if(!selected.test(lesson))return;count++;
+    if(!Array.isArray(lesson&&lesson.quiz)||lesson.quiz.length===0)return;count++;
     const button=document.createElement("button");button.type="button";button.className="feature-entry";
     const title=document.createElement("strong");title.textContent=String(lesson.title||"نشاط دون عنوان");
     const detail=document.createElement("small");detail.textContent=gradeNames[grade]+" — "+subject;
@@ -671,29 +763,6 @@ function openFeatureHub(kind){
   if(!count){const empty=document.createElement("div");empty.className="panel";empty.textContent="لا توجد اختبارات مضافة حاليًا.";list.appendChild(empty);}
  }
  showScreen("featureHub");
-}
-
-async function cacheLocalVideo(video,button){
- const old=button.textContent;button.disabled=true;button.textContent="جارٍ التحقق والحفظ…";
- try{
-  const response=await fetch(video.local,{cache:"reload"});
-  if(!response.ok)throw new Error("الملف المحلي غير موجود");
-  if("caches" in window){const cache=await caches.open("madrasati-videos-v3");await cache.put(video.local,response.clone());}
-  button.textContent="✓ أصبح متاحًا دون إنترنت";
- }catch(error){button.textContent="الملف غير موجود";alert("لم أجد ملف الفيديو المحلي: "+video.local+"\nأضفه أولًا إلى مجلد videos في مستودع GitHub.");}
- finally{button.disabled=false;setTimeout(()=>{if(button.textContent!=="✓ أصبح متاحًا دون إنترنت")button.textContent=old;},3500);}
-}
-
-function playLibraryVideo(video){
- const host=document.getElementById("videoPlayerHost");host.replaceChildren();
- const panel=document.createElement("section");panel.className="video-player-panel";
- const title=document.createElement("h3");title.textContent="▶ "+video.title;
- const note=document.createElement("p");note.textContent="لغة هذا الفيديو: "+video.language+". يفتح الفيديو من مصدره الأصلي للمحافظة على حقوق النشر.";
- const frame=document.createElement("iframe");frame.src=video.page;frame.title=video.title;frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;frame.style.cssText="width:100%;min-height:420px;border:0;border-radius:12px;background:#f4f7fb";
- const source=document.createElement("a");source.href=video.page;source.target="_blank";source.rel="noopener noreferrer";source.textContent="إذا لم يظهر الفيديو هنا، اضغط لمشاهدته في موقع المصدر";source.style.cssText="display:block;margin:12px 0;color:#24466a;font-weight:bold";
- const credit=document.createElement("p");credit.className="video-source";credit.textContent="المصدر: "+video.source+" — اللغة: "+video.language;
- const close=document.createElement("button");close.type="button";close.className="action-btn";close.textContent="إغلاق المشغل";close.onclick=()=>{frame.src="about:blank";host.replaceChildren();};
- panel.append(title,note,frame,source,credit,close);host.appendChild(panel);panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 // ==================== محرك الألعاب التعليمية ====================
