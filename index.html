@@ -27,6 +27,14 @@ main{max-width:1100px;margin:auto;padding:16px}
 .heading{text-align:center;color:#203d60;margin:12px 0 22px;font-size:23px}
 .subheading{text-align:center;color:#8b6725;margin:8px 0 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin:18px 0 25px}
+.feature-tile{border:1px solid #d6ae55;border-radius:18px;padding:16px 10px;min-height:118px;background:linear-gradient(145deg,#fffdf7,#f5e8c9);box-shadow:0 5px 13px #172b4618;text-align:center;cursor:pointer;color:#243e5e;transition:.2s}
+.feature-tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px #172b4630}
+.feature-tile .symbol{display:block;font-size:38px;margin-bottom:8px}
+.feature-tile strong{font-size:15px}
+.feature-entry{display:block;width:100%;text-align:right;border:1px solid #e2d5b7;border-right:5px solid #c99d3d;border-radius:13px;padding:14px;margin:10px 0;background:#fff;color:#243e5e;cursor:pointer;font:inherit}
+.feature-entry:hover{background:#fff8e8}
+.feature-entry small{display:block;color:#718094;margin-top:5px}
 .tile{border:1px solid #e2d5b7;border-radius:18px;padding:18px 10px;background:linear-gradient(145deg,#fff,#f7f0df);box-shadow:0 5px 13px #172b4618;text-align:center;cursor:pointer;transition:.2s;min-height:125px}
 .tile:hover{transform:translateY(-4px);box-shadow:0 8px 18px #172b4630}
 .tile .symbol{font-size:40px;display:block;margin-bottom:10px}
@@ -114,7 +122,19 @@ header h1{font-size:20px}
 <section id="home" class="screen active">
 <h2 class="heading">🌟 اختر مستواك الدراسي</h2>
 <p class="subheading">من السنة الأولى إلى السنة السادسة ابتدائي</p>
+<div class="feature-grid" aria-label="فضاءات تعليمية إضافية">
+<button type="button" class="feature-tile" onclick="openFeatureHub('games')"><span class="symbol">🎮</span><strong>ألعاب تعليمية</strong></button>
+<button type="button" class="feature-tile" onclick="openFeatureHub('tests')"><span class="symbol">📝</span><strong>اختباراتي</strong></button>
+<button type="button" class="feature-tile" onclick="openFeatureHub('videos')"><span class="symbol">🎬</span><strong>فيديوهاتي التعليمية</strong></button>
+</div>
 <div class="grid" id="gradesGrid"></div>
+</section>
+
+<section id="featureHub" class="screen">
+<button class="back-btn" type="button" onclick="goHome()">↩ العودة إلى الرئيسية</button>
+<h2 class="heading" id="featureHubTitle">فضاء التعلم</h2>
+<p class="subheading" id="featureHubDescription"></p>
+<div id="featureHubList"></div>
 </section>
 
 <section id="subjects" class="screen">
@@ -440,14 +460,18 @@ window.lessons["4|التربية التشكيلية"]=art4;
 const oldLessons=window.__legacyLessons||{};
 const newLessons=window.lessons||{};
 function normalizeTitle(title){
-return String(title||"").replace(/\s+/g,"").replace(/و?نتائجها$/,"");
+return String(title||"")
+.normalize("NFD")
+.replace(/[\u064B-\u065F\u0670\u0640]/g,"")
+.replace(/\s+/g,"")
+.trim();
 }
 const keys=new Set([...Object.keys(oldLessons),...Object.keys(newLessons)]);
 keys.forEach(function(key){
 const combined=[];
 const seen=new Set();
 [...(newLessons[key]||[]),...(oldLessons[key]||[])].forEach(function(lesson){
-const normalized=normalizeTitle(lesson.title);
+const normalized=normalizeTitle(lesson && lesson.title)+"|"+normalizeTitle(lesson && lesson.category);
 if(!seen.has(normalized)){
 seen.add(normalized);
 combined.push(lesson);
@@ -531,13 +555,69 @@ const gradeNames={
 };
 
 function showScreen(id){
-document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
+const target=document.getElementById(id);
+if(!target)return;
+document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));
+target.classList.add("active");
 window.scrollTo({top:0,behavior:"smooth"});
 }
 function goHome(){showScreen("home")}
 function goSubjects(){showScreen("subjects")}
 function goLessons(){showScreen("lessons")}
+
+function openFeatureHub(kind){
+const config={
+games:{title:"🎮 ألعاب تعليمية",description:"اختر نشاطًا تفاعليًا وتعلّم باللعب.",test:lesson=>!!(lesson&&lesson.activity&&typeof lesson.activity==="object")},
+tests:{title:"📝 اختباراتي",description:"اختر درسًا للإجابة عن أسئلته واختبار معلوماتك.",test:lesson=>Array.isArray(lesson&&lesson.quiz)&&lesson.quiz.length>0},
+videos:{title:"🎬 فيديوهاتي التعليمية",description:"اختر درسًا يحتوي على فيديو تعليمي لمشاهدته.",test:lesson=>{const body=String(lesson&&lesson.body||"");return /<video\b|<iframe\b|video-box|youtube\.com|youtu\.be/i.test(body)}}
+};
+const selected=config[kind];
+if(!selected)return;
+document.getElementById("featureHubTitle").textContent=selected.title;
+document.getElementById("featureHubDescription").textContent=selected.description;
+const list=document.getElementById("featureHubList");
+list.replaceChildren();
+let count=0;
+Object.keys(lessons).forEach(key=>{
+const parts=key.split("|");
+const grade=Number(parts[0]);
+const subject=parts.slice(1).join("|");
+if(!Number.isInteger(grade)||grade<1||grade>6)return;
+let collection=Array.isArray(lessons[key])?lessons[key]:[];
+if(grade===5&&subject==="التاريخ"){
+collection=[...collection,{title:"🎬 فيديو: درس التاريخ",category:"التاريخ",body:`<div class="video-box"><h3>🎬 شاهد الفيديو وتعلّم</h3><video controls playsinline preload="metadata"><source src="./tarikh5.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video></div>`,quiz:[]}];
+}
+collection.forEach((lesson,index)=>{
+if(!selected.test(lesson))return;
+count++;
+const button=document.createElement("button");
+button.type="button";
+button.className="feature-entry";
+const title=document.createElement("strong");
+title.textContent=String(lesson.title||"نشاط دون عنوان");
+const detail=document.createElement("small");
+detail.textContent=gradeNames[grade]+" — "+subject;
+button.append(title,detail);
+button.addEventListener("click",()=>{
+currentGrade=grade;
+currentSubject=subject;
+currentCategory="الكل";
+currentLessons=collection;
+openLesson(index);
+});
+list.appendChild(button);
+});
+});
+if(count===0){
+const empty=document.createElement("div");
+empty.className="panel";
+const message=document.createElement("p");
+message.textContent=kind==="games"?"لا توجد ألعاب تعليمية مضافة في الدروس حاليًا.":kind==="tests"?"لا توجد اختبارات مضافة في الدروس حاليًا.":"لا توجد فيديوهات تعليمية مضافة في الدروس حاليًا.";
+empty.appendChild(message);
+list.appendChild(empty);
+}
+showScreen("featureHub");
+}
 
 function buildGrades(){
 const grid=document.getElementById("gradesGrid");
@@ -622,6 +702,7 @@ tabs.innerHTML="";
 if(!enabled)return;
 ["الكل","النحو","الصرف والتصريف","التراكيب"].forEach(category=>{
 const button=document.createElement("button");
+button.type="button";
 button.className="category-tab"+(currentCategory===category?" active":"");
 button.textContent=category;
 button.onclick=()=>{
@@ -635,18 +716,33 @@ tabs.appendChild(button);
 
 function renderLessonList(){
 const list=document.getElementById("lessonsList");
-list.innerHTML="";
+if(!list)return;
+list.replaceChildren();
 const filtered=currentLessons.map((lesson,index)=>({lesson,index}))
-.filter(item=>currentCategory==="الكل"||item.lesson.category===currentCategory);
+.filter(item=>currentCategory==="الكل"||String(item.lesson.category||"").trim()===currentCategory);
 if(filtered.length===0){
-list.innerHTML=`<div class="panel"><h3>📘 ${currentSubject}</h3><p>لم تتم إضافة دروس في هذا التصنيف بعد.</p></div>`;
+const panel=document.createElement("div");
+panel.className="panel";
+const heading=document.createElement("h3");
+heading.textContent="📘 "+currentSubject;
+const message=document.createElement("p");
+message.textContent="لم تتم إضافة دروس في هذا التصنيف بعد.";
+panel.append(heading,message);
+list.appendChild(panel);
 return;
 }
 filtered.forEach((item,displayIndex)=>{
-const card=document.createElement("div");
+const card=document.createElement("button");
+card.type="button";
 card.className="lesson-card";
-card.innerHTML=`<strong>📖 الدرس ${displayIndex+1}: ${item.lesson.title}</strong><p>${item.lesson.category||currentSubject} — اضغط لفتح الدرس والتمارين التفاعلية</p>`;
-card.onclick=()=>openLesson(item.index);
+card.style.width="100%";
+card.style.textAlign="right";
+const heading=document.createElement("strong");
+heading.textContent="📖 الدرس "+(displayIndex+1)+": "+String(item.lesson.title||"درس دون عنوان");
+const description=document.createElement("p");
+description.textContent=String(item.lesson.category||currentSubject)+" — اضغط لفتح الدرس والتمارين التفاعلية";
+card.append(heading,description);
+card.addEventListener("click",()=>openLesson(item.index));
 list.appendChild(card);
 });
 }
@@ -670,9 +766,10 @@ oscillator.onended=()=>ctx.close();
 }
 
 function openLesson(index){
-currentLessonIndex=index;
 const lesson=currentLessons[index];
-document.getElementById("contentTitle").textContent=lesson.title;
+if(!lesson)return;
+currentLessonIndex=index;
+document.getElementById("contentTitle").textContent=String(lesson.title||"درس دون عنوان");
 document.getElementById("lessonBody").innerHTML=lesson.body||"";
 buildQuiz(lesson.quiz||[]);
 buildActivity(lesson.activity||null);
@@ -687,6 +784,7 @@ area.innerHTML+="<p>لا توجد تمارين مضافة لهذا الدرس ح
 return;
 }
 questions.forEach((q,i)=>{
+if(!Array.isArray(q)||!Array.isArray(q[1])||q[1].length===0||!Number.isInteger(q[2])||q[2]<0||q[2]>=q[1].length)return;
 const block=document.createElement("div");
 block.className="quiz-question";
 const title=document.createElement("strong");
@@ -697,6 +795,7 @@ feedback.className="feedback";
 let answered=false;
 q[1].forEach((answer,j)=>{
 const button=document.createElement("button");
+button.type="button";
 button.className="answer";
 button.textContent=answer;
 button.onclick=()=>{
@@ -745,7 +844,8 @@ feedback.style.color=good?"#16833b":"#bd3030";
 
 if(activity.type==="classify"){
 let selected=null;
-const categoryNames=activity.categories||activity.groups||[];
+const categoryNames=Array.isArray(activity.categories)?activity.categories:(Array.isArray(activity.groups)?activity.groups:[]);
+const activityItems=Array.isArray(activity.items)?activity.items:[];
 const groups=document.createElement("div");
 categoryNames.forEach(group=>{
 const section=document.createElement("div");
@@ -774,10 +874,12 @@ section.appendChild(target);
 groups.appendChild(section);
 });
 const items=document.createElement("div");
-activity.items.forEach(item=>{
-const itemText=Array.isArray(item)?item[0]:item.text;
+activityItems.forEach(item=>{
+const itemText=Array.isArray(item)?item[0]:(item&&item.text);
+if(itemText===undefined||itemText===null)return;
 const itemCategory=Array.isArray(item)?item[1]:item.category;
 const button=document.createElement("button");
+button.type="button";
 button.className="activity-item";
 button.textContent=itemText;
 button.onclick=()=>{
@@ -795,7 +897,8 @@ box.appendChild(groups);
 
 if(activity.type==="match"){
 const form=document.createElement("div");
-activity.pairs.forEach(pair=>{
+const pairs=Array.isArray(activity.pairs)?activity.pairs:[];
+pairs.forEach(pair=>{
 const row=document.createElement("div");
 row.className="activity-pair";
 const label=document.createElement("span");
@@ -807,7 +910,7 @@ const empty=document.createElement("option");
 empty.value="";
 empty.textContent="اختر الإجابة";
 select.appendChild(empty);
-activity.pairs.forEach(p=>{
+pairs.forEach(p=>{
 const option=document.createElement("option");
 option.value=p[1];option.textContent=p[1];
 select.appendChild(option);
@@ -827,7 +930,7 @@ box.appendChild(form);box.appendChild(check);
 }
 
 if(activity.type==="order"){
-let order=[...activity.items];
+let order=Array.isArray(activity.items)?[...activity.items]:[];
 const list=document.createElement("div");
 list.className="activity-order";
 function draw(){
@@ -836,6 +939,7 @@ order.forEach((item,index)=>{
 const button=document.createElement("button");
 button.textContent=(index+1)+"- "+item;
 button.onclick=()=>{
+if(order.length<2)return;
 const next=(index+1)%order.length;
 [order[index],order[next]]=[order[next],order[index]];
 draw();
@@ -861,8 +965,10 @@ box.appendChild(note);box.appendChild(list);box.appendChild(check);
 if(activity.type==="meal"){
 const chosen=new Set();
 const list=document.createElement("div");
-activity.items.forEach(item=>{
+const mealItems=Array.isArray(activity.items)?activity.items:[];
+mealItems.forEach(item=>{
 const button=document.createElement("button");
+button.type="button";
 button.className="activity-item";
 button.textContent=item[0];
 button.onclick=()=>{
@@ -878,9 +984,10 @@ const check=document.createElement("button");
 check.className="action-btn";
 check.textContent="تحقق من الاختيارات";
 check.onclick=()=>{
-const selected=activity.items.filter(item=>chosen.has(item[0]));
+const selected=mealItems.filter(item=>chosen.has(item[0]));
 const groups=new Set(selected.map(item=>item[1]));
-const good=groups.size===activity.groups.length;
+const requiredGroups=Array.isArray(activity.groups)?activity.groups:[];
+const good=requiredGroups.length>0&&selected.length>0&&selected.every(item=>requiredGroups.includes(item[1]))&&requiredGroups.every(group=>groups.has(group));
 message(good?"اختيارات ممتازة! أحسنت 👏":"حاول أن تختار من المجموعات المطلوبة.",good);
 playFeedback(good);
 };
