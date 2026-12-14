@@ -215,9 +215,19 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 .journey-map-wrap{position:relative;max-width:620px;margin:12px auto;background:linear-gradient(#e9f7ff,#f7fbf4);border:1px solid #c7d8d9;border-radius:18px;overflow:hidden;padding:8px}
 .journey-map{display:block;width:100%;height:auto;touch-action:pan-y}.journey-land{fill:#ead9ae;stroke:#a88b55;stroke-width:4;stroke-linejoin:round}.journey-map-label{font-size:13px;font-weight:bold;fill:#233b56;paint-order:stroke;stroke:#fff9e9;stroke-width:4px;stroke-linejoin:round}.journey-node{cursor:pointer;outline:none}.journey-node circle{fill:#fff;stroke:#9a7940;stroke-width:3}.journey-node text{font-size:13px;font-weight:bold;fill:#243b55;text-anchor:middle;pointer-events:none}.journey-node.locked circle{fill:#d9d9d9;stroke:#777}.journey-node.done circle{fill:#b8e4c2;stroke:#21844a}.journey-node.current circle{fill:#ffe28a;stroke:#d38a16;stroke-width:5}.journey-node:focus circle{stroke:#1769aa;stroke-width:6}.journey-map-route{fill:none;stroke:#24a45a;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 8;filter:drop-shadow(0 1px 1px #fff)}
 .journey-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:13px;margin:8px}.journey-legend span{display:inline-flex;align-items:center;gap:5px}.journey-lock{font-size:18px}.journey-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.journey-stage{display:flex;align-items:center;gap:8px;text-align:right;border:1px solid #d8c89e;border-radius:12px;padding:9px;background:#fffaf0;color:#263d58;font:inherit;cursor:pointer;min-width:0}.journey-stage .stage-lock{font-size:22px}.journey-stage.done{border-color:#64ae7a;background:#edf9ef}.journey-stage.current{border:2px solid #d59a28;background:#fff2c9}.journey-stage:disabled{opacity:.72;cursor:not-allowed}
-.journey-detail{background:#fff;border:1px solid #e1d3b3;border-radius:16px;padding:12px;margin:12px 0;line-height:1.85}.journey-detail h3{margin:0;color:#8b6725}.journey-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.journey-photo{border:1px solid #e2d7c1;border-radius:12px;overflow:hidden;background:#f7f2e8;cursor:zoom-in;padding:0;color:#233b56;font:inherit;text-align:center}.journey-photo img{width:100%;height:130px;object-fit:cover;display:block;background:#e9e3d6}.journey-photo span{display:block;padding:6px;font-size:13px;font-weight:bold}.journey-quiz{background:#fff;border:1px solid #e0d4b8;border-radius:14px;padding:13px;margin:12px 0;line-height:1.8}.journey-quiz h3{margin:0 0 7px;color:#946d27}.journey-quiz-choices{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}.journey-quiz-choices button{border:1px solid #cbd8e4;border-radius:11px;padding:12px;background:#f8fbff;color:#243e5e;font:inherit;cursor:pointer}.journey-quiz-choices button.correct{background:#d8f5df;border-color:#209a43}.journey-quiz-choices button.wrong{background:#ffe0e0;border-color:#d33}.journey-feedback{font-weight:bold;min-height:25px}.journey-progress{height:10px;background:#e8e5dc;border-radius:20px;overflow:hidden;margin:8px 0}.journey-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#26a45c,#8ad69b);transition:width .35s}.journey-key-screen{position:fixed;inset:0;z-index:9999;background:#10243bdc;display:none;align-items:center;justify-content:center;padding:18px}.journey-key-screen.show{display:flex;animation:journeyFade .3s}.journey-key-card{background:linear-gradient(145deg,#fff8d9,#fff);border:4px solid #e4bd55;border-radius:24px;padding:24px 18px;text-align:center;max-width:420px;width:100%;box-shadow:0 15px 60px #0006;animation:journeyPop .55s}.journey-big-key{font-size:86px;display:block;filter:drop-shadow(0 5px 4px #b58b2c);animation:keyTurn 1s ease}.journey-key-card h2{color:#176b3b;margin:8px 0}.journey-medal{font-size:78px;display:block;filter:drop-shadow(0 5px 5px #b78c25)}.journey-zoom{position:fixed;inset:0;z-index:10000;background:#071526ed;display:none;align-items:center;justify-content:center;flex-direction:column;padding:12px}.journey-zoom.show{display:flex}.journey-zoom img{max-width:100%;max-height:78vh;object-fit:contain;transform-origin:center;touch-action:none;border-radius:10px}.journey-zoom p{color:#fff;text-align:center}.journey-zoom button{margin-top:10px}.journey-next{display:none;background:#176b3b;color:#fff;border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:bold;width:100%;cursor:pointer}.journey-next.show{display:block}.journey-complete{text-align:center;background:#fff8dc;border:2px solid #d9ad45;border-radius:18px;padding:18px;margin:14px 0}
+.journey-detail{background:#fff;border:1px solid #e1d3b3;border-radius:16px;padding:12px;margin:12px 0;line-height:1.85}.journey-detail h3{margin:0;color:#8b6725}.journey-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.journey-photo{border:1px solid #e2d7c1;border-radius:12px;overflow:hidden;background:#f7f2e8;cursor:zoom-in;padding:0;color:#233b56;font:inherit;text-align:center}.journey-photo img{width:100%;height:130px;object-fit:cover;display:block;background:#e9e3d6}.journey-photo span{display:block;padding:6px;font-size:13px;font-weight:bold}.journey-quiz{background:#fff;border:1px solid #e0d4b8;border-radius:14px;padding:13px;margin:12px 0;line-height:1.8}.journey-quiz h3{margin:0 0 7px;color:#946d27}.journey-quiz-choices{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}.journey-quiz-choices button{border:1px solid #cbd8e4;border-radius:11px;padding:12px;background:#f8fbff;color:#243e5e;font:inherit;cursor:pointer}.journey-quiz-choices button.correct{background:#d8f5df;border-color:#209a43}.journey-quiz-choices button.wrong{background:#ffe0e0;border-color:#d33}.journey-feedback{font-weight:bold;min-height:25px}.journey-progress{height:10px;background:#e8e5dc;border-radius:20px;overflow:hidden;margin:8px 0}.journey-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#26a45c,#8ad69b);transition:width .35s}.journey-key-screen{position:fixed;inset:0;z-index:9999;background:#10243bdc;display:none;align-items:center;justify-content:center;padding:18px}.journey-key-screen.show{display:flex;animation:journeyFade .3s}.journey-key-card{background:linear-gradient(145deg,#fff8d9,#fff);border:4px solid #e4bd55;border-radius:24px;padding:24px 18px;text-align:center;max-width:420px;width:100%;box-shadow:0 15px 60px #0006;animation:journeyPop .55s}.journey-big-key{font-size:86px;display:block;filter:drop-shadow(0 5px 4px #b58b2c);animation:keyTurn 1s ease}.journey-key-card h2{color:#176b3b;margin:8px 0}.journey-medal{font-size:78px;display:block;filter:drop-shadow(0 5px 5px #b78c25)}.journey-zoom{position:fixed;inset:0;z-index:10000;background:#071526ed;display:none;align-items:center;justify-content:center;flex-direction:column;padding:12px}.journey-zoom.show{display:flex}.journey-zoom img{max-width:100%;max-height:78vh;object-fit:contain;transform-origin:center;touch-action:none;border-radius:10px}.journey-zoom p{color:#fff;text-align:center}.journey-zoom button{margin-top:10px}.journey-next{display:none;background:#176b3b;color:#fff;border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:bold;width:100%;cursor:pointer}.journey-next.show{display:block}.journey-complete{text-align:center;background:linear-gradient(145deg,#fff8dc,#fff);border:3px solid #d9ad45;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #b58b2c22}.journey-complete h2{color:#8a641b}.journey-complete p{line-height:1.9}
 @keyframes journeyFade{from{opacity:0}to{opacity:1}}@keyframes journeyPop{0%{transform:scale(.65)}75%{transform:scale(1.05)}100%{transform:scale(1)}}@keyframes keyTurn{from{transform:rotate(-80deg) scale(.4)}to{transform:rotate(0) scale(1)}}
 @media(max-width:500px){.journey-panel{padding:8px}.journey-stages{grid-template-columns:1fr}.journey-photo img{height:115px}.journey-map-label{font-size:12px}}
+
+
+/* أداة استيراد وتحديث التطبيق من ملف HTML */
+.app-update-panel{max-width:720px;margin:16px auto;padding:18px;background:#fff;border:1px solid #dfcfaa;border-radius:18px;box-shadow:0 5px 18px #172b4610;line-height:1.9}
+.app-update-panel h3{color:#8b6725;margin-top:0}.app-update-panel label{display:block;font-weight:bold;margin:12px 0 5px}
+.app-update-panel input[type=file],.app-update-panel input[type=password]{width:100%;padding:12px;border:1px solid #bdc9d5;border-radius:10px;background:#fbfdff;font:inherit}
+.app-update-panel .update-warning{background:#fff5df;border-right:4px solid #d4a43b;border-radius:8px;padding:10px;margin:12px 0}
+.app-update-panel .update-status{padding:10px;border-radius:9px;background:#f1f5f9;min-height:44px;white-space:pre-wrap;overflow-wrap:anywhere}
+.app-update-panel .update-status.success{background:#e9f8ed;color:#176b35}.app-update-panel .update-status.error{background:#fff0f0;color:#a32222}
+.app-update-panel .update-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.app-update-panel .update-actions button{flex:1;min-width:180px}
 
 </style>
 </head>
@@ -230,9 +240,10 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 </header>
 
 <nav>
-<button onclick="goHome()">🏠 الرئيسية</button>
-<button onclick="goSubjects()">📘 المواد</button>
-<button onclick="goLessons()">📖 الدروس</button>
+<button type="button" onclick="goHome()">🏠 الرئيسية</button>
+<button type="button" onclick="goSubjects()">📘 المواد</button>
+<button type="button" onclick="goLessons()">📖 الدروس</button>
+<button type="button" onclick="showScreen('appUpdate')">🛠️ تحديث التطبيق</button>
 </nav>
 
 <main>
@@ -263,13 +274,13 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 <div class="journey-panel">
  <div class="journey-intro"><strong>🇹🇳 أهلاً أيها المستكشف!</strong><p>ابدأ من المرحلة الأولى. اضغط على المدينة المفتوحة لمشاهدة صورها ومعالمها، ثم أجب عن الأسئلة الثلاثة صحيحة بالتتالي لتحصل على المفتاح وتفتح المدينة التالية.</p></div>
  <h3 class="journey-section-title">📍 خريطة تونس ومسار الرحلة</h3>
- <div class="journey-map-wrap"><svg id="journeyMap" class="journey-map" viewBox="0 0 520 720" role="img" aria-label="خريطة تونس التفاعلية بأسماء الولايات والمدن"><path class="journey-land" d="M170 35 L245 48 L285 78 L300 118 L340 143 L326 185 L352 219 L333 263 L350 301 L332 343 L345 390 L319 430 L330 472 L306 510 L290 557 L264 604 L230 660 L204 686 L178 653 L165 612 L145 575 L130 533 L112 497 L99 455 L85 414 L78 371 L90 331 L81 292 L96 251 L110 212 L121 174 L130 135 L144 96 Z"/><path id="journeyMapRoute" class="journey-map-route" d=""/><g id="journeyMapNodes"></g><text x="400" y="690" font-size="13" fill="#4e7183">البحر الأبيض المتوسط</text></svg></div>
- <div class="journey-legend"><span>🟡 المرحلة الحالية</span><span>🔒 مرحلة مغلقة</span><span>🟢 مرحلة منجزة</span></div>
+ <div class="journey-map-wrap"><svg id="journeyMap" class="journey-map" viewBox="0 0 520 720" role="img" aria-label="خريطة تونس التخطيطية التفاعلية، تضم الولايات التونسية الأربع والعشرين"><path class="journey-land" d="M170 35 L245 48 L285 78 L300 118 L340 143 L326 185 L352 219 L333 263 L350 301 L332 343 L345 390 L319 430 L330 472 L306 510 L290 557 L264 604 L230 660 L204 686 L178 653 L165 612 L145 575 L130 533 L112 497 L99 455 L85 414 L78 371 L90 331 L81 292 L96 251 L110 212 L121 174 L130 135 L144 96 Z"/><path id="journeyMapRoute" class="journey-map-route" d=""/><g id="journeyMapNodes"></g><text x="400" y="690" font-size="13" fill="#4e7183">البحر الأبيض المتوسط</text></svg></div>
+ <p class="caption" style="text-align:center;color:#53677b">خريطة تعليمية تخطيطية لمواقع الولايات ومسار الزيارة، وليست خريطة حدود إدارية.</p><div class="journey-legend"><span>🟡 المرحلة الحالية</span><span>🔒 مرحلة مغلقة</span><span>🟢 مرحلة منجزة</span></div>
  <h3 class="journey-section-title">🧭 مراحل المسار</h3><div id="journeyStages" class="journey-stages"></div>
  <div id="journeyPlaceInfo" class="journey-detail"><h3>ابدأ من تونس العاصمة</h3><p>اضغط على الدائرة رقم 1 في الخريطة لبدء رحلتك.</p></div>
  <div id="journeyQuiz" class="journey-quiz" hidden><h3>🎯 أسئلة المدينة</h3><div class="journey-progress"><span id="journeyQuestionProgress"></span></div><p id="journeyQuizQuestion"></p><div id="journeyQuizChoices" class="journey-quiz-choices"></div><p id="journeyQuizFeedback" class="journey-feedback" aria-live="polite"></p><p id="journeyStreakText">الإجابات الصحيحة المتتالية: 0 من 3</p></div>
  <button id="journeyNextButton" class="journey-next" type="button" onclick="journeyGoNext()">افتح المدينة التالية ←</button>
- <div id="journeyComplete" class="journey-complete" hidden><span class="journey-medal">🏅</span><h2>بطل رحلة في بلادي!</h2><p>أكملت المراحل الأربع والعشرين واكتشفت تونس من شمالها إلى جنوبها.</p></div>
+ <div id="journeyComplete" class="journey-complete" hidden><span class="journey-medal">🏆</span><h2>بطل المعلومات!</h2><p>أكملت المراحل الأربع والعشرين واكتشفت ولايات تونس من شمالها إلى جنوبها. تستحق الميدالية والكأس الذهبيين!</p></div>
 </div>
 <div id="journeyKeyScreen" class="journey-key-screen" role="dialog" aria-modal="true"><div class="journey-key-card"><span class="journey-big-key">🗝️</span><h2>أحسنت! يمكنك الانتقال إلى المرحلة التالية</h2><p>أجبت عن الأسئلة الثلاثة إجابة صحيحة متتالية، وفتحت القفل!</p><button class="action-btn" type="button" onclick="closeJourneyKey()">رائع! تابع الرحلة</button></div></div>
 <div id="journeyZoom" class="journey-zoom" role="dialog" aria-modal="true"><img id="journeyZoomImage" alt="صورة مكبرة من معالم المدينة"><p id="journeyZoomCaption">استعمل إصبعين للتكبير والتصغير</p><button class="action-btn" type="button" onclick="closeJourneyZoom()">إغلاق الصورة</button></div>
@@ -312,6 +323,28 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 <div style="text-align:center">
 <button class="action-btn" onclick="goLessons()">📚 بقية الدروس</button>
 <button class="action-btn" onclick="goHome()">🏠 الرئيسية</button>
+</div>
+</section>
+
+<section id="appUpdate" class="screen">
+<button class="back-btn" type="button" onclick="goHome()">↩ العودة إلى الرئيسية</button>
+<h2 class="heading">🛠️ استيراد ملف التطبيق وتحديثه</h2>
+<p class="subheading">اختر ملف HTML الكامل من هاتفك، ثم ارفعه مباشرة إلى مستودع التطبيق دون نسخ الكود.</p>
+<div class="app-update-panel">
+ <h3>📂 الخطوة الأولى: اختيار ملف النسخة الجديدة</h3>
+ <label for="appUpdateFile">ملف التطبيق الكامل (HTML)</label>
+ <input id="appUpdateFile" type="file" accept=".html,text/html">
+ <p id="appUpdateFileInfo" class="update-status" aria-live="polite">لم يتم اختيار ملف بعد.</p>
+ <div class="update-warning"><strong>🔐 حماية حسابك:</strong> لا تضع رمز GitHub داخل الكود ولا ترسله في محادثة. أدخله هنا بنفسك؛ لن يحفظه التطبيق ولن يرسله إلا إلى GitHub لإتمام التحديث. أنشئ رمز Fine-grained بصلاحية Contents: Read and write لهذا المستودع فقط.</div>
+ <h3>🔑 الخطوة الثانية: تصريح الرفع إلى GitHub</h3>
+ <label for="appUpdateToken">رمز GitHub الشخصي (Fine-grained token)</label>
+ <input id="appUpdateToken" type="password" autocomplete="off" spellcheck="false" placeholder="الصق رمز GitHub هنا — لا تشاركه مع أحد">
+ <div class="update-actions">
+  <button id="appUpdateUpload" class="action-btn" type="button" onclick="uploadAppUpdateToGitHub()">⬆️ رفع النسخة واستبدال index.html</button>
+  <button class="back-btn" type="button" onclick="clearAppUpdateForm()">مسح الحقول</button>
+ </div>
+ <p id="appUpdateStatus" class="update-status" role="status" aria-live="polite">بعد اختيار الملف وإدخال الرمز، اضغط زر الرفع. سيُحدّث GitHub الملف الرئيسي index.html.</p>
+ <p class="caption">المستودع المستهدف: marwensaanoun369-debug / madrasati-interactive. بعد نجاح الرفع قد يستغرق ظهور التحديث على الموقع بضع دقائق.</p>
 </div>
 </section>
 </main>
@@ -710,6 +743,7 @@ const gradeNames={
 function showScreen(id){
 const target=document.getElementById(id);
 if(!target)return;
+if(id!=="tunisiaJourney")clearJourneyTimer();
 if(id!=="content"){
 if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
 if(window.__lessonActivityTimer){clearInterval(window.__lessonActivityTimer);window.__lessonActivityTimer=null;}
@@ -719,8 +753,17 @@ target.classList.add("active");
 window.scrollTo({top:0,behavior:"smooth"});
 }
 function goHome(){showScreen("home")}
-function goSubjects(){showScreen("subjects")}
-function goLessons(){showScreen("lessons")}
+function goSubjects(){
+ if(!currentGrade){showScreen("home");return;}
+ // لا نكتفي بإظهار الشاشة؛ نعيد بناء بطاقات المواد حتى لا تظهر صفحة فارغة.
+ chooseGrade(currentGrade);
+}
+function goLessons(){
+ if(!currentGrade){showScreen("home");return;}
+ if(!currentSubject){chooseGrade(currentGrade);return;}
+ // إعادة بناء قائمة الدروس قبل عرضها تضمن عمل زر الدروس من الشريط العلوي.
+ chooseSubject(currentSubject);
+}
 
 // مكتبة الفيديوهات المضمّنة في التطبيق.
 // الملفات المحلية تعمل دون إنترنت إذا كانت موجودة فعلًا في مستودع التطبيق.
@@ -817,27 +860,36 @@ const JOURNEY_CITIES=[
 {name:"سيدي بوزيد",gov:"سيدي بوزيد",region:"الوسط",x:235,y:405,about:"ولاية داخلية في الوسط، تشتهر بالإنتاج الفلاحي وزراعة الزيتون والخضروات والحبوب.",places:["السهول الفلاحية","بساتين الزيتون","الأسواق المحلية","الموروث الريفي"],photos:[["سهول سيدي بوزيد","https://commons.wikimedia.org/wiki/Special:FilePath/Sidi%20Bouzid%20Tunisia%20landscape.jpg"],["بساتين الزيتون","https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20grove%20Tunisia.jpg"]],quiz:[["ما النشاط الاقتصادي البارز في سيدي بوزيد؟",["الفلاحة","صناعة السفن","صيد الحيتان"],0],["أي شجرة تكثر زراعتها في المنطقة؟",["الزيتون","الموز الاستوائي","الصنوبر البحري فقط"],0],["سيدي بوزيد تقع في؟",["الوسط التونسي","أقصى الشمال","الساحل الشمالي"],0]]},
 {name:"صفاقس",gov:"صفاقس",region:"الجنوب",x:315,y:425,about:"مدينة اقتصادية وساحلية كبرى، تشتهر بالمدينة العتيقة وأسوارها وجزر قرقنة وزيتونها.",places:["المدينة العتيقة والأسوار","باب الديوان","جزر قرقنة","بساتين الزيتون"],photos:[["أسوار صفاقس","https://commons.wikimedia.org/wiki/Special:FilePath/Sfax%20Medina%20walls.jpg"],["باب الديوان","https://commons.wikimedia.org/wiki/Special:FilePath/Bab%20Diwan%20Sfax.jpg"],["جزر قرقنة","https://commons.wikimedia.org/wiki/Special:FilePath/Kerkennah%20islands.jpg"]],quiz:[["ما الجزر التابعة لولاية صفاقس؟",["قرقنة","قوريا","جربة"],0],["ما الذي يحيط بالمدينة العتيقة؟",["الأسوار","الكثبان فقط","الغابات"],0],["بماذا تشتهر صفاقس فلاحيا؟",["الزيتون","الكاكاو","الشاي"],0]]},
 {name:"قابس",gov:"قابس",region:"الجنوب",x:350,y:490,about:"مدينة تجمع بين البحر والواحة، وتشتهر بواحتها الساحلية وأسواق الحناء والبهارات وخليج قابس.",places:["الواحة البحرية","متحف قابس","سوق جارة","خليج قابس"],photos:[["واحة قابس","https://commons.wikimedia.org/wiki/Special:FilePath/Gabes%20oasis%20Tunisia.jpg"],["سوق جارة","https://commons.wikimedia.org/wiki/Special:FilePath/Gabes%20market%20Tunisia.jpg"]],quiz:[["ما الميزة الطبيعية النادرة في قابس؟",["واحة ساحلية","غابة ثلجية","بحيرة جبلية"],0],["ما اسم السوق التقليدي المعروف بقابس؟",["سوق جارة","سوق البلاغجية","سوق العطارين بتونس"],0],["قابس تطل على؟",["خليج قابس","خليج تونس فقط","البحر الأحمر"],0]]},
-{name:"مدنين",gov:"مدنين",region:"الجنوب",x:410,y:495,about:"ولاية بالجنوب الشرقي، تضم جزيرة جربة وجرجيس ومواقع تراثية وقرى تقليدية.",places:["جزيرة جربة","متحف قلالة","حومة السوق","جرجيس"],photos:[["جزيرة جربة","https://commons.wikimedia.org/wiki/Special:FilePath/Djerba%20island%20Tunisia.jpg"],["متحف قلالة","https://commons.wikimedia.org/wiki/Special:FilePath/Guellala%20Museum%20Djerba.jpg"],["حومة السوق","https://commons.wikimedia.org/wiki/Special:FilePath/Houmt%20Souk%20Djerba.jpg"]],quiz:[["أي جزيرة تتبع ولاية مدنين؟",["جربة","قرقنة","قوريا"],0],["بماذا تشتهر جربة؟",["الفخار والتراث والأسواق","مناجم الفحم","غابات الأرز"],0],["جرجيس مدينة في ولاية؟",["مدنين","نابل","باجة"],0]]},
+{name:"مدنين",gov:"مدنين",region:"الجنوب",x:330,y:505,about:"ولاية بالجنوب الشرقي، تضم جزيرة جربة وجرجيس ومواقع تراثية وقرى تقليدية.",places:["جزيرة جربة","متحف قلالة","حومة السوق","جرجيس"],photos:[["جزيرة جربة","https://commons.wikimedia.org/wiki/Special:FilePath/Djerba%20island%20Tunisia.jpg"],["متحف قلالة","https://commons.wikimedia.org/wiki/Special:FilePath/Guellala%20Museum%20Djerba.jpg"],["حومة السوق","https://commons.wikimedia.org/wiki/Special:FilePath/Houmt%20Souk%20Djerba.jpg"]],quiz:[["أي جزيرة تتبع ولاية مدنين؟",["جربة","قرقنة","قوريا"],0],["بماذا تشتهر جربة؟",["الفخار والتراث والأسواق","مناجم الفحم","غابات الأرز"],0],["جرجيس مدينة في ولاية؟",["مدنين","نابل","باجة"],0]]},
 {name:"تطاوين",gov:"تطاوين",region:"الجنوب",x:350,y:580,about:"ولاية صحراوية بالجنوب الشرقي، تشتهر بالقصور الجبلية والقرى الأمازيغية والعمارة التقليدية.",places:["قصر أولاد سلطان","شنني","دويرات","القصور الصحراوية"],photos:[["قصر أولاد سلطان","https://commons.wikimedia.org/wiki/Special:FilePath/Ksar%20Ouled%20Soltane.jpg"],["شنني","https://commons.wikimedia.org/wiki/Special:FilePath/Chenini%20Tunisia.jpg"],["دويرات","https://commons.wikimedia.org/wiki/Special:FilePath/Douiret%20Tunisia.jpg"]],quiz:[["ما الذي تشتهر به تطاوين؟",["القصور الصحراوية","الموانئ الثلجية","غابات الفلين"],0],["أين يوجد قصر أولاد سلطان؟",["تطاوين","بنزرت","سوسة"],0],["شنني قرية ذات طابع؟",["جبلي تقليدي","ساحلي حديث فقط","واحي شمالي"],0]]},
 {name:"قفصة",gov:"قفصة",region:"الجنوب",x:235,y:505,about:"ولاية بالجنوب الغربي، تشتهر بواحاتها ومواقعها الأثرية وبالحوض المنجمي.",places:["واحة قفصة","المسبح الروماني","الحوض المنجمي","الزربية القفصية"],photos:[["المسبح الروماني بقفصة","https://commons.wikimedia.org/wiki/Special:FilePath/Roman%20Pools%20Gafsa.jpg"],["واحة قفصة","https://commons.wikimedia.org/wiki/Special:FilePath/Gafsa%20oasis.jpg"]],quiz:[["ما المعلم المائي التاريخي بقفصة؟",["المسابح الرومانية","فسقيات الأغالبة","معبد المياه"],0],["بماذا يعرف اقتصاد قفصة؟",["الحوض المنجمي","صناعة السفن","صيد اللؤلؤ"],0],["قفصة تقع في أي جهة؟",["الجنوب الغربي","الشمال الشرقي","الساحل الشمالي"],0]]},
 {name:"توزر",gov:"توزر",region:"الجنوب",x:185,y:555,about:"مدينة واحية بالجريد، تشتهر بنخيل التمور والعمارة بالطوب التقليدي والواحات والشطوط.",places:["واحة توزر","المدينة القديمة","الشط الجريد","متحف دار شريط"],photos:[["واحة توزر","https://commons.wikimedia.org/wiki/Special:FilePath/Tozeur%20oasis%20Tunisia.jpg"],["المدينة القديمة بتوزر","https://commons.wikimedia.org/wiki/Special:FilePath/Tozeur%20old%20town.jpg"],["شط الجريد","https://commons.wikimedia.org/wiki/Special:FilePath/Chott%20el%20Djerid.jpg"]],quiz:[["بماذا تشتهر توزر؟",["التمور والواحات","الحمضيات والفخار","الزيتون الساحلي فقط"],0],["ما اسم الشط الواسع قرب توزر؟",["شط الجريد","شط مريم","شط قوريا"],0],["توزر تقع في منطقة؟",["الجريد","الوطن القبلي","الساحل"],0]]},
 {name:"قبلي",gov:"قبلي",region:"الجنوب",x:285,y:590,about:"ولاية جنوبية تضم واحات دوز والتمور والكثبان الرملية، وتعد بوابة للصحراء الكبرى.",places:["دوز","واحة قبلي","مهرجان الصحراء","الكثبان الرملية"],photos:[["دوز والصحراء","https://commons.wikimedia.org/wiki/Special:FilePath/Douz%20Sahara%20Tunisia.jpg"],["واحة قبلي","https://commons.wikimedia.org/wiki/Special:FilePath/Kebili%20oasis.jpg"]],quiz:[["ما المدينة التي تسمى بوابة الصحراء؟",["دوز","طبرقة","قليبية"],0],["بماذا تشتهر قبلي؟",["التمور والواحات","الفخار البحري","الفلين"],0],["قبلي تقع في؟",["الجنوب","الشمال","الساحل الشمالي"],0]]}
 ];
 const JOURNEY_STORAGE_KEY='madrasati_tunisia_journey_v2';
-let journeyUnlocked=0,journeyCurrent=-1,journeyStreak=0,journeyQuestion=0,journeyPassed=new Set();
-function loadJourneyProgress(){try{const v=JSON.parse(localStorage.getItem(JOURNEY_STORAGE_KEY)||'{}');journeyUnlocked=Math.max(0,Math.min(JOURNEY_CITIES.length-1,Number(v.unlocked)||0));journeyPassed=new Set(Array.isArray(v.passed)?v.passed:[]);}catch(e){journeyUnlocked=0;journeyPassed=new Set();}}
+let journeyUnlocked=0,journeyCurrent=-1,journeyStreak=0,journeyQuestion=0,journeyPassed=new Set(),journeyTimer=null;
+function clearJourneyTimer(){if(journeyTimer!==null){clearTimeout(journeyTimer);journeyTimer=null;}}
+function loadJourneyProgress(){try{const v=JSON.parse(localStorage.getItem(JOURNEY_STORAGE_KEY)||'{}');journeyPassed=new Set((Array.isArray(v.passed)?v.passed:[]).map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<JOURNEY_CITIES.length));let next=0;while(next<JOURNEY_CITIES.length-1&&journeyPassed.has(next))next++;journeyUnlocked=Math.max(next,Math.min(JOURNEY_CITIES.length-1,Number(v.unlocked)||0));}catch(e){journeyUnlocked=0;journeyPassed=new Set();}}
 function saveJourneyProgress(){try{localStorage.setItem(JOURNEY_STORAGE_KEY,JSON.stringify({unlocked:journeyUnlocked,passed:[...journeyPassed]}));}catch(e){}}
-function openTunisiaJourney(){showScreen('tunisiaJourney');loadJourneyProgress();journeyCurrent=-1;journeyStreak=0;journeyQuestion=0;document.getElementById('journeyQuiz').hidden=true;document.getElementById('journeyNextButton').classList.remove('show');document.getElementById('journeyComplete').hidden=journeyPassed.size<JOURNEY_CITIES.length;renderJourneyMap();renderJourneyStages();}
+function openTunisiaJourney(){clearJourneyTimer();showScreen('tunisiaJourney');loadJourneyProgress();journeyCurrent=-1;journeyStreak=0;journeyQuestion=0;document.getElementById('journeyQuiz').hidden=true;document.getElementById('journeyNextButton').classList.remove('show');document.getElementById('journeyComplete').hidden=journeyPassed.size<JOURNEY_CITIES.length;renderJourneyMap();renderJourneyStages();}
 function renderJourneyMap(){const g=document.getElementById('journeyMapNodes');if(!g)return;g.replaceChildren();const pts=[];JOURNEY_CITIES.forEach((c,i)=>{if(i<=journeyUnlocked)pts.push(`${c.x},${c.y}`);});document.getElementById('journeyMapRoute').setAttribute('d',pts.length>1?'M'+pts.join(' L'):'');JOURNEY_CITIES.forEach((c,i)=>{const node=document.createElementNS('http://www.w3.org/2000/svg','g');node.setAttribute('class','journey-node '+(journeyPassed.has(i)?'done':i===journeyUnlocked?'current':'locked'));node.setAttribute('transform',`translate(${c.x} ${c.y})`);node.setAttribute('role','button');node.setAttribute('tabindex',i<=journeyUnlocked?'0':'-1');node.setAttribute('aria-label',`المرحلة ${i+1}: ${c.name}${i>journeyUnlocked?' مغلقة':''}`);const circle=document.createElementNS('http://www.w3.org/2000/svg','circle');circle.setAttribute('r','17');const num=document.createElementNS('http://www.w3.org/2000/svg','text');num.setAttribute('y','5');num.textContent=i+1;const label=document.createElementNS('http://www.w3.org/2000/svg','text');label.setAttribute('class','journey-map-label');label.setAttribute('y','-23');label.textContent=c.gov;const lock=document.createElementNS('http://www.w3.org/2000/svg','text');lock.setAttribute('y','6');lock.setAttribute('x','25');lock.textContent=i>journeyUnlocked?'🔒':journeyPassed.has(i)?'✓':'';node.append(circle,num,label,lock);if(i<=journeyUnlocked){node.addEventListener('click',()=>openJourneyCity(i));node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openJourneyCity(i);}});}g.appendChild(node);});}
 function renderJourneyStages(){const host=document.getElementById('journeyStages');host.replaceChildren();JOURNEY_CITIES.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='journey-stage '+(journeyPassed.has(i)?'done':i===journeyUnlocked?'current':'');b.disabled=i>journeyUnlocked;b.innerHTML=`<span class="stage-lock">${journeyPassed.has(i)?'🔓':i>journeyUnlocked?'🔒':'🔓'}</span><span><b>المرحلة ${i+1}</b><br>${c.gov}</span>`;if(i<=journeyUnlocked)b.addEventListener('click',()=>openJourneyCity(i));host.appendChild(b);});}
-function openJourneyCity(i){if(i>journeyUnlocked)return;journeyCurrent=i;journeyStreak=0;journeyQuestion=0;const c=JOURNEY_CITIES[i],box=document.getElementById('journeyPlaceInfo');box.replaceChildren();const h=document.createElement('h3');h.textContent=`📍 المرحلة ${i+1}: ${c.name} — ولاية ${c.gov}`;const p=document.createElement('p');p.textContent=c.about;const list=document.createElement('p');list.innerHTML='<b>أبرز ما تشتهر به:</b> '+c.places.join(' • ');const gallery=document.createElement('div');gallery.className='journey-photo-grid';c.photos.forEach(([caption,url])=>{const b=document.createElement('button');b.type='button';b.className='journey-photo';const img=document.createElement('img');img.src=url;img.alt=caption;img.loading='lazy';img.onerror=()=>{img.src='https://placehold.co/600x360/e8dfc9/34445a?text='+encodeURIComponent(c.name);};const span=document.createElement('span');span.textContent=caption+' 🔍';b.append(img,span);b.addEventListener('click',()=>openJourneyZoom(url,caption));gallery.appendChild(b);});box.append(h,p,list,gallery);document.getElementById('journeyQuiz').hidden=false;document.getElementById('journeyNextButton').classList.remove('show');showJourneyQuestion();box.scrollIntoView({behavior:'smooth',block:'start'});}
+function openJourneyCity(i){if(i>journeyUnlocked)return;clearJourneyTimer();journeyCurrent=i;journeyStreak=0;journeyQuestion=0;const c=JOURNEY_CITIES[i],box=document.getElementById('journeyPlaceInfo');box.replaceChildren();const h=document.createElement('h3');h.textContent=`📍 المرحلة ${i+1}: ${c.name} — ولاية ${c.gov}`;const p=document.createElement('p');p.textContent=c.about;const list=document.createElement('p');list.innerHTML='<b>أبرز ما تشتهر به:</b> '+c.places.join(' • ');const gallery=document.createElement('div');gallery.className='journey-photo-grid';c.photos.forEach(([caption,url])=>{const b=document.createElement('button');b.type='button';b.className='journey-photo';const img=document.createElement('img');img.src=url;img.alt=caption;img.loading='lazy';img.onerror=()=>{if(img.dataset.fallbackTried==='1'){img.removeAttribute('src');img.alt=caption+' (الصورة غير متاحة حاليًا)';img.style.minHeight='115px';img.style.background='linear-gradient(135deg,#eee4ce,#d9e5e9)';return;}img.dataset.fallbackTried='1';img.src='https://placehold.co/600x360/e8dfc9/34445a?text='+encodeURIComponent(c.name);};const span=document.createElement('span');span.textContent=caption+' 🔍';b.append(img,span);b.addEventListener('click',()=>openJourneyZoom(img.currentSrc||img.src,caption));gallery.appendChild(b);});box.append(h,p,list,gallery);document.getElementById('journeyQuiz').hidden=false;document.getElementById('journeyNextButton').classList.remove('show');showJourneyQuestion();box.scrollIntoView({behavior:'smooth',block:'start'});}
 function showJourneyQuestion(){const c=JOURNEY_CITIES[journeyCurrent],q=c.quiz[journeyQuestion],host=document.getElementById('journeyQuizChoices');document.getElementById('journeyQuizQuestion').textContent=`السؤال ${journeyQuestion+1} من 3: ${q[0]}`;document.getElementById('journeyQuestionProgress').style.width=(journeyQuestion/3*100)+'%';document.getElementById('journeyStreakText').textContent=`الإجابات الصحيحة المتتالية: ${journeyStreak} من 3`;document.getElementById('journeyQuizFeedback').textContent='';host.replaceChildren();q[1].forEach((choice,j)=>{const b=document.createElement('button');b.type='button';b.textContent=choice;b.addEventListener('click',()=>answerJourneyQuestion(j,b));host.appendChild(b);});}
-function answerJourneyQuestion(choice,button){const c=JOURNEY_CITIES[journeyCurrent],q=c.quiz[journeyQuestion],host=document.getElementById('journeyQuizChoices'),feedback=document.getElementById('journeyQuizFeedback');host.querySelectorAll('button').forEach(b=>b.disabled=true);if(choice===q[2]){button.classList.add('correct');journeyStreak++;feedback.textContent='أحسنت! إجابة صحيحة ⭐';feedback.style.color='#16813b';if(typeof playFeedback==='function')playFeedback(true);if(journeyStreak===3){journeyPassed.add(journeyCurrent);if(journeyCurrent===journeyUnlocked&&journeyUnlocked<JOURNEY_CITIES.length-1)journeyUnlocked++;saveJourneyProgress();renderJourneyMap();renderJourneyStages();document.getElementById('journeyQuestionProgress').style.width='100%';document.getElementById('journeyNextButton').classList.add('show');document.getElementById('journeyKeyScreen').classList.add('show');if(journeyPassed.size===JOURNEY_CITIES.length)document.getElementById('journeyComplete').hidden=false;return;}journeyQuestion++;setTimeout(showJourneyQuestion,650);}else{button.classList.add('wrong');journeyStreak=0;feedback.textContent='حاول مرة أخرى. يجب أن تجيب عن ثلاثة أسئلة صحيحة بالتتالي لفتح القفل.';feedback.style.color='#a33';if(typeof playFeedback==='function')playFeedback(false);document.getElementById('journeyStreakText').textContent='الإجابات الصحيحة المتتالية: 0 من 3';setTimeout(()=>{journeyQuestion=0;showJourneyQuestion();},1100);}}
+function answerJourneyQuestion(choice,button){const cityAtAnswer=journeyCurrent,c=JOURNEY_CITIES[cityAtAnswer],q=c.quiz[journeyQuestion],host=document.getElementById('journeyQuizChoices'),feedback=document.getElementById('journeyQuizFeedback');clearJourneyTimer();host.querySelectorAll('button').forEach(b=>b.disabled=true);if(choice===q[2]){button.classList.add('correct');journeyStreak++;feedback.textContent='أحسنت! إجابة صحيحة ⭐';feedback.style.color='#16813b';if(typeof playFeedback==='function')playFeedback(true);if(journeyStreak===3){journeyPassed.add(journeyCurrent);if(journeyCurrent===journeyUnlocked&&journeyUnlocked<JOURNEY_CITIES.length-1)journeyUnlocked++;saveJourneyProgress();renderJourneyMap();renderJourneyStages();document.getElementById('journeyQuestionProgress').style.width='100%';document.getElementById('journeyNextButton').classList.add('show');document.getElementById('journeyKeyScreen').classList.add('show');if(journeyPassed.size===JOURNEY_CITIES.length)document.getElementById('journeyComplete').hidden=false;return;}journeyQuestion++;journeyTimer=setTimeout(()=>{journeyTimer=null;if(journeyCurrent===cityAtAnswer&&document.getElementById('tunisiaJourney').classList.contains('active'))showJourneyQuestion();},650);}else{button.classList.add('wrong');journeyStreak=0;feedback.textContent='حاول مرة أخرى. يجب أن تجيب عن ثلاثة أسئلة صحيحة بالتتالي لفتح القفل.';feedback.style.color='#a33';if(typeof playFeedback==='function')playFeedback(false);document.getElementById('journeyStreakText').textContent='الإجابات الصحيحة المتتالية: 0 من 3';journeyTimer=setTimeout(()=>{journeyTimer=null;if(journeyCurrent!==cityAtAnswer||!document.getElementById('tunisiaJourney').classList.contains('active'))return;journeyQuestion=0;showJourneyQuestion();},1100);}}
 function closeJourneyKey(){document.getElementById('journeyKeyScreen').classList.remove('show');}
 function journeyGoNext(){if(journeyCurrent<0)return;if(journeyPassed.size===JOURNEY_CITIES.length){document.getElementById('journeyComplete').hidden=false;return;}openJourneyCity(Math.min(journeyUnlocked,journeyCurrent+1));}
-function openJourneyZoom(url,caption){const z=document.getElementById('journeyZoom'),img=document.getElementById('journeyZoomImage');img.src=url;img.alt=caption;img.style.transform='scale(1)';document.getElementById('journeyZoomCaption').textContent=caption+' — قرّب إصبعين للتكبير';z.classList.add('show');}
-function closeJourneyZoom(){document.getElementById('journeyZoom').classList.remove('show');}
-(function enableJourneyPinch(){let start=0,scale=1;const img=document.getElementById('journeyZoomImage');if(!img)return;img.addEventListener('touchstart',e=>{if(e.touches.length===2){start=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}}, {passive:true});img.addEventListener('touchmove',e=>{if(e.touches.length===2&&start){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.max(1,Math.min(4,scale*d/start));img.style.transform=`scale(${scale})`;start=d;e.preventDefault();}}, {passive:false});img.addEventListener('touchend',()=>{start=0;});})();
+function openJourneyZoom(url,caption){const z=document.getElementById('journeyZoom'),img=document.getElementById('journeyZoomImage');img.src=url;img.alt=caption;img.style.transform='scale(1)';img.dataset.zoomScale='1';document.getElementById('journeyZoomCaption').textContent=caption+' — قرّب إصبعين للتكبير أو استعمل عجلة الفأرة';z.classList.add('show');}
+function closeJourneyZoom(){document.getElementById('journeyZoom').classList.remove('show');const img=document.getElementById('journeyZoomImage');if(img){img.style.transform='scale(1)';img.dataset.zoomScale='1';}}
+(function enableJourneyPinch(){
+ const img=document.getElementById('journeyZoomImage');if(!img)return;
+ let startDistance=0,startScale=1;
+ const distance=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+ img.addEventListener('touchstart',e=>{if(e.touches.length===2){startDistance=distance(e);startScale=Number(img.dataset.zoomScale||1);}},{passive:true});
+ img.addEventListener('touchmove',e=>{if(e.touches.length===2&&startDistance){const scale=Math.max(1,Math.min(4,startScale*distance(e)/startDistance));img.style.transform=`scale(${scale})`;img.dataset.zoomScale=String(scale);e.preventDefault();}},{passive:false});
+ img.addEventListener('touchend',e=>{if(e.touches.length<2)startDistance=0;});
+ img.addEventListener('wheel',e=>{e.preventDefault();const scale=Math.max(1,Math.min(4,Number(img.dataset.zoomScale||1)+(e.deltaY<0?.2:-.2)));img.style.transform=`scale(${scale})`;img.dataset.zoomScale=String(scale);},{passive:false});
+})();
 // ================== نهاية رحلة في بلادي ==================
 
 function openFeatureHub(kind){
@@ -927,7 +979,7 @@ function makeGateData(pack){let p=flatPairs(pack).filter(x=>Array.isArray(x)&&x.
 function runTreasureGame(arena,pack){const gates=makeGateData(pack);let step=0,score=0;const progress=document.createElement("div");progress.className="game-progress";const bar=document.createElement("span");progress.appendChild(bar);const prompt=document.createElement("div");prompt.className="game-prompt";const list=document.createElement("div");list.className="game-options";function draw(){prompt.textContent="🗝️ البوابة "+(step+1)+" من 3 — "+gates[step].clue;bar.style.width=(step/3*100)+"%";list.replaceChildren();gates[step].choices.forEach(choice=>{const b=document.createElement("button");b.type="button";b.className="game-choice";b.textContent=choice;b.onclick=()=>{if(choice===gates[step].answer){score++;step++;playFeedback(true);if(step===3){bar.style.width="100%";const msg=document.createElement("div");msg.className="game-prompt";msg.textContent="🎉 فُتح الكنز! وجدت المعرفة والنجوم!";arena.appendChild(msg);finishMiniGame(arena,score,3);}else draw();}else{b.classList.add("bad");gameFeedback(arena,"البوابة لم تفتح بعد. جرّب بطاقة أخرى.",false);playFeedback(false);}};list.appendChild(b);});}arena.append(progress,prompt,list);draw();}
 function runMazeGame(arena,pack){const route=[0,1,5,9,10,14,15];let step=0,lives=3,finished=false;const prompt=document.createElement("div");prompt.className="game-prompt";prompt.textContent="انطلق من 🚩 إلى ⭐ عبر الخانات المتجاورة. تجنّب الطرق المسدودة!";const stats=document.createElement("div");stats.className="game-stats";const progress=document.createElement("div");progress.className="game-stat";const life=document.createElement("div");life.className="game-stat";stats.append(progress,life);const grid=document.createElement("div");grid.style.display="grid";grid.style.gridTemplateColumns="repeat(4,minmax(0,1fr))";grid.style.gap="8px";grid.style.maxWidth="430px";grid.style.margin="14px auto";const cells=[];function update(){progress.textContent="التقدّم: "+step+" / "+(route.length-1);life.textContent="المحاولات: "+"❤️".repeat(lives);cells.forEach((b,i)=>{b.textContent=i===0?"🚩":i===15?"⭐":route.slice(0,step+1).includes(i)?"🟩":"❔";b.style.background=route.slice(0,step+1).includes(i)?"#def5e4":"#f2f6fb";b.style.borderColor=route.slice(0,step+1).includes(i)?"#26934b":"#cbd8e4";});}for(let i=0;i<16;i++){const b=document.createElement("button");b.type="button";b.className="game-choice";b.style.minHeight="62px";b.textContent=i===0?"🚩":"❔";b.onclick=()=>{if(finished)return;if(i===route[step+1]){step++;playFeedback(true);update();if(step===route.length-1){finished=true;gameFeedback(arena,"وصلت إلى الكنز! لقد وجدت طريق النجوم 🏆",true);finishMiniGame(arena,3,3);}}else{lives--;playFeedback(false);gameFeedback(arena,"طريق مسدود! جرّب خانة مجاورة أخرى.",false);life.textContent="المحاولات: "+"❤️".repeat(lives);if(lives<=0){finished=true;gameFeedback(arena,"انتهت المحاولات. حاول مرة أخرى لتكتشف الطريق!",false);finishMiniGame(arena,0,3);}}};cells.push(b);grid.appendChild(b);}arena.append(prompt,stats,grid);update();}
 function buildUniqueChoices(answer){const values=new Set([String(answer)]);let offset=1;while(values.size<3){values.add(String(Math.max(0,Number(answer)+(offset%2?offset:-offset))));offset++;}return shuffleGame([...values]);}
-function runSpeedGame(arena,grade,pack){let score=0,left=30,round=0,locked=false;const subject=document.getElementById("gameSubject").value;const isMath=subject!=="الكل"&&gameSubjectType(subject)==="math";const pairs=flatPairs(pack);const stats=document.createElement("div");stats.className="game-stats";const points=document.createElement("div");points.className="game-stat";points.textContent="النقاط: 0";const time=document.createElement("div");time.className="game-stat";time.textContent="الوقت: 30 ثانية";stats.append(points,time);const prompt=document.createElement("div");prompt.className="game-prompt";const list=document.createElement("div");list.className="game-options";const feedback=document.createElement("div");feedback.className="game-feedback";function question(){locked=false;round++;let answer,opts;if(isMath){let a,b;if(grade<=2){a=1+Math.floor(Math.random()*5);b=1+Math.floor(Math.random()*4);answer=a+b;prompt.textContent=a+" + "+b+" = ؟";}else if(grade<=4){a=2+Math.floor(Math.random()*9);b=2+Math.floor(Math.random()*8);answer=a*b;prompt.textContent=a+" × "+b+" = ؟";}else{a=10+Math.floor(Math.random()*30);b=2+Math.floor(Math.random()*9);answer=a-b;prompt.textContent=a+" − "+b+" = ؟";}opts=buildUniqueChoices(answer);}else{const pair=pairs[Math.floor(Math.random()*pairs.length)]||["التعاون","العمل مع الآخرين"];answer=pair[1];prompt.textContent="⚡ بسرعة: ما معنى «"+pair[0]+"»؟";opts=shuffleGame([answer,...shuffleGame(pairs.filter(x=>x[1]!==answer).map(x=>x[1])).slice(0,2)]);}list.replaceChildren();opts.forEach(v=>{const btn=document.createElement("button");btn.type="button";btn.className="game-choice";btn.textContent=String(v);btn.onclick=()=>{if(locked||left<=0)return;locked=true;if(String(v)===String(answer)){score++;points.textContent="النقاط: "+score;feedback.textContent="⚡ رائع! إجابة خاطفة.";feedback.style.color="#16813b";playFeedback(true);}else{feedback.textContent="حاول بسرعة في الجولة التالية!";feedback.style.color="#a65a20";playFeedback(false);}question();};list.appendChild(btn);});}arena.append(stats,prompt,list,feedback);question();gameTimer=setInterval(()=>{left--;time.textContent="الوقت: "+left+" ثانية";if(left<=0){stopMiniGame();list.replaceChildren();finishMiniGame(arena,score,Math.max(3,Math.round(round*.6)));}},1000);}
+function runSpeedGame(arena,grade,pack){let score=0,left=30,round=0,locked=false;const subject=document.getElementById("gameSubject").value;const isMath=subject!=="الكل"&&gameSubjectType(subject)==="math";const pairs=flatPairs(pack);const stats=document.createElement("div");stats.className="game-stats";const points=document.createElement("div");points.className="game-stat";points.textContent="النقاط: 0";const time=document.createElement("div");time.className="game-stat";time.textContent="الوقت: 30 ثانية";stats.append(points,time);const prompt=document.createElement("div");prompt.className="game-prompt";const list=document.createElement("div");list.className="game-options";const feedback=document.createElement("div");feedback.className="game-feedback";function question(){locked=false;round++;let answer,opts;if(isMath){let a,b;if(grade<=2){a=1+Math.floor(Math.random()*5);b=1+Math.floor(Math.random()*4);answer=a+b;prompt.textContent=a+" + "+b+" = ؟";}else if(grade<=4){a=2+Math.floor(Math.random()*9);b=2+Math.floor(Math.random()*8);answer=a*b;prompt.textContent=a+" × "+b+" = ؟";}else{a=10+Math.floor(Math.random()*30);b=2+Math.floor(Math.random()*9);answer=a-b;prompt.textContent=a+" − "+b+" = ؟";}opts=buildUniqueChoices(answer);}else{const pair=pairs[Math.floor(Math.random()*pairs.length)]||["التعاون","العمل مع الآخرين"];answer=pair[1];prompt.textContent="⚡ بسرعة: ما معنى «"+pair[0]+"»؟";opts=shuffleGame([answer,...shuffleGame(pairs.filter(x=>x[1]!==answer).map(x=>x[1])).slice(0,2)]);}list.replaceChildren();opts.forEach(v=>{const btn=document.createElement("button");btn.type="button";btn.className="game-choice";btn.textContent=String(v);btn.onclick=()=>{if(locked||left<=0)return;locked=true;if(String(v)===String(answer)){score++;points.textContent="النقاط: "+score;feedback.textContent="⚡ رائع! إجابة خاطفة.";feedback.style.color="#16813b";playFeedback(true);}else{feedback.textContent="حاول بسرعة في الجولة التالية!";feedback.style.color="#a65a20";playFeedback(false);}question();};list.appendChild(btn);});}arena.append(stats,prompt,list,feedback);question();gameTimer=setInterval(()=>{left--;time.textContent="الوقت: "+left+" ثانية";if(left<=0){stopMiniGame();list.replaceChildren();finishMiniGame(arena,score,Math.max(1,round-1));}},1000);}
 // ================== نهاية محرك الألعاب ==================
 
 function buildGrades(){
@@ -1022,4 +1074,176 @@ const list=document.getElementById("lessonsList");
 if(!list)return;
 list.replaceChildren();
 const filtered=currentLessons.map((lesson,index)=>({lesson,index}))
-.filter(item=>
+ .filter(item=>currentCategory==="الكل"||String(item.lesson.category||"").trim()===currentCategory);
+if(!filtered.length){
+const panel=document.createElement("div");panel.className="panel";
+const h=document.createElement("h3");h.textContent="📘 "+currentSubject;
+const p=document.createElement("p");p.textContent="لم تتم إضافة دروس في هذا التصنيف بعد.";
+panel.append(h,p);list.appendChild(panel);return;
+}
+filtered.forEach((item,n)=>{
+const card=document.createElement("button");card.type="button";card.className="lesson-card";card.style.width="100%";card.style.textAlign="right";
+const h=document.createElement("strong");h.textContent="📖 الدرس "+(n+1)+": "+String(item.lesson.title||"درس دون عنوان");
+const p=document.createElement("p");p.textContent=String(item.lesson.category||currentSubject)+" — اضغط لفتح الدرس والتمارين التفاعلية";
+card.append(h,p);card.addEventListener("click",()=>openLesson(item.index));list.appendChild(card);
+});
+}
+function playFeedback(correct){
+try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.type=correct?"sine":"triangle";o.frequency.setValueAtTime(correct?660:220,t);o.frequency.setValueAtTime(correct?880:165,t+.13);o.start(t);o.stop(t+.31);o.onended=()=>c.close();}catch(e){}
+}
+function playApplause(){playFeedback(true);}
+function openLesson(index){
+const lesson=currentLessons[index];if(!lesson)return;currentLessonIndex=index;
+document.getElementById("contentTitle").textContent=String(lesson.title||"درس دون عنوان");
+document.getElementById("lessonBody").innerHTML=lesson.body||"";
+buildQuiz(lesson.quiz||[]);buildActivity(lesson.activity||null);showScreen("content");
+}
+function buildQuiz(questions){
+if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
+const area=document.getElementById("quizArea");area.replaceChildren();
+const h=document.createElement("h3");h.textContent="✏️ اختبر معلوماتك";area.appendChild(h);
+const qs=(Array.isArray(questions)?questions:[]).filter(q=>Array.isArray(q)&&Array.isArray(q[1])&&q[1].length&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length);
+if(!qs.length){const p=document.createElement("p");p.textContent="لا توجد تمارين مضافة لهذا الدرس حاليا.";area.appendChild(p);return;}
+let right=0,wrong=0,done=0,left=30,ended=false;
+const timer=document.createElement("div");timer.className="quiz-timer";timer.innerHTML="<span>⏱️ الوقت المتبقي</span><strong>30 ث</strong>";area.appendChild(timer);
+const dashboard=document.createElement("div");dashboard.className="quiz-dashboard";
+const metrics=document.createElement("div");metrics.className="quiz-dashboard-grid";const vals=[];
+["إجابات صحيحة","محاولات خاطئة","أسئلة مكتملة"].forEach(label=>{const d=document.createElement("div");d.className="quiz-metric";const a=document.createElement("span");a.textContent=label;const b=document.createElement("b");b.textContent="0";d.append(a,b);metrics.appendChild(d);vals.push(b);});
+const progress=document.createElement("div");progress.className="quiz-progress";const fill=document.createElement("span");progress.appendChild(fill);dashboard.append(metrics,progress);area.appendChild(dashboard);
+const result=document.createElement("div");result.className="quiz-result";result.hidden=true;area.appendChild(result);
+const states=[];
+function stop(){if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}}
+function finish(timeout){if(ended)return;ended=true;stop();if(timeout)states.forEach(st=>{if(!st.solved){st.solved=true;done++;st.buttons.forEach(b=>b.disabled=true);st.feedback.textContent="انتهى الوقت قبل إكمال هذا السؤال.";}});vals[0].textContent=right;vals[1].textContent=wrong;vals[2].textContent=done+"/"+qs.length;fill.style.width=done/qs.length*100+"%";result.hidden=false;result.replaceChildren();const h=document.createElement("h3");h.textContent=timeout?"⏰ انتهى الوقت!":"🏆 انتهيت من التمرين!";const score=document.createElement("div");score.className="result-score";score.textContent=right+" / "+qs.length;const p=document.createElement("p");p.textContent="نسبة النجاح: "+Math.round(right/qs.length*100)+"% — المحاولات الخاطئة: "+wrong;const again=document.createElement("button");again.type="button";again.className="action-btn";again.textContent="🔄 إعادة التمرين";again.onclick=()=>buildQuiz(questions);result.append(h,score,p,again);}
+qs.forEach((q,i)=>{const block=document.createElement("div");block.className="quiz-question";const title=document.createElement("strong");title.textContent="السؤال "+(i+1)+": "+q[0];block.appendChild(title);const fb=document.createElement("div");fb.className="feedback";const st={solved:false,buttons:[],feedback:fb};states.push(st);q[1].forEach((answer,j)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String(answer);st.buttons.push(b);b.onclick=()=>{if(ended||st.solved||b.disabled)return;if(j===q[2]){st.solved=true;right++;done++;b.classList.add("correct");st.buttons.forEach(x=>x.disabled=true);fb.textContent="✓ إجابة صحيحة! أحسنت.";fb.style.color="#16833b";playFeedback(true);}else{wrong++;b.classList.add("wrong");b.disabled=true;fb.textContent="✗ إجابة غير صحيحة، حاول مرة أخرى.";fb.style.color="#bd3030";playFeedback(false);}vals[0].textContent=right;vals[1].textContent=wrong;vals[2].textContent=done+"/"+qs.length;fill.style.width=done/qs.length*100+"%";if(done===qs.length)finish(false);};block.appendChild(b);});block.appendChild(fb);area.appendChild(block);});
+const again=document.createElement("button");again.type="button";again.className="action-btn";again.textContent="🔄 إعادة التمرين من البداية";again.onclick=()=>buildQuiz(questions);area.appendChild(again);
+window.__lessonQuizTimer=setInterval(()=>{if(ended){stop();return;}left--;timer.querySelector("strong").textContent=left+" ث";if(left<=10)timer.classList.add("urgent");if(left<=0)finish(true);},1000);
+}
+function buildActivity(activity){
+if(window.__lessonActivityTimer){clearInterval(window.__lessonActivityTimer);window.__lessonActivityTimer=null;}
+const area=document.getElementById("activityArea");area.replaceChildren();if(!activity||typeof activity!=="object")return;
+const box=document.createElement("div");box.className="activity-box";const h=document.createElement("h3");h.textContent="🎯 نشاط تطبيقي: "+String(activity.title||"نشاط");box.appendChild(h);
+const fb=document.createElement("div");fb.className="activity-feedback";fb.setAttribute("aria-live","polite");const say=(t,g)=>{fb.textContent=t;fb.style.color=g?"#16833b":"#bd3030";};
+if(activity.type==="classify"){
+let selected=null,classified=0;const items=document.createElement("div"),groups=document.createElement("div");
+const sourceItems=Array.isArray(activity.items)?activity.items:[],totalItems=sourceItems.length;
+const cats=Array.isArray(activity.categories)?activity.categories:(Array.isArray(activity.groups)?activity.groups:[]);
+cats.forEach(cat=>{const section=document.createElement("div");section.className="activity-group";const title=document.createElement("h4");title.textContent=cat;const target=document.createElement("button");target.type="button";target.className="activity-choice";target.textContent="ضع العنصر هنا";target.onclick=()=>{if(!selected)return;if(selected.cat===cat){selected.b.disabled=true;selected.b.classList.add("done");target.textContent+=" ✓ "+selected.text;selected=null;classified++;if(classified===totalItems){say("🎉 أحسنت! أكملت تصنيف جميع العناصر بنجاح.",true);groups.querySelectorAll("button").forEach(b=>b.disabled=true);}else{say("أحسنت! تصنيف صحيح. أكملت "+classified+" من "+totalItems+" عناصر.",true);}playFeedback(true);}else{say("حاول مرة أخرى.",false);playFeedback(false);}};section.append(title,target);groups.appendChild(section);});
+sourceItems.forEach(it=>{const text=Array.isArray(it)?it[0]:it.text,cat=Array.isArray(it)?it[1]:it.category;const b=document.createElement("button");b.type="button";b.className="activity-item";b.textContent=String(text??"");b.onclick=()=>{if(b.disabled)return;if(selected)selected.b.classList.remove("selected");selected={b,text,cat};b.classList.add("selected");say("اختر المجموعة المناسبة.",true);};items.appendChild(b);});if(totalItems===0)say("لا توجد عناصر مضافة لهذا النشاط بعد.",false);box.append(items,groups);
+}else if(activity.type==="match"){
+const pairs=Array.isArray(activity.pairs)?activity.pairs:[],form=document.createElement("div");pairs.forEach(pair=>{const row=document.createElement("div");row.className="activity-pair";const label=document.createElement("span");label.textContent=pair[0];const sel=document.createElement("select");sel.className="activity-select";sel.dataset.answer=pair[1];const empty=document.createElement("option");empty.value="";empty.textContent="اختر الإجابة";sel.appendChild(empty);pairs.forEach(p=>{const o=document.createElement("option");o.value=p[1];o.textContent=p[1];sel.appendChild(o);});row.append(label,sel);form.appendChild(row);});const check=document.createElement("button");check.type="button";check.className="action-btn";check.textContent="تحقق من التوصيل";check.onclick=()=>{const ss=[...form.querySelectorAll("select")],good=ss.length>0&&ss.every(x=>x.value===x.dataset.answer);say(good?"ممتاز! جميع التوصيلات صحيحة.":"بعض التوصيلات تحتاج إلى مراجعة.",good);playFeedback(good);};box.append(form,check);
+}else if(activity.type==="order"){
+let order=Array.isArray(activity.items)?[...activity.items]:[];const list=document.createElement("div");list.className="activity-order";const draw=()=>{list.replaceChildren();order.forEach((it,i)=>{const b=document.createElement("button");b.type="button";b.textContent=(i+1)+"- "+it;b.onclick=()=>{if(order.length>1){const j=(i+1)%order.length;[order[i],order[j]]=[order[j],order[i]];draw();}};list.appendChild(b);});};draw();const note=document.createElement("p");note.textContent="اضغط على عنصر لتبديله مع العنصر الذي يليه.";const check=document.createElement("button");check.type="button";check.className="action-btn";check.textContent="تحقق من الترتيب";check.onclick=()=>{const ans=activity.answer||activity.items||[],good=order.length===ans.length&&order.every((v,i)=>v===ans[i]);say(good?"ترتيب ممتاز!":"ليس هذا الترتيب الصحيح بعد.",good);playFeedback(good);};box.append(note,list,check);
+}else if(activity.type==="meal"){
+const chosen=new Set(),items=document.createElement("div"),source=Array.isArray(activity.items)?activity.items:[];source.forEach(it=>{const b=document.createElement("button");b.type="button";b.className="activity-item";b.textContent=it[0];b.onclick=()=>{if(chosen.has(it[0])){chosen.delete(it[0]);b.classList.remove("done");}else{chosen.add(it[0]);b.classList.add("done");}};items.appendChild(b);});const check=document.createElement("button");check.type="button";check.className="action-btn";check.textContent="تحقق من الاختيارات";check.onclick=()=>{const picked=source.filter(it=>chosen.has(it[0])),groups=new Set(picked.map(it=>it[1])),required=Array.isArray(activity.groups)?activity.groups:[],good=required.length>0&&picked.length>0&&picked.every(it=>required.includes(it[1]))&&required.every(g=>groups.has(g));say(good?"اختيارات ممتازة!":"راجع اختياراتك وحاول مجددا.",good);playFeedback(good);};box.append(items,check);
+}else{const p=document.createElement("p");p.textContent="اقرأ المطلوب في النشاط ثم أنجزه في دفترك.";box.appendChild(p);}
+box.appendChild(fb);const timer=document.createElement("div");timer.className="activity-timer";timer.innerHTML="<span>⏱️ الوقت المتبقي للنشاط</span><strong>30 ث</strong>";area.append(timer,box);let sec=30;window.__lessonActivityTimer=setInterval(()=>{sec--;timer.querySelector("strong").textContent=sec+" ث";if(sec<=10)timer.classList.add("urgent");if(sec<=0){clearInterval(window.__lessonActivityTimer);window.__lessonActivityTimer=null;box.querySelectorAll("button,select").forEach(c=>c.disabled=true);say("⏰ انتهى وقت النشاط.",false);}},1000);
+}
+
+// استيراد ملف HTML كامل ورفعه إلى GitHub دون نسخ الكود يدوياً.
+const APP_UPDATE_OWNER = "marwensaanoun369-debug";
+const APP_UPDATE_REPO = "madrasati-interactive";
+const APP_UPDATE_PATH = "index.html";
+let appUpdateSelectedFile = null;
+const appUpdateFileInput = document.getElementById("appUpdateFile");
+if (appUpdateFileInput) appUpdateFileInput.addEventListener("change", async function () {
+  const info = document.getElementById("appUpdateFileInfo");
+  const file = this.files && this.files[0];
+  appUpdateSelectedFile = null;
+  if (!file) { info.textContent = "لم يتم اختيار ملف بعد."; return; }
+  if (!/\.html?$/i.test(file.name) || file.size < 1000 || file.size > 950000) {
+    info.textContent = "ملف غير مقبول: اختر ملف HTML كاملاً، حجمه أقل من 950 كيلوبايت.";
+    info.className = "update-status error"; this.value = ""; return;
+  }
+  try {
+    const content = await file.text();
+    if (!/^\s*<!doctype html/i.test(content) || !/<html[\s>]/i.test(content) || !/<\/html>\s*$/i.test(content)) {
+      throw new Error("الملف لا يبدو صفحة HTML كاملة (DOCTYPE أو وسم الإغلاق مفقود).");
+    }
+    if (!content.includes("مدرستي التفاعلية") || !content.includes('id="gradesGrid"')) {
+      throw new Error("لم أتعرف إلى ملف تطبيق مدرستي التفاعلية. لم يتم اعتماد الملف.");
+    }
+    appUpdateSelectedFile = { file, content };
+    info.className = "update-status success";
+    info.textContent = "✓ تم التحقق من الملف: " + file.name + " — " + Math.round(file.size / 1024) + " كيلوبايت. جاهز للرفع.";
+  } catch (err) {
+    info.className = "update-status error"; info.textContent = "تعذر قبول الملف: " + err.message;
+    this.value = "";
+  }
+});
+function setAppUpdateStatus(message, kind) {
+  const el = document.getElementById("appUpdateStatus");
+  if (!el) return;
+  el.textContent = message;
+  el.className = "update-status" + (kind ? " " + kind : "");
+}
+function clearAppUpdateForm() {
+  const f = document.getElementById("appUpdateFile"), t = document.getElementById("appUpdateToken");
+  if (f) f.value = ""; if (t) t.value = "";
+  appUpdateSelectedFile = null;
+  const info = document.getElementById("appUpdateFileInfo");
+  if (info) { info.textContent = "لم يتم اختيار ملف بعد."; info.className = "update-status"; }
+  setAppUpdateStatus("تم مسح الحقول. لم يتم إرسال أي شيء.");
+}
+function appUpdateBase64Utf8(text) {
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+async function uploadAppUpdateToGitHub() {
+  const tokenInput = document.getElementById("appUpdateToken");
+  const token = tokenInput ? tokenInput.value.trim() : "";
+  const button = document.getElementById("appUpdateUpload");
+  if (!appUpdateSelectedFile) { setAppUpdateStatus("اختر ملف HTML وتأكد من ظهوره بعلامة ✓ أولاً.", "error"); return; }
+  if (!token) { setAppUpdateStatus("أدخل رمز GitHub الشخصي الذي أنشأته بصلاحية Contents: Read and write.", "error"); return; }
+  const confirmed = window.confirm("سيتم استبدال index.html الحالي في مستودع مدرستي التفاعلية بالملف الذي اخترته. هل تريد المتابعة؟");
+  if (!confirmed) return;
+  button.disabled = true; button.textContent = "⏳ جارٍ الرفع...";
+  try {
+    const api = "https://api.github.com/repos/" + APP_UPDATE_OWNER + "/" + APP_UPDATE_REPO + "/contents/" + APP_UPDATE_PATH;
+    const headers = { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" };
+    setAppUpdateStatus("1/2 — جارٍ التحقق من الملف الحالي في GitHub...");
+    const currentResponse = await fetch(api, { method: "GET", headers });
+    if (!currentResponse.ok) {
+      if (currentResponse.status === 401 || currentResponse.status === 403) throw new Error("رفض GitHub الرمز أو صلاحياته. تحقق من الرمز ومن صلاحية Contents للقراءة والكتابة.");
+      if (currentResponse.status === 404) throw new Error("لم يتم العثور على index.html أو لا يملك الرمز صلاحية الوصول إلى المستودع.");
+      throw new Error("تعذر قراءة الملف الحالي من GitHub (HTTP " + currentResponse.status + ").");
+    }
+    const current = await currentResponse.json();
+    if (!current.sha) throw new Error("لم يُرجع GitHub معرّف النسخة الحالية؛ أوقفت العملية لحماية الملف.");
+    setAppUpdateStatus("2/2 — تم التحقق. جارٍ رفع الملف الكامل واستبدال النسخة القديمة...");
+    const payload = {
+      message: "تحديث تطبيق مدرستي التفاعلية عبر أداة الاستيراد داخل التطبيق",
+      content: appUpdateBase64Utf8(appUpdateSelectedFile.content),
+      sha: current.sha
+    };
+    const putResponse = await fetch(api, { method: "PUT", headers, body: JSON.stringify(payload) });
+    const result = await putResponse.json().catch(() => ({}));
+    if (!putResponse.ok) {
+      const detail = result && result.message ? result.message : "HTTP " + putResponse.status;
+      throw new Error("لم يكتمل الرفع: " + detail + ". لم يؤكد GitHub حفظ النسخة.");
+    }
+    setAppUpdateStatus("✓ نجح التحديث! تم رفع الملف الكامل واستبدال index.html في GitHub. انتظر بضع دقائق ثم افتح التطبيق من جديد. إذا ظهرت النسخة القديمة، أغلق التطبيق وافتحه بعد تحديث الصفحة.", "success");
+    if (tokenInput) tokenInput.value = "";
+  } catch (err) {
+    setAppUpdateStatus("تعذر إتمام التحديث: " + err.message + "\nلم يتم تأكيد استبدال الملف. راجع الرمز والصلاحيات واتصال الإنترنت.", "error");
+  } finally {
+    button.disabled = false; button.textContent = "⬆️ رفع النسخة واستبدال index.html";
+  }
+}
+
+// تهيئة واجهة المستويات فور تحميل الصفحة: كان الاستدعاء مفقودًا، ولذلك اختفت بطاقات السنوات.
+try {
+  buildGrades();
+  // تأكيد ظهور بطاقات المستويات عند أول فتح، حتى بعد إعادة تحميل التطبيق.
+  const initialGrid=document.getElementById("gradesGrid");
+  if(initialGrid && initialGrid.children.length!==6) console.error("لم يتم إنشاء بطاقات المستويات الست كاملة.");
+} catch (error) { console.error("تعذر إنشاء بطاقات المستويات:", error); }
+
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(r=>console.log("تم تسجيل التطبيق:",r.scope)).catch(e=>console.error("تعذر تسجيل Service Worker:",e)));}
+</script>
+</body>
+</html>
