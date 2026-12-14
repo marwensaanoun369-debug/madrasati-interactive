@@ -1131,7 +1131,7 @@ const target=document.createElement("button");
 target.className="activity-choice";
 target.textContent="ضع العنصر هنا";
 target.onclick=()=>{
-if(!selected)return;
+if(!selected){message("اختر عنصرا أولا ثم اختر المجموعة المناسبة.",false);return;}
 if(selected.correct===group){
 selected.button.classList.add("done");
 selected.button.disabled=true;
