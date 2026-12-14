@@ -208,6 +208,18 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 .activity-timer.urgent{background:#fff0f0;border-color:#e39a9a;color:#a32b2b}
 @media(max-width:500px){.quiz-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#gradesGrid .balloon-tile{min-height:205px!important}}
 
+
+/* رحلة في بلادي */
+.journey-panel{background:linear-gradient(145deg,#f7fbff,#fff9e9);border:1px solid #e2d3ae;border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 5px 16px #172b4610}
+.journey-intro{background:#203a59;color:#fff;border-radius:14px;padding:15px;line-height:1.8}.journey-intro strong{color:#f6d889;font-size:18px}.journey-intro p{margin:5px 0 0}
+.journey-regions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.journey-region{border:1px solid #c8ad70;border-radius:22px;padding:9px 14px;background:#fff;color:#29435e;cursor:pointer;font:inherit}.journey-region.active{background:#243c5b;color:#fff;border-color:#243c5b}
+.journey-section-title{color:#8b6725;text-align:center;margin:16px 0 5px}
+.journey-governorates{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px;margin:14px 0}
+.journey-governorate{border:1px solid #d9c99f;border-radius:12px;padding:12px 6px;background:linear-gradient(145deg,#fff,#f5ecd6);color:#243e5e;font:inherit;font-weight:bold;cursor:pointer;min-height:52px;box-shadow:0 3px 8px #172b4610}.journey-governorate:hover,.journey-governorate.selected{background:#e3f2e8;border:2px solid #31945a}
+.journey-place-info,.journey-route-box,.journey-quiz{background:#fff;border:1px solid #e0d4b8;border-radius:14px;padding:14px;margin:14px 0;line-height:1.9}.journey-place-info h3,.journey-route-box h3,.journey-quiz h3{margin:0 0 7px;color:#946d27}.journey-place-info p{margin:5px 0}.journey-route-box ol{padding-right:25px}.journey-route-box li{padding:4px 0}.journey-quiz-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}.journey-quiz-choices button{border:1px solid #cbd8e4;border-radius:10px;padding:11px;background:#f8fbff;color:#243e5e;font:inherit;cursor:pointer}.journey-quiz-choices button.correct{background:#d8f5df;border-color:#209a43}.journey-quiz-choices button.wrong{background:#ffe0e0;border-color:#d33}.journey-feedback{font-weight:bold;min-height:24px}
+@media(max-width:500px){.journey-governorates{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-panel{padding:10px}}
+
 </style>
 </head>
 
@@ -230,6 +242,7 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 <p class="subheading">من السنة الأولى إلى السنة السادسة ابتدائي</p>
 <div class="feature-grid" aria-label="فضاءات تعليمية إضافية">
 <button type="button" class="feature-tile" onclick="openFeatureHub('games')"><span class="symbol">🎮</span><strong>ألعاب تعليمية</strong></button>
+<button type="button" class="feature-tile" onclick="openTunisiaJourney()"><span class="symbol">🗺️</span><strong>رحلة في بلادي</strong></button>
 <button type="button" class="feature-tile" onclick="openFeatureHub('tests')"><span class="symbol">📝</span><strong>اختباراتي</strong></button>
 <button type="button" class="feature-tile" onclick="openFeatureHub('videos')"><span class="symbol">🎬</span><strong>فيديوهاتي التعليمية</strong></button>
 </div>
@@ -242,6 +255,27 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 <p class="subheading" id="featureHubDescription"></p>
 <div id="featureHubList"></div>
 <div id="videoPlayerHost"></div>
+</section>
+
+<section id="tunisiaJourney" class="screen">
+<button class="back-btn" type="button" onclick="goHome()">↩ العودة إلى الرئيسية</button>
+<h2 class="heading">🗺️ رحلة في بلادي — تونس</h2>
+<p class="subheading">اكتشف محافظات تونس، تعرّف إلى جهاتها، واجمع محطات رحلتك.</p>
+<div class="journey-panel">
+ <div class="journey-intro"><strong>🇹🇳 أهلاً بك في رحلتك!</strong><p>اختر جهة ثم اضغط على اسم المحافظة لاكتشافها وإضافتها إلى مسارك.</p></div>
+ <div class="journey-regions" role="group" aria-label="اختيار الجهة">
+  <button type="button" class="journey-region active" data-region="الكل" onclick="filterJourneyRegion('الكل',this)">كل الجهات</button>
+  <button type="button" class="journey-region" data-region="الشمال" onclick="filterJourneyRegion('الشمال',this)">🌿 الشمال</button>
+  <button type="button" class="journey-region" data-region="الوسط" onclick="filterJourneyRegion('الوسط',this)">☀️ الوسط</button>
+  <button type="button" class="journey-region" data-region="الجنوب" onclick="filterJourneyRegion('الجنوب',this)">🏜️ الجنوب</button>
+ </div>
+ <h3 class="journey-section-title">📍 محطات الرحلة: محافظات الجمهورية التونسية</h3>
+ <p class="small-note">لوحة تفاعلية تعليمية للمحافظات، وليست خريطة ملاحة بمقياس جغرافي.</p>
+ <div id="journeyGovernorates" class="journey-governorates"></div>
+ <div id="journeyPlaceInfo" class="journey-place-info" aria-live="polite"><strong>ابدأ رحلتك!</strong><p>اختر إحدى المحافظات من اللوحة أعلاه.</p></div>
+ <div class="journey-route-box"><h3>🧭 مساري في تونس</h3><p id="journeyRouteEmpty">لم تضف أي محطة بعد.</p><ol id="journeyRouteList"></ol><button type="button" class="action-btn" onclick="clearJourneyRoute()">مسح المسار</button></div>
+ <div class="journey-quiz"><h3>🎯 تحدّي المستكشف الصغير</h3><p id="journeyQuizQuestion">هل أنت مستعد لاختبار معلوماتك عن تونس؟</p><div id="journeyQuizChoices" class="journey-quiz-choices"></div><p id="journeyQuizFeedback" class="journey-feedback" aria-live="polite"></p><button type="button" class="action-btn" onclick="nextJourneyQuestion()">سؤال آخر</button></div>
+</div>
 </section>
 
 <section id="games" class="screen">
@@ -763,6 +797,53 @@ function playBundledVideo(video){
  const close=document.createElement("button");close.type="button";close.className="action-btn";close.textContent="إغلاق المشغل";close.addEventListener("click",()=>{if(player.tagName==="VIDEO"){player.pause();player.removeAttribute("src");player.load();}else{player.src="about:blank";}host.replaceChildren();});
  panel.append(title,note,player,close);host.appendChild(panel);panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
+
+
+// ================== رحلة في بلادي ==================
+const TUNISIA_GOVERNORATES = [
+ {name:"تونس",region:"الشمال",hint:"عاصمة الجمهورية التونسية، وتضم المدينة العتيقة ومعالم تاريخية وثقافية."},
+ {name:"أريانة",region:"الشمال",hint:"محافظة من إقليم تونس الكبرى في شمال البلاد."},
+ {name:"بن عروس",region:"الشمال",hint:"تقع ضمن إقليم تونس الكبرى، جنوب العاصمة."},
+ {name:"منوبة",region:"الشمال",hint:"إحدى محافظات إقليم تونس الكبرى."},
+ {name:"بنزرت",region:"الشمال",hint:"تقع في أقصى الشمال التونسي وتطل على البحر الأبيض المتوسط."},
+ {name:"نابل",region:"الشمال",hint:"تقع في الوطن القبلي، وتشتهر بالفخار والمنتوجات الفلاحية."},
+ {name:"زغوان",region:"الشمال",hint:"محافظة شمالية معروفة بجبل زغوان ومعبده المائي الروماني."},
+ {name:"باجة",region:"الشمال",hint:"من أبرز المناطق الفلاحية في الشمال الغربي التونسي."},
+ {name:"جندوبة",region:"الشمال",hint:"تقع في الشمال الغربي، وتضم مناطق طبيعية وغابية."},
+ {name:"الكاف",region:"الشمال",hint:"محافظة بالشمال الغربي، معروفة بتراثها وموقعها الجبلي."},
+ {name:"سليانة",region:"الشمال",hint:"تقع في الشمال الغربي وتتميز بطبيعتها وتضاريسها المتنوعة."},
+ {name:"سوسة",region:"الوسط",hint:"مدينة ساحلية في الساحل التونسي، وتشتهر بمدينتها العتيقة."},
+ {name:"المنستير",region:"الوسط",hint:"محافظة ساحلية في الساحل الشرقي، وتضم رباط المنستير."},
+ {name:"المهدية",region:"الوسط",hint:"مدينة ساحلية تاريخية تقع جنوب سوسة والمنستير."},
+ {name:"القيروان",region:"الوسط",hint:"مدينة داخلية عريقة، وتعد من أهم مراكز الحضارة الإسلامية في المغرب."},
+ {name:"القصرين",region:"الوسط",hint:"تقع في الوسط الغربي، وتضم جبل الشعانبي أعلى قمة في تونس."},
+ {name:"سيدي بوزيد",region:"الوسط",hint:"تقع في الوسط التونسي، وتشتهر بالنشاط الفلاحي."},
+ {name:"صفاقس",region:"الجنوب",hint:"مدينة ساحلية كبرى في الجنوب الشرقي، ومركز اقتصادي مهم."},
+ {name:"قابس",region:"الجنوب",hint:"تشتهر بالواحة الساحلية وبخليج قابس."},
+ {name:"مدنين",region:"الجنوب",hint:"تقع في الجنوب الشرقي، ومنها يمكن الوصول إلى جزيرة جربة."},
+ {name:"تطاوين",region:"الجنوب",hint:"تقع في أقصى الجنوب الشرقي، وتشتهر بالقصور الصحراوية."},
+ {name:"قفصة",region:"الجنوب",hint:"محافظة بالجنوب الغربي، وترتبط بتاريخ طويل من النشاط المنجمي."},
+ {name:"توزر",region:"الجنوب",hint:"واحة جنوبية تشتهر بالنخيل والواحات الصحراوية."},
+ {name:"قبلي",region:"الجنوب",hint:"محافظة جنوبية تضم واحات ومناطق صحراوية."}
+];
+const TUNISIA_QUIZ = [
+ {q:"ما المحافظة التي تقع في أقصى الشمال التونسي؟",a:"بنزرت",c:["بنزرت","تطاوين","قبلي"]},
+ {q:"أي محافظة تشتهر بالواحات والنخيل في الجنوب؟",a:"توزر",c:["توزر","منوبة","المنستير"]},
+ {q:"في أي محافظة يوجد جبل الشعانبي؟",a:"القصرين",c:["القصرين","نابل","قابس"]},
+ {q:"ما المدينة المعروفة بجامع عقبة بن نافع؟",a:"القيروان",c:["القيروان","صفاقس","بنزرت"]},
+ {q:"أي محافظة تشتهر بالفخار في الوطن القبلي؟",a:"نابل",c:["نابل","قفصة","سليانة"]},
+ {q:"ما المحافظة الساحلية المعروفة بمدينتها العتيقة؟",a:"سوسة",c:["سوسة","قبلي","الكاف"]},
+ {q:"في أي محافظة تقع جزيرة جربة؟",a:"مدنين",c:["مدنين","باجة","القصرين"]}
+];
+let journeyRegion="الكل",journeyRoute=[],journeyCurrentQuestion=-1;
+function openTunisiaJourney(){showScreen("tunisiaJourney");journeyRegion="الكل";journeyRoute=[];document.querySelectorAll(".journey-region").forEach(b=>b.classList.toggle("active",b.dataset.region==="الكل"));renderJourneyGovernorates();renderJourneyRoute();nextJourneyQuestion();}
+function filterJourneyRegion(region,button){journeyRegion=region;document.querySelectorAll(".journey-region").forEach(b=>b.classList.toggle("active",b===button));renderJourneyGovernorates();}
+function renderJourneyGovernorates(){const host=document.getElementById("journeyGovernorates");if(!host)return;host.replaceChildren();TUNISIA_GOVERNORATES.filter(g=>journeyRegion==="الكل"||g.region===journeyRegion).forEach(g=>{const b=document.createElement("button");b.type="button";b.className="journey-governorate"+(journeyRoute.includes(g.name)?" selected":"");b.textContent="📍 "+g.name;b.addEventListener("click",()=>showJourneyGovernorate(g,b));host.appendChild(b);});}
+function showJourneyGovernorate(g,button){document.querySelectorAll(".journey-governorate").forEach(b=>b.classList.remove("selected"));button.classList.add("selected");const box=document.getElementById("journeyPlaceInfo");box.replaceChildren();const title=document.createElement("h3");title.textContent="📍 محافظة "+g.name;const region=document.createElement("p");region.textContent="الجهة: "+g.region;const info=document.createElement("p");info.textContent=g.hint;const add=document.createElement("button");add.type="button";add.className="action-btn";add.textContent=journeyRoute.includes(g.name)?"أضيفت إلى مسارك ✓":"أضف إلى مساري +";add.disabled=journeyRoute.includes(g.name);add.addEventListener("click",()=>{journeyRoute.push(g.name);renderJourneyRoute();add.textContent="أضيفت إلى مسارك ✓";add.disabled=true;button.classList.add("selected");});box.append(title,region,info,add);}
+function renderJourneyRoute(){const list=document.getElementById("journeyRouteList"),empty=document.getElementById("journeyRouteEmpty");if(!list||!empty)return;list.replaceChildren();empty.style.display=journeyRoute.length?"none":"block";journeyRoute.forEach((name,i)=>{const li=document.createElement("li");li.textContent=(i+1)+". "+name;list.appendChild(li);});}
+function clearJourneyRoute(){journeyRoute=[];renderJourneyRoute();renderJourneyGovernorates();const info=document.getElementById("journeyPlaceInfo");info.innerHTML="<strong>تم مسح المسار.</strong><p>يمكنك اختيار محافظات جديدة لرحلتك.</p>";}
+function nextJourneyQuestion(){const qIndex=(journeyCurrentQuestion+1)%TUNISIA_QUIZ.length;journeyCurrentQuestion=qIndex;const q=TUNISIA_QUIZ[qIndex];document.getElementById("journeyQuizQuestion").textContent=q.q;const host=document.getElementById("journeyQuizChoices");host.replaceChildren();document.getElementById("journeyQuizFeedback").textContent="";q.c.forEach(choice=>{const b=document.createElement("button");b.type="button";b.textContent=choice;b.addEventListener("click",()=>{host.querySelectorAll("button").forEach(x=>x.disabled=true);const good=choice===q.a;b.classList.add(good?"correct":"wrong");if(!good){const right=[...host.querySelectorAll("button")].find(x=>x.textContent===q.a);if(right)right.classList.add("correct");}const feedback=document.getElementById("journeyQuizFeedback");feedback.textContent=good?"أحسنت! إجابة صحيحة ⭐":"ليست الإجابة الصحيحة. الإجابة: "+q.a;feedback.style.color=good?"#16813b":"#a33";if(typeof playFeedback==="function")playFeedback(good);});host.appendChild(b);});}
+// ================== نهاية رحلة في بلادي ==================
 
 function openFeatureHub(kind){
  if(kind==="games"){showScreen("games");initGameCenter();return;}
