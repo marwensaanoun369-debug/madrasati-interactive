@@ -267,6 +267,11 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 .board-status{text-align:center;color:#8b6725;font-size:13px;min-height:22px;margin:5px}
 @media(max-width:520px){.board-shell{padding:8px}.board-viewport{height:58vh;min-height:300px}.board-toolbar{gap:6px}.board-toolbar select{max-width:145px}.board-size{width:82px}}
 
+
+/* حسابات Supabase */
+.account-modal{display:none;position:fixed;inset:0;z-index:1000;background:#071426b8;padding:18px;align-items:center;justify-content:center}
+.account-modal.open{display:flex}.account-card{position:relative;width:min(100%,440px);max-height:90vh;overflow:auto;background:#fff;border:2px solid #d6ae55;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0005;color:#19344b}.account-card h2{text-align:center;color:#243e5e;margin-top:8px}.account-card label{display:block;margin:12px 0 5px;font-weight:bold}.account-card input{width:100%;padding:12px;border:1px solid #cbd8e4;border-radius:10px;font:inherit;direction:ltr;text-align:left}.account-close{position:absolute;left:12px;top:12px;border:0;border-radius:50%;width:34px;height:34px;background:#edf2f7;cursor:pointer}.account-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:15px}.account-link{display:block;margin:12px auto;border:0;background:none;color:#315b79;text-decoration:underline;cursor:pointer;font:inherit}#accountStatus{margin:12px 0 0;text-align:center;white-space:pre-wrap;font-weight:bold;color:#8a6422}#adminPanelLink{padding:12px;background:#edf8ef;border:1px solid #8ac69a;border-radius:10px}
+
 </style>
 </head>
 
@@ -285,7 +290,27 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 <button type="button" onclick="goHome()">🏠 الرئيسية</button>
 <button type="button" onclick="goSubjects()">📘 المواد</button>
 <button type="button" onclick="goLessons()">📖 الدروس</button>
+<button type="button" onclick="openAccountPanel()" id="accountNavButton">👤 حسابي</button>
 </nav>
+<div id="accountModal" class="account-modal" aria-hidden="true">
+ <div class="account-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+  <button type="button" class="account-close" onclick="closeAccountPanel()" aria-label="إغلاق">✕</button>
+  <h2 id="accountTitle">👤 حساب التلميذ</h2>
+  <p class="small-note">أنشئ حسابًا أو سجّل الدخول لحفظ حالة اشتراكك.</p>
+  <div id="accountSignedOut">
+   <label for="accountEmail">البريد الإلكتروني</label><input id="accountEmail" type="email" autocomplete="email" placeholder="name@example.com">
+   <label for="accountPassword">كلمة المرور</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل">
+   <div class="account-actions"><button class="action-btn" type="button" onclick="accountSignIn()">تسجيل الدخول</button><button class="action-btn" type="button" onclick="accountSignUp()">إنشاء حساب</button></div>
+   <button type="button" class="account-link" onclick="accountResetPassword()">نسيت كلمة المرور؟</button>
+  </div>
+  <div id="accountSignedIn" hidden>
+   <p id="accountIdentity"></p><p id="accountRole"></p><p id="accountSubscription"></p>
+   <div id="adminPanelLink" hidden><strong>لوحة المشرف: marwen</strong><p>تم التعرف إلى حساب مشرف قاعدة البيانات.</p></div>
+   <button class="action-btn" type="button" onclick="accountSignOut()">تسجيل الخروج</button>
+  </div>
+  <p id="accountStatus" role="status" aria-live="polite"></p>
+ </div>
+</div>
 
 <main>
 <section id="home" class="screen active">
@@ -1423,6 +1448,28 @@ function boardDownload(){if(!boardCanvas)return;const a=document.createElement('
 window.addEventListener('resize',()=>{if(boardReady&&document.getElementById('interactiveBoard')?.classList.contains('active'))boardResize();});
 // ================== نهاية السبورة التفاعلية ==================
 
+</script>
+
+<!-- Supabase Auth: المفتاح هنا عام publishable فقط، ولا يحتوي على مفاتيح إدارية سرية. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const MADRASATI_SUPABASE_URL = "https://attlhxrvgwmmjwmofodx.supabase.co";
+const MADRASATI_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_-pe1hH4XQC-1Qw0OM4YTXg_6XGj7BYR";
+let madrasatiSupabase = null;
+let madrasatiCurrentUser = null;
+function accountStatus(message, error=false){const el=document.getElementById('accountStatus');if(el){el.textContent=message||'';el.style.color=error?'#b32626':'#8a6422';}}
+function openAccountPanel(){const m=document.getElementById('accountModal');m.classList.add('open');m.setAttribute('aria-hidden','false');refreshAccountState();}
+function closeAccountPanel(){const m=document.getElementById('accountModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');}
+function initMadrasatiSupabase(){if(!window.supabase||!window.supabase.createClient){accountStatus('تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت ثم أعد فتح التطبيق.',true);return false;}if(!madrasatiSupabase){madrasatiSupabase=window.supabase.createClient(MADRASATI_SUPABASE_URL,MADRASATI_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});madrasatiSupabase.auth.onAuthStateChange((_event,session)=>{madrasatiCurrentUser=session?.user||null;renderAccountState();if(madrasatiCurrentUser)loadAccountMetadata();});}return true;}
+function renderAccountState(){const signed=!!madrasatiCurrentUser;document.getElementById('accountSignedOut').hidden=signed;document.getElementById('accountSignedIn').hidden=!signed;document.getElementById('accountNavButton').textContent=signed?'👤 حسابي ✓':'👤 حسابي';if(signed){document.getElementById('accountIdentity').textContent='البريد: '+(madrasatiCurrentUser.email||'');document.getElementById('accountRole').textContent='جارٍ التحقق من صلاحيات الحساب...';document.getElementById('accountSubscription').textContent='حالة الاشتراك: جارٍ التحقق...';}}
+async function refreshAccountState(){if(!initMadrasatiSupabase())return;accountStatus('جارٍ التحقق من الحساب...');const {data,error}=await madrasatiSupabase.auth.getSession();if(error){accountStatus('تعذر قراءة جلسة الدخول: '+error.message,true);return;}madrasatiCurrentUser=data.session?.user||null;renderAccountState();if(madrasatiCurrentUser){accountStatus('تم تسجيل الدخول بنجاح.');await loadAccountMetadata();}else accountStatus('يمكنك إنشاء حساب جديد أو تسجيل الدخول.');}
+function getAccountCredentials(){const email=document.getElementById('accountEmail').value.trim();const password=document.getElementById('accountPassword').value;if(!email||!password){accountStatus('أدخل البريد الإلكتروني وكلمة المرور.',true);return null;}if(password.length<6){accountStatus('يجب ألا تقل كلمة المرور عن 6 أحرف.',true);return null;}return {email,password};}
+async function accountSignUp(){if(!initMadrasatiSupabase())return;const c=getAccountCredentials();if(!c)return;accountStatus('جارٍ إنشاء الحساب...');const {data,error}=await madrasatiSupabase.auth.signUp(c);if(error){accountStatus('تعذر إنشاء الحساب: '+error.message,true);return;}if(data.session){madrasatiCurrentUser=data.user;renderAccountState();accountStatus('تم إنشاء الحساب وتسجيل الدخول.');await loadAccountMetadata();}else accountStatus('تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. افتحها لتفعيل الحساب ثم سجّل الدخول.');}
+async function accountSignIn(){if(!initMadrasatiSupabase())return;const c=getAccountCredentials();if(!c)return;accountStatus('جارٍ تسجيل الدخول...');const {data,error}=await madrasatiSupabase.auth.signInWithPassword(c);if(error){accountStatus('تعذر تسجيل الدخول: '+error.message,true);return;}madrasatiCurrentUser=data.user;renderAccountState();accountStatus('تم تسجيل الدخول بنجاح.');await loadAccountMetadata();}
+async function accountSignOut(){if(!madrasatiSupabase)return;const {error}=await madrasatiSupabase.auth.signOut();if(error){accountStatus('تعذر تسجيل الخروج: '+error.message,true);return;}madrasatiCurrentUser=null;renderAccountState();accountStatus('تم تسجيل الخروج.');}
+async function accountResetPassword(){if(!initMadrasatiSupabase())return;const email=document.getElementById('accountEmail').value.trim();if(!email){accountStatus('أدخل بريدك الإلكتروني أولًا.',true);return;}const {error}=await madrasatiSupabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});accountStatus(error?'تعذر إرسال رابط الاستعادة: '+error.message:'إذا كان البريد مسجلًا، فستصلك رسالة لاستعادة كلمة المرور.',!!error);}
+async function loadAccountMetadata(){if(!madrasatiSupabase||!madrasatiCurrentUser)return;const uid=madrasatiCurrentUser.id;const roleEl=document.getElementById('accountRole'),subEl=document.getElementById('accountSubscription'),adminLink=document.getElementById('adminPanelLink');adminLink.hidden=true;roleEl.textContent='الحساب: تلميذ';try{const {data,error}=await madrasatiSupabase.from('admin_users').select('*').eq('user_id',uid).limit(1);if(!error&&data&&data.length){roleEl.textContent='الصلاحية: مشرف';adminLink.hidden=false;}else if(error)console.warn('تعذر التحقق من جدول admin_users:',error.message);}catch(e){console.warn(e);}try{const {data,error}=await madrasatiSupabase.from('subscriptions').select('*').eq('user_id',uid).order('created_at',{ascending:false}).limit(1);if(error){subEl.textContent='حالة الاشتراك: لم يتسنّ التحقق منها؛ راجع إعداد جدول الاشتراكات وسياسات RLS.';console.warn('تعذر قراءة الاشتراك:',error.message);}else if(data&&data.length){const row=data[0];const status=row.status||row.state||'غير محدد';subEl.textContent='حالة الاشتراك: '+status+(row.trial_ends_at?' — نهاية التجربة: '+new Date(row.trial_ends_at).toLocaleDateString('ar-TN'):'');}else subEl.textContent='حالة الاشتراك: لا يوجد سجل اشتراك مرتبط بهذا الحساب بعد.';}catch(e){subEl.textContent='حالة الاشتراك: تعذر التحقق من السجل.';console.warn(e);}}
+document.addEventListener('DOMContentLoaded',()=>{initMadrasatiSupabase();});
 </script>
 </body>
 </html>
