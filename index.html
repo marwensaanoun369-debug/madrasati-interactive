@@ -246,6 +246,27 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 .teacher-signature p{margin:0;font-size:14px}
 .teacher-photo{width:66px;height:66px;flex:0 0 66px;object-fit:cover;object-position:center;border-radius:50%;border:3px solid #d6ae55;box-shadow:0 0 0 3px #ffffff30,0 4px 12px #0005;background:#fff}
 @media(max-width:500px){.teacher-signature{gap:9px}.teacher-photo{width:56px;height:56px;flex-basis:56px;border-width:2.5px}.teacher-signature p{font-size:13px}}
+
+/* السبورة التفاعلية */
+.board-shell{background:#fff;border:2px solid #d6ae55;border-radius:18px;padding:12px;margin:12px 0;box-shadow:0 5px 16px #172b4612}
+.board-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#203a59;color:#fff;padding:11px;border-radius:13px;margin:10px 0}
+.board-toolbar label{font-size:13px;font-weight:bold}
+.board-toolbar select,.board-toolbar input[type=text]{font:inherit;border:1px solid #d6ae55;border-radius:8px;padding:8px;max-width:170px;background:#fff;color:#19344b}
+.board-toolbar button{font:inherit;border:1px solid #e2c77e;border-radius:9px;padding:8px 11px;background:#fff;color:#203a59;cursor:pointer}
+.board-toolbar button:active{transform:scale(.97)}
+.board-colors{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center;padding:8px}
+.board-color{width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #9aa8b5;cursor:pointer}
+.board-color.selected{box-shadow:0 0 0 3px #c99d3d}
+.board-size{width:105px;accent-color:#c99d3d}
+.board-viewport{height:min(62vh,620px);min-height:330px;overflow:hidden;position:relative;border:2px solid #b8c7d5;border-radius:12px;background-color:#fff;background-image:linear-gradient(#e9eef3 1px,transparent 1px),linear-gradient(90deg,#e9eef3 1px,transparent 1px);background-size:24px 24px;touch-action:none;overscroll-behavior:contain}
+#interactiveBoardCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transform-origin:0 0;cursor:crosshair;background:transparent}
+.board-hint{text-align:center;color:#61758a;font-size:12px;line-height:1.8;margin:8px 0 0}
+.board-tools-row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:8px 0}
+.board-tools-row button{border:1px solid #d6ae55;background:#fffaf0;border-radius:9px;padding:8px 12px;color:#243e5e;font:inherit;cursor:pointer}
+.board-tools-row button:disabled{opacity:.45;cursor:not-allowed}
+.board-status{text-align:center;color:#8b6725;font-size:13px;min-height:22px;margin:5px}
+@media(max-width:520px){.board-shell{padding:8px}.board-viewport{height:58vh;min-height:300px}.board-toolbar{gap:6px}.board-toolbar select{max-width:145px}.board-size{width:82px}}
+
 </style>
 </head>
 
@@ -273,6 +294,7 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 <div class="feature-grid" aria-label="فضاءات تعليمية إضافية">
 <button type="button" class="feature-tile" onclick="openFeatureHub('games')"><span class="symbol">🎮</span><strong>ألعاب تعليمية</strong></button>
 <button type="button" class="feature-tile" onclick="openTunisiaJourney()"><span class="symbol">🗺️</span><strong>رحلة في بلادي</strong></button>
+<button type="button" class="feature-tile" onclick="openInteractiveBoard()"><span class="symbol">📐</span><strong>السبورة التفاعلية</strong></button>
 <button type="button" class="feature-tile" onclick="openFeatureHub('tests')"><span class="symbol">📝</span><strong>اختباراتي</strong></button>
 <button type="button" class="feature-tile" onclick="openFeatureHub('videos')"><span class="symbol">🎬</span><strong>فيديوهاتي التعليمية</strong></button>
 </div>
@@ -346,6 +368,30 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 </div>
 </section>
 
+
+
+<section id="interactiveBoard" class="screen">
+<button class="back-btn" type="button" onclick="goHome()">↩ العودة إلى الرئيسية</button>
+<h2 class="heading">📐 السبورة التفاعلية</h2>
+<p class="subheading">ارسم واكتب وأنشئ الأشكال والزوايا باستعمال أدوات هندسية، وكبّر مساحة العمل بإصبعين.</p>
+<div class="board-shell">
+ <div class="board-toolbar">
+  <label for="boardTool">الأداة</label>
+  <select id="boardTool" aria-label="اختيار أداة الرسم">
+   <option value="pen">✏️ قلم حر</option><option value="line">📏 مسطرة — خط مستقيم</option><option value="triangle">📐 الكوس — زاوية قائمة</option><option value="circle">🧭 البركار — دائرة</option><option value="angle">∠ المتقلة — بناء زاوية</option><option value="rect">▱ مستطيل</option><option value="tri">△ مثلث</option><option value="eraser">🧽 ممحاة</option><option value="text">🔤 كتابة</option>
+  </select>
+  <label for="boardWidth">سمك القلم</label><input id="boardWidth" class="board-size" type="range" min="1" max="18" value="3">
+  <button type="button" onclick="boardUndo()">↶ تراجع</button><button type="button" onclick="boardClear()">🗑️ مسح الكل</button>
+ </div>
+ <div class="board-colors" aria-label="ألوان القلم">
+  <button class="board-color selected" style="background:#172b43" data-color="#172b43" aria-label="أسود"></button><button class="board-color" style="background:#e53935" data-color="#e53935" aria-label="أحمر"></button><button class="board-color" style="background:#1976d2" data-color="#1976d2" aria-label="أزرق"></button><button class="board-color" style="background:#159447" data-color="#159447" aria-label="أخضر"></button><button class="board-color" style="background:#8e44ad" data-color="#8e44ad" aria-label="بنفسجي"></button><button class="board-color" style="background:#f39c12" data-color="#f39c12" aria-label="برتقالي"></button><button class="board-color" style="background:#ec4899" data-color="#ec4899" aria-label="وردي"></button><button class="board-color" style="background:#fff" data-color="#ffffff" aria-label="أبيض"></button>
+ </div>
+ <div class="board-toolbar"><label for="boardText">النص</label><input id="boardText" type="text" placeholder="اكتب ثم اختر أداة الكتابة" maxlength="80"><button type="button" onclick="boardResetZoom()">⤢ إعادة حجم السبورة</button><button type="button" onclick="boardDownload()">⬇️ حفظ الرسم</button></div>
+ <div id="boardViewport" class="board-viewport"><canvas id="interactiveBoardCanvas" aria-label="مساحة الرسم والكتابة التفاعلية"></canvas></div>
+ <div id="boardStatus" class="board-status" aria-live="polite">اختر أداة ولونًا، ثم ابدأ الرسم. عند اختيار المتقلة ارسم ضلع الزاوية الثاني لتظهر مساحة الزاوية مظللة.</div>
+ <p class="board-hint">على الهاتف: اسحب بإصبع واحد للرسم، واستعمل إصبعين للتكبير والتصغير وتحريك مساحة العمل. يمكن التراجع عن آخر خطوة أو حفظ السبورة كصورة.</p>
+</div>
+</section>
 
 </main>
 
@@ -1337,6 +1383,46 @@ try {
 } catch (error) { console.error("تعذر إنشاء بطاقات المستويات:", error); }
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(r=>console.log("تم تسجيل التطبيق:",r.scope)).catch(e=>console.error("تعذر تسجيل Service Worker:",e)));}
+
+
+// ================== السبورة التفاعلية ==================
+let boardCanvas=null,boardCtx=null,boardReady=false,boardColor='#172b43',boardZoom=1,boardPanX=0,boardPanY=0,boardDrawing=false,boardStart=null,boardSnapshot=null,boardUndoStack=[],boardPointers=new Map(),boardPinch=null;
+function openInteractiveBoard(){showScreen('interactiveBoard');initInteractiveBoard();}
+function initInteractiveBoard(){
+ const canvas=document.getElementById('interactiveBoardCanvas');if(!canvas)return;
+ if(!boardReady){boardCanvas=canvas;boardCtx=canvas.getContext('2d');boardResize();boardBindEvents();boardReady=true;}
+ else{boardCanvas=canvas;boardCtx=canvas.getContext('2d');boardApplyTransform();}
+ boardSetStatus('اختر أداة ولونًا، ثم ابدأ الرسم. المتقلة تُظهر تظليلًا داخل الزاوية.');
+}
+function boardResize(){if(!boardCanvas)return;const rect=document.getElementById('boardViewport').getBoundingClientRect();const old=document.createElement('canvas');old.width=boardCanvas.width;old.height=boardCanvas.height;if(old.width&&old.height)old.getContext('2d').drawImage(boardCanvas,0,0);const dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));boardCanvas.width=Math.round(rect.width*dpr);boardCanvas.height=Math.round(rect.height*dpr);boardCtx=boardCanvas.getContext('2d');boardCtx.setTransform(dpr,0,0,dpr,0,0);if(old.width&&old.height)boardCtx.drawImage(old,0,0,old.width,old.height,0,0,rect.width,rect.height);boardCanvas.dataset.logicalWidth=rect.width;boardCanvas.dataset.logicalHeight=rect.height;boardApplyTransform();}
+function boardApplyTransform(){if(!boardCanvas)return;boardCanvas.style.transform=`translate(${boardPanX}px,${boardPanY}px) scale(${boardZoom})`;}
+function boardSetStatus(t){const el=document.getElementById('boardStatus');if(el)el.textContent=t;}
+function boardPoint(e){const r=boardCanvas.getBoundingClientRect();return {x:(e.clientX-r.left)/(r.width/Number(boardCanvas.dataset.logicalWidth||r.width)),y:(e.clientY-r.top)/(r.height/Number(boardCanvas.dataset.logicalHeight||r.height))};}
+function boardSaveUndo(){try{boardUndoStack.push(boardCtx.getImageData(0,0,boardCanvas.width,boardCanvas.height));if(boardUndoStack.length>30)boardUndoStack.shift();}catch(e){}}
+function boardUndo(){if(!boardCanvas||!boardUndoStack.length){boardSetStatus('لا توجد خطوة سابقة للتراجع عنها.');return;}boardCtx.putImageData(boardUndoStack.pop(),0,0);boardSetStatus('تم التراجع عن آخر خطوة.');}
+function boardClear(){if(!boardCanvas)return;boardSaveUndo();boardCtx.clearRect(0,0,boardCanvas.width,boardCanvas.height);boardSetStatus('أصبحت السبورة نظيفة. يمكنك البدء من جديد.');}
+function boardResetZoom(){boardZoom=1;boardPanX=0;boardPanY=0;boardApplyTransform();boardSetStatus('عادت السبورة إلى حجمها الأصلي.');}
+function boardColorNow(){return document.querySelector('.board-color.selected')?.dataset.color||boardColor;}
+function boardDrawShape(a,b,tool){const w=Number(document.getElementById('boardWidth')?.value||3),c=boardColorNow();boardCtx.save();boardCtx.lineWidth=w;boardCtx.strokeStyle=c;boardCtx.fillStyle=c;boardCtx.lineCap='round';boardCtx.lineJoin='round';const dx=b.x-a.x,dy=b.y-a.y;
+ if(tool==='line'){boardCtx.beginPath();boardCtx.moveTo(a.x,a.y);boardCtx.lineTo(b.x,b.y);boardCtx.stroke();}
+ else if(tool==='rect'){boardCtx.strokeRect(a.x,a.y,dx,dy);}
+ else if(tool==='circle'){boardCtx.beginPath();boardCtx.arc(a.x,a.y,Math.hypot(dx,dy),0,Math.PI*2);boardCtx.stroke();}
+ else if(tool==='triangle'){boardCtx.beginPath();boardCtx.moveTo(a.x,a.y);boardCtx.lineTo(b.x,a.y);boardCtx.lineTo(b.x,b.y);boardCtx.closePath();boardCtx.stroke();boardCtx.beginPath();boardCtx.moveTo(b.x-13,a.y);boardCtx.lineTo(b.x-13,a.y+13);boardCtx.lineTo(b.x,a.y+13);boardCtx.stroke();}
+ else if(tool==='tri'){boardCtx.beginPath();boardCtx.moveTo(a.x,a.y);boardCtx.lineTo(b.x,b.y);boardCtx.lineTo(a.x-dy*.55,a.y+dx*.55);boardCtx.closePath();boardCtx.stroke();}
+ else if(tool==='angle'){const radius=Math.max(22,Math.hypot(dx,dy));const base=0,theta=Math.atan2(dy,dx);boardCtx.beginPath();boardCtx.moveTo(a.x,a.y);boardCtx.lineTo(a.x+radius,a.y);boardCtx.lineTo(a.x+radius*Math.cos(theta),a.y+radius*Math.sin(theta));boardCtx.closePath();boardCtx.globalAlpha=.2;boardCtx.fill();boardCtx.globalAlpha=1;boardCtx.beginPath();boardCtx.moveTo(a.x,a.y);boardCtx.lineTo(a.x+radius,a.y);boardCtx.moveTo(a.x,a.y);boardCtx.lineTo(a.x+radius*Math.cos(theta),a.y+radius*Math.sin(theta));boardCtx.stroke();boardCtx.beginPath();boardCtx.arc(a.x,a.y,Math.min(34,radius*.38),Math.min(0,theta),Math.max(0,theta));boardCtx.stroke();const deg=Math.round(Math.abs(theta*180/Math.PI));boardCtx.font='bold 14px Tahoma';boardCtx.fillText(deg+'°',a.x+Math.cos(theta/2)*43,a.y+Math.sin(theta/2)*43);}
+ boardCtx.restore();}
+function boardBindEvents(){
+ document.querySelectorAll('.board-color').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.board-color').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');boardColor=b.dataset.color;boardSetStatus('تم اختيار اللون.');}));
+ boardCanvas.addEventListener('pointerdown',e=>{boardPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(boardPointers.size===2){boardDrawing=false;boardPinch={distance:boardPointerDistance(),zoom:boardZoom,mid:boardPointerMid(),panX:boardPanX,panY:boardPanY};return;}if(boardPointers.size>2)return;boardCanvas.setPointerCapture(e.pointerId);const p=boardPoint(e),tool=document.getElementById('boardTool').value;if(tool==='text'){const txt=document.getElementById('boardText').value.trim();if(!txt){boardSetStatus('اكتب النص في خانة النص أولًا.');return;}boardSaveUndo();boardCtx.save();boardCtx.fillStyle=boardColorNow();boardCtx.font=`${Math.max(18,Number(document.getElementById('boardWidth').value)*5)}px Tahoma`;boardCtx.fillText(txt,p.x,p.y);boardCtx.restore();boardSetStatus('تمت إضافة الكتابة إلى السبورة.');return;}boardSaveUndo();boardDrawing=true;boardStart=p;boardSnapshot=boardCtx.getImageData(0,0,boardCanvas.width,boardCanvas.height);if(tool==='pen'||tool==='eraser'){boardCtx.beginPath();boardCtx.moveTo(p.x,p.y);boardCtx.lineWidth=tool==='eraser'?24:Number(document.getElementById('boardWidth').value);boardCtx.lineCap='round';boardCtx.lineJoin='round';boardCtx.globalCompositeOperation=tool==='eraser'?'destination-out':'source-over';boardCtx.strokeStyle=boardColorNow();}});
+ boardCanvas.addEventListener('pointermove',e=>{if(boardPointers.has(e.pointerId))boardPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(boardPointers.size>=2&&boardPinch){const d=boardPointerDistance(),m=boardPointerMid();boardZoom=Math.max(1,Math.min(4,boardPinch.zoom*d/Math.max(1,boardPinch.distance)));boardPanX=boardPinch.panX+(m.x-boardPinch.mid.x);boardPanY=boardPinch.panY+(m.y-boardPinch.mid.y);boardApplyTransform();return;}if(!boardDrawing||!boardStart)return;const p=boardPoint(e),tool=document.getElementById('boardTool').value;if(tool==='pen'||tool==='eraser'){boardCtx.lineTo(p.x,p.y);boardCtx.stroke();}else{boardCtx.putImageData(boardSnapshot,0,0);boardDrawShape(boardStart,p,tool);}});
+ const end=e=>{boardPointers.delete(e.pointerId);if(boardPointers.size<2)boardPinch=null;if(boardDrawing){boardDrawing=false;boardStart=null;boardSnapshot=null;boardCtx.globalCompositeOperation='source-over';boardSetStatus('تم الرسم بنجاح.');}};boardCanvas.addEventListener('pointerup',end);boardCanvas.addEventListener('pointercancel',end);boardCanvas.addEventListener('lostpointercapture',end);
+}
+function boardPointerDistance(){const a=[...boardPointers.values()];return a.length<2?1:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}
+function boardPointerMid(){const a=[...boardPointers.values()];return a.length<2?{x:0,y:0}:{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};}
+function boardDownload(){if(!boardCanvas)return;const a=document.createElement('a');a.download='سبورتي-التفاعلية.png';a.href=boardCanvas.toDataURL('image/png');a.click();boardSetStatus('تم تجهيز صورة السبورة للحفظ.');}
+window.addEventListener('resize',()=>{if(boardReady&&document.getElementById('interactiveBoard')?.classList.contains('active'))boardResize();});
+// ================== نهاية السبورة التفاعلية ==================
+
 </script>
 </body>
 </html>
