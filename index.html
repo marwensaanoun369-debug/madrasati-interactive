@@ -838,7 +838,15 @@ const gradeNames={
 4:"السنة الرابعة ابتدائي",5:"السنة الخامسة ابتدائي",6:"السنة السادسة ابتدائي"
 };
 
+function requireAccountAccess(){
+ // لا يُسمح بفتح أي فضاء تعليمي قبل وجود جلسة دخول مؤكدة.
+ if(typeof madrasatiCurrentUser!=='undefined' && madrasatiCurrentUser)return true;
+ if(typeof openAccountPanel==='function')openAccountPanel();
+ if(typeof accountStatus==='function')accountStatus('هذا الفضاء مخصص للمشتركين. أنشئ حسابًا جديدًا أو سجّل الدخول أولًا.',true);
+ return false;
+}
 function showScreen(id){if(id==='appUpdate')id='home';
+if(id!=='home'&&!requireAccountAccess())return;
 const target=document.getElementById(id);
 if(!target)return;
 if(id!=="tunisiaJourney")clearJourneyTimer();
@@ -853,11 +861,13 @@ window.scrollTo({top:0,behavior:"smooth"});
 }
 function goHome(){showScreen("home")}
 function goSubjects(){
+ if(!requireAccountAccess())return;
  if(!currentGrade){showScreen("home");return;}
  // لا نكتفي بإظهار الشاشة؛ نعيد بناء بطاقات المواد حتى لا تظهر صفحة فارغة.
  chooseGrade(currentGrade);
 }
 function goLessons(){
+ if(!requireAccountAccess())return;
  if(!currentGrade){showScreen("home");return;}
  if(!currentSubject){chooseGrade(currentGrade);return;}
  // إعادة بناء قائمة الدروس قبل عرضها تضمن عمل زر الدروس من الشريط العلوي.
@@ -1489,6 +1499,7 @@ const MADRASATI_INTERNAL_AUTH_DOMAIN = 'login.madrasati.invalid';
 function toggleAccountHelp(){const panel=document.getElementById('accountHelp'),button=document.getElementById('accountHelpToggle');if(!panel||!button)return;const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));}
 function accountStatus(message, error=false){const el=document.getElementById('accountStatus');if(el){el.textContent=message||'';el.style.color=error?'#b32626':'#8a6422';}}
 function openAccountPanel(){const m=document.getElementById('accountModal');m.classList.add('open');m.setAttribute('aria-hidden','false');refreshAccountState();}
+window.addEventListener('DOMContentLoaded',()=>{refreshAccountState();});
 function closeAccountPanel(){const m=document.getElementById('accountModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');}
 function initMadrasatiSupabase(){if(!window.supabase||!window.supabase.createClient){accountStatus('تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت ثم أعد فتح التطبيق.',true);return false;}if(!madrasatiSupabase){madrasatiSupabase=window.supabase.createClient(MADRASATI_SUPABASE_URL,MADRASATI_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});madrasatiSupabase.auth.onAuthStateChange((_event,session)=>{madrasatiCurrentUser=session?.user||null;if(!madrasatiCurrentUser){madrasatiIsAdmin=false;const panel=document.getElementById('adminPanelLink');if(panel)panel.hidden=true;}renderAccountState();if(madrasatiCurrentUser)loadAccountMetadata();});}return true;}
 function usernameEmail(username){return username.toLowerCase()+'@'+MADRASATI_INTERNAL_AUTH_DOMAIN;}
