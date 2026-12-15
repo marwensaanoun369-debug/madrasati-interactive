@@ -230,13 +230,14 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 .app-update-panel .update-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.app-update-panel .update-actions button{flex:1;min-width:180px}
 
 
-/* فراشة ترحيبية تحوم بين أيقونات الواجهة الرئيسية */
-#homeButterfly{position:fixed;left:50%;top:35%;z-index:9998;pointer-events:none;display:none;will-change:transform,opacity;filter:drop-shadow(0 5px 5px #152b4540);font-size:42px;line-height:1;transform:translate3d(-50%,-50%,0);transition:transform 1.35s cubic-bezier(.22,.75,.25,1),opacity .35s ease}
-#homeButterfly.show{display:block;animation:butterflyFloat 1.25s ease-in-out infinite}
-#homeButterfly span{display:block;animation:butterflyWings .22s ease-in-out infinite alternate}
-#homeButterfly.leaving{opacity:0;transform:translate3d(-50%,-50%,0) scale(.25)!important}
-@keyframes butterflyFloat{0%,100%{margin-top:0}50%{margin-top:-9px}}
-@keyframes butterflyWings{from{transform:rotate(-13deg) scaleX(.82) scaleY(.92)}to{transform:rotate(13deg) scaleX(1.08) scaleY(1.04)}}
+/* فراشة واضحة تبدأ بالوقوف على اسم التطبيق ثم تحوم باستمرار بين الأيقونات */
+#homeButterfly{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;display:block;visibility:hidden;will-change:transform;filter:drop-shadow(0 5px 5px #152b4560);font-size:54px;line-height:1;transform:translate3d(-100px,-100px,0);transition:transform 1.65s cubic-bezier(.22,.72,.2,1);}
+#homeButterfly.show{visibility:visible;animation:butterflyFloat 1.05s ease-in-out infinite}
+#homeButterfly span{display:block;transform-origin:50% 55%;animation:butterflyWings .16s ease-in-out infinite alternate}
+#homeButterfly.leaving{visibility:hidden;transition:none}
+@keyframes butterflyFloat{0%,100%{margin-top:0}50%{margin-top:-12px}}
+@keyframes butterflyWings{from{transform:rotate(-20deg) scaleX(.72) scaleY(.88)}to{transform:rotate(20deg) scaleX(1.16) scaleY(1.08)}}
+@media(max-width:600px){#homeButterfly{font-size:48px}}
 @media(prefers-reduced-motion:reduce){#homeButterfly.show,#homeButterfly span{animation:none!important;transition:none!important}}
 
 </style>
@@ -1265,37 +1266,53 @@ async function uploadAppUpdateToGitHub() {
   }
 }
 
-// فراشة ترحيبية: تنتقل بين بطاقات الواجهة الرئيسية ولا تعيق لمس الأزرار.
-let homeButterflyTimer=null,homeButterflyIndex=0;
+// الفراشة تبدأ على اسم التطبيق ثم تنتقل بسلاسة إلى كل أيقونة بالتتابع.
+let homeButterflyTimer=null,homeButterflyIndex=0,homeButterflyStarted=false;
 function stopHomeButterfly(){
  if(homeButterflyTimer){clearInterval(homeButterflyTimer);homeButterflyTimer=null;}
  const butterfly=document.getElementById("homeButterfly");
  if(butterfly){butterfly.classList.remove("show");butterfly.classList.add("leaving");}
+ homeButterflyStarted=false;
 }
 function startHomeButterfly(){
  const butterfly=document.getElementById("homeButterfly");
- if(!butterfly)return;
+ const home=document.getElementById("home");
+ if(!butterfly||!home||!home.classList.contains("active"))return;
  if(homeButterflyTimer){clearInterval(homeButterflyTimer);homeButterflyTimer=null;}
  butterfly.classList.remove("leaving");butterfly.classList.add("show");
- const move=()=>{
-  const home=document.getElementById("home");
-  if(!home||!home.classList.contains("active")){stopHomeButterfly();return;}
-  const targets=[...home.querySelectorAll("button:not(:disabled)")];
-  if(!targets.length)return;
-  homeButterflyIndex=(homeButterflyIndex+1)%targets.length;
-  const target=targets[homeButterflyIndex],r=target.getBoundingClientRect();
-  if(r.width<=0||r.height<=0)return;
-  const x=Math.max(24,Math.min(window.innerWidth-24,r.left+r.width*(homeButterflyIndex%2?.78:.22)));
-  const y=Math.max(90,Math.min(window.innerHeight-35,r.top+r.height*.22));
-  const angle=(homeButterflyIndex%2?18:-18)+(homeButterflyIndex%3)*7;
+ const centerOf=(el)=>{const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};};
+ const place=(el,first=false)=>{
+  if(!el)return;
+  const r=el.getBoundingClientRect();if(r.width<=0||r.height<=0)return;
+  const x=Math.max(28,Math.min(window.innerWidth-28,r.left+r.width*(first?.82:.5)));
+  const y=Math.max(35,Math.min(window.innerHeight-35,r.top+r.height*(first?.2:.18)));
+  const previous=butterfly.dataset.lastX?Number(butterfly.dataset.lastX):x;
+  const angle=x>=previous?18:-18;
   butterfly.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${angle}deg)`;
+  butterfly.dataset.lastX=String(x);
  };
- const first= document.querySelector("#home .feature-tile") || document.querySelector("#home button");
- if(first){const r=first.getBoundingClientRect();butterfly.style.transform=`translate3d(${Math.max(24,r.left+r.width*.75)}px,${Math.max(90,r.top+r.height*.25)}px,0) translate(-50%,-50%) rotate(-12deg)`;}
+ // تهبط الفراشة أولاً على عنوان التطبيق وتبقى لحظة قصيرة قبل الانطلاق.
+ const title=document.querySelector("header h1");
+ place(title,true);
  homeButterflyIndex=0;
- setTimeout(move,500);
- homeButterflyTimer=setInterval(move,1850);
+ const collectTargets=()=>[
+  ...Array.from(document.querySelectorAll("nav button")),
+  ...Array.from(home.querySelectorAll(".feature-tile, #gradesGrid button, #gradesGrid .grade-card, #gradesGrid [role=button]"))
+ ].filter((el,i,a)=>el&&el.getBoundingClientRect().width>0&&a.indexOf(el)===i);
+ const move=()=>{
+  const activeHome=document.getElementById("home");
+  if(!activeHome||!activeHome.classList.contains("active")){stopHomeButterfly();return;}
+  const targets=collectTargets();
+  if(!targets.length)return;
+  if(homeButterflyIndex>=targets.length)homeButterflyIndex=0;
+  place(targets[homeButterflyIndex]);
+  homeButterflyIndex++;
+ };
+ if(!homeButterflyStarted){homeButterflyStarted=true;}
+ setTimeout(()=>{if(home.classList.contains("active"))move();},2300);
+ homeButterflyTimer=setInterval(move,2050);
 }
+// عند اختيار أيقونة تتوقف الفراشة؛ لا تعترض طريق اللمس.
 document.addEventListener("click",function(event){
  const home=document.getElementById("home");
  if(home&&home.classList.contains("active")&&event.target.closest("#home button, nav button")){stopHomeButterfly();}
