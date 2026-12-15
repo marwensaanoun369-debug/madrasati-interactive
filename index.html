@@ -229,10 +229,21 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 .app-update-panel .update-status.success{background:#e9f8ed;color:#176b35}.app-update-panel .update-status.error{background:#fff0f0;color:#a32222}
 .app-update-panel .update-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.app-update-panel .update-actions button{flex:1;min-width:180px}
 
+
+/* فراشة ترحيبية تحوم بين أيقونات الواجهة الرئيسية */
+#homeButterfly{position:fixed;left:50%;top:35%;z-index:9998;pointer-events:none;display:none;will-change:transform,opacity;filter:drop-shadow(0 5px 5px #152b4540);font-size:42px;line-height:1;transform:translate3d(-50%,-50%,0);transition:transform 1.35s cubic-bezier(.22,.75,.25,1),opacity .35s ease}
+#homeButterfly.show{display:block;animation:butterflyFloat 1.25s ease-in-out infinite}
+#homeButterfly span{display:block;animation:butterflyWings .22s ease-in-out infinite alternate}
+#homeButterfly.leaving{opacity:0;transform:translate3d(-50%,-50%,0) scale(.25)!important}
+@keyframes butterflyFloat{0%,100%{margin-top:0}50%{margin-top:-9px}}
+@keyframes butterflyWings{from{transform:rotate(-13deg) scaleX(.82) scaleY(.92)}to{transform:rotate(13deg) scaleX(1.08) scaleY(1.04)}}
+@media(prefers-reduced-motion:reduce){#homeButterfly.show,#homeButterfly span{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 
 <body>
+<div id="homeButterfly" aria-hidden="true"><span>🦋</span></div>
 <header>
 <h1>📚 مدرستي التفاعلية</h1>
 <p>فضاء التعلم والاكتشاف والنجاح</p>
@@ -729,6 +740,7 @@ if(window.__lessonActivityTimer){clearInterval(window.__lessonActivityTimer);win
 }
 document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));
 target.classList.add("active");
+if(id==="home")startHomeButterfly();else stopHomeButterfly();
 window.scrollTo({top:0,behavior:"smooth"});
 }
 function goHome(){showScreen("home")}
@@ -1253,12 +1265,49 @@ async function uploadAppUpdateToGitHub() {
   }
 }
 
+// فراشة ترحيبية: تنتقل بين بطاقات الواجهة الرئيسية ولا تعيق لمس الأزرار.
+let homeButterflyTimer=null,homeButterflyIndex=0;
+function stopHomeButterfly(){
+ if(homeButterflyTimer){clearInterval(homeButterflyTimer);homeButterflyTimer=null;}
+ const butterfly=document.getElementById("homeButterfly");
+ if(butterfly){butterfly.classList.remove("show");butterfly.classList.add("leaving");}
+}
+function startHomeButterfly(){
+ const butterfly=document.getElementById("homeButterfly");
+ if(!butterfly)return;
+ if(homeButterflyTimer){clearInterval(homeButterflyTimer);homeButterflyTimer=null;}
+ butterfly.classList.remove("leaving");butterfly.classList.add("show");
+ const move=()=>{
+  const home=document.getElementById("home");
+  if(!home||!home.classList.contains("active")){stopHomeButterfly();return;}
+  const targets=[...home.querySelectorAll("button:not(:disabled)")];
+  if(!targets.length)return;
+  homeButterflyIndex=(homeButterflyIndex+1)%targets.length;
+  const target=targets[homeButterflyIndex],r=target.getBoundingClientRect();
+  if(r.width<=0||r.height<=0)return;
+  const x=Math.max(24,Math.min(window.innerWidth-24,r.left+r.width*(homeButterflyIndex%2?.78:.22)));
+  const y=Math.max(90,Math.min(window.innerHeight-35,r.top+r.height*.22));
+  const angle=(homeButterflyIndex%2?18:-18)+(homeButterflyIndex%3)*7;
+  butterfly.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${angle}deg)`;
+ };
+ const first= document.querySelector("#home .feature-tile") || document.querySelector("#home button");
+ if(first){const r=first.getBoundingClientRect();butterfly.style.transform=`translate3d(${Math.max(24,r.left+r.width*.75)}px,${Math.max(90,r.top+r.height*.25)}px,0) translate(-50%,-50%) rotate(-12deg)`;}
+ homeButterflyIndex=0;
+ setTimeout(move,500);
+ homeButterflyTimer=setInterval(move,1850);
+}
+document.addEventListener("click",function(event){
+ const home=document.getElementById("home");
+ if(home&&home.classList.contains("active")&&event.target.closest("#home button, nav button")){stopHomeButterfly();}
+},true);
+
 // تهيئة واجهة المستويات فور تحميل الصفحة: كان الاستدعاء مفقودًا، ولذلك اختفت بطاقات السنوات.
 try {
   buildGrades();
   // تأكيد ظهور بطاقات المستويات عند أول فتح، حتى بعد إعادة تحميل التطبيق.
   const initialGrid=document.getElementById("gradesGrid");
   if(initialGrid && initialGrid.children.length!==6) console.error("لم يتم إنشاء بطاقات المستويات الست كاملة.");
+  startHomeButterfly();
 } catch (error) { console.error("تعذر إنشاء بطاقات المستويات:", error); }
 
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(r=>console.log("تم تسجيل التطبيق:",r.scope)).catch(e=>console.error("تعذر تسجيل Service Worker:",e)));}
