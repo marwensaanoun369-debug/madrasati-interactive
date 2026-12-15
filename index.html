@@ -280,6 +280,12 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 @media(max-width:500px){.admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 
+
+.account-help-toggle{display:block;margin:10px auto 0;border:1px solid #c99d3d;border-radius:20px;background:#fff8e8;color:#243e5e;padding:8px 14px;font:inherit;font-weight:bold;cursor:pointer}
+.account-help{margin:10px 0;padding:11px 13px;background:#f2f7fc;border:1px solid #cbd8e4;border-right:4px solid #c99d3d;border-radius:11px;line-height:1.85;color:#243e5e}
+.account-help p{margin:5px 0}
+.account-help[hidden]{display:none}
+
 </style>
 </head>
 
@@ -308,7 +314,12 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
   <div id="accountSignedOut">
    <label for="accountUsername">اسم المستخدم</label><input id="accountUsername" type="text" autocomplete="username" maxlength="24" placeholder="مثال: ahmed23" autocapitalize="none" spellcheck="false">
    <label for="accountPassword">رمز الدخول</label><input id="accountPassword" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" pattern="[0-9]{6}" placeholder="••••••">
-   <p class="small-note" style="margin:5px 0 10px">اختر رمز الدخول (6 أرقام من اختيارك احفظها جيداً بالترتيب)</p>
+   <button type="button" class="account-help-toggle" id="accountHelpToggle" aria-expanded="false" aria-controls="accountHelp" onclick="toggleAccountHelp()">؟ مساعدة التسجيل والدخول</button>
+   <div id="accountHelp" class="account-help" hidden>
+    <p>اختر اسم مستخدم من اختيارك، مثل <b>ahmed23</b>.</p>
+    <p>أنشئ رمز دخول من <b>6 أرقام</b> من اختيارك، واحفظه جيدًا بالترتيب؛ ستستعمل اسم المستخدم والرمز نفسيهما للدخول إلى التطبيق دائمًا.</p>
+    <p><b>فترة التجربة مجانية لمدة 30 يومًا.</b></p>
+   </div>
    <div class="account-actions"><button class="action-btn" type="button" onclick="accountSignIn()">تسجيل الدخول</button><button class="action-btn" type="button" onclick="accountSignUp()">إنشاء حساب</button></div>
   </div>
   <div id="accountSignedIn" hidden>
@@ -1475,6 +1486,7 @@ let madrasatiSupabase = null;
 let madrasatiCurrentUser = null;
 let madrasatiIsAdmin = false;
 const MADRASATI_INTERNAL_AUTH_DOMAIN = 'login.madrasati.invalid';
+function toggleAccountHelp(){const panel=document.getElementById('accountHelp'),button=document.getElementById('accountHelpToggle');if(!panel||!button)return;const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));}
 function accountStatus(message, error=false){const el=document.getElementById('accountStatus');if(el){el.textContent=message||'';el.style.color=error?'#b32626':'#8a6422';}}
 function openAccountPanel(){const m=document.getElementById('accountModal');m.classList.add('open');m.setAttribute('aria-hidden','false');refreshAccountState();}
 function closeAccountPanel(){const m=document.getElementById('accountModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');}
@@ -1486,7 +1498,7 @@ async function refreshAccountState(){if(!initMadrasatiSupabase())return;accountS
 async function accountSignUp(){if(!initMadrasatiSupabase())return;const c=getAccountCredentials();if(!c)return;if(c.username==='marwen'){accountStatus('اسم marwen محجوز لحساب المشرف ولا يمكن إنشاء حساب تلميذ به.',true);return;}accountStatus('جارٍ إنشاء الحساب...');const {data,error}=await madrasatiSupabase.auth.signUp({email:c.email,password:c.password,options:{data:{username:c.username,display_name:c.username}}});if(error){accountStatus(error.message.includes('already')?'اسم المستخدم مستخدم بالفعل؛ جرّب إضافة أرقام مثل ahmed23.':'تعذر إنشاء الحساب: '+error.message,true);return;}if(data.session){madrasatiCurrentUser=data.user;renderAccountState();accountStatus('تم إنشاء الحساب. تبدأ التجربة المجانية لمدة 30 يومًا بعد تفعيل إعداد قاعدة البيانات.');await loadAccountMetadata();}else accountStatus('تم إنشاء الحساب. إذا لم يتم تسجيل الدخول تلقائيًا، تحقق من إعداد تأكيد البريد في Supabase ثم سجّل الدخول.');}
 async function accountSignIn(){if(!initMadrasatiSupabase())return;const c=getAccountCredentials();if(!c)return;accountStatus('جارٍ تسجيل الدخول...');const {data,error}=await madrasatiSupabase.auth.signInWithPassword({email:c.email,password:c.password});if(error){accountStatus('اسم المستخدم أو رمز الدخول غير صحيح.',true);return;}madrasatiCurrentUser=data.user;renderAccountState();accountStatus('تم تسجيل الدخول بنجاح.');await loadAccountMetadata();}
 async function accountSignOut(){if(!madrasatiSupabase)return;const {error}=await madrasatiSupabase.auth.signOut();if(error){accountStatus('تعذر تسجيل الخروج: '+error.message,true);return;}madrasatiCurrentUser=null;madrasatiIsAdmin=false;renderAccountState();accountStatus('تم تسجيل الخروج.');}
-async function loadAccountMetadata(){if(!madrasatiSupabase||!madrasatiCurrentUser)return;const uid=madrasatiCurrentUser.id,roleEl=document.getElementById('accountRole'),subEl=document.getElementById('accountSubscription'),adminLink=document.getElementById('adminPanelLink');adminLink.hidden=true;madrasatiIsAdmin=false;roleEl.textContent='الحساب: تلميذ';try{const {data,error}=await madrasatiSupabase.from('admin_users').select('user_id').eq('user_id',uid).limit(1);if(error)throw error;if(data?.length){madrasatiIsAdmin=true;roleEl.textContent='الصلاحية: مشرف';adminLink.hidden=false;await adminLoadSubscribers();}}catch(e){console.warn('تعذر التحقق من المشرف:',e.message);}try{const {data,error}=await madrasatiSupabase.from('subscriptions').select('status,starts_at,ends_at').eq('user_id',uid).order('starts_at',{ascending:false}).limit(1);if(error)throw error;if(data?.length){const row=data[0],end=row.ends_at?new Date(row.ends_at):null;let status=row.status||'غير محدد';if(end&&end<new Date()&&status==='trialing')status='expired';subEl.textContent='حالة الاشتراك: '+status+(end?' — ينتهي في: '+end.toLocaleDateString('ar-TN'):'');}else subEl.textContent='حالة الاشتراك: لا يوجد سجل اشتراك.';}catch(e){subEl.textContent='حالة الاشتراك: تعذر التحقق من الاشتراك.';console.warn('subscription read:',e.message);}}
+async function loadAccountMetadata(){if(!madrasatiSupabase||!madrasatiCurrentUser)return;const uid=madrasatiCurrentUser.id,roleEl=document.getElementById('accountRole'),subEl=document.getElementById('accountSubscription'),adminLink=document.getElementById('adminPanelLink');adminLink.hidden=true;madrasatiIsAdmin=false;roleEl.textContent='الحساب: تلميذ';try{const {data,error}=await madrasatiSupabase.from('admin_users').select('user_id').eq('user_id',uid).limit(1);if(error)throw error;if(data?.length){madrasatiIsAdmin=true;roleEl.textContent='الصلاحية: مشرف';adminLink.hidden=false;await adminLoadSubscribers();}}catch(e){console.warn('تعذر التحقق من المشرف:',e.message);}try{const {data,error}=await madrasatiSupabase.from('subscriptions').select('status,starts_at,ends_at').eq('user_id',uid).order('starts_at',{ascending:false}).limit(1);if(error)throw error;if(data?.length){const row=data[0],end=row.ends_at?new Date(row.ends_at):null;let status=subscriptionEffectiveStatus(row);subEl.textContent='حالة الاشتراك: '+status+(end?' — ينتهي في: '+end.toLocaleDateString('ar-TN'):'');}else subEl.textContent='حالة الاشتراك: لا يوجد سجل اشتراك.';}catch(e){subEl.textContent='حالة الاشتراك: تعذر التحقق من الاشتراك.';console.warn('subscription read:',e.message);}}
 
 function subscriptionEffectiveStatus(row){
  if(!row)return 'missing';
