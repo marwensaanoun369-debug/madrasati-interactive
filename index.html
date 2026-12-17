@@ -322,6 +322,8 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 @media(max-width:480px){.stream-options{grid-template-columns:1fr}.grade-card-serious{min-height:145px!important}}
 </style>
 
+<style id="quiz-written-and-photo-answer-styles">
+
 .quiz-written-wrap{margin:20px 0 8px;padding:16px;background:#fff;border:1px solid #cbd9e6;border-radius:15px;display:grid;gap:10px;text-align:inherit}
 .quiz-written-title{font-weight:800;color:#23425f;line-height:1.8}
 .quiz-written-answer{display:block;width:100%;min-height:320px;resize:vertical;padding:15px;border:2px solid #b9c9d9;border-radius:12px;background:#fcfdff;color:#172d43;font:inherit;font-size:17px;line-height:2;box-sizing:border-box;white-space:pre-wrap}
@@ -337,7 +339,12 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 .quiz-written-report-item{padding:12px;margin:10px 0;border:1px solid #d7e1e9;border-radius:12px;background:#fff;overflow-wrap:anywhere}
 .quiz-written-report-item p{white-space:pre-wrap;line-height:1.9}
 @media(max-width:600px){.quiz-written-answer{min-height:280px;font-size:16px}.quiz-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 
+<style id="screen-visibility-safeguard">
+main > .screen{display:none!important}
+main > .screen.active{display:block!important}
+</style>
 </head>
 
 <body>
@@ -908,19 +915,24 @@ function requireAccountAccess(){
  if(typeof accountStatus==='function')accountStatus('هذا الفضاء مخصص للمشتركين. أنشئ حسابًا جديدًا أو سجّل الدخول أولًا.',true);
  return false;
 }
-function showScreen(id){if(id==='appUpdate')id='home';
-if(id!=='home'&&!requireAccountAccess())return;
-const target=document.getElementById(id);
-if(!target)return;
-if(id!=="tunisiaJourney")clearJourneyTimer();
-if(id!=="content"){
-if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
-if(window.__lessonActivityTimer){clearInterval(window.__lessonActivityTimer);window.__lessonActivityTimer=null;}
-}
-document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));
-target.classList.add("active");
-if(id==="home")startHomeButterfly();else stopHomeButterfly();
-window.scrollTo({top:0,behavior:"smooth"});
+function showScreen(id){
+ if(id==='appUpdate')id='home';
+ const target=document.getElementById(id);
+ if(!target||!target.classList.contains('screen')||!document.querySelector('main')?.contains(target))return;
+ if(id!=='home'&&!requireAccountAccess())return;
+ if(id!=="tunisiaJourney"&&typeof clearJourneyTimer==='function')clearJourneyTimer();
+ if(id!=="content"){
+  if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
+  if(window.__lessonActivityTimer){clearInterval(window.__lessonActivityTimer);window.__lessonActivityTimer=null;}
+ }
+ // إخفاء كل الشاشات الرئيسية أولًا يمنع تراكب صفحة الدرس مع الواجهة الرئيسية.
+ document.querySelectorAll('main > .screen').forEach(screen=>{
+  const active=screen===target;
+  screen.classList.toggle('active',active);
+  screen.setAttribute('aria-hidden',active?'false':'true');
+ });
+ if(id==="home")startHomeButterfly();else stopHomeButterfly();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 function goHome(){showScreen("home")}
 function goSubjects(){
@@ -1352,16 +1364,19 @@ function openAnswerCamera(textarea,status){
 }
 function buildQuiz(questions){
  if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
- const area=document.getElementById('quizArea');area.replaceChildren();
+ const area=document.getElementById('quizArea');if(!area)return;area.replaceChildren();
  const qs=(Array.isArray(questions)?questions:[]).filter(q=>Array.isArray(q)&&q.length>=3&&typeof q[0]==='string'&&Array.isArray(q[1])&&q[1].length>=2&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length);
- if(!qs.length){const p=document.createElement('p');p.textContent=ui.empty;area.appendChild(p);return;}
- const subjectName=String(currentSubject||'').toLowerCase();
+ const subjectName=String(currentSubject||'').trim().toLowerCase();
  const sampleText=qs.slice(0,3).map(q=>String(q[0])+' '+q[1].join(' ')).join(' ');
- const french=/français|francais|الفرنسية/.test(subjectName)||/[àâçéèêëîïôûùüÿœ]/i.test(sampleText)||/\\b(quelle|quels|pourquoi|comment|choisissez|réponse|parmi|complétez|vrai|faux|combien|calcule|calculez|donne|donnez|indique|indiquez|détermine|déterminez|entoure|écris|justifie|justifiez|dans|avec|une|des|les)\\b/i.test(sampleText);
- const english=/english|الإنجليزية/.test(subjectName)||(!french&&/\\b(what|which|where|when|who|choose|complete|true|false|answer|calculate|find|write|select|how|the|with|from)\\b/i.test(sampleText));
+ // لغة المادة هي المرجع الأول، ولا تغيّرها كلمة أجنبية عابرة في نص السؤال.
+ const frenchSubject=/(français|francais|french|الفرنسية|فرنسية|اللغة الفرنسية)/i.test(subjectName);
+ const englishSubject=/(english|الإنجليزية|انجليزية|اللغة الإنجليزية)/i.test(subjectName);
+ const french=frenchSubject||(!subjectName&&/[àâçéèêëîïôûùüÿœ]/i.test(sampleText));
+ const english=!french&&(englishSubject||(!subjectName&&/\b(what|which|where|when|who|choose|complete|true|false|answer|calculate|find|write|select|how|the|with|from)\b/i.test(sampleText)));
  const ui=french?{title:'📝 Évaluation — répondez à chaque question séparément',intro:'Lisez attentivement la question et choisissez une seule réponse, puis appuyez sur « Confirmer la réponse ». Aucune limite de temps : la durée de chaque question est enregistrée précisément.',question:'Question',of:'sur',points:'Points attribués :',timer:'⏱️ Temps consacré à cette question',confirm:'Confirmer la réponse et continuer',skip:'Passer sans répondre',choose:'Choisissez une réponse, puis confirmez pour arrêter le chronomètre.',correct:'✓ Bonne réponse !',wrong:'Réponse incorrecte. Réponse attendue :',blank:'Question enregistrée sans réponse.',elapsed:'Temps enregistré pour cette question :',report:'📊 Rapport final de l’évaluation',final:'Note finale',right:'Correctes',wrongCount:'Incorrectes',unanswered:'Sans réponse',total:'Questions traitées',totalTime:'Temps total',excellent:'Excellent travail. Continuez ainsi.',average:'Résultat moyen ; révisez les questions incorrectes.',weak:'Révisez la leçon et entraînez-vous à nouveau.',q:'Question',your:'Votre réponse',expected:'Réponse correcte',result:'Résultat',score:'Points',time:'Durée',unansweredVal:'Sans réponse',correctVal:'Correcte',wrongVal:'Incorrecte',note:'Les 20 points sont répartis équitablement entre les questions. Le temps est mesuré depuis l’affichage de chaque question jusqu’à la confirmation ou au passage. Aucune limite de temps n’est imposée.',again:'Recommencer l’évaluation',empty:'Aucune question valide pour cette leçon.'}:
  english?{title:'📝 Assessment — answer each question separately',intro:'Read each question carefully and choose one answer, then press “Confirm answer”. There is no time limit; the time spent on each question is recorded precisely.',question:'Question',of:'of',points:'Points assigned:',timer:'⏱️ Time spent on this question',confirm:'Confirm answer and continue',skip:'Skip without answering',choose:'Choose an answer, then confirm to stop the timer.',correct:'✓ Correct answer!',wrong:'Incorrect answer. Expected answer:',blank:'Question recorded without an answer.',elapsed:'Time recorded for this question:',report:'📊 Final assessment report',final:'Final score',right:'Correct',wrongCount:'Incorrect',unanswered:'Unanswered',total:'Questions completed',totalTime:'Total time',excellent:'Excellent work. Keep it up.',average:'Average result; review the questions answered incorrectly.',weak:'Review the lesson and practise again.',q:'Question',your:'Your answer',expected:'Correct answer',result:'Result',score:'Points',time:'Time',unansweredVal:'Unanswered',correctVal:'Correct',wrongVal:'Incorrect',note:'The 20 points are distributed equally across the questions. Time is measured from the moment each question appears until confirmation or skipping. There is no time limit.',again:'Retake assessment',empty:'No valid questions have been added to this lesson.'}:
  {title:'📝 اختبار تقييمي — أجب عن كل سؤال على حدة',intro:'اقرأ السؤال جيدًا واختر إجابة واحدة، ثم اضغط «تأكيد الإجابة». لا يوجد حد زمني مفروض؛ يُسجَّل الوقت الذي تستغرقه في كل سؤال بدقة.',question:'السؤال',of:'من',points:'العدد المخصص:',timer:'⏱️ الوقت المستغرق في هذا السؤال',confirm:'تأكيد الإجابة والانتقال',skip:'تجاوز السؤال دون إجابة',choose:'اختر إجابة أولًا، ثم أكّدها لإيقاف المؤقت.',correct:'✓ إجابة صحيحة!',wrong:'الإجابة غير صحيحة. الإجابة المنتظرة:',blank:'تم تسجيل السؤال دون إجابة.',elapsed:'الوقت المسجّل لهذا السؤال:',report:'📊 التقرير النهائي للاختبار',final:'النتيجة النهائية',right:'صحيحة',wrongCount:'خاطئة',unanswered:'دون إجابة',total:'الأسئلة المنجزة',totalTime:'الوقت الإجمالي',excellent:'أداء ممتاز. واصل المحافظة على الدقة.',average:'نتيجة متوسطة؛ راجع الأسئلة التي أخطأت فيها وركز على الملاحظات.',weak:'تحتاج إلى مراجعة الدرس والتدرّب مجددًا على الأسئلة التي لم تُجب عنها أو أخطأت فيها.',q:'السؤال',your:'إجابتك',expected:'الإجابة الصحيحة',result:'النتيجة',score:'النقاط',time:'الوقت',unansweredVal:'دون إجابة',correctVal:'صحيحة',wrongVal:'خاطئة',note:'وُزّعت 20 نقطة بالتساوي على أسئلة هذا الاختبار. الزمن لكل سؤال محسوب منذ ظهوره حتى تأكيد الإجابة أو تجاوزه، ولا يوجد عدّ تنازلي أو حد أقصى للإجابة.',again:'إعادة الاختبار',empty:'لا توجد أسئلة اختبار صالحة مضافة لهذا الدرس حاليًا.'};
+ if(!qs.length){const p=document.createElement('p');p.textContent=ui.empty;area.appendChild(p);return;}
  const h=document.createElement('h3');h.textContent=ui.title;area.appendChild(h);
  const intro=document.createElement('p');intro.className='small-note';intro.textContent=ui.intro;area.appendChild(intro);
  const state=qs.map(()=>({choice:null,answered:false,correct:false,pending:false,seconds:0,points:0,written:'',images:[]}));
@@ -1776,6 +1791,12 @@ chooseGrade=function(grade){
 
 try {
   buildGrades();
+  // تهيئة حالة عرض موحدة: الشاشة الرئيسية وحدها ظاهرة عند فتح التطبيق.
+  document.querySelectorAll('main > .screen').forEach(screen=>{
+   const active=screen.id==='home';
+   screen.classList.toggle('active',active);
+   screen.setAttribute('aria-hidden',active?'false':'true');
+  });
   // تأكيد ظهور بطاقات المستويات عند أول فتح، حتى بعد إعادة تحميل التطبيق.
   const initialGrid=document.getElementById("gradesGrid");
   if(initialGrid && initialGrid.children.length!==6) console.error("لم يتم إنشاء بطاقات المستويات الست كاملة.");
