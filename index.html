@@ -287,6 +287,22 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 .account-help p{margin:5px 0}
 .account-help[hidden]{display:none}
 
+
+/* إجابات كتابية وتصوير الكراس لجميع المراحل */
+.written-question{display:block!important;margin:18px 0!important;padding:17px!important;border:1px solid #cbd8e5!important;background:#fff!important}
+.written-question>strong{display:block!important;margin:0 0 8px!important;color:#203a59!important;font-size:18px!important}
+.written-prompt{display:block;margin:0 0 12px;line-height:1.95;font-size:17px;color:#182d45;white-space:pre-wrap}
+.written-method{font-size:13px;color:#536b82;background:#f1f5f9;border-radius:9px;padding:8px 10px}
+.written-answer{display:block;width:100%;min-height:150px;resize:vertical;border:2px solid #c6d3df;border-radius:12px;background:#fff;padding:13px;font:inherit;font-size:16px;line-height:1.9;color:#182d45;box-sizing:border-box;direction:auto;}
+.written-answer:focus{outline:3px solid #e6c875;border-color:#b48b32}
+.written-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.written-actions .action-btn{font-size:14px;min-height:42px}
+.written-status{min-height:22px;color:#52677d;font-size:13px;line-height:1.7}
+.written-feedback{padding:12px;margin-top:10px;border:1px solid #d8e1e9;border-radius:12px;line-height:1.85;color:#243e5e}
+.written-feedback p{margin:6px 0}
+.written-feedback small{display:block;color:#68788a;line-height:1.7;margin-top:8px}
+@media(max-width:520px){.written-question{padding:12px!important}.written-answer{min-height:130px}.written-actions{display:grid;grid-template-columns:1fr}.written-actions>*{width:100%;justify-content:center}}
+
 </style>
 
 <style id="serious-grade-cards-and-streams">
@@ -1086,7 +1102,7 @@ function openFeatureHub(kind){
   let count=0;
   Object.keys(lessons).forEach(key=>{
    const parts=key.split("|");const grade=Number(parts[0]);const subject=parts.slice(1).join("|");
-   if(!Number.isInteger(grade)||grade<1||grade>6)return;
+   if(!Number.isInteger(grade)||grade<1||grade>13)return;
    const collection=Array.isArray(lessons[key])?lessons[key]:[];
    collection.forEach((lesson,index)=>{
     if(!Array.isArray(lesson&&lesson.quiz)||lesson.quiz.length===0)return;count++;
@@ -1275,26 +1291,79 @@ document.getElementById("contentTitle").textContent=String(lesson.title||"درس
 document.getElementById("lessonBody").innerHTML=lesson.body||"";
 buildQuiz(lesson.quiz||[]);buildActivity(lesson.activity||null);showScreen("content");
 }
-function buildQuiz(questions){
-if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
-const area=document.getElementById("quizArea");area.replaceChildren();
-const h=document.createElement("h3");h.textContent="✏️ اختبر معلوماتك";area.appendChild(h);
-const qs=(Array.isArray(questions)?questions:[]).filter(q=>Array.isArray(q)&&Array.isArray(q[1])&&q[1].length&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length);
-if(!qs.length){const p=document.createElement("p");p.textContent="لا توجد تمارين مضافة لهذا الدرس حاليا.";area.appendChild(p);return;}
-let right=0,wrong=0,done=0,left=30,ended=false;
-const timer=document.createElement("div");timer.className="quiz-timer";timer.innerHTML="<span>⏱️ الوقت المتبقي</span><strong>30 ث</strong>";area.appendChild(timer);
-const dashboard=document.createElement("div");dashboard.className="quiz-dashboard";
-const metrics=document.createElement("div");metrics.className="quiz-dashboard-grid";const vals=[];
-["إجابات صحيحة","محاولات خاطئة","أسئلة مكتملة"].forEach(label=>{const d=document.createElement("div");d.className="quiz-metric";const a=document.createElement("span");a.textContent=label;const b=document.createElement("b");b.textContent="0";d.append(a,b);metrics.appendChild(d);vals.push(b);});
-const progress=document.createElement("div");progress.className="quiz-progress";const fill=document.createElement("span");progress.appendChild(fill);dashboard.append(metrics,progress);area.appendChild(dashboard);
-const result=document.createElement("div");result.className="quiz-result";result.hidden=true;area.appendChild(result);
-const states=[];
-function stop(){if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}}
-function finish(timeout){if(ended)return;ended=true;stop();if(timeout)states.forEach(st=>{if(!st.solved){st.solved=true;done++;st.buttons.forEach(b=>b.disabled=true);st.feedback.textContent="انتهى الوقت قبل إكمال هذا السؤال.";}});vals[0].textContent=right;vals[1].textContent=wrong;vals[2].textContent=done+"/"+qs.length;fill.style.width=done/qs.length*100+"%";result.hidden=false;result.replaceChildren();const h=document.createElement("h3");h.textContent=timeout?"⏰ انتهى الوقت!":"🏆 انتهيت من التمرين!";const score=document.createElement("div");score.className="result-score";score.textContent=right+" / "+qs.length;const p=document.createElement("p");p.textContent="نسبة النجاح: "+Math.round(right/qs.length*100)+"% — المحاولات الخاطئة: "+wrong;const again=document.createElement("button");again.type="button";again.className="action-btn";again.textContent="🔄 إعادة التمرين";again.onclick=()=>buildQuiz(questions);result.append(h,score,p,again);}
-qs.forEach((q,i)=>{const block=document.createElement("div");block.className="quiz-question";const title=document.createElement("strong");title.textContent="السؤال "+(i+1)+": "+q[0];block.appendChild(title);const fb=document.createElement("div");fb.className="feedback";const st={solved:false,buttons:[],feedback:fb};states.push(st);q[1].forEach((answer,j)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String(answer);st.buttons.push(b);b.onclick=()=>{if(ended||st.solved||b.disabled)return;if(j===q[2]){st.solved=true;right++;done++;b.classList.add("correct");st.buttons.forEach(x=>x.disabled=true);fb.textContent="✓ إجابة صحيحة! أحسنت.";fb.style.color="#16833b";playFeedback(true);}else{wrong++;b.classList.add("wrong");b.disabled=true;fb.textContent="✗ إجابة غير صحيحة، حاول مرة أخرى.";fb.style.color="#bd3030";playFeedback(false);}vals[0].textContent=right;vals[1].textContent=wrong;vals[2].textContent=done+"/"+qs.length;fill.style.width=done/qs.length*100+"%";if(done===qs.length)finish(false);};block.appendChild(b);});block.appendChild(fb);area.appendChild(block);});
-const again=document.createElement("button");again.type="button";again.className="action-btn";again.textContent="🔄 إعادة التمرين من البداية";again.onclick=()=>buildQuiz(questions);area.appendChild(again);
-window.__lessonQuizTimer=setInterval(()=>{if(ended){stop();return;}left--;timer.querySelector("strong").textContent=left+" ث";if(left<=10)timer.classList.add("urgent");if(left<=0)finish(true);},1000);
+let madrasatiCameraStream=null;
+let madrasatiOcrPromise=null;
+function loadMadrasatiOCR(){
+ if(window.Tesseract)return Promise.resolve(window.Tesseract);
+ if(madrasatiOcrPromise)return madrasatiOcrPromise;
+ madrasatiOcrPromise=new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=()=>window.Tesseract?resolve(window.Tesseract):reject(new Error('تعذر تحميل محرك قراءة الصور'));sc.onerror=()=>reject(new Error('يلزم الاتصال بالإنترنت لتحميل محرك قراءة الصور لأول مرة'));document.head.appendChild(sc);});
+ return madrasatiOcrPromise;
 }
+function stopMadrasatiCamera(){if(madrasatiCameraStream){madrasatiCameraStream.getTracks().forEach(t=>t.stop());madrasatiCameraStream=null;}}
+function normalizeAnswerText(value){return String(value||'').toLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/[.,،؛:!?؟()\[\]{}<>"'«»]/g,' ').replace(/\s+/g,' ').trim();}
+function analyzeWrittenAnswer(answer,question){
+ const text=normalizeAnswerText(answer);if(!text)return{score:0,note:'لم تُسجّل إجابة بعد.',missing:['كتابة إجابة واضحة ومباشرة.']};
+ const correct=String(question[1][question[2]]||'');const target=normalizeAnswerText(correct);const words=target.split(' ').filter(w=>w.length>2);const hits=words.filter(w=>text.includes(w));
+ const exact=target.length>1&&text.includes(target);let score=exact?100:words.length?Math.round(hits.length/words.length*100):0;
+ const missing=words.filter(w=>!text.includes(w));let note=score>=80?'الإجابة تتضمن معظم عناصر الإجابة المنتظرة.':score>=40?'الإجابة جزئية؛ تحتاج إلى استكمال بعض العناصر.':'الإجابة لا تتضمن بوضوح عناصر كافية من الإجابة المنتظرة.';
+ if(text.length<12)note+=' يُستحسن تقديم تفسير أو تعليل بجملة كاملة.';
+ return{score,note,missing:missing.length?missing:['لم يظهر نقص واضح وفق الكلمات المفتاحية المتاحة.'],target:correct};
+}
+function openAnswerCamera(textarea,status){
+ const old=document.getElementById('madrasatiCameraDialog');if(old)old.remove();
+ const dlg=document.createElement('div');dlg.id='madrasatiCameraDialog';dlg.style.cssText='position:fixed;inset:0;z-index:20000;background:#071526ed;display:flex;align-items:center;justify-content:center;padding:12px;';
+ const card=document.createElement('div');card.style.cssText='background:#fff;border-radius:18px;padding:14px;width:min(560px,100%);max-height:94vh;overflow:auto;text-align:center;color:#203a59;';
+ const h=document.createElement('h3');h.textContent='📷 تصوير إجابتك من الكراس';
+ const tip=document.createElement('p');tip.textContent='ضع الورقة في إضاءة جيدة، واجعل الكتابة واضحة ومستقيمة، ثم التقط الصورة وراجع النص المستخرج قبل إرساله.';
+ const video=document.createElement('video');video.autoplay=true;video.playsInline=true;video.style.cssText='width:100%;max-height:48vh;background:#101820;border-radius:12px;';
+ const canvas=document.createElement('canvas');canvas.style.cssText='display:none;width:100%;border-radius:12px;';
+ const preview=document.createElement('img');preview.alt='معاينة صورة الإجابة';preview.style.cssText='display:none;width:100%;max-height:38vh;object-fit:contain;border-radius:12px;';
+ const msg=document.createElement('p');msg.setAttribute('aria-live','polite');msg.textContent='جارٍ تشغيل الكاميرا…';
+ const controls=document.createElement('div');controls.style.cssText='display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px;';
+ const snap=document.createElement('button');snap.className='action-btn';snap.textContent='التقاط الصورة';
+ const retake=document.createElement('button');retake.className='action-btn';retake.textContent='إعادة التصوير';retake.hidden=true;
+ const read=document.createElement('button');read.className='action-btn';read.textContent='تحويل الصورة إلى كتابة';read.hidden=true;
+ const close=document.createElement('button');close.className='back-btn';close.textContent='إغلاق';
+ controls.append(snap,retake,read,close);card.append(h,tip,video,canvas,preview,msg,controls);dlg.appendChild(card);document.body.appendChild(dlg);
+ const shutdown=()=>{stopMadrasatiCamera();dlg.remove();};close.onclick=shutdown;
+ const start=async()=>{try{stopMadrasatiCamera();madrasatiCameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=madrasatiCameraStream;msg.textContent='وجّه الكاميرا نحو الإجابة.';}catch(e){msg.textContent='تعذر فتح الكاميرا. تحقق من إذن الكاميرا واستخدم رفع صورة الإجابة من أسفل السؤال.';snap.disabled=true;}};
+ snap.onclick=()=>{if(!video.videoWidth){msg.textContent='انتظر حتى تعمل الكاميرا.';return;}canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext('2d').drawImage(video,0,0);const data=canvas.toDataURL('image/jpeg',.92);preview.src=data;preview.style.display='block';video.style.display='none';stopMadrasatiCamera();snap.hidden=true;retake.hidden=false;read.hidden=false;msg.textContent='تم التقاط الصورة. اضغط تحويل الصورة إلى كتابة.';};
+ retake.onclick=()=>{preview.style.display='none';video.style.display='block';snap.hidden=false;retake.hidden=true;read.hidden=true;start();};
+ read.onclick=async()=>{read.disabled=true;msg.textContent='جارٍ التعرّف على الكتابة… قد يستغرق ذلك بعض الوقت.';try{const T=await loadMadrasatiOCR();const result=await T.recognize(preview.src,'ara+eng+fra',{logger:m=>{if(m.status==='recognizing text')msg.textContent='قراءة الكتابة: '+Math.round((m.progress||0)*100)+'٪';}});const recognized=String(result.data.text||'').trim();if(!recognized){msg.textContent='لم تُقرأ الكتابة بوضوح. أعد التصوير مع إضاءة أفضل أو اكتب الإجابة مباشرة.';}else{textarea.value=recognized;textarea.dispatchEvent(new Event('input',{bubbles:true}));status.textContent='تم استخراج نص أولي. راجعه وصحّح أخطاء التعرّف قبل الإرسال.';msg.textContent='تم تحويل الصورة. راجع النص في مساحة الإجابة ثم اضغط «تأكيد الإجابة».';shutdown();}}catch(e){msg.textContent=(e&&e.message)||'تعذر تحليل الصورة. اكتب الإجابة مباشرة أو أعد المحاولة.';read.disabled=false;}};
+ start();
+}
+function buildQuiz(questions){
+ if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
+ const area=document.getElementById('quizArea');area.replaceChildren();
+ const h=document.createElement('h3');h.textContent='✍️ أجب عن الأسئلة — اختر طريقة الإجابة لكل سؤال';area.appendChild(h);
+ const intro=document.createElement('p');intro.className='small-note';intro.textContent='يمكنك الكتابة مباشرة في المساحة البيضاء، أو الإجابة في كراسك ثم تصوير الورقة بالكاميرا. بعد استخراج النص راجعه بنفسك ثم أكّد الإرسال.';area.appendChild(intro);
+ const qs=(Array.isArray(questions)?questions:[]).filter(q=>Array.isArray(q)&&q.length>=3&&typeof q[0]==='string'&&Array.isArray(q[1])&&q[1].length&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length);
+ if(!qs.length){const p=document.createElement('p');p.textContent='لا توجد أسئلة مضافة لهذا الدرس حاليا.';area.appendChild(p);return;}
+ let submitted=0,totalScore=0;const cards=[];
+ const summary=document.createElement('div');summary.className='quiz-dashboard';summary.innerHTML='<strong>متابعة الإنجاز</strong><div class="quiz-dashboard-grid"><div class="quiz-metric"><span>أسئلة أُرسلت</span><b>0 / '+qs.length+'</b></div><div class="quiz-metric"><span>متوسط التحليل الأولي</span><b>—</b></div></div>';area.appendChild(summary);
+ const metrics=summary.querySelectorAll('.quiz-metric b');
+ qs.forEach((q,i)=>{
+  const block=document.createElement('section');block.className='quiz-question written-question';
+  const title=document.createElement('strong');title.textContent='السؤال '+(i+1);block.appendChild(title);
+  const prompt=document.createElement('p');prompt.className='written-prompt';prompt.textContent=String(q[0]);block.appendChild(prompt);
+  const method=document.createElement('div');method.className='written-method';method.textContent='طريقة الإجابة: كتابة مباشرة أو تصوير الإجابة من الكراس';block.appendChild(method);
+  const label=document.createElement('label');label.textContent='مساحة الإجابة الكتابية';label.style.cssText='display:block;font-weight:800;margin:10px 0 6px;';
+  const textarea=document.createElement('textarea');textarea.className='written-answer';textarea.rows=6;textarea.placeholder='اكتب إجابتك هنا بخطوات واضحة، واذكر التعليل عند الحاجة…';textarea.setAttribute('aria-label','إجابة السؤال '+(i+1));
+  block.append(label,textarea);
+  const status=document.createElement('p');status.className='written-status';status.setAttribute('aria-live','polite');
+  const actions=document.createElement('div');actions.className='written-actions';
+  const camera=document.createElement('button');camera.type='button';camera.className='action-btn';camera.textContent='📷 افتح الكاميرا وصوّر الإجابة';camera.onclick=()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='الكاميرا المباشرة غير متاحة في هذا المتصفح أو الاتصال. استخدم خيار رفع صورة.';return;}openAnswerCamera(textarea,status);};
+  const uploadLabel=document.createElement('label');uploadLabel.className='action-btn';uploadLabel.textContent='🖼️ اختر صورة من الجهاز';uploadLabel.style.cssText='display:inline-flex;align-items:center;cursor:pointer;';
+  const upload=document.createElement('input');upload.type='file';upload.accept='image/*';upload.capture='environment';upload.style.display='none';uploadLabel.appendChild(upload);
+  upload.addEventListener('change',async()=>{const file=upload.files&&upload.files[0];if(!file)return;status.textContent='جارٍ قراءة الصورة…';try{const T=await loadMadrasatiOCR();const result=await T.recognize(file,'ara+eng+fra',{logger:m=>{if(m.status==='recognizing text')status.textContent='قراءة الكتابة: '+Math.round((m.progress||0)*100)+'٪';}});textarea.value=String(result.data.text||'').trim();textarea.dispatchEvent(new Event('input',{bubbles:true}));status.textContent='استُخرج نص أولي من الصورة. راجعه وصحّحه قبل التأكيد.';}catch(e){status.textContent=(e&&e.message)||'تعذرت قراءة الصورة. يمكنك كتابة الإجابة مباشرة.';}});
+  const submit=document.createElement('button');submit.type='button';submit.className='action-btn';submit.textContent='تأكيد الإجابة وتحليلها';
+  const feedback=document.createElement('div');feedback.className='feedback written-feedback';feedback.hidden=true;
+  submit.onclick=()=>{const answer=textarea.value.trim();if(!answer){status.textContent='اكتب إجابتك أو صوّرها أولًا ثم راجع النص المستخرج.';textarea.focus();return;}const analysis=analyzeWrittenAnswer(answer,q);feedback.hidden=false;feedback.replaceChildren();const heading=document.createElement('strong');heading.textContent='نتيجة المراجعة الأولية: '+analysis.score+'٪';const note=document.createElement('p');note.textContent=analysis.note;const miss=document.createElement('p');miss.textContent='عناصر تحتاج إلى الانتباه: '+analysis.missing.join('، ');const caution=document.createElement('small');caution.textContent='هذا تحليل آلي مبدئي يعتمد على الكلمات المفتاحية المتاحة للسؤال، وقد لا يتعرف على كل الصياغات الصحيحة أو خطوات البرهان. راجع إجابتك مع الدرس أو الأستاذ.';feedback.append(heading,note,miss,caution);feedback.style.background=analysis.score>=75?'#edf8ef':'#fff8e9';status.textContent='تم استلام الإجابة وتحليلها. يمكنك تعديلها وإعادة التأكيد.';if(!cards[i].submitted){cards[i].submitted=true;submitted++;totalScore+=analysis.score;}else{totalScore+=analysis.score-cards[i].score;}cards[i].score=analysis.score;metrics[0].textContent=submitted+' / '+qs.length;metrics[1].textContent=Math.round(totalScore/submitted)+'٪';textarea.disabled=true;submit.disabled=true;camera.disabled=true;upload.disabled=true;};
+  actions.append(camera,uploadLabel,submit);block.append(actions,status,feedback);area.appendChild(block);cards.push({submitted:false,score:0});
+ });
+ const reset=document.createElement('button');reset.type='button';reset.className='action-btn';reset.textContent='إعادة جميع الإجابات';reset.onclick=()=>buildQuiz(questions);area.appendChild(reset);
+}
+
 function buildActivity(activity){
 if(window.__lessonActivityTimer){clearInterval(window.__lessonActivityTimer);window.__lessonActivityTimer=null;}
 const area=document.getElementById("activityArea");area.replaceChildren();if(!activity||typeof activity!=="object")return;
