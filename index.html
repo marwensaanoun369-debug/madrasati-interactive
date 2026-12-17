@@ -69,6 +69,7 @@ main{max-width:1100px;margin:auto;padding:16px}
 .quiz-question{background:#f2f7fc;border-radius:13px;padding:15px;margin:16px 0}
 .answer{display:block;width:100%;text-align:right;margin:8px 0;padding:12px;border:1px solid #cbd8e4;border-radius:10px;background:white;cursor:pointer;font-size:15px}
 .answer.correct{background:#d8f5df;border-color:#209a43;color:#12652a}
+.answer.selected{background:#fff2cc!important;border:2px solid #c99d3d!important;color:#243e5e!important;font-weight:800}
 .answer.wrong{background:#ffe0e0;border-color:#d33;color:#a00}
 .feedback{font-weight:bold;margin-top:8px}
 .action-btn{background:#c99d3d;color:#172b43;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px}
@@ -320,6 +321,23 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 .stream-actions{display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap}.stream-actions button{border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:bold;cursor:pointer;background:#203d61;color:white}
 @media(max-width:480px){.stream-options{grid-template-columns:1fr}.grade-card-serious{min-height:145px!important}}
 </style>
+
+.quiz-written-wrap{margin:20px 0 8px;padding:16px;background:#fff;border:1px solid #cbd9e6;border-radius:15px;display:grid;gap:10px;text-align:inherit}
+.quiz-written-title{font-weight:800;color:#23425f;line-height:1.8}
+.quiz-written-answer{display:block;width:100%;min-height:320px;resize:vertical;padding:15px;border:2px solid #b9c9d9;border-radius:12px;background:#fcfdff;color:#172d43;font:inherit;font-size:17px;line-height:2;box-sizing:border-box;white-space:pre-wrap}
+.quiz-written-answer:focus{outline:3px solid #d9e9f8;border-color:#467eae}
+.quiz-upload-label{display:inline-flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;padding:11px 16px;border-radius:11px;background:#eaf2fa;color:#21496c;font-weight:800;cursor:pointer}
+.quiz-photo-input{display:block;max-width:100%;padding:8px;border:1px dashed #91a9bf;border-radius:10px;background:#f8fbfe}
+.quiz-photo-hint{margin:0;color:#64788b;font-size:13px;line-height:1.7}
+.quiz-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:8px 0}
+.quiz-photo-item{border:1px solid #d5e0e9;border-radius:11px;padding:7px;background:#f7fafc;min-width:0}
+.quiz-photo-item img,.quiz-report-photo{display:block;width:100%;height:150px;object-fit:contain;background:#edf1f5;border-radius:8px}
+.quiz-photo-remove{margin-top:7px;width:100%;border:0;border-radius:8px;padding:8px;background:#fff0f0;color:#9c2929;font:inherit;font-weight:bold;cursor:pointer}
+.quiz-written-report{margin-top:16px;text-align:start}
+.quiz-written-report-item{padding:12px;margin:10px 0;border:1px solid #d7e1e9;border-radius:12px;background:#fff;overflow-wrap:anywhere}
+.quiz-written-report-item p{white-space:pre-wrap;line-height:1.9}
+@media(max-width:600px){.quiz-written-answer{min-height:280px;font-size:16px}.quiz-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </head>
 
 <body>
@@ -1335,33 +1353,116 @@ function openAnswerCamera(textarea,status){
 function buildQuiz(questions){
  if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
  const area=document.getElementById('quizArea');area.replaceChildren();
- const h=document.createElement('h3');h.textContent='✍️ أجب عن الأسئلة — اختر طريقة الإجابة لكل سؤال';area.appendChild(h);
- const intro=document.createElement('p');intro.className='small-note';intro.textContent='يمكنك الكتابة مباشرة في المساحة البيضاء، أو الإجابة في كراسك ثم تصوير الورقة بالكاميرا. بعد استخراج النص راجعه بنفسك ثم أكّد الإرسال.';area.appendChild(intro);
- const qs=(Array.isArray(questions)?questions:[]).filter(q=>Array.isArray(q)&&q.length>=3&&typeof q[0]==='string'&&Array.isArray(q[1])&&q[1].length&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length);
- if(!qs.length){const p=document.createElement('p');p.textContent='لا توجد أسئلة مضافة لهذا الدرس حاليا.';area.appendChild(p);return;}
- let submitted=0,totalScore=0;const cards=[];
- const summary=document.createElement('div');summary.className='quiz-dashboard';summary.innerHTML='<strong>متابعة الإنجاز</strong><div class="quiz-dashboard-grid"><div class="quiz-metric"><span>أسئلة أُرسلت</span><b>0 / '+qs.length+'</b></div><div class="quiz-metric"><span>متوسط التحليل الأولي</span><b>—</b></div></div>';area.appendChild(summary);
- const metrics=summary.querySelectorAll('.quiz-metric b');
- qs.forEach((q,i)=>{
-  const block=document.createElement('section');block.className='quiz-question written-question';
-  const title=document.createElement('strong');title.textContent='السؤال '+(i+1);block.appendChild(title);
-  const prompt=document.createElement('p');prompt.className='written-prompt';prompt.textContent=String(q[0]);block.appendChild(prompt);
-  const method=document.createElement('div');method.className='written-method';method.textContent='طريقة الإجابة: كتابة مباشرة أو تصوير الإجابة من الكراس';block.appendChild(method);
-  const label=document.createElement('label');label.textContent='مساحة الإجابة الكتابية';label.style.cssText='display:block;font-weight:800;margin:10px 0 6px;';
-  const textarea=document.createElement('textarea');textarea.className='written-answer';textarea.rows=6;textarea.placeholder='اكتب إجابتك هنا بخطوات واضحة، واذكر التعليل عند الحاجة…';textarea.setAttribute('aria-label','إجابة السؤال '+(i+1));
-  block.append(label,textarea);
-  const status=document.createElement('p');status.className='written-status';status.setAttribute('aria-live','polite');
-  const actions=document.createElement('div');actions.className='written-actions';
-  const camera=document.createElement('button');camera.type='button';camera.className='action-btn';camera.textContent='📷 افتح الكاميرا وصوّر الإجابة';camera.onclick=()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='الكاميرا المباشرة غير متاحة في هذا المتصفح أو الاتصال. استخدم خيار رفع صورة.';return;}openAnswerCamera(textarea,status);};
-  const uploadLabel=document.createElement('label');uploadLabel.className='action-btn';uploadLabel.textContent='🖼️ اختر صورة من الجهاز';uploadLabel.style.cssText='display:inline-flex;align-items:center;cursor:pointer;';
-  const upload=document.createElement('input');upload.type='file';upload.accept='image/*';upload.capture='environment';upload.style.display='none';uploadLabel.appendChild(upload);
-  upload.addEventListener('change',async()=>{const file=upload.files&&upload.files[0];if(!file)return;status.textContent='جارٍ قراءة الصورة…';try{const T=await loadMadrasatiOCR();const result=await T.recognize(file,'ara+eng+fra',{logger:m=>{if(m.status==='recognizing text')status.textContent='قراءة الكتابة: '+Math.round((m.progress||0)*100)+'٪';}});textarea.value=String(result.data.text||'').trim();textarea.dispatchEvent(new Event('input',{bubbles:true}));status.textContent='استُخرج نص أولي من الصورة. راجعه وصحّحه قبل التأكيد.';}catch(e){status.textContent=(e&&e.message)||'تعذرت قراءة الصورة. يمكنك كتابة الإجابة مباشرة.';}});
-  const submit=document.createElement('button');submit.type='button';submit.className='action-btn';submit.textContent='تأكيد الإجابة وتحليلها';
-  const feedback=document.createElement('div');feedback.className='feedback written-feedback';feedback.hidden=true;
-  submit.onclick=()=>{const answer=textarea.value.trim();if(!answer){status.textContent='اكتب إجابتك أو صوّرها أولًا ثم راجع النص المستخرج.';textarea.focus();return;}const analysis=analyzeWrittenAnswer(answer,q);feedback.hidden=false;feedback.replaceChildren();const heading=document.createElement('strong');heading.textContent='نتيجة المراجعة الأولية: '+analysis.score+'٪';const note=document.createElement('p');note.textContent=analysis.note;const miss=document.createElement('p');miss.textContent='عناصر تحتاج إلى الانتباه: '+analysis.missing.join('، ');const caution=document.createElement('small');caution.textContent='هذا تحليل آلي مبدئي يعتمد على الكلمات المفتاحية المتاحة للسؤال، وقد لا يتعرف على كل الصياغات الصحيحة أو خطوات البرهان. راجع إجابتك مع الدرس أو الأستاذ.';feedback.append(heading,note,miss,caution);feedback.style.background=analysis.score>=75?'#edf8ef':'#fff8e9';status.textContent='تم استلام الإجابة وتحليلها. يمكنك تعديلها وإعادة التأكيد.';if(!cards[i].submitted){cards[i].submitted=true;submitted++;totalScore+=analysis.score;}else{totalScore+=analysis.score-cards[i].score;}cards[i].score=analysis.score;metrics[0].textContent=submitted+' / '+qs.length;metrics[1].textContent=Math.round(totalScore/submitted)+'٪';textarea.disabled=true;submit.disabled=true;camera.disabled=true;upload.disabled=true;};
-  actions.append(camera,uploadLabel,submit);block.append(actions,status,feedback);area.appendChild(block);cards.push({submitted:false,score:0});
- });
- const reset=document.createElement('button');reset.type='button';reset.className='action-btn';reset.textContent='إعادة جميع الإجابات';reset.onclick=()=>buildQuiz(questions);area.appendChild(reset);
+ const qs=(Array.isArray(questions)?questions:[]).filter(q=>Array.isArray(q)&&q.length>=3&&typeof q[0]==='string'&&Array.isArray(q[1])&&q[1].length>=2&&Number.isInteger(q[2])&&q[2]>=0&&q[2]<q[1].length);
+ if(!qs.length){const p=document.createElement('p');p.textContent=ui.empty;area.appendChild(p);return;}
+ const subjectName=String(currentSubject||'').toLowerCase();
+ const sampleText=qs.slice(0,3).map(q=>String(q[0])+' '+q[1].join(' ')).join(' ');
+ const french=/français|francais|الفرنسية/.test(subjectName)||/[àâçéèêëîïôûùüÿœ]/i.test(sampleText)||/\\b(quelle|quels|pourquoi|comment|choisissez|réponse|parmi|complétez|vrai|faux|combien|calcule|calculez|donne|donnez|indique|indiquez|détermine|déterminez|entoure|écris|justifie|justifiez|dans|avec|une|des|les)\\b/i.test(sampleText);
+ const english=/english|الإنجليزية/.test(subjectName)||(!french&&/\\b(what|which|where|when|who|choose|complete|true|false|answer|calculate|find|write|select|how|the|with|from)\\b/i.test(sampleText));
+ const ui=french?{title:'📝 Évaluation — répondez à chaque question séparément',intro:'Lisez attentivement la question et choisissez une seule réponse, puis appuyez sur « Confirmer la réponse ». Aucune limite de temps : la durée de chaque question est enregistrée précisément.',question:'Question',of:'sur',points:'Points attribués :',timer:'⏱️ Temps consacré à cette question',confirm:'Confirmer la réponse et continuer',skip:'Passer sans répondre',choose:'Choisissez une réponse, puis confirmez pour arrêter le chronomètre.',correct:'✓ Bonne réponse !',wrong:'Réponse incorrecte. Réponse attendue :',blank:'Question enregistrée sans réponse.',elapsed:'Temps enregistré pour cette question :',report:'📊 Rapport final de l’évaluation',final:'Note finale',right:'Correctes',wrongCount:'Incorrectes',unanswered:'Sans réponse',total:'Questions traitées',totalTime:'Temps total',excellent:'Excellent travail. Continuez ainsi.',average:'Résultat moyen ; révisez les questions incorrectes.',weak:'Révisez la leçon et entraînez-vous à nouveau.',q:'Question',your:'Votre réponse',expected:'Réponse correcte',result:'Résultat',score:'Points',time:'Durée',unansweredVal:'Sans réponse',correctVal:'Correcte',wrongVal:'Incorrecte',note:'Les 20 points sont répartis équitablement entre les questions. Le temps est mesuré depuis l’affichage de chaque question jusqu’à la confirmation ou au passage. Aucune limite de temps n’est imposée.',again:'Recommencer l’évaluation',empty:'Aucune question valide pour cette leçon.'}:
+ english?{title:'📝 Assessment — answer each question separately',intro:'Read each question carefully and choose one answer, then press “Confirm answer”. There is no time limit; the time spent on each question is recorded precisely.',question:'Question',of:'of',points:'Points assigned:',timer:'⏱️ Time spent on this question',confirm:'Confirm answer and continue',skip:'Skip without answering',choose:'Choose an answer, then confirm to stop the timer.',correct:'✓ Correct answer!',wrong:'Incorrect answer. Expected answer:',blank:'Question recorded without an answer.',elapsed:'Time recorded for this question:',report:'📊 Final assessment report',final:'Final score',right:'Correct',wrongCount:'Incorrect',unanswered:'Unanswered',total:'Questions completed',totalTime:'Total time',excellent:'Excellent work. Keep it up.',average:'Average result; review the questions answered incorrectly.',weak:'Review the lesson and practise again.',q:'Question',your:'Your answer',expected:'Correct answer',result:'Result',score:'Points',time:'Time',unansweredVal:'Unanswered',correctVal:'Correct',wrongVal:'Incorrect',note:'The 20 points are distributed equally across the questions. Time is measured from the moment each question appears until confirmation or skipping. There is no time limit.',again:'Retake assessment',empty:'No valid questions have been added to this lesson.'}:
+ {title:'📝 اختبار تقييمي — أجب عن كل سؤال على حدة',intro:'اقرأ السؤال جيدًا واختر إجابة واحدة، ثم اضغط «تأكيد الإجابة». لا يوجد حد زمني مفروض؛ يُسجَّل الوقت الذي تستغرقه في كل سؤال بدقة.',question:'السؤال',of:'من',points:'العدد المخصص:',timer:'⏱️ الوقت المستغرق في هذا السؤال',confirm:'تأكيد الإجابة والانتقال',skip:'تجاوز السؤال دون إجابة',choose:'اختر إجابة أولًا، ثم أكّدها لإيقاف المؤقت.',correct:'✓ إجابة صحيحة!',wrong:'الإجابة غير صحيحة. الإجابة المنتظرة:',blank:'تم تسجيل السؤال دون إجابة.',elapsed:'الوقت المسجّل لهذا السؤال:',report:'📊 التقرير النهائي للاختبار',final:'النتيجة النهائية',right:'صحيحة',wrongCount:'خاطئة',unanswered:'دون إجابة',total:'الأسئلة المنجزة',totalTime:'الوقت الإجمالي',excellent:'أداء ممتاز. واصل المحافظة على الدقة.',average:'نتيجة متوسطة؛ راجع الأسئلة التي أخطأت فيها وركز على الملاحظات.',weak:'تحتاج إلى مراجعة الدرس والتدرّب مجددًا على الأسئلة التي لم تُجب عنها أو أخطأت فيها.',q:'السؤال',your:'إجابتك',expected:'الإجابة الصحيحة',result:'النتيجة',score:'النقاط',time:'الوقت',unansweredVal:'دون إجابة',correctVal:'صحيحة',wrongVal:'خاطئة',note:'وُزّعت 20 نقطة بالتساوي على أسئلة هذا الاختبار. الزمن لكل سؤال محسوب منذ ظهوره حتى تأكيد الإجابة أو تجاوزه، ولا يوجد عدّ تنازلي أو حد أقصى للإجابة.',again:'إعادة الاختبار',empty:'لا توجد أسئلة اختبار صالحة مضافة لهذا الدرس حاليًا.'};
+ const h=document.createElement('h3');h.textContent=ui.title;area.appendChild(h);
+ const intro=document.createElement('p');intro.className='small-note';intro.textContent=ui.intro;area.appendChild(intro);
+ const state=qs.map(()=>({choice:null,answered:false,correct:false,pending:false,seconds:0,points:0,written:'',images:[]}));
+ const perQuestion=20/qs.length;
+ let current=0,correctCount=0,wrongCount=0,blankCount=0,pendingCount=0,totalSeconds=0,startAt=0;
+ const dashboard=document.createElement('div');dashboard.className='quiz-dashboard';
+ dashboard.innerHTML='<strong>متابعة الاختبار</strong><div class="quiz-dashboard-grid"><div class="quiz-metric"><span>السؤال</span><b>1 / '+qs.length+'</b></div><div class="quiz-metric"><span>النتيجة الحالية</span><b>0 / 20</b></div><div class="quiz-metric"><span>الإجابات الصحيحة</span><b>0</b></div><div class="quiz-metric"><span>المتبقية</span><b>'+qs.length+'</b></div></div><div class="quiz-progress"><span></span></div>';
+ area.appendChild(dashboard);
+ const metric=dashboard.querySelectorAll('.quiz-metric b'),progress=dashboard.querySelector('.quiz-progress span');
+ const timer=document.createElement('div');timer.className='quiz-timer';timer.innerHTML='<span>'+ui.timer+'</span><strong>00:00</strong>';area.appendChild(timer);
+ const card=document.createElement('section');card.className='quiz-question';area.appendChild(card);
+ const feedback=document.createElement('div');feedback.className='feedback';feedback.setAttribute('aria-live','polite');area.appendChild(feedback);
+ const controls=document.createElement('div');controls.className='written-actions';area.appendChild(controls);
+ const confirm=document.createElement('button');confirm.type='button';confirm.className='action-btn';confirm.textContent=ui.confirm;
+ const skip=document.createElement('button');skip.type='button';skip.className='back-btn';skip.textContent=ui.skip;
+ controls.append(confirm,skip);
+ const fmtTime=(seconds)=>{const n=Math.max(0,Math.floor(seconds));const mm=Math.floor(n/60),ss=n%60;return String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');};
+ const stopClock=()=>{if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}const elapsed=(performance.now()-startAt)/1000;state[current].seconds=Math.max(0,elapsed);totalSeconds+=state[current].seconds;timer.querySelector('strong').textContent=fmtTime(elapsed);};
+ const updateDashboard=()=>{const done=correctCount+wrongCount+blankCount+pendingCount;const score=state.reduce((sum,x)=>sum+x.points,0);metric[0].textContent=Math.min(current+1,qs.length)+' / '+qs.length;metric[1].textContent=score.toFixed(2)+' / 20';metric[2].textContent=correctCount;metric[3].textContent=qs.length-done;progress.style.width=(done/qs.length*100)+'%';};
+ const renderQuestion=()=>{
+  if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
+  if(current>=qs.length){renderReport();return;}
+  const q=qs[current],st=state[current];st.choice=null;
+  card.replaceChildren();feedback.textContent='';feedback.style.background='transparent';timer.classList.remove('urgent');timer.querySelector('strong').textContent='00:00';
+  const top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#8b6725;font-weight:bold;margin-bottom:10px;';
+  const num=document.createElement('span');num.textContent=ui.question+' '+(current+1)+' '+ui.of+' '+qs.length;
+  const pts=document.createElement('span');pts.textContent=ui.points+' '+perQuestion.toFixed(2)+' / 20';
+  top.append(num,pts);
+  const prompt=document.createElement('strong');prompt.textContent=String(q[0]);prompt.style.cssText='display:block;font-size:18px;line-height:1.9;margin:8px 0 16px;color:#203a59;';
+  const options=document.createElement('div');options.className='quiz-options';options.style.cssText='display:grid;gap:10px;';
+  q[1].forEach((option,j)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=String(option);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(st.answered)return;st.choice=j;options.querySelectorAll('button').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false');});b.classList.add('selected');b.setAttribute('aria-pressed','true');feedback.textContent=ui.choose;feedback.style.background='#f2f7fc';});options.appendChild(b);});
+  const writtenWrap=document.createElement('section');writtenWrap.className='quiz-written-wrap';
+  const writtenTitle=document.createElement('label');writtenTitle.className='quiz-written-title';writtenTitle.textContent=french?'✍️ Rédigez votre démarche et votre réponse (facultatif) :':english?'✍️ Write your method and answer (optional):':'✍️ مساحة الإجابة الكتابية (اختيارية): اكتب الحل والخطوات والتعليل بالتفصيل.';
+  const written=document.createElement('textarea');written.className='quiz-written-answer';written.placeholder=french?'Écrivez votre démarche, les calculs et la justification ici…':english?'Write your working, calculations and explanation here…':'اكتب إجابتك كاملة هنا… يمكنك توضيح المراحل والحسابات والتعليل والرسم بالكلمات.';written.value=st.written||'';written.setAttribute('aria-label',writtenTitle.textContent);
+  written.addEventListener('input',()=>{st.written=written.value;});
+  const uploadLabel=document.createElement('label');uploadLabel.className='quiz-upload-label';uploadLabel.textContent=french?'📷 Ajouter jusqu’à 3 photos du cahier':english?'📷 Add up to 3 notebook photos':'📷 أو أرفق صور صفحات كراسك (حتى 3 صور)';
+  const upload=document.createElement('input');upload.type='file';upload.accept='image/*';upload.multiple=true;upload.className='quiz-photo-input';upload.setAttribute('aria-label',uploadLabel.textContent);
+  const photoHint=document.createElement('p');photoHint.className='quiz-photo-hint';photoHint.textContent=french?'Vous pouvez joindre une, deux ou trois photos. Vérifiez-les avant de confirmer.':english?'Attach one, two or three photos. Review them before confirming.':'يمكنك إضافة صورة واحدة أو صورتين أو ثلاث صور. راجعها واحذف غير المناسبة قبل تثبيت الإجابة.';
+  const photoGrid=document.createElement('div');photoGrid.className='quiz-photo-grid';
+  const drawPhotos=()=>{photoGrid.replaceChildren();st.images.forEach((src,index)=>{const item=document.createElement('div');item.className='quiz-photo-item';const img=document.createElement('img');img.src=src;img.alt=(french?'Photo ':english?'Photo ':'صورة ')+(index+1);const remove=document.createElement('button');remove.type='button';remove.className='quiz-photo-remove';remove.textContent=french?'Supprimer':english?'Remove':'حذف الصورة';remove.addEventListener('click',()=>{st.images.splice(index,1);drawPhotos();upload.disabled=st.images.length>=3;});item.append(img,remove);photoGrid.appendChild(item);});};
+  upload.addEventListener('change',async()=>{const picked=Array.from(upload.files||[]);const remaining=3-st.images.length;if(picked.length>remaining){photoHint.textContent=french?'Maximum 3 photos au total.':english?'You can attach up to 3 photos.':'الحد الأقصى ثلاث صور للإجابة الواحدة؛ اختر الصور المتبقية فقط.';}
+   const batch=picked.slice(0,Math.max(0,remaining));upload.disabled=true;photoHint.textContent=french?'Préparation des photos…':english?'Preparing photos…':'جارٍ تجهيز الصور وإضافتها…';
+   for(const file of batch){if(!file.type.startsWith('image/'))continue;try{const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=data;});const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);st.images.push(canvas.toDataURL('image/jpeg',.78));}catch(e){photoHint.textContent=french?'Impossible de lire une photo. Réessayez.':english?'A photo could not be read. Please try again.':'تعذرت قراءة إحدى الصور؛ حاول إضافتها من جديد.';}}
+   drawPhotos();upload.value='';upload.disabled=st.images.length>=3;if(st.images.length<3)photoHint.textContent=french?'Photos ajoutées. Vous pouvez en ajouter '+(3-st.images.length)+' autre(s).':english?'Photos added. You can add '+(3-st.images.length)+' more.':'تمت إضافة الصور. يمكنك إضافة '+(3-st.images.length)+' صور أخرى.';
+  });
+  writtenWrap.append(writtenTitle,written,uploadLabel,upload,photoHint,photoGrid);
+  card.append(top,prompt,options,writtenWrap);
+  confirm.disabled=false;skip.disabled=false;confirm.textContent=ui.confirm;
+  startAt=performance.now();
+  window.__lessonQuizTimer=setInterval(()=>{const elapsed=(performance.now()-startAt)/1000;timer.querySelector('strong').textContent=fmtTime(elapsed);},250);
+  updateDashboard();
+ };
+ const record=(skipped)=>{
+  if(state[current].answered)return;
+  if(!skipped&&state[current].choice===null&&!String(state[current].written||'').trim()&&!state[current].images.length){feedback.textContent=ui.choose;feedback.style.background='#fff8e8';return;}
+  stopClock();
+  const q=qs[current],st=state[current],right=q[2];
+  st.answered=true;
+  if(skipped){blankCount++;st.points=0;feedback.textContent=ui.blank;feedback.style.background='#fff8e8';}
+  else if(st.choice===null&&(String(st.written||'').trim()||st.images.length)){st.pending=true;pendingCount++;st.points=0;feedback.textContent=french?'Réponse enregistrée pour correction.':english?'Answer saved for review.':'تم حفظ إجابتك الكتابية والصور المرفقة، وهي في انتظار التصحيح.';feedback.style.background='#eef5ff';}
+  else if(st.choice===right){st.correct=true;st.points=perQuestion;correctCount++;feedback.textContent=ui.correct+' '+perQuestion.toFixed(2)+' '+(french?'point(s). ':english?'points. ':'نقطة. ')+' '+fmtTime(st.seconds);feedback.style.background='#edf8ef';}
+  else{st.points=0;wrongCount++;feedback.textContent=ui.wrong+' '+String(q[1][right])+'. '+fmtTime(st.seconds);feedback.style.background='#fff0f0';}
+  card.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(j===right)b.classList.add('correct');else if(j===st.choice)b.classList.add('wrong');});
+  confirm.disabled=true;skip.disabled=true;
+  const detail=document.createElement('p');detail.style.cssText='margin:8px 0;font-weight:bold;color:#52677d;';
+  detail.textContent=ui.elapsed+' '+fmtTime(st.seconds)+' ('+st.seconds.toFixed(1)+' '+(french?'secondes':english?'seconds':'ثانية')+').' ;
+  feedback.appendChild(detail);
+  updateDashboard();
+  confirm.textContent=current===qs.length-1?'عرض التقرير النهائي':'السؤال التالي';
+  confirm.disabled=false;confirm.onclick=()=>{confirm.onclick=null;current++;renderQuestion();};
+ };
+ confirm.onclick=()=>record(false);
+ skip.onclick=()=>record(true);
+ function renderReport(){
+  if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
+  const score=state.reduce((sum,x)=>sum+x.points,0);
+  const done=correctCount+wrongCount+blankCount+pendingCount;
+  card.replaceChildren();timer.remove();feedback.remove();controls.remove();
+  dashboard.querySelector('.quiz-progress span').style.width='100%';
+  dashboard.querySelector('.quiz-progress').style.background='#dcefe1';
+  dashboard.querySelector('.quiz-dashboard-grid').innerHTML='<div class="quiz-metric"><span>النتيجة النهائية</span><b>'+score.toFixed(2)+' / 20</b></div><div class="quiz-metric"><span>صحيحة</span><b>'+correctCount+'</b></div><div class="quiz-metric"><span>خاطئة</span><b>'+wrongCount+'</b></div><div class="quiz-metric"><span>دون إجابة</span><b>'+blankCount+'</b></div>';
+  const report=document.createElement('section');report.className='quiz-result';
+  const heading=document.createElement('h3');heading.textContent=ui.report;
+  const result=document.createElement('div');result.className='result-score';result.textContent=score.toFixed(2)+' / 20';
+  const summary=document.createElement('p');summary.textContent=ui.total+': '+done+' / '+qs.length+'. '+ui.totalTime+': '+fmtTime(totalSeconds)+' ('+totalSeconds.toFixed(1)+' '+(french?'secondes':english?'seconds':'ثانية')+').' ;
+  const observations=document.createElement('p');observations.textContent=score>=16?ui.excellent:score>=10?ui.average:ui.weak;
+  report.append(heading,result,summary,observations);
+  const table=document.createElement('div');table.style.cssText='overflow-x:auto;margin-top:12px;';
+  const t=document.createElement('table');t.style.cssText='width:100%;border-collapse:collapse;text-align:center;background:#fff;';
+  const thead=document.createElement('thead'),hr=document.createElement('tr');
+  [ui.q,ui.your,ui.expected,ui.result,ui.score,ui.time].forEach(v=>{const th=document.createElement('th');th.textContent=v;th.style.cssText='padding:8px;border:1px solid #d8e1e9;background:#eaf0f6;';hr.appendChild(th);});thead.appendChild(hr);t.appendChild(thead);
+  const tbody=document.createElement('tbody');
+  state.forEach((st,i)=>{const tr=document.createElement('tr'),q=qs[i];const vals=[String(i+1),st.choice===null?(String(st.written||'').trim()||st.images.length?(french?'Réponse rédigée':english?'Written answer':'إجابة كتابية/صور مرفقة'):'—'):String(q[1][st.choice]),String(q[1][q[2]]),st.pending?(french?'À corriger':english?'Pending review':'في انتظار التصحيح'):st.choice===null?ui.unansweredVal:st.correct?ui.correctVal:ui.wrongVal,st.points.toFixed(2)+' / '+perQuestion.toFixed(2),fmtTime(st.seconds)];vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;td.style.cssText='padding:8px;border:1px solid #d8e1e9;line-height:1.6;';tr.appendChild(td);});tbody.appendChild(tr);});t.appendChild(tbody);table.appendChild(t);report.appendChild(table);
+  const writtenReport=document.createElement('section');writtenReport.className='quiz-written-report';const wrTitle=document.createElement('h4');wrTitle.textContent=french?'Réponses rédigées et photos jointes':english?'Written answers and attached photos':'الإجابات الكتابية والصور المرفقة';writtenReport.appendChild(wrTitle);
+  state.forEach((st,i)=>{if(!String(st.written||'').trim()&&!st.images.length)return;const block=document.createElement('div');block.className='quiz-written-report-item';const label=document.createElement('strong');label.textContent=(french?'Question ':english?'Question ':'السؤال ')+(i+1);block.appendChild(label);if(String(st.written||'').trim()){const txt=document.createElement('p');txt.textContent=st.written;block.appendChild(txt);}if(st.images.length){const imgs=document.createElement('div');imgs.className='quiz-photo-grid';st.images.forEach((src,j)=>{const im=document.createElement('img');im.src=src;im.alt=(french?'Photo ':english?'Photo ':'صورة ')+(j+1);im.className='quiz-report-photo';imgs.appendChild(im);});block.appendChild(imgs);}writtenReport.appendChild(block);});
+  if(writtenReport.children.length>1)report.appendChild(writtenReport);
+  const note=document.createElement('p');note.style.cssText='text-align:right;margin-top:12px;font-size:13px;';note.textContent=ui.note;report.appendChild(note);
+  area.appendChild(report);
+  const again=document.createElement('button');again.type='button';again.className='action-btn';again.textContent=ui.again;again.onclick=()=>buildQuiz(questions);area.appendChild(again);
+ }
+ renderQuestion();
 }
 
 function buildActivity(activity){
