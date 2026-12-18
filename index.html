@@ -2378,5 +2378,61 @@ window.MADRASATI_DIGITAL_SCHOOL.assignTerms=assignTerms;
 
 </script>
 
+<script id="madrasati-secondary-navigation-guard-2027">
+/* Reliable secondary navigation guard: keep the existing curriculum data and
+   make the common-core first year reachable without invoking a stream picker. */
+(function(){
+  'use strict';
+  const labels={10:'السنة الأولى ثانوي',11:'السنة الثانية ثانوي',12:'السنة الثالثة ثانوي',13:'السنة الرابعة ثانوي'};
+  Object.assign(gradeNames,labels);
+  const originalChooseGrade=window.chooseGrade;
+  window.chooseGrade=function(value){
+    const grade=Number(value);
+    if(grade!==10) return originalChooseGrade.call(this,grade);
+    currentGrade=10;
+    currentSubject='';
+    currentCategory='الكل';
+    if(typeof madrasatiSelectedStream!=='undefined') madrasatiSelectedStream=null;
+    const grid=document.getElementById('subjectsGrid');
+    const heading=document.getElementById('subjectsTitle');
+    if(!grid||!Array.isArray(subjects[10])) return originalChooseGrade.call(this,grade);
+    heading.textContent='مواد '+labels[10]+' — جذع مشترك';
+    grid.replaceChildren();
+    subjects[10].forEach(([name,icon,style])=>{
+      const card=document.createElement('button');
+      card.type='button'; card.className='tile subject-'+style;
+      const symbol=document.createElement('span'); symbol.className='symbol'; symbol.textContent=icon;
+      const title=document.createElement('strong'); title.textContent=typeof window.madrasatiSubjectDisplayName==='function'?window.madrasatiSubjectDisplayName(10,name):name;
+      const note=document.createElement('small'); note.textContent='دروس وتطبيقات واختبارات المادة';
+      card.append(symbol,title,note);
+      card.addEventListener('click',()=>window.chooseSubject(name));
+      grid.appendChild(card);
+    });
+    showScreen('subjects');
+  };
+  // Keep all secondary lesson sets independent and assign each lesson a stable
+  // trimester when no verified official term allocation exists in its record.
+  const originalChooseSubject=window.chooseSubject;
+  window.chooseSubject=function(subject){
+    const result=originalChooseSubject.call(this,subject);
+    if(Number(currentGrade)>=10 && Array.isArray(currentLessons)){
+      currentLessons.forEach((lesson,index)=>{
+        if(!lesson.trimester){
+          lesson.trimester=Math.min(3,Math.floor(index*3/Math.max(1,currentLessons.length))+1);
+          lesson.trimesterStatus='توزيع تنظيمي داخل التطبيق، وليس توزيعًا وزاريًا موثقًا';
+        }
+      });
+      const heading=document.getElementById('lessonsTitle');
+      if(heading && typeof heading.textContent==='string' && typeof madrasatiSelectedStream!=='undefined' && madrasatiSelectedStream){
+        const stream=(window.MADRASATI_STREAMS||{})[madrasatiSelectedStream];
+        if(stream && !heading.textContent.includes(stream.name)) heading.textContent+=' — شعبة '+stream.name;
+      }
+    }
+    return result;
+  };
+})();
+
+</script>
+
 </body>
 </html>
