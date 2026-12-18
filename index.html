@@ -3,78 +3,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مدرستي التفاعلية 2026 - المربي مروان سعنون</title>
+<title>مدرستي التفاعلية 2026 - المكتبة المدرسية الرقمية</title>
 <meta name="theme-color" content="#19364c">
 <style>
 *{box-sizing:border-box}
-:root{--navy:#172d49;--gold:#c99d3d;--ink:#243e5e;--soft:#f4f7fb;--green:#198447;--red:#c83b3b;--teal:#167d75}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top right,#fff 0,#edf4fb 42%,#f8f1df 100%);background-attachment:fixed;color:#19344b}
-header{background:linear-gradient(125deg,#101b31 0%,#243f62 62%,#345778 100%);color:#fff;padding:24px 14px;text-align:center;border-bottom:5px solid #d6ae55;box-shadow:0 4px 15px #0003}
-header h1{margin:0;font-size:26px;color:#f6d889}
-header p{margin:8px 0 0;font-size:14px}
-nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid #e6dfce}
-nav button,.back-btn,.action-btn{border:0;border-radius:10px;padding:10px 16px;background:#243c5b;color:white;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s}
-nav button:hover,.back-btn:hover,.action-btn:hover{background:#c99d3d;color:#101b31;transform:translateY(-2px)}
-main{max-width:1120px;margin:auto;padding:16px}
+:root{
+  --navy:#152a45;--gold:#c99d3d;--gold-light:#f6d889;--ink:#1e3553;
+  --soft:#f4f7fb;--green:#198447;--red:#c83b3b;--teal:#167d75;--paper:#fffdf7;
+}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top right,#fff 0,#e9f1fa 45%,#f6eedc 100%);background-attachment:fixed;color:var(--ink)}
+header{background:linear-gradient(125deg,#0f1c30 0%,#1f395b 62%,#2d4f73 100%);color:#fff;padding:22px 14px;text-align:center;border-bottom:5px solid var(--gold);box-shadow:0 4px 18px #0004}
+header h1{margin:0;font-size:26px;color:var(--gold-light)}
+header p{margin:6px 0 0;font-size:14px;opacity:.95}
+nav{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:11px;background:#ffffffef;backdrop-filter:blur(10px);border-bottom:1px solid #e2dac6}
+nav button,.back-btn,.action-btn,.page-btn{border:0;border-radius:10px;padding:10px 16px;background:#203a59;color:#fff;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s}
+nav button:hover,.back-btn:hover,.action-btn:hover,.page-btn:hover:not(:disabled){background:var(--gold);color:#101b31;transform:translateY(-2px)}
+.page-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+main{max-width:1100px;margin:auto;padding:16px}
 .screen{display:none!important}
 .screen.active{display:block!important}
-.heading{text-align:center;color:#203d60;margin:14px 0 20px;font-size:24px;font-weight:800}
-.heading:after{content:"";display:block;width:80px;height:4px;border-radius:8px;background:linear-gradient(90deg,#d7b45e,#f0dda7);margin:8px auto 0}
-.subheading{text-align:center;color:#8b6725;margin:6px 0 20px;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:15px}
-.tile{font:inherit;color:#1e3553;width:100%;border:1px solid #d8dfeb;border-radius:18px;padding:18px 12px;background:linear-gradient(145deg,#fff,#f0f4fa);box-shadow:0 6px 16px #172b4614;text-align:center;cursor:pointer;transition:.2s;min-height:130px}
-.tile:hover{transform:translateY(-4px);box-shadow:0 10px 22px #172b4625;border-color:#c99d3d}
+.heading{text-align:center;color:#1d395c;margin:12px 0 18px;font-size:24px;font-weight:800}
+.heading:after{content:"";display:block;width:85px;height:4px;border-radius:8px;background:linear-gradient(90deg,#d7b45e,#f0dda7);margin:8px auto 0}
+.subheading{text-align:center;color:#825f1f;margin:4px 0 18px;font-weight:bold;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+.tile{font:inherit;color:var(--ink);width:100%;border:1px solid #d5deea;border-radius:18px;padding:18px 12px;background:linear-gradient(145deg,#fff,#eef3f9);box-shadow:0 6px 16px #172b4614;text-align:center;cursor:pointer;transition:.22s;min-height:132px}
+.tile:hover{transform:translateY(-4px);box-shadow:0 12px 24px #172b4626;border-color:var(--gold)}
 .tile .symbol{font-size:40px;display:block;margin-bottom:8px}
 .tile strong{font-size:16px;display:block}
-.tile small{color:#63748b;display:block;margin-top:4px}
-.panel{background:#fff;border-radius:18px;padding:clamp(14px,3vw,24px);margin:14px 0;box-shadow:0 6px 20px #00000010;line-height:1.95;border:1px solid #e6dfd0}
-.lesson-card{background:#fff;padding:16px 18px;border-radius:14px;margin:12px 0;border-right:6px solid #d3a74e;box-shadow:0 4px 12px #0001;cursor:pointer;transition:.2s}
-.lesson-card:hover{background:#fff9e9;transform:translateX(-4px)}
-.lesson-card strong{color:#254563;font-size:17px;display:block}
-.lesson-card .meta{font-size:13px;color:#718094;margin-top:6px}
-.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#e8eff7;color:#203d60;margin-left:6px}
+.tile small{color:#5e7087;display:block;margin-top:4px}
+.panel{background:#fff;border-radius:18px;padding:clamp(14px,3vw,24px);margin:14px 0;box-shadow:0 6px 20px #00000010;line-height:1.9;border:1px solid #e6dfd0}
+.lesson-card{background:#fff;padding:16px 18px;border-radius:14px;margin:12px 0;border-right:6px solid var(--gold);box-shadow:0 4px 12px #0001;cursor:pointer;transition:.2s}
+.lesson-card.ltr-card{direction:ltr;text-align:left;border-right:1px solid #e6dfd0;border-left:6px solid var(--gold)}
+.lesson-card:hover{background:#fff9ea;transform:translateX(-3px)}
+.lesson-card.ltr-card:hover{transform:translateX(3px)}
+.lesson-card strong{color:#203d60;font-size:17px;display:block}
+.lesson-card .meta{font-size:13px;color:#6c7b90;margin-top:6px}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#e8eff7;color:#203d60;margin:0 4px}
 .badge-gold{background:#fff3d1;color:#8a641b;border:1px solid #e1c77f}
 
-/* تنسيق الدروس المعمقة */
-.lesson-hero{background:linear-gradient(135deg,#f8fbff,#fff7e4);border:2px solid #d6b56d;border-radius:18px;padding:20px;text-align:center;margin-bottom:20px}
-.lesson-hero .hero-icon{font-size:52px}
-.lesson-hero h2{margin:8px 0;color:#1b3554}
-.sec-box{margin:18px 0;padding:16px 18px;border-radius:14px;border:1px solid #dce5ef;background:#f9fbfd}
-.sec-box h3{margin:0 0 10px;color:#1d4268;border-bottom:2px solid #e6dfd0;padding-bottom:6px;font-size:19px}
-.sec-situation{background:#fff9ec;border-right:6px solid #e5a52d}
-.sec-experiment{background:#eefaf8;border-right:6px solid #167d75}
-.sec-summary{background:#edf7ed;border-right:6px solid #209a43}
-.sec-table table{width:100%;border-collapse:collapse;margin:12px 0;text-align:center;background:#fff}
-.sec-table th,.sec-table td{border:1px solid #b9c9d7;padding:10px;font-size:15px}
-.sec-table th{background:#203a59;color:#fff}
-.sec-svg{text-align:center;background:#fff;border:1px dashed #b9c9d7;border-radius:12px;padding:14px;margin:12px 0;overflow-x:auto}
-.sec-svg svg{max-width:100%;height:auto}
+/* ========== الكتاب التفاعلي (تصفح الصفحات) ========== */
+.book-shell{perspective:1600px;margin:16px 0}
+.book-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#1a3352;color:#fff;padding:12px 18px;border-radius:16px 16px 0 0;border-bottom:3px solid var(--gold)}
+.book-toolbar .book-title{font-weight:bold;color:var(--gold-light);font-size:16px}
+.book-toolbar .page-indicator{font-size:14px;background:#ffffff1f;padding:4px 12px;border-radius:20px}
+.book-page-wrap{position:relative;background:var(--paper);border:2px solid #d5c7a8;border-top:0;border-radius:0 0 18px 18px;box-shadow:0 16px 36px #152a4528, inset 0 0 40px #e8ddc040;min-height:420px;overflow:hidden;cursor:pointer}
+.book-page{padding:clamp(20px,4vw,38px);line-height:2;font-size:16.5px;color:#1d344e;animation:pageTurnIn .42s cubic-bezier(.22,.61,.36,1)}
+@keyframes pageTurnIn{
+  from{opacity:0;transform:rotateY(-12deg) translateX(-18px) scale(.985)}
+  to{opacity:1;transform:rotateY(0) translateX(0) scale(1)}
+}
+.book-page h2{margin-top:0;color:#193556;font-size:23px;border-bottom:2px dashed #d8be7d;padding-bottom:8px}
+.book-page h3{color:#166c65;font-size:19px;margin:16px 0 8px}
+.book-page p{margin:10px 0}
+.book-page ul,.book-page ol{padding-inline-start:24px;margin:10px 0}
+.book-page .page-hint{margin-top:24px;padding-top:10px;border-top:1px dashed #d9cfb6;font-size:13px;color:#827559;text-align:center}
+.book-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 
-/* نظام الاختبار التفاعلي */
-.quiz-header{background:linear-gradient(120deg,#203a59,#315779);color:#fff;border-radius:16px;padding:15px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px;text-align:center}
-.quiz-stat b{display:block;font-size:22px;color:#f7d98c}
-.quiz-q{background:#f4f8fc;border:1px solid #d4e0eb;border-radius:14px;padding:16px;margin:14px 0}
-.quiz-q strong{display:block;font-size:17px;color:#1d3550;margin-bottom:10px}
-.answer{display:block;width:100%;text-align:right;margin:8px 0;padding:12px 14px;border:1px solid #cbd8e4;border-radius:10px;background:#fff;cursor:pointer;font-size:15px;color:#19344b;transition:.15s}
-.answer:hover:not(:disabled){background:#fff8e8;border-color:#c99d3d}
-.answer.correct{background:#d9f5e2!important;border:2px solid #209a4b!important;color:#12652d!important;font-weight:bold}
-.answer.wrong{background:#ffe3e3!important;border:2px solid #d33!important;color:#a00!important}
-.explain{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.7;display:none}
-.explain.show{display:block}
-.explain.ok{background:#e8f8ed;color:#165b2b;border-right:4px solid #209a4b}
-.explain.bad{background:#fff0f0;color:#8e1f1f;border-right:4px solid #d33}
+/* عناصر الجمال والرسوم داخل الصفحات */
+.illo{background:#ffffff;border:2px solid #dce5f0;border-radius:16px;padding:14px;margin:16px auto;text-align:center;box-shadow:0 6px 16px #18304d0d;max-width:680px}
+.illo svg{max-width:100%;height:auto;display:block;margin:auto}
+.illo figcaption{font-size:13.5px;color:#4f647d;margin-top:8px;font-weight:bold}
+.info-table{width:100%;border-collapse:collapse;margin:14px 0;text-align:center;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px #0001}
+.info-table th,.info-table td{border:1px solid #c3d1df;padding:10px 12px;font-size:15px}
+.info-table th{background:#1f3a59;color:#fff}
+.info-table tr:nth-child(even) td{background:#f7faff}
+.highlight-box{background:#fff8e6;border:1px solid #e6c980;border-inline-start:6px solid var(--gold);border-radius:12px;padding:14px 16px;margin:14px 0}
+.fact-box{background:#edf8f6;border:1px solid #a9ddd6;border-inline-start:6px solid var(--teal);border-radius:12px;padding:14px 16px;margin:14px 0}
+.rule-box{background:#edf7ed;border:1px solid #b5dfb9;border-inline-start:6px solid var(--green);border-radius:12px;padding:14px 16px;margin:14px 0}
+
+/* ========== التمارين التفاعلية (10 أسئلة فأكثر) ========== */
+.quiz-header{background:linear-gradient(120deg,#1f3a59,#2f5678);color:#fff;border-radius:16px;padding:14px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px;text-align:center}
+.quiz-stat b{display:block;font-size:21px;color:var(--gold-light)}
+.quiz-q{background:#f5f8fc;border:1px solid #d4e0eb;border-radius:14px;padding:16px;margin:14px 0}
+.quiz-q strong{display:block;font-size:16.5px;color:#1d3550;margin-bottom:10px}
+.answer{display:block;width:100%;text-align:start;margin:8px 0;padding:12px 14px;border:1px solid #cbd8e4;border-radius:10px;background:#fff;cursor:pointer;font-size:15px;color:#19344b;transition:.15s}
+.answer:hover:not(:disabled){background:#fff8e8;border-color:var(--gold)}
+.answer.correct{background:#d7f5e1!important;border:2px solid #1e9446!important;color:#0e5c28!important;font-weight:bold}
+.answer.wrong{background:#ffe1e1!important;border:2px solid #cc3333!important;color:#990000!important}
+.feedback-msg{margin-top:8px;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.6;display:none}
+.feedback-msg.show{display:block}
+.feedback-msg.ok{background:#e7f8ec;color:#145b2a;border-inline-start:4px solid #1e9446}
+.feedback-msg.bad{background:#fff0f0;color:#8e1f1f;border-inline-start:4px solid #cc3333}
 .score-box{text-align:center;background:linear-gradient(145deg,#fff9e8,#fff);border:2px solid #d8b65f;border-radius:16px;padding:18px;margin-top:18px}
-.score-box .big{font-size:34px;font-weight:900;color:#203d60}
+.score-box .big{font-size:32px;font-weight:900;color:#203d60}
 
 /* السبورة التفاعلية */
 .board-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px}
 #boardCanvas{width:100%;height:420px;border:3px solid #1d3a5c;border-radius:14px;background:#fff;touch-action:none;cursor:crosshair;display:block}
 
-footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;padding:18px;font-size:14px}
-@media(max-width:520px){
+footer{margin-top:34px;background:#162942;color:#f5d990;text-align:center;padding:18px;font-size:14px}
+@media(max-width:560px){
   header h1{font-size:21px}
-  .sec-table th,.sec-table td{padding:7px;font-size:13px}
-  #boardCanvas{height:320px}
+  .info-table th,.info-table td{padding:7px;font-size:13px}
+  #boardCanvas{height:300px}
 }
 </style>
 </head>
@@ -82,7 +103,7 @@ footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;paddin
 
 <header>
   <h1>📚 مدرستي التفاعلية 2026</h1>
-  <p>منصة التعلم الشاملة المتوافقة مع البرامج الرسمية التونسية — ابتدائي • إعدادي • ثانوي</p>
+  <p>المكتبة المدرسية الرقمية — دروس مصوّرة بنظام تصفّح الكتاب • تمارين تفاعلية (10 أسئلة لكل درس)</p>
   <p style="color:#f6d889;font-weight:bold;margin-top:6px">إعداد المربي مروان سعنون</p>
 </header>
 
@@ -95,44 +116,35 @@ footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;paddin
 </nav>
 
 <main>
-  <!-- الشاشة الرئيسية -->
   <section id="home" class="screen active">
     <h2 class="heading">🌟 اختر المستوى الدراسي</h2>
-    <p class="subheading">تعمل بدون إنترنت بالكامل • دروس معمقة • رسوم SVG • اختبارات معلّلة</p>
+    <p class="subheading">تعمل دون إنترنت بالكامل • كل درس مقسّم إلى صفحات كالكتاب • لغات المواد محترمة 100%</p>
     <div class="grid" id="gradesGrid"></div>
   </section>
 
-  <!-- شاشة المواد -->
   <section id="subjects" class="screen">
     <button class="back-btn" type="button" onclick="showScreen('home')">↩ العودة إلى المستويات</button>
     <h2 class="heading" id="subjectsTitle">مواد المستوى</h2>
     <div class="grid" id="subjectsGrid"></div>
   </section>
 
-  <!-- شاشة قائمة الدروس -->
   <section id="lessons" class="screen">
     <button class="back-btn" type="button" onclick="goSubjects()">↩ العودة إلى المواد</button>
     <h2 class="heading" id="lessonsTitle">قائمة الدروس</h2>
     <div id="lessonsList"></div>
   </section>
 
-  <!-- شاشة الدرس والاختبار -->
   <section id="content" class="screen">
-    <button class="back-btn" type="button" onclick="goLessons()">↩ العودة إلى قائمة الدروس</button>
-    <div id="lessonBody"></div>
-    <div id="quizArea" class="panel"></div>
-    <div style="text-align:center;margin-top:16px">
-      <button class="action-btn" type="button" onclick="goLessons()">📚 بقية الدروس</button>
-      <button class="action-btn" type="button" onclick="showScreen('home')">🏠 الرئيسية</button>
-    </div>
+    <button class="back-btn" type="button" id="contentBackBtn" onclick="goLessons()">↩ العودة إلى الدروس</button>
+    <div id="bookContainer" class="book-shell"></div>
+    <div id="quizArea" class="panel" style="display:none"></div>
   </section>
 
-  <!-- السبورة التفاعلية -->
   <section id="board" class="screen">
     <h2 class="heading">🎨 السبورة التفاعلية</h2>
     <div class="panel">
       <div class="board-tools">
-        <label>اللون: <input type="color" id="penColor" value="#172d49"></label>
+        <label>اللون: <input type="color" id="penColor" value="#152a45"></label>
         <label>السمك: <input type="range" id="penSize" min="2" max="22" value="5"></label>
         <button class="action-btn" type="button" onclick="setEraser(false)">✏️ قلم</button>
         <button class="action-btn" type="button" onclick="setEraser(true)">🧽 ممحاة</button>
@@ -143,7 +155,6 @@ footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;paddin
     </div>
   </section>
 
-  <!-- سجل التقدم -->
   <section id="progress" class="screen">
     <h2 class="heading">🏆 سجل التقدم والإنجازات</h2>
     <div class="panel" id="progressBody"></div>
@@ -173,157 +184,299 @@ const GRADES = [
 ];
 
 const SUBJECTS = {
-  1:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["قراءة","📖"]],
-  2:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["قراءة","📖"]],
-  3:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["قراءة","📖"]],
-  4:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["قواعد اللغة","📝"]],
-  5:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["التاريخ","🏺"]],
-  6:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["قواعد اللغة","📝"]],
-  7:[["رياضيات","🔢"],["علوم الحياة والأرض","🧬"],["الفيزياء","⚡"]],
-  8:[["رياضيات","🔢"],["الفيزياء","⚡"],["التاريخ","🏺"]],
-  9:[["رياضيات","🔢"],["علوم الحياة والأرض","🧬"],["الفيزياء","⚡"]],
-  10:[["رياضيات","🔢"],["الفيزياء والكيمياء","🧪"],["علوم الحياة والأرض","🧬"]]
+  1:[["رياضيات","🔢","ar"],["إيقاظ علمي","🔬","ar"],["قراءة","📖","ar"]],
+  2:[["رياضيات","🔢","ar"],["إيقاظ علمي","🔬","ar"],["قراءة","📖","ar"]],
+  3:[["رياضيات","🔢","ar"],["إيقاظ علمي","🔬","ar"],["Français","🇫🇷","fr"]],
+  4:[["رياضيات","🔢","ar"],["قواعد اللغة","📝","ar"],["Français","🇫🇷","fr"],["English","🇬🇧","en"]],
+  5:[["رياضيات","🔢","ar"],["إيقاظ علمي","🔬","ar"],["التاريخ","🏺","ar"],["Français","🇫🇷","fr"]],
+  6:[["رياضيات","🔢","ar"],["إيقاظ علمي","🔬","ar"],["قواعد اللغة","📝","ar"],["Français","🇫🇷","fr"],["English","🇬🇧","en"]],
+  7:[["رياضيات","🔢","ar"],["علوم الحياة والأرض","🧬","ar"],["Français","🇫🇷","fr"]],
+  8:[["رياضيات","🔢","ar"],["الفيزياء","⚡","ar"],["English","🇬🇧","en"]],
+  9:[["رياضيات","🔢","ar"],["علوم الحياة والأرض","🧬","ar"],["Français","🇫🇷","fr"]],
+  10:[["رياضيات","🔢","ar"],["الفيزياء والكيمياء","🧪","ar"],["English","🇬🇧","en"]]
 };
 
-// ==================== دوال بناء المحتوى ====================
-function hero(title, icon, meta){
-  return `<div class="lesson-hero"><div class="hero-icon">${icon}</div><h2>${title}</h2><div>${meta}</div></div>`;
-}
-function box(title, content, cls=""){
-  return `<div class="sec-box ${cls}"><h3>${title}</h3>${content}</div>`;
-}
-
-// ==================== بنك الدروس المدمجة بالكامل ====================
+// ==================== المكتبة المدرسية (دروس طويلة، مصوّرة بـ SVG، مقسّمة إلى صفحات، بدون مصطلحات بيداغوجية) ====================
 const LESSONS = {
-  "1|رياضيات": [
-    {
-      title: "الأعداد من 0 إلى 9: العدّ والمقارنة",
-      category: "الثلاثي الأول — أساسي",
-      body: hero("الأعداد من 0 إلى 9", "🔢", "<span class='badge badge-gold'>السنة الأولى ابتدائي</span><span class='badge'>رياضيات</span>") +
-        box("1. الوضعية الاستكشافية", "<p>في محفظة سلمى 4 أقلام زرقاء و3 أقلام حمراء. كم عدد كل الأقلام في محفظة سلمى؟</p>", "sec-situation") +
-        box("2. الشرح والجدول", `<div class="sec-table"><table><tr><th>العدد</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><th>الرمز</th><td>⚪</td><td>1️⃣</td><td>2️⃣</td><td>3️⃣</td><td>4️⃣</td><td>5️⃣</td><td>6️⃣</td><td>7️⃣</td><td>8️⃣</td><td>9️⃣</td></tr></table></div><p>نرتب الأعداد تصاعدياً من الأصغر (0) إلى الأكبر (9).</p>`) +
-        box("3. الخلاصة", "<p>لكل مجموعة عدد يمثل عناصرها. المقارنة تكون باستعمال الرموز: أصغر (&lt;)، أكبر (&gt;)، يساوي (=).</p>", "sec-summary"),
-      quiz: [
-        ["كم يساوي 4 + 3؟", ["6", "7", "8", "5"], 1, "عند جمع 4 أقلام و3 أقلام نحصل على 7 أقلام."],
-        ["أي عدد أكبر من 6 وأصغر من 8؟", ["5", "7", "9", "4"], 1, "العدد المحصور بين 6 و8 هو 7."]
-      ]
-    }
-  ],
-  "1|إيقاظ علمي": [
-    {
-      title: "الحواس الخمس ووظائفها",
-      category: "الثلاثي الأول",
-      body: hero("الحواس الخمس", "👀", "<span class='badge badge-gold'>السنة الأولى ابتدائي</span>") +
-        box("1. الجدول التوضيحي", `<div class="sec-table"><table><tr><th>الحاسة</th><th>العضو</th><th>الوظيفة</th></tr><tr><td>البصر</td><td>العين</td><td>رؤية الألوان والأشكال</td></tr><tr><td>السمع</td><td>الأذن</td><td>سماع الأصوات</td></tr><tr><td>الشم</td><td>الأف</td><td>تمييز الروائح</td></tr><tr><td>الذوق</td><td>اللسان</td><td>تذوق الأطعمة</td></tr><tr><td>اللمس</td><td>الجلد</td><td>الإحساس بالحرارة والبرودة</td></tr></table></div>`) +
-        box("2. الخلاصة", "<p>نحافظ على حواسنا بالنظافة وتجنب الضجيج والأضواء القوية والأجسام الحادة.</p>", "sec-summary"),
-      quiz: [
-        ["ما العضو المسؤول عن حاسة السمع؟", ["العين", "الأذن", "اللسان", "الأنف"], 1, "الأذن هي عضو حاسة السمع."],
-        ["بأي حاسة نميز طعم السكر والملح؟", ["اللمس", "الشم", "الذوق", "البصر"], 2, "اللسان هو عضو حاسة الذوق."]
-      ]
-    }
-  ],
-  "2|رياضيات": [
-    {
-      title: "الأعداد ذات رقمين: العشرات والآحاد",
-      category: "الثلاثي الأول",
-      body: hero("العشرات والآحاد", "🧮", "<span class='badge badge-gold'>السنة الثانية ابتدائي</span>") +
-        box("1. الشرح", "<p>العدد <b>34</b> يتكون من <b>4 آحاد</b> و<b>3 عشرات</b> (أي 30 + 4).</p>") +
-        box("2. الخلاصة", "<p>كل 10 وحدات تكون 1 عشرة. نكتب الآحاد على اليمين والعشرات على اليسار.</p>", "sec-summary"),
-      quiz: [
-        ["في العدد 57، ما رقم العشرات؟", ["7", "5", "57", "12"], 1, "رقم العشرات في 57 هو 5 وقيمته 50."],
-        ["كم يساوي 3 عشرات + 6 آحاد؟", ["63", "36", "9", "306"], 1, "3 عشرات = 30، مع 6 آحاد يكون الناتج 36."]
-      ]
-    }
-  ],
-  "3|رياضيات": [
-    {
-      title: "الضرب والجمع المتكرر",
-      category: "الثلاثي الثاني",
-      body: hero("مفهوم الضرب", "✖️", "<span class='badge badge-gold'>السنة الثالثة ابتدائي</span>") +
-        box("1. الوضعية", "<p>في كل علبة 6 أقلام. اشترى أحمد 4 علب. كم قلماً اشترى؟</p>", "sec-situation") +
-        box("2. الشرح", "<p>بدلاً من الجمع المتكرر: 6 + 6 + 6 + 6 = 24، نختصر بالضرب: <b>6 × 4 = 24</b>.</p>") +
-        box("3. الخلاصة", "<p>الضرب عملية تبديلية: 6 × 4 = 4 × 6 = 24.</p>", "sec-summary"),
-      quiz: [
-        ["كم يساوي 7 × 3؟", ["10", "21", "24", "18"], 1, "7 + 7 + 7 = 21."],
-        ["الكتابة الضربية للجمع 5 + 5 + 5 + 5 هي:", ["5 × 3", "5 × 4", "5 × 5", "4 + 5"], 1, "العدد 5 تكرر 4 مرات."]
-      ]
-    }
-  ],
-  "4|قواعد اللغة": [
-    {
-      title: "الجملة الفعلية: الفعل والفاعل",
-      category: "النحو — الثلاثي الأول",
-      body: hero("الجملة الفعلية", "📝", "<span class='badge badge-gold'>السنة الرابعة ابتدائي</span>") +
-        box("1. الأمثلة", "<p><b>رَسَمَ</b> التلميذُ لوحةً. — <b>يَكْتُبُ</b> الطّفلُ الدّرسَ.</p>") +
-        box("2. الخلاصة", "<p>تبدأ الجملة الفعلية بـ<b>فعل</b> (يدل على حدث مقترن بزمن)، ويأتي بعده <b>فاعل</b> مرفوع يدل على من قام بالفعل.</p>", "sec-summary"),
-      quiz: [
-        ["ما نوع الجملة: 'يقرأُ كريمٌ الكتابَ'؟", ["جملة اسمية", "جملة فعلية", "شبه جملة"], 1, "لأنها تبدأ بفعل مضارع وهو (يقرأُ)."],
-        ["أين الفاعل في جملة 'نجحَ التّلميذُ'؟", ["نجحَ", "التّلميذُ"], 1, "التلميذُ هو من قام بفعل النجاح وهو مرفوع بالضمة."]
-      ]
-    }
-  ],
+  // ---------------- 5ème: إيقاظ علمي ----------------
   "5|إيقاظ علمي": [
     {
+      lang: "ar",
       title: "الدارة الكهربائية البسيطة: النواقل والعوازل",
-      category: "الثلاثي الأول — درس وتجربة",
-      body: hero("الدارة الكهربائية البسيطة", "⚡", "<span class='badge badge-gold'>السنة الخامسة ابتدائي</span><span class='badge'>الإيقاظ العلمي</span>") +
-        box("1. الوضعية الاستكشافية", "<p>أراد أمين إضاءة مصباح صغير باستخدام بطارية وأسلاك توصيل، لكن المصباح لم يضئ عندما وضع قطعة من البلاستيك بين طرفي السلك. لماذا؟</p>", "sec-situation") +
-        box("2. التجربة العلمية", "<p><b>الأدوات:</b> بطارية 4.5V، مصباح صغير، أسلاك توصيل، قاطعة، مواد للاختبار (مسمار حديدي، مسطرة بلاستيكية، قطعة خشب، شريط ألمنيوم).</p><p><b>الملاحظة:</b> يضيء المصباح مع المعادن وينطفئ مع البلاستيك والخشب الجاف.</p>", "sec-experiment") +
-        box("3. مخطط توضيحي (SVG)", `<div class="sec-svg"><svg width="360" height="160" viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="25" width="240" height="105" fill="none" stroke="#172d49" stroke-width="4" rx="6"/><circle cx="180" cy="25" r="17" fill="#fff3c4" stroke="#c99d3d" stroke-width="3"/><text x="180" y="30" text-anchor="middle" font-size="14">💡</text><rect x="145" y="118" width="70" height="24" fill="#203a59" rx="4"/><text x="180" y="135" text-anchor="middle" font-size="12" fill="#fff">بطارية + −</text></svg></div>`) +
-        box("4. جدول التصنيف", `<div class="sec-table"><table><tr><th>النواقل الكهربائية</th><th>العوازل الكهربائية</th></tr><tr><td>النحاس، الحديد، الألمنيوم</td><td>البلاستيك، المطاط، الخشب الجاف، الزجاج</td></tr></table></div>`) +
-        box("5. الخلاصة", "<p>يمر التيار الكهربائي فقط عندما تكون الدارة <b>مغلقة</b> ومكوّنة من مواد ناقلة.</p>", "sec-summary"),
+      subtitle: "رحلة ممتعة داخل عالم الكهرباء والطاقة",
+      pages: [
+        `<h2>⚡ عالم الكهرباء حولنا</h2>
+         <p>عندما نضغط على زر الإنارة في غرفتنا، يضيء المصباح فوراً! وعندما نشغّل التلفاز أو الثلاجة أو الحاسوب، نعتمد جميعاً على <b>التيار الكهربائي</b> الذي يسري في أسلاك مخفية داخل الجدران.</p>
+         <figure class="illo">
+           <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg">
+             <rect x="10" y="10" width="500" height="180" rx="18" fill="#eef6ff" stroke="#bfd6f0" stroke-width="2"/>
+             <circle cx="95" cy="95" r="46" fill="#fff3c4" stroke="#e2a829" stroke-width="4"/>
+             <text x="95" y="106" text-anchor="middle" font-size="38">💡</text>
+             <text x="95" y="165" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3553">المصباح</text>
+             <circle cx="260" cy="95" r="46" fill="#e6f7f5" stroke="#167d75" stroke-width="4"/>
+             <text x="260" y="106" text-anchor="middle" font-size="38">🔋</text>
+             <text x="260" y="165" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3553">البطارية</text>
+             <circle cx="425" cy="95" r="46" fill="#fdecec" stroke="#c83b3b" stroke-width="4"/>
+             <text x="425" y="106" text-anchor="middle" font-size="38">🔘</text>
+             <text x="425" y="165" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3553">القاطعة</text>
+             <line x1="141" y1="95" x2="214" y2="95" stroke="#1f3a59" stroke-width="5" stroke-dasharray="8 6"/>
+             <line x1="306" y1="95" x2="379" y2="95" stroke="#1f3a59" stroke-width="5" stroke-dasharray="8 6"/>
+           </svg>
+           <figcaption>العناصر الأساسية التي تكوّن دارة كهربائية بسيطة</figcaption>
+         </figure>
+         <div class="highlight-box"><b>فكرة سريعة:</b> لكي يعمل أي جهاز كهربائي صغير، نحتاج إلى مسار مغلق بالكامل يسمح للكهرباء بالدوران دون انقطاع.</div>`,
+
+        `<h2>🔌 كيف نركّب الدارة الكهربائية؟</h2>
+         <p>لكي يضيء المصباح الصغير بوضوح، نربط قطبي <b>البطارية</b> (القطب الموجب + والقطب السالب −) بالمصباح عبر <b>أسلاك التوصيل النحاسية</b>، ونضيف <b>قاطعة</b> للتحكم في الإضاءة والانطفاء.</p>
+         <figure class="illo">
+           <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+             <rect x="65" y="38" width="370" height="145" rx="14" fill="none" stroke="#1f3a59" stroke-width="7"/>
+             <circle cx="250" cy="38" r="28" fill="#ffe66d" stroke="#d99b1e" stroke-width="4"/>
+             <text x="250" y="48" text-anchor="middle" font-size="26">💡</text>
+             <rect x="200" y="162" width="100" height="38" rx="8" fill="#152a45"/>
+             <text x="250" y="186" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">− بطارية +</text>
+             <rect x="415" y="92" width="40" height="38" rx="6" fill="#167d75"/>
+             <text x="435" y="116" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">ON</text>
+             <text x="250" y="115" text-anchor="middle" font-size="16" font-weight="bold" fill="#198447">✅ دارة مغلقة = المصباح يضيء</text>
+           </svg>
+           <figcaption>مخطط الدارة الكهربائية المغلقة أثناء مرور التيار</figcaption>
+         </figure>
+         <ul>
+           <li><b>المصباح:</b> يحوّل الطاقة الكهربائية إلى ضوء (وقليل من الحرارة).</li>
+           <li><b>البطارية:</b> هي المولّد الذي يدفع التيار الكهربائي داخل الأسلاك.</li>
+           <li><b>القاطعة:</b> تفتح الدارة فينقطع التيار، أو تغلقها فيمر التيار ويضيء المصباح.</li>
+         </ul>`,
+
+        `<h2>🧲 النواقل والعوازل الكهربائية</h2>
+         <p>ليست كل المواد تسمح بمرور الكهرباء! فبعض المواد تنقل التيار بسهولة وتسمى <b>نواقل كهربائية</b>، وبعضها تمنع مروره تماماً وتسمى <b>عوازل كهربائية</b>.</p>
+         <figure class="illo">
+           <svg viewBox="0 0 520 175" xmlns="http://www.w3.org/2000/svg">
+             <rect x="14" y="14" width="236" height="147" rx="14" fill="#e8f8ed" stroke="#1e9446" stroke-width="3"/>
+             <text x="132" y="45" text-anchor="middle" font-size="17" font-weight="bold" fill="#12652d">✅ مواد ناقلة</text>
+             <text x="132" y="80" text-anchor="middle" font-size="15" fill="#1e3553">النحاس • الحديد</text>
+             <text x="132" y="110" text-anchor="middle" font-size="15" fill="#1e3553">الألمنيوم • الفضة</text>
+             <text x="132" y="140" text-anchor="middle" font-size="13" fill="#165b2b">تسمح بمرور التيار الكهربائي</text>
+
+             <rect x="270" y="14" width="236" height="147" rx="14" fill="#fff0f0" stroke="#c83b3b" stroke-width="3"/>
+             <text x="388" y="45" text-anchor="middle" font-size="17" font-weight="bold" fill="#9c1f1f">⛔ مواد عازلة</text>
+             <text x="388" y="80" text-anchor="middle" font-size="15" fill="#1e3553">البلاستيك • المطاط</text>
+             <text x="388" y="110" text-anchor="middle" font-size="15" fill="#1e3553">الخشب الجاف • الزجاج</text>
+             <text x="388" y="140" text-anchor="middle" font-size="13" fill="#8e1f1f">تمنع مرور التيار وتحمينا</text>
+           </svg>
+           <figcaption>الفرق الواضح بين المواد الناقلة والمواد العازلة للكهرباء</figcaption>
+         </figure>
+         <div class="fact-box"><b>هل تعلم؟</b> تُغلَّف الأسلاك الكهربائية النحاسية بطبقة من البلاستيك لأن النحاس ناقل ممتاز، بينما البلاستيك عازل يحمينا من الصعق الكهربائي عند لمس السلك.</div>`,
+
+        `<h2>🛡️ قواعد السلامة والوقاية</h2>
+         <p>الكهرباء صديقتنا المفيدة، لكنها تصبح خطيرة جداً إذا أسأنا استخدامها. لذلك نحترم القواعد التالية دائماً:</p>
+         <ol>
+           <li>لا نلمس أبداً المقابس أو الأسلاك الكهربائية وأيدينا <b>مبللة بالماء</b>، لأن الماء المالح أو العادي ينقل الكهرباء.</li>
+           <li>لا ندخل أشياء معدنية مثل المفاتيح أو المقص داخل المقابس الكهربائية.</li>
+           <li>نُخبر الكبار فوراً عند ملاحظة سلك مكشوف أو مقبس مكسور.</li>
+           <li>نستعمل البطاريات الصغيرة فقط في تجاربنا، ولا نستخدم كهرباء المنزل أبداً.</li>
+         </ol>
+         <div class="rule-box"><b>تذكّر:</b> الدارة المغلقة المصنوعة من مواد ناقلة تسمح بمرور التيار الكهربائي فيضيء المصباح، أما الدارة المفتوحة أو التي تحتوي على عازل فينقطع فيها التيار.</div>`
+      ],
       quiz: [
-        ["أي مادة تُعد ناقلة للكهرباء؟", ["المطاط", "الخشب الجاف", "النحاس", "البلاستيك"], 2, "النحاس معدن يسمح بمرور التيار الكهربائي."],
-        ["ما وظيفة القاطعة؟", ["إنتاج الكهرباء", "فتح الدارة وغلقها", "عزل الأسلاك"], 1, "القاطعة تتحكم في مرور التيار بفتح الدارة أو غلقها."]
+        ["ما هو دور البطارية في الدارة الكهربائية البسيطة؟", ["تخزين الماء", "توليد التيار الكهربائي", "تغليف الأسلاك", "إطفاء المصباح"], 1],
+        ["أي مادة من المواد التالية تُعد ناقلة للكهرباء؟", ["البلاستيك", "المطاط", "النحاس", "الخشب الجاف"], 2],
+        ["متى يضيء المصباح في الدارة الكهربائية؟", ["عندما تكون الدارة مفتوحة", "عندما تكون الدارة مغلقة وبها نواقل", "عند نزع أحد الأسلاك", "عند وضع قطعة بلاستيك في الدارة"], 1],
+        ["ما وظيفة القاطعة في الدارة الكهربائية؟", ["فتح الدارة وغلقها", "زيادة حجم البطارية", "تحويل البلاستيك إلى معدن", "إنتاج الضوء مباشرة"], 0],
+        ["لماذا تُغلَّف الأسلاك الكهربائية بطبقة من البلاستيك؟", ["لأن البلاستيك ناقل سريع", "لأن البلاستيك عازل يحمينا من الصعق", "ليصبح السلك أثقل", "لأن النحاس لا ينقل الكهرباء"], 1],
+        ["أي من الأشياء التالية يُعد عازلاً للكهرباء؟", ["مسمار حديدي", "ملعقة ألمنيوم", "مسطرة بلاستيكية", "سلك نحاسي"], 2],
+        ["ما الخطر الذي يسببه لمس الأجهزة الكهربائية بأيدٍ مبللة؟", ["تبريد الجهاز", "التعرّض لصعق كهربائي", "زيادة سطوع المصباح", "لا يوجد أي خطر"], 1],
+        ["كم قطباً للبطارية العادية؟", ["قطب واحد", "قطبان (+ و −)", "ثلاثة أقطاب", "أربعة أقطاب"], 1],
+        ["ماذا يحدث للمصباح إذا استبدلنا السلك النحاسي بقطعة خشب جاف؟", ["يضيء أكثر", "ينطفئ", "يتغيّر لونه", "ينفجر فوراً"], 1],
+        ["في أي مكان نجد النحاس داخل الأسلاك الكهربائية؟", ["على الغلاف الخارجي", "داخل الغلاف البلاستيكي", "فوق القاطعة فقط", "لا يوجد نحاس في الأسلاك"], 1]
       ]
     }
   ],
+
+  // ---------------- 6ème: رياضيات ----------------
   "6|رياضيات": [
     {
+      lang: "ar",
       title: "الكسور العشرية والنسبة المئوية والتناسب",
-      category: "الثلاثي الثاني — درس معمّق",
-      body: hero("الكسور والنسبة المئوية", "📊", "<span class='badge badge-gold'>السنة السادسة ابتدائي</span><span class='badge'>رياضيات</span>") +
-        box("1. الوضعية الاستكشافية", "<p>بمناسبة نهاية السنة، قام صاحب مكتبة في سوسة بتخفيض قدره <b>20%</b>. اشترى تلميذ قصة بـ <b>15 ديناراً</b> وكتاباً بـ <b>25 ديناراً</b>. ما قيمة التخفيض والمبلغ المدفوع؟</p>", "sec-situation") +
-        box("2. الرسم التوضيحي (SVG)", `<div class="sec-svg"><svg width="460" height="100" viewBox="0 0 460 100" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="20" width="440" height="45" rx="8" fill="#e8eff7" stroke="#203a59" stroke-width="2"/><rect x="10" y="20" width="88" height="45" rx="8" fill="#e5a52d"/><text x="54" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#172d49">20%</text><text x="270" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#203a59">80% (المبلغ المدفوع)</text></svg></div>`) +
-        box("3. جدول التحويلات", `<div class="sec-table"><table><tr><th>النسبة</th><th>الكسر العشري</th><th>المختزل</th><th>العدد العشري</th></tr><tr><td>50%</td><td>50/100</td><td>1/2</td><td>0.5</td></tr><tr><td>25%</td><td>25/100</td><td>1/4</td><td>0.25</td></tr><tr><td>20%</td><td>20/100</td><td>1/5</td><td>0.2</td></tr><tr><td>10%</td><td>10/100</td><td>1/10</td><td>0.1</td></tr></table></div><p>الثمن الأصلي = 15 + 25 = 40 د. التخفيض = (40×20)÷100 = 8 د. المدفوع = 40 − 8 = <b>32 د</b>.</p>`) +
-        box("4. الخلاصة", "<p>لحساب نسبة مئوية من عدد نضرب العدد في النسبة ثم نقسم على 100.</p>", "sec-summary"),
+      subtitle: "دليل مصوّر لفهم النسب والتخفيضات بسهولة",
+      pages: [
+        `<h2>📊 ما معنى النسبة المئوية؟</h2>
+         <p>النسبة المئوية هي طريقة سهلة وممتعة لتمثيل جزء من كل مكوّن من <b>100 جزء متساوٍ</b>. نستعمل لها الرمز <b>%</b> ونقرأه «في المائة».</p>
+         <figure class="illo">
+           <svg viewBox="0 0 500 165" xmlns="http://www.w3.org/2000/svg">
+             <rect x="20" y="25" width="460" height="58" rx="10" fill="#e6eef8" stroke="#1f3a59" stroke-width="3"/>
+             <rect x="20" y="25" width="230" height="58" rx="10" fill="#2d7dd2"/>
+             <text x="135" y="61" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">50% = النصف (1/2)</text>
+             <text x="365" y="61" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f3a59">50% = النصف الباقي</text>
+             <rect x="20" y="102" width="460" height="44" rx="10" fill="#fff3d6" stroke="#c99d3d" stroke-width="2"/>
+             <rect x="20" y="102" width="115" height="44" rx="10" fill="#e5a52d"/>
+             <text x="77" y="130" text-anchor="middle" font-size="16" font-weight="bold" fill="#152a45">25%</text>
+             <text x="305" y="130" text-anchor="middle" font-size="16" font-weight="bold" fill="#7a5916">75% الباقية (ثلاثة أرباع 3/4)</text>
+           </svg>
+           <figcaption>تمثيل بصري للنسب المئوية الشهيرة: 50% و25% و75%</figcaption>
+         </figure>`,
+
+        `<h2>🔄 جدول التحويلات الذهبية</h2>
+         <p>يمكننا كتابة كل نسبة مئوية في صورة كسر عشري مقامه 100، ثم اختزال الكسر أو تحويله إلى عدد عشري بسهولة:</p>
+         <table class="info-table">
+           <tr><th>النسبة المئوية</th><th>الكسر العشري</th><th>الكسر المختزل</th><th>العدد العشري</th></tr>
+           <tr><td><b>50%</b></td><td>50/100</td><td>1/2</td><td>0.5</td></tr>
+           <tr><td><b>25%</b></td><td>25/100</td><td>1/4</td><td>0.25</td></tr>
+           <tr><td><b>75%</b></td><td>75/100</td><td>3/4</td><td>0.75</td></tr>
+           <tr><td><b>20%</b></td><td>20/100</td><td>1/5</td><td>0.2</td></tr>
+           <tr><td><b>10%</b></td><td>10/100</td><td>1/10</td><td>0.1</td></tr>
+         </table>
+         <div class="rule-box"><b>قاعدة التحويل:</b> لقسمة عدد على 100 نُزيح الفاصلة برقمين نحو اليسار. مثال: 25 ÷ 100 = <b>0.25</b>.</div>`,
+
+        `<h2>🛍️ كيف نحسب التخفيضات في حياتنا اليومية؟</h2>
+         <p>لنفترض أن حقيبة مدرسية ثمنها الأصلي <b>60 ديناراً</b>، ووضع صاحب المكتبة لافتة تقول: <b>تخفيض 20%</b>.</p>
+         <ul>
+           <li><b>الخطوة الأولى (قيمة التخفيض):</b> نضرب الثمن الأصلي في النسبة ثم نقسم على 100:<br>(60 × 20) ÷ 100 = 1200 ÷ 100 = <b>12 ديناراً</b>.</li>
+           <li><b>الخطوة الثانية (الثمن الجديد):</b> نطرح التخفيض من الثمن الأصلي:<br>60 − 12 = <b>48 ديناراً</b>.</li>
+         </ul>
+         <figure class="illo">
+           <svg viewBox="0 0 480 120" xmlns="http://www.w3.org/2000/svg">
+             <rect x="20" y="25" width="440" height="54" rx="10" fill="#d9f2e1" stroke="#198447" stroke-width="3"/>
+             <rect x="20" y="25" width="88" height="54" rx="10" fill="#e55353"/>
+             <text x="64" y="58" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">−12 د</text>
+             <text x="284" y="58" text-anchor="middle" font-size="18" font-weight="bold" fill="#12652d">الثمن بعد التخفيض = 48 ديناراً</text>
+           </svg>
+           <figcaption>مخطط يوضّح طرح التخفيض (20%) من الثمن الأصلي (60 ديناراً)</figcaption>
+         </figure>`
+      ],
       quiz: [
-        ["ما الكسر المختزل الذي يوافق 25%؟", ["1/2", "1/4", "1/5", "3/4"], 1, "لأن 25/100 عند القسمة على 25 تصبح 1/4."],
-        ["قميص ثمنه 50 د، خُفّض بنسبة 10%. ما قيمة التخفيض؟", ["5 د", "10 د", "15 د", "45 د"], 0, "قيمة التخفيض = (50×10)÷100 = 5 دنانير."],
-        ["عدد تلاميذ قسم 40 ونجح منهم 80%. كم عدد الناجحين؟", ["28", "30", "32", "36"], 2, "(40×80)÷100 = 32 تلميذاً."]
+        ["ما هو الكسر المختزل الذي يساوي 50%؟", ["1/4", "1/2", "1/5", "3/4"], 1],
+        ["ما هو العدد العشري الذي يوافق 25%؟", ["2.5", "0.025", "0.25", "25"], 2],
+        ["كتاب ثمنه 40 ديناراً خُفّض بنسبة 10%. ما قيمة التخفيض؟", ["4 دنانير", "10 دنانير", "36 ديناراً", "8 دنانير"], 0],
+        ["ما هو الثمن الجديد للكتاب (40 د) بعد تخفيض 10%؟", ["30 ديناراً", "36 ديناراً", "32 ديناراً", "44 ديناراً"], 1],
+        ["أي نسبة مئوية تساوي الكسر 3/4؟", ["25%", "50%", "75%", "80%"], 2],
+        ["إذا نجح 80% من قسم به 30 تلميذاً، فكم عدد الناجحين؟", ["20", "22", "24", "26"], 2],
+        ["الكسر 1/5 يوافق النسبة المئوية:", ["10%", "15%", "20%", "25%"], 2],
+        ["العدد العشري 0.1 يكتب في صورة نسبة مئوية:", ["1%", "10%", "100%", "0.1%"], 1],
+        ["قميص ثمنه 50 د، خُفّض بـ 20%. كم قيمة التخفيض؟", ["5 دنانير", "10 دنانير", "15 ديناراً", "20 ديناراً"], 1],
+        ["إذا كان 100% من تلاميذ القسم حاضرين، فهذا يعني أن:", ["نصف التلاميذ حاضرون", "جميع التلاميذ حاضرون", "ربع التلاميذ غائبون", "لا أحد حاضر"], 1]
       ]
     }
   ],
-  "7|علوم الحياة والأرض": [
+
+  // ---------------- 6ème: Français (100% en Français) ----------------
+  "6|Français": [
     {
-      title: "الخلية: الوحدة التركيبية والوظيفية للكائن الحي",
-      category: "المحور الأول — إعدادي",
-      body: hero("الخلية النباتية والحيوانية", "🧬", "<span class='badge badge-gold'>السابعة أساسي</span><span class='badge'>علوم الحياة والأرض</span>") +
-        box("1. جدول المقارنة", `<div class="sec-table"><table><tr><th>المكوّن</th><th>الخلية الحيوانية</th><th>الخلية النباتية</th></tr><tr><td>الغشاء السيتوبلازمي</td><td>موجود</td><td>موجود</td></tr><tr><td>السيتوبلازم والنواة</td><td>موجودان</td><td>موجودان</td></tr><tr><td>الجدار السليلوزي</td><td>غير موجود</td><td><b>موجود</b></td></tr><tr><td>الفجوة العصارية</td><td>صغيرة ومتعددة</td><td><b>كبيرة ومركزية</b></td></tr><tr><td>الصانعات الخضراء</td><td>غير موجودة</td><td><b>موجودة</b></td></tr></table></div>`) +
-        box("2. الخلاصة", "<p>الخلية هي الوحدة الأساسية لتركيب الكائنات الحية ووظائفها.</p>", "sec-summary"),
+      lang: "fr",
+      title: "Le présent de l'indicatif : 1er et 2e groupes",
+      subtitle: "Guide illustré complet pour conjuguer sans erreur",
+      pages: [
+        `<h2>📘 À quoi sert le présent ?</h2>
+         <p>Le <b>présent de l'indicatif</b> s'utilise pour exprimer une action qui se passe au moment où l'on parle, une habitude ou une vérité générale.</p>
+         <figure class="illo">
+           <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg">
+             <rect x="15" y="15" width="490" height="120" rx="16" fill="#f0f6ff" stroke="#2d64b3" stroke-width="3"/>
+             <text x="260" y="52" text-anchor="middle" font-size="20" font-weight="bold" fill="#1b3a66">Les trois valeurs du présent</text>
+             <rect x="35" y="72" width="140" height="44" rx="10" fill="#dbeafe"/><text x="105" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">Action actuelle</text>
+             <rect x="190" y="72" width="140" height="44" rx="10" fill="#dcfce7"/><text x="260" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">Habitude</text>
+             <rect x="345" y="72" width="140" height="44" rx="10" fill="#fef3c7"/><text x="415" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e">Vérité générale</text>
+           </svg>
+           <figcaption>Exemples : Maintenant, je lis. / Chaque matin, il court. / La Terre tourne autour du Soleil.</figcaption>
+         </figure>`,
+
+        `<h2>✏️ Les verbes du 1er groupe (-er)</h2>
+         <p>Tous les verbes qui se terminent par <b>-er</b> (sauf <i>aller</i>) appartiennent au 1er groupe. Pour les conjuguer, on garde le radical et on ajoute les terminaisons suivantes :</p>
+         <table class="info-table">
+           <tr><th>Pronom</th><th>Terminaison</th><th>Exemple : Chanter</th></tr>
+           <tr><td>Je</td><td><b>-e</b></td><td>Je chant<b>e</b></td></tr>
+           <tr><td>Tu</td><td><b>-es</b></td><td>Tu chant<b>es</b></td></tr>
+           <tr><td>Il / Elle / On</td><td><b>-e</b></td><td>Il chant<b>e</b></td></tr>
+           <tr><td>Nous</td><td><b>-ons</b></td><td>Nous chant<b>ons</b></td></tr>
+           <tr><td>Vous</td><td><b>-ez</b></td><td>Vous chant<b>ez</b></td></tr>
+           <tr><td>Ils / Elles</td><td><b>-ent</b></td><td>Ils chant<b>ent</b></td></tr>
+         </table>
+         <div class="fact-box"><b>Astuce :</b> Avec les verbes en <i>-ger</i> (manger), on ajoute un <b>e</b> avant <i>-ons</i> : <b>nous mangeons</b>.</div>`,
+
+        `<h2>🌟 Les verbes du 2e groupe (-ir / -issons)</h2>
+         <p>Les verbes du 2e groupe se terminent par <b>-ir</b> et font <b>-issons</b> avec <i>nous</i> (ex : finir, choisir, réussir, grandir).</p>
+         <table class="info-table">
+           <tr><th>Pronom</th><th>Terminaison</th><th>Exemple : Finir</th></tr>
+           <tr><td>Je</td><td><b>-is</b></td><td>Je fin<b>is</b></td></tr>
+           <tr><td>Tu</td><td><b>-is</b></td><td>Tu fin<b>is</b></td></tr>
+           <tr><td>Il / Elle / On</td><td><b>-it</b></td><td>Elle fin<b>it</b></td></tr>
+           <tr><td>Nous</td><td><b>-issons</b></td><td>Nous fin<b>issons</b></td></tr>
+           <tr><td>Vous</td><td><b>-issez</b></td><td>Vous fin<b>issez</b></td></tr>
+           <tr><td>Ils / Elles</td><td><b>-issent</b></td><td>Ils fin<b>issent</b></td></tr>
+         </table>
+         <div class="rule-box"><b>À retenir :</b> Vérifie toujours la personne du sujet avant de choisir la terminaison du verbe.</div>`
+      ],
       quiz: [
-        ["ما المكوّن الخاص بالخلية النباتية فقط؟", ["النواة", "الغشاء السيتوبلازمي", "الجدار السليلوزي"], 2, "الجدار الهيكلي السليلوزي يميز الخلية النباتية."],
-        ["ما العضية المسؤولة عن التركيب الضوئي؟", ["الفجوة", "الصانعات الخضراء", "النواة"], 1, "الصانعات الخضراء تحتوي على اليخضور."]
+        ["Quelle est la forme correcte : « Tu ... une belle chanson. » (chanter)", ["chante", "chantes", "chantent", "chantez"], 1],
+        ["Complète : « Nous ... nos devoirs avant le dîner. » (finir)", ["finons", "finissons", "finissez", "finissent"], 1],
+        ["Quel verbe n'appartient PAS au 1er groupe ?", ["parler", "jouer", "aller", "dessiner"], 2],
+        ["Complète : « Ils ... dans la cour de l'école. » (jouer)", ["joue", "joues", "jouent", "jouons"], 2],
+        ["Quelle est la terminaison de « vous » au présent du 2e groupe ?", ["-ez", "-issez", "-ons", "-ent"], 1],
+        ["Complète : « Elle ... un livre passionnant. » (choisir)", ["choisis", "choisit", "choisissent", "choisissez"], 1],
+        ["Complète : « Nous ... une pomme rouge. » (manger)", ["mangons", "mangeons", "mangez", "mangent"], 1],
+        ["Complète : « Vous ... très bien votre travail. » (réussir)", ["réussissez", "réussissons", "réussit", "réussis"], 0],
+        ["Complète : « Je ... ma leçon chaque soir. » (réviser)", ["révises", "révise", "révisent", "révisons"], 1],
+        ["Le présent exprime souvent :", ["une action future lointaine", "une action qui se passe maintenant", "un ordre impossible", "une action finie hier"], 1]
       ]
     }
   ],
-  "10|الفيزياء والكيمياء": [
+
+  // ---------------- 6ème: English (100% in English) ----------------
+  "6|English": [
     {
-      title: "بنية الذرة والتوزيع الإلكتروني",
-      category: "المحور الأول — ثانوي",
-      body: hero("بنية الذرة", "⚛️", "<span class='badge badge-gold'>الأولى ثانوي</span><span class='badge'>كيمياء</span>") +
-        box("1. الشرح", "<p>تتكون الذرة من <b>نواة</b> موجبة الشحنة (بروتونات موجبة + نيوترونات متعادلة) و<b>إلكترونات</b> سالبة تدور حولها في طبقات إلكترونية (K, L, M).</p>") +
-        box("2. الخلاصة", "<p>الذرة متعادلة كهربائياً لأن عدد البروتونات (Z) يساوي عدد الإلكترونات.</p>", "sec-summary"),
+      lang: "en",
+      title: "Present Simple Tense: Daily Routines",
+      subtitle: "Illustrated step-by-step grammar book",
+      pages: [
+        `<h2>🌞 What is the Present Simple?</h2>
+         <p>We use the <b>Present Simple</b> to talk about daily habits, routines, and facts that are always true.</p>
+         <figure class="illo">
+           <svg viewBox="0 0 520 155" xmlns="http://www.w3.org/2000/svg">
+             <rect x="15" y="15" width="490" height="125" rx="16" fill="#eef9f6" stroke="#167d75" stroke-width="3"/>
+             <circle cx="105" cy="78" r="36" fill="#fde68a"/><text x="105" y="88" text-anchor="middle" font-size="30">⏰</text>
+             <text x="105" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3553">I wake up at 7:00</text>
+             <circle cx="260" cy="78" r="36" fill="#bfdbfe"/><text x="260" y="88" text-anchor="middle" font-size="30">🚌</text>
+             <text x="260" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3553">I go to school</text>
+             <circle cx="415" cy="78" r="36" fill="#fecaca"/><text x="415" y="88" text-anchor="middle" font-size="30">⚽</text>
+             <text x="415" y="128" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3553">I play football</text>
+           </svg>
+           <figcaption>Examples of daily routines expressed with the Present Simple</figcaption>
+         </figure>`,
+
+        `<h2>🧩 Affirmative Form</h2>
+         <p>With <b>I, You, We, They</b>, use the base verb. With <b>He, She, It</b>, add <b>-s</b> or <b>-es</b>!</p>
+         <table class="info-table">
+           <tr><th>Subject</th><th>Verb: play</th><th>Verb: go</th></tr>
+           <tr><td>I / You / We / They</td><td>play</td><td>go</td></tr>
+           <tr><td><b>He / She / It</b></td><td>play<b>s</b></td><td>go<b>es</b></td></tr>
+         </table>
+         <div class="highlight-box"><b>Time words:</b> always, usually, often, sometimes, never, every day.</div>`,
+
+        `<h2>❓ Negatives and Questions</h2>
+         <p>We use <b>do / don't</b> with I, you, we, they — and <b>does / doesn't</b> with he, she, it.</p>
+         <ul>
+           <li><b>Negative:</b> I <b>don't</b> like milk. / She <b>doesn't</b> like coffee.</li>
+           <li><b>Question:</b> <b>Do</b> you read every day? / <b>Does</b> he live in Sousse?</li>
+         </ul>
+         <div class="rule-box"><b>Important:</b> After <i>does</i> or <i>doesn't</i>, the main verb returns to its base form (no <b>-s</b>!).</div>`
+      ],
       quiz: [
-        ["شحنة الإلكترون هي:", ["موجبة", "سالبة", "متعادلة"], 1, "الإلكترونات تحمل شحنة سالبة."],
-        ["في الذرة المتعادلة، عدد البروتونات يساوي:", ["عدد النيوترونات", "عدد الإلكترونات", "العدد الكتلي"], 1, "التعادل الكهربائي يتحقق بتساوي الشحنات الموجبة والسالبة."]
+        ["Choose the correct sentence:", ["She play tennis.", "She plays tennis.", "She playing tennis.", "She to play tennis."], 1],
+        ["Complete: « I ... to school every morning. »", ["goes", "go", "going", "gone"], 1],
+        ["Complete: « He ... live in Tunis. »", ["don't", "doesn't", "isn't", "not"], 1],
+        ["Complete: « ... you like reading books? »", ["Does", "Do", "Are", "Is"], 1],
+        ["Complete: « My brother ... football on Sundays. »", ["watch", "watches", "watching", "watched"], 1],
+        ["Complete: « Does Sara ... English? »", ["speaks", "speak", "speaking", "spoke"], 1],
+        ["Which word is a time expression for Present Simple?", ["yesterday", "tomorrow", "every day", "last week"], 2],
+        ["Complete: « They ... breakfast at 7:30. »", ["has", "have", "having", "had"], 1],
+        ["Complete: « The sun ... in the east. »", ["rise", "rises", "rising", "rose"], 1],
+        ["Choose the correct negative form:", ["He don't swim.", "He doesn't swims.", "He doesn't swim.", "He not swim."], 2]
       ]
     }
   ]
 };
 
-// ==================== إدارة التنقل والحالة ====================
-let currentGrade = 1, currentSubject = "", currentLessons = [], currentLesson = null;
+// ==================== إدارة التنقل وحالة التطبيق ====================
+let currentGrade = 5, currentSubject = "", currentSubjectLang = "ar";
+let currentLessons = [], currentLesson = null, currentPage = 0;
 let quizScore = 0, quizAnswered = 0;
 
 function showScreen(id){
@@ -351,13 +504,14 @@ function chooseGrade(id){
   document.getElementById('subjectsTitle').textContent = `مواد ${g.name}`;
   const grid = document.getElementById('subjectsGrid');
   grid.innerHTML = '';
-  (SUBJECTS[id] || []).forEach(([name, icon]) => {
+  (SUBJECTS[id] || []).forEach(([name, icon, lang]) => {
     const key = `${id}|${name}`;
     const count = (LESSONS[key] || []).length;
+    const label = lang === 'fr' ? `${count} leçon(s)` : lang === 'en' ? `${count} lesson(s)` : `${count} درس`;
     const btn = document.createElement('button');
     btn.className = 'tile';
-    btn.innerHTML = `<span class="symbol">${icon}</span><strong>${name}</strong><small>${count} درس</small>`;
-    btn.onclick = () => chooseSubject(name);
+    btn.innerHTML = `<span class="symbol">${icon}</span><strong>${name}</strong><small>${label}</small>`;
+    btn.onclick = () => chooseSubject(name, lang);
     grid.appendChild(btn);
   });
   showScreen('subjects');
@@ -365,21 +519,35 @@ function chooseGrade(id){
 
 function goSubjects(){ chooseGrade(currentGrade); }
 
-function chooseSubject(name){
+function chooseSubject(name, lang="ar"){
   currentSubject = name;
+  currentSubjectLang = lang;
   const g = GRADES.find(x => x.id === currentGrade);
-  document.getElementById('lessonsTitle').textContent = `${g.name} — ${name}`;
   const key = `${currentGrade}|${name}`;
   currentLessons = LESSONS[key] || [];
   const list = document.getElementById('lessonsList');
   list.innerHTML = '';
+
+  const isLtr = (lang === 'fr' || lang === 'en');
+  document.getElementById('lessonsTitle').textContent = isLtr ? name : `${g.name} — ${name}`;
+
   if(!currentLessons.length){
-    list.innerHTML = `<div class="panel" style="text-align:center"><h3>📖 جاري إضافة الدروس لهذه المادة</h3><p>يمكنك إضافة أي درس داخل الكائن <code>LESSONS["${key}"]</code>.</p></div>`;
+    const msg = lang === 'fr'
+      ? `Aucune leçon ajoutée pour le moment dans ${name}.`
+      : lang === 'en'
+      ? `No lessons added yet for ${name}.`
+      : `يمكنك إضافة دروس مادة ${name} داخل الكائن LESSONS["${key}"].`;
+    list.innerHTML = `<div class="panel" style="text-align:center" dir="${isLtr?'ltr':'rtl'}"><p>${msg}</p></div>`;
   } else {
     currentLessons.forEach((l, idx) => {
       const card = document.createElement('div');
-      card.className = 'lesson-card';
-      card.innerHTML = `<strong>${idx+1}. ${l.title}</strong><div class="meta">${l.category || 'درس تفاعلي'} • ${(l.quiz||[]).length} أسئلة تقييمية</div>`;
+      card.className = `lesson-card ${isLtr?'ltr-card':''}`;
+      const meta = lang === 'fr'
+        ? `${l.pages.length} pages • ${l.quiz.length} questions`
+        : lang === 'en'
+        ? `${l.pages.length} pages • ${l.quiz.length} questions`
+        : `${l.pages.length} صفحات • ${l.quiz.length} أسئلة تفاعلية`;
+      card.innerHTML = `<strong>${idx+1}. ${l.title}</strong><div class="meta">${meta}</div>`;
       card.onclick = () => openLesson(idx);
       list.appendChild(card);
     });
@@ -387,93 +555,191 @@ function chooseSubject(name){
   showScreen('lessons');
 }
 
-function goLessons(){ if(currentSubject) chooseSubject(currentSubject); else chooseGrade(currentGrade); }
+function goLessons(){ if(currentSubject) chooseSubject(currentSubject, currentSubjectLang); else chooseGrade(currentGrade); }
 
+// ==================== الكتاب التفاعلي (نظام الصفحات) ====================
 function openLesson(idx){
   currentLesson = currentLessons[idx];
-  document.getElementById('lessonBody').innerHTML = currentLesson.body || '';
-  renderQuiz(currentLesson.quiz || []);
+  currentPage = 0;
+  const lang = currentLesson.lang || currentSubjectLang || 'ar';
+  const isLtr = (lang === 'fr' || lang === 'en');
+  document.getElementById('contentBackBtn').textContent =
+    lang === 'fr' ? '↩ Retour aux leçons' : lang === 'en' ? '↩ Back to lessons' : '↩ العودة إلى الدروس';
+  document.getElementById('bookContainer').setAttribute('dir', isLtr ? 'ltr' : 'rtl');
+  document.getElementById('quizArea').setAttribute('dir', isLtr ? 'ltr' : 'rtl');
+  document.getElementById('quizArea').style.display = 'none';
+  renderBookPage();
   showScreen('content');
 }
 
-// ==================== الاختبار وحفظ التقدم ====================
-function renderQuiz(quiz){
-  const area = document.getElementById('quizArea');
-  if(!quiz.length){
-    area.innerHTML = '<h3>🎯 الاختبار التفاعلي</h3><p>لا توجد أسئلة مضافة لهذا الدرس بعد.</p>';
-    return;
+function renderBookPage(){
+  const lang = currentLesson.lang || 'ar';
+  const pages = currentLesson.pages;
+  const total = pages.length;
+  const isLast = (currentPage === total - 1);
+
+  const pageLabel = lang === 'fr'
+    ? `Page ${currentPage+1} / ${total}`
+    : lang === 'en'
+    ? `Page ${currentPage+1} / ${total}`
+    : `صفحة ${currentPage+1} من ${total}`;
+
+  const prevLabel = lang === 'fr' ? '← Précédente' : lang === 'en' ? '← Previous' : '→ الصفحة السابقة';
+  const nextLabel = lang === 'fr'
+    ? (isLast ? 'Passer aux exercices 🎯' : 'Suivante →')
+    : lang === 'en'
+    ? (isLast ? 'Go to Quiz 🎯' : 'Next →')
+    : (isLast ? 'الانتقال إلى التمارين 🎯' : 'الصفحة التالية ←');
+
+  const hint = lang === 'fr'
+    ? (isLast ? 'Cliquez sur la page pour ouvrir les exercices' : 'Cliquez sur la page pour tourner la feuille')
+    : lang === 'en'
+    ? (isLast ? 'Click the page to start the quiz' : 'Click the page to turn to the next sheet')
+    : (isLast ? 'اضغط على الصفحة لبدء التمارين التفاعلية' : 'اضغط في أي مكان على الصفحة لتقليبها كالكتاب');
+
+  const container = document.getElementById('bookContainer');
+  container.innerHTML = `
+    <div class="book-toolbar">
+      <div class="book-title">📖 ${currentLesson.title}</div>
+      <div class="page-indicator">${pageLabel}</div>
+    </div>
+    <div class="book-page-wrap" onclick="nextBookPage()">
+      <div class="book-page">
+        ${pages[currentPage]}
+        <div class="page-hint">✨ ${hint}</div>
+      </div>
+    </div>
+    <div class="book-nav">
+      <button class="page-btn" type="button" onclick="prevBookPage()" ${currentPage===0?'disabled':''}>${prevLabel}</button>
+      <button class="page-btn" type="button" onclick="nextBookPage()">${nextLabel}</button>
+    </div>
+  `;
+}
+
+window.prevBookPage = function(){
+  if(currentPage > 0){
+    currentPage--;
+    document.getElementById('quizArea').style.display = 'none';
+    renderBookPage();
   }
+};
+
+window.nextBookPage = function(){
+  if(currentPage < currentLesson.pages.length - 1){
+    currentPage++;
+    renderBookPage();
+  } else {
+    renderQuiz(currentLesson.quiz || []);
+    const qa = document.getElementById('quizArea');
+    qa.style.display = 'block';
+    qa.scrollIntoView({behavior:'smooth'});
+  }
+};
+
+// ==================== الاختبار التفاعلي (الإجابة الخضراء لا تظهر إلا عند اختيارها فقط) ====================
+function renderQuiz(quiz){
+  const lang = currentLesson.lang || 'ar';
+  const area = document.getElementById('quizArea');
+  if(!quiz.length){ area.innerHTML = ''; return; }
   quizScore = 0; quizAnswered = 0;
-  let html = `<h3>🎯 الاختبار التفاعلي المعلّل (${quiz.length} أسئلة)</h3>
+
+  const titleTxt = lang === 'fr'
+    ? `🎯 Exercices interactifs (${quiz.length} questions)`
+    : lang === 'en'
+    ? `🎯 Interactive Quiz (${quiz.length} questions)`
+    : `🎯 التمارين التفاعلية (${quiz.length} أسئلة)`;
+  const doneLabel = lang === 'fr' ? 'Répondu' : lang === 'en' ? 'Answered' : 'المُجاب';
+  const scoreLabel = lang === 'fr' ? 'Score' : lang === 'en' ? 'Score' : 'النقاط';
+
+  let html = `<h3>${titleTxt}</h3>
     <div class="quiz-header">
-      <div class="quiz-stat">المُجاب<b id="qDone">0 / ${quiz.length}</b></div>
-      <div class="quiz-stat">النقاط<b id="qScore">0</b></div>
+      <div class="quiz-stat">${doneLabel}<b id="qDone">0 / ${quiz.length}</b></div>
+      <div class="quiz-stat">${scoreLabel}<b id="qScore">0</b></div>
     </div>`;
+
   quiz.forEach((q, qi) => {
-    const [text, choices, correctIdx, explanation] = q;
-    html += `<div class="quiz-q" id="qq-${qi}"><strong>س${qi+1}: ${text}</strong>`;
+    const [text, choices, correctIdx] = q;
+    html += `<div class="quiz-q" id="qq-${qi}" data-answered="0"><strong>${qi+1}. ${text}</strong>`;
     choices.forEach((c, ci) => {
       html += `<button type="button" class="answer" onclick="checkAns(${qi},${ci},${correctIdx})">${c}</button>`;
     });
-    html += `<div class="explain" id="exp-${qi}" data-exp="${(explanation||'').replace(/"/g,'&quot;')}"></div></div>`;
+    html += `<div class="feedback-msg" id="fb-${qi}"></div></div>`;
   });
   html += `<div id="finalScore"></div>`;
   area.innerHTML = html;
 }
 
 window.checkAns = function(qi, ci, correctIdx){
+  const lang = currentLesson.lang || 'ar';
   const boxEl = document.getElementById(`qq-${qi}`);
   const buttons = boxEl.querySelectorAll('.answer');
-  if(buttons[0].disabled) return;
-  buttons.forEach((b, i) => {
-    b.disabled = true;
-    if(i === correctIdx) b.classList.add('correct');
-    else if(i === ci) b.classList.add('wrong');
-  });
-  const exp = document.getElementById(`exp-${qi}`);
-  const note = exp.getAttribute('data-exp');
-  quizAnswered++;
+  const fb = document.getElementById(`fb-${qi}`);
+
+  // لا نظهر الإجابة الصحيحة باللون الأخضر أبداً إلا إذا ضغط التلميذ عليها بنفسه!
   if(ci === correctIdx){
-    quizScore++;
-    exp.className = 'explain show ok';
-    exp.innerHTML = `✅ إجابة صحيحة! ${note ? '<br><b>التعليل:</b> '+note : ''}`;
+    if(buttons[ci].classList.contains('correct')) return;
+    buttons[ci].classList.add('correct');
+    buttons.forEach(b => b.disabled = true);
+
+    if(boxEl.getAttribute('data-answered') === '0'){
+      quizScore++;
+      quizAnswered++;
+      boxEl.setAttribute('data-answered', '1');
+    }
+    fb.className = 'feedback-msg show ok';
+    fb.textContent = lang === 'fr' ? '✅ Bravo ! Bonne réponse.' : lang === 'en' ? '✅ Great job! Correct answer.' : '✅ أحسنت! إجابة صحيحة.';
   } else {
-    exp.className = 'explain show bad';
-    exp.innerHTML = `❌ إجابة غير صحيحة. ${note ? '<br><b>التعليل:</b> '+note : ''}`;
+    buttons[ci].classList.add('wrong');
+    buttons[ci].disabled = true;
+    fb.className = 'feedback-msg show bad';
+    fb.textContent = lang === 'fr'
+      ? '❌ Réponse incorrecte. Essaie encore !'
+      : lang === 'en'
+      ? '❌ Incorrect answer. Try again!'
+      : '❌ إجابة غير صحيحة، حاول مرة أخرى!';
   }
+
   const total = currentLesson.quiz.length;
   document.getElementById('qDone').textContent = `${quizAnswered} / ${total}`;
   document.getElementById('qScore').textContent = quizScore;
+
   if(quizAnswered === total){
     const pct = Math.round((quizScore/total)*100);
     saveProgress(currentLesson.title, quizScore, total, pct);
-    document.getElementById('finalScore').innerHTML = `<div class="score-box"><div class="big">${quizScore} / ${total} (${pct}%)</div><p>${pct>=80?'🌟 ممتاز! متمكن من الدرس':'💪 أحسنت! راجع التعليلات وحاول مجدداً'}</p><button class="action-btn" onclick="renderQuiz(currentLesson.quiz)">🔄 إعادة الاختبار</button></div>`;
+    const retryTxt = lang === 'fr' ? '🔄 Recommencer' : lang === 'en' ? '🔄 Try again' : '🔄 إعادة التمارين';
+    const bravoTxt = lang === 'fr' ? '🌟 Excellent travail !' : lang === 'en' ? '🌟 Excellent work!' : '🌟 أحسنت! أنهيت جميع الأسئلة بنجاح';
+    document.getElementById('finalScore').innerHTML = `
+      <div class="score-box">
+        <div class="big">${quizScore} / ${total} (${pct}%)</div>
+        <p>${bravoTxt}</p>
+        <button class="action-btn" onclick="renderQuiz(currentLesson.quiz)">${retryTxt}</button>
+      </div>`;
   }
 };
 
 function saveProgress(title, score, total, pct){
-  const data = JSON.parse(localStorage.getItem('madrasati_prog') || '[]');
+  const data = JSON.parse(localStorage.getItem('madrasati_prog_2026') || '[]');
   data.unshift({title, subject:currentSubject, score, total, pct, date:new Date().toLocaleDateString('ar-TN')});
-  localStorage.setItem('madrasati_prog', JSON.stringify(data.slice(0,30)));
+  localStorage.setItem('madrasati_prog_2026', JSON.stringify(data.slice(0,40)));
 }
 
 function renderProgress(){
-  const data = JSON.parse(localStorage.getItem('madrasati_prog') || '[]');
+  const data = JSON.parse(localStorage.getItem('madrasati_prog_2026') || '[]');
   const el = document.getElementById('progressBody');
   if(!data.length){
-    el.innerHTML = '<p style="text-align:center">لم تُنجز أي اختبارات بعد. ابدأ بأحد الدروس لتسجيل نتيجتك!</p>';
+    el.innerHTML = '<p style="text-align:center">لم تُنجز أي اختبارات بعد. تصفّح أحد الدروس وأجب عن الأسئلة لتسجيل نتيجتك!</p>';
     return;
   }
-  let html = `<div class="sec-table"><table><tr><th>الدرس</th><th>المادة</th><th>النتيجة</th><th>التاريخ</th></tr>`;
+  let html = `<table class="info-table"><tr><th>الدرس</th><th>المادة</th><th>النتيجة</th><th>التاريخ</th></tr>`;
   data.forEach(d => {
     html += `<tr><td>${d.title}</td><td>${d.subject}</td><td><b>${d.score}/${d.total} (${d.pct}%)</b></td><td>${d.date}</td></tr>`;
   });
-  html += `</table></div>`;
+  html += `</table>`;
   el.innerHTML = html;
 }
 
 function resetProgress(){
-  localStorage.removeItem('madrasati_prog');
+  localStorage.removeItem('madrasati_prog_2026');
   renderProgress();
 }
 
@@ -491,19 +757,12 @@ function initBoardSize(){
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
 }
-
 function getPos(e){
   const rect = canvas.getBoundingClientRect();
   const pt = e.touches ? e.touches[0] : e;
   return {x: pt.clientX - rect.left, y: pt.clientY - rect.top};
 }
-
-function startDraw(e){
-  drawing = true;
-  const p = getPos(e);
-  ctx.beginPath();
-  ctx.moveTo(p.x, p.y);
-}
+function startDraw(e){ drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
 function moveDraw(e){
   if(!drawing) return;
   e.preventDefault();
