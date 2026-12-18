@@ -222,16 +222,6 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 @media(max-width:500px){.journey-panel{padding:8px}.journey-stages{grid-template-columns:1fr}.journey-photo img{height:115px}.journey-map-label{font-size:12px}}
 
 
-/* أداة استيراد وتحديث التطبيق من ملف HTML */
-.app-update-panel{max-width:720px;margin:16px auto;padding:18px;background:#fff;border:1px solid #dfcfaa;border-radius:18px;box-shadow:0 5px 18px #172b4610;line-height:1.9}
-.app-update-panel h3{color:#8b6725;margin-top:0}.app-update-panel label{display:block;font-weight:bold;margin:12px 0 5px}
-.app-update-panel input[type=file],.app-update-panel input[type=password]{width:100%;padding:12px;border:1px solid #bdc9d5;border-radius:10px;background:#fbfdff;font:inherit}
-.app-update-panel .update-warning{background:#fff5df;border-right:4px solid #d4a43b;border-radius:8px;padding:10px;margin:12px 0}
-.app-update-panel .update-status{padding:10px;border-radius:9px;background:#f1f5f9;min-height:44px;white-space:pre-wrap;overflow-wrap:anywhere}
-.app-update-panel .update-status.success{background:#e9f8ed;color:#176b35}.app-update-panel .update-status.error{background:#fff0f0;color:#a32222}
-.app-update-panel .update-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.app-update-panel .update-actions button{flex:1;min-width:180px}
-
-
 /* فراشة واضحة تبدأ بالوقوف على اسم التطبيق ثم تحوم باستمرار بين الأيقونات */
 #homeButterfly{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;display:block;visibility:hidden;will-change:transform;filter:drop-shadow(0 5px 5px #152b4560);font-size:54px;line-height:1;transform:translate3d(-100px,-100px,0);transition:transform 1.65s cubic-bezier(.22,.72,.2,1);}
 #homeButterfly.show{visibility:visible;animation:butterflyFloat 1.05s ease-in-out infinite}
@@ -1474,102 +1464,6 @@ const chosen=new Set(),items=document.createElement("div"),source=Array.isArray(
 box.appendChild(fb);const timer=document.createElement("div");timer.className="activity-timer";timer.innerHTML="<span>⏱️ الوقت المتبقي للنشاط</span><strong>30 ث</strong>";area.append(timer,box);let sec=30;window.__lessonActivityTimer=setInterval(()=>{sec--;timer.querySelector("strong").textContent=sec+" ث";if(sec<=10)timer.classList.add("urgent");if(sec<=0){clearInterval(window.__lessonActivityTimer);window.__lessonActivityTimer=null;box.querySelectorAll("button,select").forEach(c=>c.disabled=true);say("⏰ انتهى وقت النشاط.",false);}},1000);
 }
 
-// استيراد ملف HTML كامل ورفعه إلى GitHub دون نسخ الكود يدوياً.
-const APP_UPDATE_OWNER = "marwensaanoun369-debug";
-const APP_UPDATE_REPO = "madrasati-interactive";
-const APP_UPDATE_PATH = "index.html";
-let appUpdateSelectedFile = null;
-const appUpdateFileInput = document.getElementById("appUpdateFile");
-if (appUpdateFileInput) appUpdateFileInput.addEventListener("change", async function () {
-  const info = document.getElementById("appUpdateFileInfo");
-  const file = this.files && this.files[0];
-  appUpdateSelectedFile = null;
-  if (!file) { info.textContent = "لم يتم اختيار ملف بعد."; return; }
-  if (!/\.html?$/i.test(file.name) || file.size < 1000 || file.size > 950000) {
-    info.textContent = "ملف غير مقبول: اختر ملف HTML كاملاً، حجمه أقل من 950 كيلوبايت.";
-    info.className = "update-status error"; this.value = ""; return;
-  }
-  try {
-    const content = await file.text();
-    if (!/^\s*<!doctype html/i.test(content) || !/<html[\s>]/i.test(content) || !/<\/html>\s*$/i.test(content)) {
-      throw new Error("الملف لا يبدو صفحة HTML كاملة (DOCTYPE أو وسم الإغلاق مفقود).");
-    }
-    if (!content.includes("مدرستي التفاعلية") || !content.includes('id="gradesGrid"')) {
-      throw new Error("لم أتعرف إلى ملف تطبيق مدرستي التفاعلية. لم يتم اعتماد الملف.");
-    }
-    appUpdateSelectedFile = { file, content };
-    info.className = "update-status success";
-    info.textContent = "✓ تم التحقق من الملف: " + file.name + " — " + Math.round(file.size / 1024) + " كيلوبايت. جاهز للرفع.";
-  } catch (err) {
-    info.className = "update-status error"; info.textContent = "تعذر قبول الملف: " + err.message;
-    this.value = "";
-  }
-});
-function setAppUpdateStatus(message, kind) {
-  const el = document.getElementById("appUpdateStatus");
-  if (!el) return;
-  el.textContent = message;
-  el.className = "update-status" + (kind ? " " + kind : "");
-}
-function clearAppUpdateForm() {
-  const f = document.getElementById("appUpdateFile"), t = document.getElementById("appUpdateToken");
-  if (f) f.value = ""; if (t) t.value = "";
-  appUpdateSelectedFile = null;
-  const info = document.getElementById("appUpdateFileInfo");
-  if (info) { info.textContent = "لم يتم اختيار ملف بعد."; info.className = "update-status"; }
-  setAppUpdateStatus("تم مسح الحقول. لم يتم إرسال أي شيء.");
-}
-function appUpdateBase64Utf8(text) {
-  const bytes = new TextEncoder().encode(text);
-  let binary = "";
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-  }
-  return btoa(binary);
-}
-async function uploadAppUpdateToGitHub() {
-  const tokenInput = document.getElementById("appUpdateToken");
-  const token = tokenInput ? tokenInput.value.trim() : "";
-  const button = document.getElementById("appUpdateUpload");
-  if (!appUpdateSelectedFile) { setAppUpdateStatus("اختر ملف HTML وتأكد من ظهوره بعلامة ✓ أولاً.", "error"); return; }
-  if (!token) { setAppUpdateStatus("أدخل رمز GitHub الشخصي الذي أنشأته بصلاحية Contents: Read and write.", "error"); return; }
-  const confirmed = window.confirm("سيتم استبدال index.html الحالي في مستودع مدرستي التفاعلية بالملف الذي اخترته. هل تريد المتابعة؟");
-  if (!confirmed) return;
-  button.disabled = true; button.textContent = "⏳ جارٍ الرفع...";
-  try {
-    const api = "https://api.github.com/repos/" + APP_UPDATE_OWNER + "/" + APP_UPDATE_REPO + "/contents/" + APP_UPDATE_PATH;
-    const headers = { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" };
-    setAppUpdateStatus("1/2 — جارٍ التحقق من الملف الحالي في GitHub...");
-    const currentResponse = await fetch(api, { method: "GET", headers });
-    if (!currentResponse.ok) {
-      if (currentResponse.status === 401 || currentResponse.status === 403) throw new Error("رفض GitHub الرمز أو صلاحياته. تحقق من الرمز ومن صلاحية Contents للقراءة والكتابة.");
-      if (currentResponse.status === 404) throw new Error("لم يتم العثور على index.html أو لا يملك الرمز صلاحية الوصول إلى المستودع.");
-      throw new Error("تعذر قراءة الملف الحالي من GitHub (HTTP " + currentResponse.status + ").");
-    }
-    const current = await currentResponse.json();
-    if (!current.sha) throw new Error("لم يُرجع GitHub معرّف النسخة الحالية؛ أوقفت العملية لحماية الملف.");
-    setAppUpdateStatus("2/2 — تم التحقق. جارٍ رفع الملف الكامل واستبدال النسخة القديمة...");
-    const payload = {
-      message: "تحديث تطبيق مدرستي التفاعلية عبر أداة الاستيراد داخل التطبيق",
-      content: appUpdateBase64Utf8(appUpdateSelectedFile.content),
-      sha: current.sha
-    };
-    const putResponse = await fetch(api, { method: "PUT", headers, body: JSON.stringify(payload) });
-    const result = await putResponse.json().catch(() => ({}));
-    if (!putResponse.ok) {
-      const detail = result && result.message ? result.message : "HTTP " + putResponse.status;
-      throw new Error("لم يكتمل الرفع: " + detail + ". لم يؤكد GitHub حفظ النسخة.");
-    }
-    setAppUpdateStatus("✓ نجح التحديث! تم رفع الملف الكامل واستبدال index.html في GitHub. انتظر بضع دقائق ثم افتح التطبيق من جديد. إذا ظهرت النسخة القديمة، أغلق التطبيق وافتحه بعد تحديث الصفحة.", "success");
-    if (tokenInput) tokenInput.value = "";
-  } catch (err) {
-    setAppUpdateStatus("تعذر إتمام التحديث: " + err.message + "\nلم يتم تأكيد استبدال الملف. راجع الرمز والصلاحيات واتصال الإنترنت.", "error");
-  } finally {
-    button.disabled = false; button.textContent = "⬆️ رفع النسخة واستبدال index.html";
-  }
-}
-
 // الفراشة تبدأ على اسم التطبيق ثم تنتقل بسلاسة إلى كل أيقونة بالتتابع.
 let homeButterflyTimer=null,homeButterflyIndex=0,homeButterflyStarted=false;
 function stopHomeButterfly(){
@@ -2284,6 +2178,204 @@ if(g>=10&&(s==='الرياضيات'||s==='Mathématiques'))return mathFrench;let
   document.head.appendChild(style);
   document.addEventListener('DOMContentLoaded',()=>{const a=document.getElementById('activityArea');if(a){a.replaceChildren();a.hidden=true;}});
 })();
+</script>
+
+
+<script id="madrasati-code12-final-guardrails">
+(function(){
+ 'use strict';
+
+ // الاختبار الكتابي يبقى مفتوحًا ومؤقّتُه مستمر إلى أن يرسل التلميذ الصور
+ // ويكتمل ردّ التصحيح؛ لا يسمح بالتنقل العرضي الذي يضيّع وقت الاختبار.
+ let examInProgress=false;
+ const originalBuildQuiz=window.buildQuiz;
+ if(typeof originalBuildQuiz==='function'){
+   window.buildQuiz=function(questions){
+     const valid=Array.isArray(questions)&&questions.some(q=>Array.isArray(q)&&typeof q[0]==='string'&&q[0].trim());
+     examInProgress=valid;
+     return originalBuildQuiz.apply(this,arguments);
+   };
+ }
+ const originalRenderReport=window.renderMadrasatiExamReport;
+ if(typeof originalRenderReport==='function'){
+   window.renderMadrasatiExamReport=function(){
+     examInProgress=false;
+     return originalRenderReport.apply(this,arguments);
+   };
+ }
+ const originalShowScreen=window.showScreen;
+ if(typeof originalShowScreen==='function'){
+   window.showScreen=function(id){
+     if(examInProgress && id!=='content'){
+       const msg='الاختبار جارٍ والوقت ما زال يُحتسب. أرفق صور جميع صفحات إجابتك واضغط «إنهاء الاختبار وإرسال الصور للتصحيح» قبل مغادرة الاختبار.';
+       if(typeof window.alert==='function')window.alert(msg);
+       return;
+     }
+     return originalShowScreen.apply(this,arguments);
+   };
+ }
+
+ // لا نعرض علامة استفهام أو مساحة صورة مكسورة عند تعذّر تحميل صورة.
+ document.addEventListener('error',function(event){
+   const el=event.target;
+   if(!(el instanceof HTMLImageElement))return;
+   el.dataset.loadFailed='true';
+   el.alt='';
+   el.style.display='none';
+   const parent=el.closest('.journey-photo');
+   if(parent){
+     parent.classList.add('image-unavailable');
+     const note=parent.querySelector('[data-image-fallback]')||document.createElement('span');
+     note.dataset.imageFallback='true';
+     note.textContent='الصورة غير متاحة في هذه النسخة.';
+     if(!note.parentNode)parent.appendChild(note);
+   }
+ },true);
+
+ // إزالة أي مدخل قديم إلى أداة تحديث النسخة من الواجهة، حتى لو أضيف
+ // لاحقًا بواسطة ملف فرعي؛ استبدال التطبيق يتم من جهة المطوّر فقط.
+ const removeUnsafeUpdateEntry=()=>{
+   document.querySelectorAll('button,a,[role="button"]').forEach(el=>{
+     const label=(el.innerText||el.getAttribute('aria-label')||'').trim();
+     if(/تحديث التطبيق|رفع النسخة واستبدال|استيراد ملف HTML/i.test(label)){
+       el.remove();
+     }
+   });
+   document.querySelectorAll('#appUpdate,.app-update-panel,[data-feature="app-update"]').forEach(el=>el.remove());
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeUnsafeUpdateEntry,{once:true});
+ else removeUnsafeUpdateEntry();
+})();
+</script>
+
+
+<script id="madrasati-curriculum-navigation-2027">
+/* توسعة خريطة المستويات وربطها بقائمة الكتب الرسمية المتاحة؛ لا تُنسب الدروس غير الموثقة إلى ثلاثية بعينها. */
+(function(){
+  const names={
+    7:'السنة السابعة أساسي',8:'السنة الثامنة أساسي',9:'السنة التاسعة أساسي',
+    10:'السنة الأولى ثانوي',11:'السنة الثانية ثانوي',12:'السنة الثالثة ثانوي',13:'السنة الرابعة ثانوي'
+  };
+  Object.assign(gradeNames,names);
+  const bookSubjects={
+    7:[['اللغة العربية','📚','language'],['الرياضيات','∑','math'],['العلوم الفيزيائية','⚗️','science'],['علوم الحياة والأرض','🧬','science'],['التاريخ','🏺','history'],['الجغرافيا','🌍','geography'],['التربية الإسلامية','🕌','islamic'],['التربية التكنولوجية','🛠️','technology'],['Français','🇫🇷','french'],['English','🇬🇧','english']],
+    8:[['اللغة العربية','📚','language'],['الرياضيات','∑','math'],['العلوم الفيزيائية','⚗️','science'],['علوم الحياة والأرض','🧬','science'],['التاريخ','🏺','history'],['الجغرافيا','🌍','geography'],['التربية الإسلامية','🕌','islamic'],['التربية التكنولوجية','🛠️','technology'],['Français','🇫🇷','french'],['English','🇬🇧','english']],
+    9:[['اللغة العربية','📚','language'],['الرياضيات','∑','math'],['العلوم الفيزيائية','⚗️','science'],['علوم الحياة والأرض','🧬','science'],['التاريخ','🏺','history'],['الجغرافيا','🌍','geography'],['التربية الإسلامية','🕌','islamic'],['التربية التكنولوجية','🛠️','technology'],['Français','🇫🇷','french'],['English','🇬🇧','english']],
+    10:[['اللغة العربية','📚','language'],['Français','🇫🇷','french'],['English','🇬🇧','english'],['الرياضيات','∑','math'],['العلوم الفيزيائية','⚗️','science'],['علوم الحياة والأرض','🧬','science'],['التاريخ','🏺','history'],['الجغرافيا','🌍','geography'],['التربية المدنية','⚖️','civic'],['التربية الإسلامية','🕌','islamic'],['الإعلامية','💻','technology']]
+  };
+  Object.keys(bookSubjects).forEach(k=>{subjects[Number(k)]=bookSubjects[k];});
+  const officialBooks={
+    7:[['الأنيس - كتاب النصوص','101708'],['النحو العربي - كتاب اللغة','101710'],['كتاب الرياضيات','102707'],['كتاب علوم الحياة والأرض','105704'],['كتاب العلوم الفيزيائية','103702'],['كتاب المواد الاجتماعية','111707'],['كتاب التربية الإسلامية','111706'],['التربية التكنولوجية - كتاب الدروس','128701'],['Je communique en français','121707'],["Let's Learn English - Student's Book",'141705']],
+    8:[['نزهة القراءة - كتاب النصوص','101806'],['النحو العربي - كتاب اللغة','101808'],['كتاب الرياضيات','102805'],['كتاب العلوم الفيزيائية','103802'],['كتاب علوم الحياة والأرض','105804'],['كتاب التربية الإسلامية','111807'],['كتاب المواد الاجتماعية','111809'],['Lire et écrire en français','121804'],["Let's discover more English - Student's Book",'141806']],
+    9:[['أنوار - كتاب النصوص','101909'],['النحو العربي - كتاب اللغة','101908'],['كتاب الرياضيات','102905'],['كتاب علوم الحياة والأرض','105905'],['كتاب العلوم الفيزيائية','103902'],['التربية الإسلامية','111909'],['كتاب المواد الاجتماعية','111911'],['التربية التكنولوجية - كتاب الدروس','128901'],['Pratique du français','121905'],['Proceed with English - Student\'s Book','141906']]
+  };
+  const officialSource='https://cnp.com.tn/french/annee-actuelle/listeOff/';
+  const gradeCode={7:'7BE.htm',8:'8BE.htm',9:'9BE.htm',12:'3SE.htm',13:'4SE.htm'};
+  window.MADRASATI_OFFICIAL_CURRICULUM_INDEX={year:'2026-2027',publisher:'المركز الوطني البيداغوجي التونسي',books:officialBooks,source:'https://www.cnp.com.tn/arabic/annee-actuelle/listeOfficielle.htm'};
+  const oldBuild=window.buildGrades||buildGrades;
+  window.buildGrades=function(){
+    const grid=document.getElementById('gradesGrid');if(!grid)return;
+    grid.replaceChildren();
+    const icons={1:'🌸',2:'⭐',3:'📚',4:'✏️',5:'☀️',6:'🏆',7:'🧭',8:'🔬',9:'🎓',10:'📘',11:'📗',12:'📙',13:'🏅'};
+    for(let i=1;i<=13;i++){
+      const card=document.createElement('button');card.type='button';card.className='tile balloon-tile';
+      card.setAttribute('aria-label','الدخول إلى '+gradeNames[i]);
+      card.innerHTML=`<span class="balloon" aria-hidden="true">${icons[i]}</span><strong>${gradeNames[i]}</strong>`;
+      card.addEventListener('click',()=>{card.classList.add('is-held');setTimeout(()=>window.chooseGrade(i),180);});
+      grid.appendChild(card);
+    }
+  };
+  // إضافة مرجع الكتاب المدرسي إلى صفحة المادة دون الادعاء بأن محتوى الدروس قد اكتمل.
+  const previousRender=window.renderLessonList||renderLessonList;
+  window.renderLessonList=function(){
+    previousRender();
+    const host=document.getElementById('lessonsList');if(!host)return;
+    const grade=Number(currentGrade);
+    const panel=document.createElement('section');panel.className='panel madrasati-official-reference';
+    panel.style.cssText='margin:12px 0;border:1px solid #d7bd7a;background:#fffdf6;padding:13px;border-radius:14px;';
+    const title=document.createElement('h3');title.textContent='📚 مرجع المنهاج والكتاب المدرسي — 2026/2027';panel.appendChild(title);
+    const p=document.createElement('p');p.textContent='يُعتمد المركز الوطني البيداغوجي للتحقق من الكتب الرسمية. لا يُعدّ ظهور درس في التطبيق دليلًا على اكتمال البرنامج أو ثبوت توزيعه على الثلاثية.';panel.appendChild(p);
+    const books=officialBooks[grade]||[];
+    if(books.length){
+      const ul=document.createElement('ul');books.forEach(([book,code])=>{const li=document.createElement('li');li.textContent=book+' — الرمز '+code;ul.appendChild(li);});panel.appendChild(ul);
+    } else {
+      const note=document.createElement('p');note.textContent='لم تُدرج هنا قائمة تفصيلية موثقة لكل كتب هذا المستوى؛ راجع القائمة الرسمية السنوية قبل اعتماد المحتوى.';panel.appendChild(note);
+    }
+    const link=document.createElement('a');link.href=gradeCode[grade]?officialSource+gradeCode[grade]:'https://www.cnp.com.tn/arabic/annee-actuelle/listeOfficielle.htm';link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح قائمة الكتب الرسمية لدى المركز الوطني البيداغوجي';link.style.cssText='display:inline-block;margin-top:8px;font-weight:700;color:#805d13;';panel.appendChild(link);
+    const status=document.createElement('p');status.style.cssText='font-size:13px;color:#7a4b12;margin-top:10px;';status.textContent='تنبيه تربوي: محتوى الدروس الحالي في بعض المستويات ما زال يحتاج إلى مطابقة تفصيلية مع الكتب والبرامج وتوزيع الثلاثيات؛ لا يُقدَّم على أنه مكتمل أو رسمي قبل هذه المطابقة.';panel.appendChild(status);
+    host.prepend(panel);
+  };
+  // إعادة ربط الدوال المعدّلة على window بعد تحميل النسخة الأصلية.
+  window.renderLessonList=window.renderLessonList;
+  window.buildGrades();
+})();
+</script>
+
+<script id="madrasati-digital-school-rebuild-2026">
+/* MADRASATI DIGITAL SCHOOL — curriculum architecture upgrade */
+(function(){
+'use strict';
+const gradeLabels={1:'السنة الأولى ابتدائي',2:'السنة الثانية ابتدائي',3:'السنة الثالثة ابتدائي',4:'السنة الرابعة ابتدائي',5:'السنة الخامسة ابتدائي',6:'السنة السادسة ابتدائي',7:'السنة السابعة أساسي',8:'السنة الثامنة أساسي',9:'السنة التاسعة أساسي',10:'السنة الأولى ثانوي',11:'السنة الثانية ثانوي',12:'السنة الثالثة ثانوي',13:'السنة الرابعة ثانوي'};
+try{Object.assign(gradeNames,gradeLabels);}catch(e){}
+const primarySubjects={
+1:[['العربية','📚','language'],['الرياضيات','🔢','math'],['الإيقاظ العلمي','🔬','science'],['التربية التكنولوجية','🛠️','technology'],['التربية الإسلامية','🕌','islamic'],['التربية الموسيقية','🎵','music'],['التربية التشكيلية','🎨','art']],
+2:[['العربية','📚','language'],['الرياضيات','🔢','math'],['Français','🇫🇷','french'],['الإيقاظ العلمي','🔬','science'],['التربية التكنولوجية','🛠️','technology'],['التربية الإسلامية','🕌','islamic'],['التربية الموسيقية','🎵','music'],['التربية التشكيلية','🎨','art']],
+3:[['العربية','📚','language'],['Français','🇫🇷','french'],['الرياضيات','🔢','math'],['الإيقاظ العلمي','🔬','science'],['التربية التكنولوجية','🛠️','technology'],['التربية الإسلامية','🕌','islamic'],['التربية الموسيقية','🎵','music'],['التربية التشكيلية','🎨','art']],
+4:[['العربية','📚','language'],['Français','🇫🇷','french'],['English','🇬🇧','english'],['الرياضيات','🔢','math'],['الإيقاظ العلمي','🔬','science'],['التربية التكنولوجية','🛠️','technology'],['التربية الإسلامية','🕌','islamic'],['التربية الموسيقية','🎵','music'],['التربية التشكيلية','🎨','art']],
+5:[['العربية','📚','language'],['Français','🇫🇷','french'],['English','🇬🇧','english'],['الرياضيات','🔢','math'],['الإيقاظ العلمي','🔬','science'],['المواد الاجتماعية','🌍','history'],['التربية التكنولوجية','🛠️','technology'],['التربية الإسلامية','🕌','islamic'],['التربية الموسيقية','🎵','music'],['التربية التشكيلية','🎨','art']],
+6:[['العربية','📚','language'],['Français','🇫🇷','french'],['English','🇬🇧','english'],['الرياضيات','🔢','math'],['الإيقاظ العلمي','🔬','science'],['التاريخ والجغرافيا','🌍','history'],['التربية التكنولوجية','🛠️','technology'],['التربية الإسلامية','🕌','islamic'],['التربية الموسيقية','🎵','music'],['التربية التشكيلية','🎨','art']]
+};
+const sourceKeys={
+'arabic':['العربية','قراءة','القراءة','إنتاج كتابي','قواعد اللغة','التعبير الكتابي','النحو','الصرف'],
+'math':['رياضيات','الرياضيات','Mathématiques'],
+'science':['إيقاظ علمي','الإيقاظ العلمي','علوم الحياة والأرض','العلوم الفيزيائية'],
+'tech':['التربية التكنولوجية','التكنولوجيا'],
+'islamic':['التربية الإسلامية','التفكير الإسلامي'],
+'french':['Français','الفرنسية','اللغة الفرنسية'],
+'english':['English','الإنجليزية','اللغة الإنجليزية'],
+'history':['التاريخ','Histoire'], 'geography':['الجغرافيا','Géographie'],
+'civic':['التربية المدنية','التربية على المواطنة'], 'social':['المواد الاجتماعية','التاريخ','الجغرافيا','التربية المدنية'], 'historygeo':['التاريخ والجغرافيا','التاريخ','الجغرافيا'], 'music':['التربية الموسيقية'], 'art':['التربية التشكيلية','التربية الفنية']
+};
+function keyForSubject(name){if(name==='العربية')return'arabic';if(name==='الرياضيات')return'math';if(name==='الإيقاظ العلمي')return'science';if(name==='التربية التكنولوجية')return'tech';if(name==='التربية الإسلامية')return'islamic';if(name==='Français')return'french';if(name==='English')return'english';if(name==='التاريخ')return'history';if(name==='الجغرافيا')return'geography';if(name==='المواد الاجتماعية')return'social';if(name==='التاريخ والجغرافيا')return'historygeo';if(name==='التربية المدنية')return'civic';if(name==='التربية الموسيقية')return'music';if(name==='التربية التشكيلية')return'art';return null;}
+const cnp='https://www.cnp.com.tn/arabic/annee-actuelle/listeOfficielle.htm';
+const programs='https://www.education.gov.tn/?s=%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%85%D8%AC+%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9';
+const support='https://edusoutien.education.tn/';
+const officialExams=[
+{title:'مواضيع البكالوريا وإصلاحها منذ 1994',url:support,levels:'الثانوي',note:'أرشيف رسمي للمواضيع والإصلاحات؛ يُفتح المصدر الأصلي ولا تُنسخ ورقته داخل التطبيق دون إذن.'},
+{title:'مواضيع شهادة ختم التعليم الأساسي منذ 2001',url:support,levels:'التاسعة أساسي',note:'أرشيف رسمي للامتحانات والإصلاحات.'},
+{title:'مناظرة الدخول إلى المدارس الإعدادية النموذجية منذ 2008',url:support,levels:'السادسة ابتدائي',note:'مواضيع المناظرة وإصلاحاتها المنشورة على منصة الدعم المدرسي.'}
+];
+window.MADRASATI_DIGITAL_SCHOOL={version:'2026.12-curriculum',schoolYear:'2026-2027',gradeLabels,primarySubjects,primaryBooks:{1:['أنيسي: كتاب القراءة','أنيسي: كتاب التمارين','رياضيات'],2:['مساري: كتاب القراءة','مساري: كتاب التمارين','رياضيات','كراس الأنشطة في اللغة الفرنسية'],3:['القرآن الكريم: جزء عم','ينابيع: كتاب القراءة','ينابيع الكتابة: كتاب التمارين','رياضيات','الإيقاظ العلمي','J’apprends le français: Manuel de lecture','J’apprends le français: Cahier d’activités'],4:['دروب الحوار: كتاب القراءة','أدوات التواصل: كتاب التمارين','رياضيات','كراس الرياضيات','الإيقاظ العلمي','Au rythme des projets: Manuel de lecture','Au rythme des projets: Cahier d’activités','Have fun learn English'],5:['مسالك القراءة: كتاب النصوص','مسالك الكتابة: كتاب التمارين','رياضيات','كراس الرياضيات','الإيقاظ العلمي','كتاب المواد الاجتماعية','Le français ... un pas de plus','Activity book 5th year Basic book'],6:['عالم القراءة: كتاب النصوص','عالم الكتابة: كتاب التمارين','رياضيات','كراس الرياضيات','الإيقاظ العلمي','كتاب التاريخ والجغرافيا','Un pas de plus vers le collège','Learn and Grow: Student’s Book']},officialSources:[{title:'وزارة التربية — البرامج الرسمية',url:programs},{title:'المركز الوطني البيداغوجي — القائمة الرسمية للكتب 2026-2027',url:cnp},{title:'المكتبة الرقمية للكتب والوثائق البيداغوجية',url:'https://cnp.com.tn/CNP1/web/arabic/biblio/man-eleves.jsp'},{title:'منصة الدعم المدرسي — الموارد والامتحانات',url:support}],officialExams};
+
+// Align primary subject cards with the official subject framework; merge the old separate Arabic skills into one Arabic subject.
+const oldChooseGrade=window.chooseGrade;
+window.chooseGrade=function(g){g=Number(g);if(g<1||g>6)return oldChooseGrade?oldChooseGrade(g):undefined;currentGrade=g;madrasatiSelectedStream=null;const grid=document.getElementById('subjectsGrid');const title=document.getElementById('subjectsTitle');if(!grid)return;title.textContent='مواد '+gradeLabels[g]+' — السنة الدراسية 2026/2027';grid.replaceChildren();primarySubjects[g].forEach(([name,emoji,style])=>{const b=document.createElement('button');b.type='button';b.className='tile subject-'+style;b.innerHTML='<span class="symbol">'+emoji+'</span><strong>'+name+'</strong><small>دروس ومهارات وتقويمات حسب البرنامج</small>';b.addEventListener('click',()=>window.chooseSubject(name));grid.appendChild(b);});showScreen('subjects');};
+const oldChooseSubject=window.chooseSubject;
+window.chooseSubject=function(subject){if(Number(currentGrade)<1||Number(currentGrade)>6){selectedTerm=0;return oldChooseSubject(subject);}selectedTerm=0;currentSubject=subject;currentCategory='الكل';const k=keyForSubject(subject);let merged=[];if(k){const keys=sourceKeys[k]||[];keys.forEach(alias=>{const arr=(window.lessons||{})[currentGrade+'|'+alias]||[];arr.forEach(x=>{const sig=String(x.title||'').normalize('NFD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/\s+/g,' ').trim().toLowerCase();if(!merged.some(y=>String(y.title||'').normalize('NFD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/\s+/g,' ').trim().toLowerCase()===sig))merged.push(Object.assign({},x,{__sourceSubject:alias}));});});}if(!merged.length&&oldChooseSubject){oldChooseSubject(subject);return;}currentLessons=merged;window.__madrasatiSubjectLanguage=subject==='Français'?'fr':subject==='English'?'en':'ar';document.getElementById('lessonsTitle').textContent=subject+' — '+gradeLabels[currentGrade];if(typeof renderCategoryTabs==='function')renderCategoryTabs();assignTerms(currentLessons);renderLessonList();showScreen('lessons');};
+
+function assignTerms(arr){const n=arr.length;arr.forEach((l,i)=>{if(!l.trimester){l.trimester=Math.min(3,Math.floor(i*3/Math.max(1,n))+1);l.trimesterStatus='تقسيم تنظيمي داخل التطبيق';}else l.trimesterStatus=l.trimesterStatus||'محدد في بيانات الدرس';});}
+let selectedTerm=0;
+function escape(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function buildTermNav(host){let nav=host.querySelector('.madrasati-term-nav');if(nav)nav.remove();nav=document.createElement('div');nav.className='madrasati-term-nav';nav.setAttribute('aria-label','اختيار الثلاثية');[['كل الثلاثيات',0],['الثلاثي الأول',1],['الثلاثي الثاني',2],['الثلاثي الثالث',3]].forEach(([label,value])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.className=selectedTerm===value?'active':'';b.addEventListener('click',()=>{selectedTerm=value;window.renderLessonList();});nav.appendChild(b);});host.prepend(nav);}
+const oldRender=window.renderLessonList||renderLessonList;
+window.renderLessonList=function(){assignTerms(currentLessons||[]);const host=document.getElementById('lessonsList');if(!host)return;const all=currentLessons||[];const chosen=all.filter((l,i)=>(selectedTerm===0||Number(l.trimester)===selectedTerm)&&(currentCategory==='الكل'||String(l.category||'').trim()===currentCategory));host.replaceChildren();buildTermNav(host);const info=document.createElement('div');info.className='madrasati-curriculum-note';info.textContent='عدد الدروس: '+chosen.length+' من '+all.length+' — التقسيم الثلاثي غير الموثق رسميًا يظهر كتوزيع تنظيمي، ولا يُنسب إلى منشور وزاري دون وثيقة توزيع.';host.appendChild(info);if(!chosen.length){const p=document.createElement('p');p.textContent='لا توجد دروس في هذا الاختيار بعد.';host.appendChild(p);return;}chosen.forEach((lesson)=>{const index=all.indexOf(lesson);const b=document.createElement('button');b.type='button';b.className='lesson-card';b.style.width='100%';b.style.textAlign='right';const term=lesson.trimester||'—';b.innerHTML='<strong>📘 '+escape(lesson.title||'درس')+'</strong><p>'+escape(lesson.category||currentSubject)+' · '+(term===1?'الثلاثي الأول':term===2?'الثلاثي الثاني':'الثلاثي الثالث')+'</p>';b.addEventListener('click',()=>window.openLesson(index));host.appendChild(b);});const ref=document.createElement('section');ref.className='panel madrasati-official-reference';ref.style.cssText='margin:16px 0;padding:13px;border:1px solid #d7bd7a;border-radius:13px;background:#fffdf6';const bookList=(window.MADRASATI_DIGITAL_SCHOOL.primaryBooks||{})[Number(currentGrade)]||[];const middleBooks=((window.MADRASATI_OFFICIAL_CURRICULUM_INDEX||{}).books||{})[Number(currentGrade)]||[];ref.innerHTML='<h3>📚 مرجع الكتب والبرنامج الرسمي</h3><p>السنة الدراسية 2026–2027. هذه قائمة المراجع المدرسية المتاحة لهذا المستوى؛ وهي لا تعني أن توزيع كل درس على الثلاثيات قد تم التثبت منه.</p>'+(bookList.length?'<ul>'+bookList.map(x=>'<li>'+escape(x)+'</li>').join('')+'</ul>':middleBooks.length?'<ul>'+middleBooks.map(x=>'<li>'+escape(x[0])+' — '+escape(x[1])+'</li>').join('')+'</ul>':'<p>لم تُدرج قائمة كتب تفصيلية لهذا المستوى في قاعدة البيانات الحالية.</p>')+'<p><a href="'+cnp+'" target="_blank" rel="noopener noreferrer">فتح القائمة الرسمية لدى المركز الوطني البيداغوجي</a></p><p><a href="'+programs+'" target="_blank" rel="noopener noreferrer">البرامج الرسمية لدى وزارة التربية</a></p>';host.appendChild(ref);};
+
+// Build a full written practice assessment from the lesson's own concepts, examples and vocabulary.
+function plainText(html){const d=document.createElement('div');d.innerHTML=html||'';return(d.textContent||'').replace(/\s+/g,' ').trim();}
+const oldOpen=window.openLesson;
+window.openLesson=function(index){if(oldOpen)oldOpen(index);const lesson=(currentLessons||[])[index];const body=document.getElementById('lessonBody');if(!lesson||!body)return;const lang=window.__madrasatiCurrentLanguage||window.__madrasatiSubjectLanguage||'ar';const fr=lang==='fr',en=lang==='en';const title=String(lesson.title||'');const concept=plainText(lesson.body||'').slice(0,900);const words=(lesson.responseSpec&&lesson.responseSpec.keywords)||[];const example=plainText(lesson.body||'').slice(-650);const exam=document.createElement('section');exam.className='madrasati-written-exam';exam.dir=fr||en?'ltr':'rtl';exam.lang=lang;const labels=fr?{head:'Épreuve écrite d’entraînement',sub:'Sujet original inspiré de la démarche des évaluations tunisiennes — non officiel',q:['Définissez les notions essentielles du chapitre et précisez leurs relations.','Analysez les informations de la situation et distinguez les données, les observations et les conclusions.','Expliquez la méthode permettant de traiter cette situation. Justifiez chaque étape.','Traitez une situation nouvelle mobilisant les acquis de la leçon et rédigez une réponse structurée.','Rédigez une synthèse qui présente les résultats essentiels et les limites éventuelles.'],corr:'Éléments de correction et critères',rub:['Maîtrise des notions et précision du vocabulaire : 3 points','Analyse et exploitation des données : 4 points','Démarche et justification : 4 points','Application et résolution : 5 points','Organisation, conclusion et qualité de la rédaction : 4 points']}:en?{head:'Written practice assessment',sub:'Original practice paper inspired by Tunisian assessment formats — not an official examination',q:['Define the key concepts in this lesson and explain how they are related.','Analyse the information in the situation. Distinguish facts, observations and conclusions.','Explain the method used to solve the situation and justify each step.','Solve a new situation using the lesson objectives. Show your reasoning clearly.','Write a short synthesis of the main findings and any limitations.'],corr:'Correction guide and marking criteria',rub:['Concepts and accurate vocabulary: 3 points','Analysis and use of information: 4 points','Method and justification: 4 points','Application and problem solving: 5 points','Structure, conclusion and writing: 4 points']}: {head:'اختبار كتابي تدريبي شامل',sub:'موضوع أصلي أُنشئ اعتمادًا على أهداف الدرس وبنية التقييم المدرسي التونسي — ليس ورقة امتحان رسمية',q:['عرّف المفاهيم الأساسية الواردة في الدرس، وبيّن العلاقة بينها مع استعمال المصطلحات الدقيقة.','حلّل معطيات الوضعية أو الوثيقة المرتبطة بالدرس، وميّز بين الملاحظة والتفسير والاستنتاج.','اشرح المنهجية أو القاعدة التي تسمح بمعالجة الوضعية، وعلّل كل خطوة.','أنجز وضعية جديدة توظّف فيها مكتسبات الدرس، مع عرض مراحل التفكير والحل.','اكتب خلاصة منظمة تستنتج فيها أهم النتائج وتبيّن حدودها أو شروط تطبيقها.'],corr:'عناصر الإصلاح وسلّم التقييم',rub:['سلامة المفاهيم ودقة المصطلحات: 3 نقاط','تحليل المعطيات واستثمارها: 4 نقاط','المنهجية والتعليل: 4 نقاط','التطبيق وحل الوضعية: 5 نقاط','تنظيم الإجابة والخلاصة: 4 نقاط']};
+let html='<div class="exam-paper-head"><h2>📝 '+labels.head+'</h2><p>'+labels.sub+'</p><p><b>'+escape(title)+'</b></p><p>المدة المقترحة: 45 دقيقة · العدد: 20</p></div><ol class="exam-questions">';labels.q.forEach((q,i)=>{html+='<li><b>'+escape(q)+'</b><p class="exam-space">....................................................................................................................<br>....................................................................................................................<br>....................................................................................................................</p></li>';});html+='</ol><details class="exam-correction"><summary>عرض عناصر الإصلاح وسلّم التقييم</summary><h3>'+labels.corr+'</h3><ul>'+labels.rub.map(x=>'<li>'+escape(x)+'</li>').join('')+'</ul><p><b>'+(fr?'Notions de référence :':en?'Key terms:':'مصطلحات مرجعية:')+'</b> '+escape(words.join('، ')||title)+'</p><p><b>'+(fr?'Rappel du cours :':en?'Lesson reminder:':'تذكير من محتوى الدرس:')+'</b> '+escape(concept.slice(0,500))+'</p><p><b>'+(fr?'Exemple de référence :':en?'Reference example:':'مثال مرجعي:')+'</b> '+escape(example.slice(0,350))+'</p><p>هذا الإصلاح دليل تصحيح تدريبي للموضوع المنشأ، وليس إصلاحًا وزاريًا.</p></details>';
+const links=document.createElement('div');links.className='madrasati-exam-links';links.innerHTML='<h3>أرشيف الاختبارات الرسمية التونسية</h3>'+officialExams.map(x=>'<a href="'+x.url+'" target="_blank" rel="noopener noreferrer"><b>'+escape(x.title)+'</b><small>'+escape(x.levels)+' — '+escape(x.note)+'</small></a>').join('')+'<a href="'+cnp+'" target="_blank" rel="noopener noreferrer"><b>قائمة الكتب المدرسية الرسمية 2026–2027</b><small>المركز الوطني البيداغوجي</small></a>';
+exam.innerHTML=html;body.appendChild(exam);body.appendChild(links);};
+
+// Curriculum and official archive directory in the lessons area.
+const style=document.createElement('style');style.textContent=`.madrasati-term-nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0;padding:8px;background:#f8f5eb;border:1px solid #e5d7ad;border-radius:13px}.madrasati-term-nav button{border:1px solid #cdb879;background:#fff;color:#624b16;border-radius:20px;padding:8px 13px;font-weight:700}.madrasati-term-nav button.active{background:#795b18;color:#fff}.madrasati-curriculum-note{font-size:12px;line-height:1.7;color:#745a20;background:#fffaf0;border-right:3px solid #c6a34d;padding:8px 10px;margin:8px 0;border-radius:7px}.madrasati-written-exam{margin:22px 0;padding:18px;border:2px solid #263d59;border-radius:14px;background:#fff;color:#17283d;line-height:1.9}.exam-paper-head{text-align:center;border-bottom:2px solid #c5a45a;padding-bottom:12px;margin-bottom:14px}.exam-paper-head h2{margin:0 0 8px}.exam-questions>li{margin:14px 0;padding:10px;border-bottom:1px dashed #c9c9c9}.exam-space{color:#aaa;line-height:2.2}.exam-correction{margin-top:15px;padding:12px;background:#f3f7fb;border-radius:10px}.exam-correction summary{font-weight:800;cursor:pointer;color:#24466d}.madrasati-exam-links{margin:16px 0;padding:14px;border:1px solid #d9c58f;border-radius:12px;background:#fffdf7}.madrasati-exam-links a{display:block;padding:10px 0;border-bottom:1px solid #eee;color:#24466d;text-decoration:none}.madrasati-exam-links small{display:block;color:#667;margin-top:3px}.madrasati-official-reference{order:3}`;document.head.appendChild(style);
+// Append a compact source directory to the home page once.
+function addSourceDirectory(){const home=document.getElementById('home');if(!home||document.getElementById('madrasatiSourceDirectory'))return;const panel=document.createElement('section');panel.id='madrasatiSourceDirectory';panel.className='panel';panel.style.cssText='margin:16px 0;padding:14px;border:1px solid #d8c58f;border-radius:14px;background:#fffdf7';panel.innerHTML='<h3>📚 مكتبة المراجع الرسمية التونسية</h3><p>المراجع للتحقق من البرامج والكتب والامتحانات الأصلية. الدروس والاختبارات التي ينشئها التطبيق تحمل صفة محتوى تعليمي تدريبي ولا تُنسب إلى الوزارة.</p>'+window.MADRASATI_DIGITAL_SCHOOL.officialSources.map(x=>'<p><a href="'+x.url+'" target="_blank" rel="noopener noreferrer">'+escape(x.title)+'</a></p>').join('');home.appendChild(panel);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSourceDirectory,{once:true});else addSourceDirectory();
+window.MADRASATI_DIGITAL_SCHOOL.assignTerms=assignTerms;
+})();
+
 </script>
 
 </body>
