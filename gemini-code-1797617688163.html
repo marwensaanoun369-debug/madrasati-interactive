@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدرستي التفاعلية 2026 - المربي مروان سعنون</title>
+<meta name="theme-color" content="#19364c">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#172d49;--gold:#c99d3d;--ink:#243e5e;--soft:#f4f7fb;--green:#198447;--red:#c83b3b;--teal:#167d75}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top right,#fff 0,#edf4fb 42%,#f8f1df 100%);background-attachment:fixed;color:#19344b}
+header{background:linear-gradient(125deg,#101b31 0%,#243f62 62%,#345778 100%);color:#fff;padding:24px 14px;text-align:center;border-bottom:5px solid #d6ae55;box-shadow:0 4px 15px #0003}
+header h1{margin:0;font-size:26px;color:#f6d889}
+header p{margin:8px 0 0;font-size:14px}
+nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid #e6dfce}
+nav button,.back-btn,.action-btn{border:0;border-radius:10px;padding:10px 16px;background:#243c5b;color:white;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s}
+nav button:hover,.back-btn:hover,.action-btn:hover{background:#c99d3d;color:#101b31;transform:translateY(-2px)}
+main{max-width:1120px;margin:auto;padding:16px}
+.screen{display:none!important}
+.screen.active{display:block!important}
+.heading{text-align:center;color:#203d60;margin:14px 0 20px;font-size:24px;font-weight:800}
+.heading:after{content:"";display:block;width:80px;height:4px;border-radius:8px;background:linear-gradient(90deg,#d7b45e,#f0dda7);margin:8px auto 0}
+.subheading{text-align:center;color:#8b6725;margin:6px 0 20px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:15px}
+.tile{font:inherit;color:#1e3553;width:100%;border:1px solid #d8dfeb;border-radius:18px;padding:18px 12px;background:linear-gradient(145deg,#fff,#f0f4fa);box-shadow:0 6px 16px #172b4614;text-align:center;cursor:pointer;transition:.2s;min-height:130px}
+.tile:hover{transform:translateY(-4px);box-shadow:0 10px 22px #172b4625;border-color:#c99d3d}
+.tile .symbol{font-size:40px;display:block;margin-bottom:8px}
+.tile strong{font-size:16px;display:block}
+.tile small{color:#63748b;display:block;margin-top:4px}
+.panel{background:#fff;border-radius:18px;padding:clamp(14px,3vw,24px);margin:14px 0;box-shadow:0 6px 20px #00000010;line-height:1.95;border:1px solid #e6dfd0}
+.lesson-card{background:#fff;padding:16px 18px;border-radius:14px;margin:12px 0;border-right:6px solid #d3a74e;box-shadow:0 4px 12px #0001;cursor:pointer;transition:.2s}
+.lesson-card:hover{background:#fff9e9;transform:translateX(-4px)}
+.lesson-card strong{color:#254563;font-size:17px;display:block}
+.lesson-card .meta{font-size:13px;color:#718094;margin-top:6px}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;background:#e8eff7;color:#203d60;margin-left:6px}
+.badge-gold{background:#fff3d1;color:#8a641b;border:1px solid #e1c77f}
+
+/* تنسيق الدروس المعمقة */
+.lesson-hero{background:linear-gradient(135deg,#f8fbff,#fff7e4);border:2px solid #d6b56d;border-radius:18px;padding:20px;text-align:center;margin-bottom:20px}
+.lesson-hero .hero-icon{font-size:52px}
+.lesson-hero h2{margin:8px 0;color:#1b3554}
+.sec-box{margin:18px 0;padding:16px 18px;border-radius:14px;border:1px solid #dce5ef;background:#f9fbfd}
+.sec-box h3{margin:0 0 10px;color:#1d4268;border-bottom:2px solid #e6dfd0;padding-bottom:6px;font-size:19px}
+.sec-situation{background:#fff9ec;border-right:6px solid #e5a52d}
+.sec-experiment{background:#eefaf8;border-right:6px solid #167d75}
+.sec-summary{background:#edf7ed;border-right:6px solid #209a43}
+.sec-table table{width:100%;border-collapse:collapse;margin:12px 0;text-align:center;background:#fff}
+.sec-table th,.sec-table td{border:1px solid #b9c9d7;padding:10px;font-size:15px}
+.sec-table th{background:#203a59;color:#fff}
+.sec-svg{text-align:center;background:#fff;border:1px dashed #b9c9d7;border-radius:12px;padding:14px;margin:12px 0;overflow-x:auto}
+.sec-svg svg{max-width:100%;height:auto}
+
+/* نظام الاختبار التفاعلي */
+.quiz-header{background:linear-gradient(120deg,#203a59,#315779);color:#fff;border-radius:16px;padding:15px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px;text-align:center}
+.quiz-stat b{display:block;font-size:22px;color:#f7d98c}
+.quiz-q{background:#f4f8fc;border:1px solid #d4e0eb;border-radius:14px;padding:16px;margin:14px 0}
+.quiz-q strong{display:block;font-size:17px;color:#1d3550;margin-bottom:10px}
+.answer{display:block;width:100%;text-align:right;margin:8px 0;padding:12px 14px;border:1px solid #cbd8e4;border-radius:10px;background:#fff;cursor:pointer;font-size:15px;color:#19344b;transition:.15s}
+.answer:hover:not(:disabled){background:#fff8e8;border-color:#c99d3d}
+.answer.correct{background:#d9f5e2!important;border:2px solid #209a4b!important;color:#12652d!important;font-weight:bold}
+.answer.wrong{background:#ffe3e3!important;border:2px solid #d33!important;color:#a00!important}
+.explain{margin-top:8px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.7;display:none}
+.explain.show{display:block}
+.explain.ok{background:#e8f8ed;color:#165b2b;border-right:4px solid #209a4b}
+.explain.bad{background:#fff0f0;color:#8e1f1f;border-right:4px solid #d33}
+.score-box{text-align:center;background:linear-gradient(145deg,#fff9e8,#fff);border:2px solid #d8b65f;border-radius:16px;padding:18px;margin-top:18px}
+.score-box .big{font-size:34px;font-weight:900;color:#203d60}
+
+/* السبورة التفاعلية */
+.board-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px}
+#boardCanvas{width:100%;height:420px;border:3px solid #1d3a5c;border-radius:14px;background:#fff;touch-action:none;cursor:crosshair;display:block}
+
+footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;padding:18px;font-size:14px}
+@media(max-width:520px){
+  header h1{font-size:21px}
+  .sec-table th,.sec-table td{padding:7px;font-size:13px}
+  #boardCanvas{height:320px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 مدرستي التفاعلية 2026</h1>
+  <p>منصة التعلم الشاملة المتوافقة مع البرامج الرسمية التونسية — ابتدائي • إعدادي • ثانوي</p>
+  <p style="color:#f6d889;font-weight:bold;margin-top:6px">إعداد المربي مروان سعنون</p>
+</header>
+
+<nav>
+  <button type="button" onclick="showScreen('home')">🏠 الرئيسية</button>
+  <button type="button" onclick="goSubjects()">📘 المواد</button>
+  <button type="button" onclick="goLessons()">📖 الدروس</button>
+  <button type="button" onclick="showScreen('board')">🎨 السبورة التفاعلية</button>
+  <button type="button" onclick="showScreen('progress')">🏆 سجل التقدم</button>
+</nav>
+
+<main>
+  <!-- الشاشة الرئيسية -->
+  <section id="home" class="screen active">
+    <h2 class="heading">🌟 اختر المستوى الدراسي</h2>
+    <p class="subheading">تعمل بدون إنترنت بالكامل • دروس معمقة • رسوم SVG • اختبارات معلّلة</p>
+    <div class="grid" id="gradesGrid"></div>
+  </section>
+
+  <!-- شاشة المواد -->
+  <section id="subjects" class="screen">
+    <button class="back-btn" type="button" onclick="showScreen('home')">↩ العودة إلى المستويات</button>
+    <h2 class="heading" id="subjectsTitle">مواد المستوى</h2>
+    <div class="grid" id="subjectsGrid"></div>
+  </section>
+
+  <!-- شاشة قائمة الدروس -->
+  <section id="lessons" class="screen">
+    <button class="back-btn" type="button" onclick="goSubjects()">↩ العودة إلى المواد</button>
+    <h2 class="heading" id="lessonsTitle">قائمة الدروس</h2>
+    <div id="lessonsList"></div>
+  </section>
+
+  <!-- شاشة الدرس والاختبار -->
+  <section id="content" class="screen">
+    <button class="back-btn" type="button" onclick="goLessons()">↩ العودة إلى قائمة الدروس</button>
+    <div id="lessonBody"></div>
+    <div id="quizArea" class="panel"></div>
+    <div style="text-align:center;margin-top:16px">
+      <button class="action-btn" type="button" onclick="goLessons()">📚 بقية الدروس</button>
+      <button class="action-btn" type="button" onclick="showScreen('home')">🏠 الرئيسية</button>
+    </div>
+  </section>
+
+  <!-- السبورة التفاعلية -->
+  <section id="board" class="screen">
+    <h2 class="heading">🎨 السبورة التفاعلية</h2>
+    <div class="panel">
+      <div class="board-tools">
+        <label>اللون: <input type="color" id="penColor" value="#172d49"></label>
+        <label>السمك: <input type="range" id="penSize" min="2" max="22" value="5"></label>
+        <button class="action-btn" type="button" onclick="setEraser(false)">✏️ قلم</button>
+        <button class="action-btn" type="button" onclick="setEraser(true)">🧽 ممحاة</button>
+        <button class="action-btn" type="button" onclick="clearBoard()">🗑️ مسح الكل</button>
+        <button class="action-btn" type="button" onclick="saveBoard()">💾 حفظ صورة</button>
+      </div>
+      <canvas id="boardCanvas"></canvas>
+    </div>
+  </section>
+
+  <!-- سجل التقدم -->
+  <section id="progress" class="screen">
+    <h2 class="heading">🏆 سجل التقدم والإنجازات</h2>
+    <div class="panel" id="progressBody"></div>
+    <div style="text-align:center">
+      <button class="action-btn" type="button" onclick="resetProgress()">🗑️ مسح سجل التقدم</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  مدرستي التفاعلية © 2026 — إعداد المربي مروان سعنون
+</footer>
+
+<script>
+// ==================== المستويات والمواد ====================
+const GRADES = [
+  {id:1, name:"السنة الأولى ابتدائي", icon:"1️⃣", stage:"المرحلة الابتدائية"},
+  {id:2, name:"السنة الثانية ابتدائي", icon:"2️⃣", stage:"المرحلة الابتدائية"},
+  {id:3, name:"السنة الثالثة ابتدائي", icon:"3️⃣", stage:"المرحلة الابتدائية"},
+  {id:4, name:"السنة الرابعة ابتدائي", icon:"4️⃣", stage:"المرحلة الابتدائية"},
+  {id:5, name:"السنة الخامسة ابتدائي", icon:"5️⃣", stage:"المرحلة الابتدائية"},
+  {id:6, name:"السنة السادسة ابتدائي", icon:"6️⃣", stage:"المرحلة الابتدائية"},
+  {id:7, name:"السابعة أساسي", icon:"7️⃣", stage:"المرحلة الإعدادية"},
+  {id:8, name:"الثامنة أساسي", icon:"8️⃣", stage:"المرحلة الإعدادية"},
+  {id:9, name:"التاسعة أساسي", icon:"9️⃣", stage:"المرحلة الإعدادية"},
+  {id:10, name:"الأولى ثانوي", icon:"🎓", stage:"المرحلة الثانوية"}
+];
+
+const SUBJECTS = {
+  1:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["قراءة","📖"]],
+  2:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["قراءة","📖"]],
+  3:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["قراءة","📖"]],
+  4:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["قواعد اللغة","📝"]],
+  5:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["التاريخ","🏺"]],
+  6:[["رياضيات","🔢"],["إيقاظ علمي","🔬"],["قواعد اللغة","📝"]],
+  7:[["رياضيات","🔢"],["علوم الحياة والأرض","🧬"],["الفيزياء","⚡"]],
+  8:[["رياضيات","🔢"],["الفيزياء","⚡"],["التاريخ","🏺"]],
+  9:[["رياضيات","🔢"],["علوم الحياة والأرض","🧬"],["الفيزياء","⚡"]],
+  10:[["رياضيات","🔢"],["الفيزياء والكيمياء","🧪"],["علوم الحياة والأرض","🧬"]]
+};
+
+// ==================== دوال بناء المحتوى ====================
+function hero(title, icon, meta){
+  return `<div class="lesson-hero"><div class="hero-icon">${icon}</div><h2>${title}</h2><div>${meta}</div></div>`;
+}
+function box(title, content, cls=""){
+  return `<div class="sec-box ${cls}"><h3>${title}</h3>${content}</div>`;
+}
+
+// ==================== بنك الدروس المدمجة بالكامل ====================
+const LESSONS = {
+  "1|رياضيات": [
+    {
+      title: "الأعداد من 0 إلى 9: العدّ والمقارنة",
+      category: "الثلاثي الأول — أساسي",
+      body: hero("الأعداد من 0 إلى 9", "🔢", "<span class='badge badge-gold'>السنة الأولى ابتدائي</span><span class='badge'>رياضيات</span>") +
+        box("1. الوضعية الاستكشافية", "<p>في محفظة سلمى 4 أقلام زرقاء و3 أقلام حمراء. كم عدد كل الأقلام في محفظة سلمى؟</p>", "sec-situation") +
+        box("2. الشرح والجدول", `<div class="sec-table"><table><tr><th>العدد</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><th>الرمز</th><td>⚪</td><td>1️⃣</td><td>2️⃣</td><td>3️⃣</td><td>4️⃣</td><td>5️⃣</td><td>6️⃣</td><td>7️⃣</td><td>8️⃣</td><td>9️⃣</td></tr></table></div><p>نرتب الأعداد تصاعدياً من الأصغر (0) إلى الأكبر (9).</p>`) +
+        box("3. الخلاصة", "<p>لكل مجموعة عدد يمثل عناصرها. المقارنة تكون باستعمال الرموز: أصغر (&lt;)، أكبر (&gt;)، يساوي (=).</p>", "sec-summary"),
+      quiz: [
+        ["كم يساوي 4 + 3؟", ["6", "7", "8", "5"], 1, "عند جمع 4 أقلام و3 أقلام نحصل على 7 أقلام."],
+        ["أي عدد أكبر من 6 وأصغر من 8؟", ["5", "7", "9", "4"], 1, "العدد المحصور بين 6 و8 هو 7."]
+      ]
+    }
+  ],
+  "1|إيقاظ علمي": [
+    {
+      title: "الحواس الخمس ووظائفها",
+      category: "الثلاثي الأول",
+      body: hero("الحواس الخمس", "👀", "<span class='badge badge-gold'>السنة الأولى ابتدائي</span>") +
+        box("1. الجدول التوضيحي", `<div class="sec-table"><table><tr><th>الحاسة</th><th>العضو</th><th>الوظيفة</th></tr><tr><td>البصر</td><td>العين</td><td>رؤية الألوان والأشكال</td></tr><tr><td>السمع</td><td>الأذن</td><td>سماع الأصوات</td></tr><tr><td>الشم</td><td>الأف</td><td>تمييز الروائح</td></tr><tr><td>الذوق</td><td>اللسان</td><td>تذوق الأطعمة</td></tr><tr><td>اللمس</td><td>الجلد</td><td>الإحساس بالحرارة والبرودة</td></tr></table></div>`) +
+        box("2. الخلاصة", "<p>نحافظ على حواسنا بالنظافة وتجنب الضجيج والأضواء القوية والأجسام الحادة.</p>", "sec-summary"),
+      quiz: [
+        ["ما العضو المسؤول عن حاسة السمع؟", ["العين", "الأذن", "اللسان", "الأنف"], 1, "الأذن هي عضو حاسة السمع."],
+        ["بأي حاسة نميز طعم السكر والملح؟", ["اللمس", "الشم", "الذوق", "البصر"], 2, "اللسان هو عضو حاسة الذوق."]
+      ]
+    }
+  ],
+  "2|رياضيات": [
+    {
+      title: "الأعداد ذات رقمين: العشرات والآحاد",
+      category: "الثلاثي الأول",
+      body: hero("العشرات والآحاد", "🧮", "<span class='badge badge-gold'>السنة الثانية ابتدائي</span>") +
+        box("1. الشرح", "<p>العدد <b>34</b> يتكون من <b>4 آحاد</b> و<b>3 عشرات</b> (أي 30 + 4).</p>") +
+        box("2. الخلاصة", "<p>كل 10 وحدات تكون 1 عشرة. نكتب الآحاد على اليمين والعشرات على اليسار.</p>", "sec-summary"),
+      quiz: [
+        ["في العدد 57، ما رقم العشرات؟", ["7", "5", "57", "12"], 1, "رقم العشرات في 57 هو 5 وقيمته 50."],
+        ["كم يساوي 3 عشرات + 6 آحاد؟", ["63", "36", "9", "306"], 1, "3 عشرات = 30، مع 6 آحاد يكون الناتج 36."]
+      ]
+    }
+  ],
+  "3|رياضيات": [
+    {
+      title: "الضرب والجمع المتكرر",
+      category: "الثلاثي الثاني",
+      body: hero("مفهوم الضرب", "✖️", "<span class='badge badge-gold'>السنة الثالثة ابتدائي</span>") +
+        box("1. الوضعية", "<p>في كل علبة 6 أقلام. اشترى أحمد 4 علب. كم قلماً اشترى؟</p>", "sec-situation") +
+        box("2. الشرح", "<p>بدلاً من الجمع المتكرر: 6 + 6 + 6 + 6 = 24، نختصر بالضرب: <b>6 × 4 = 24</b>.</p>") +
+        box("3. الخلاصة", "<p>الضرب عملية تبديلية: 6 × 4 = 4 × 6 = 24.</p>", "sec-summary"),
+      quiz: [
+        ["كم يساوي 7 × 3؟", ["10", "21", "24", "18"], 1, "7 + 7 + 7 = 21."],
+        ["الكتابة الضربية للجمع 5 + 5 + 5 + 5 هي:", ["5 × 3", "5 × 4", "5 × 5", "4 + 5"], 1, "العدد 5 تكرر 4 مرات."]
+      ]
+    }
+  ],
+  "4|قواعد اللغة": [
+    {
+      title: "الجملة الفعلية: الفعل والفاعل",
+      category: "النحو — الثلاثي الأول",
+      body: hero("الجملة الفعلية", "📝", "<span class='badge badge-gold'>السنة الرابعة ابتدائي</span>") +
+        box("1. الأمثلة", "<p><b>رَسَمَ</b> التلميذُ لوحةً. — <b>يَكْتُبُ</b> الطّفلُ الدّرسَ.</p>") +
+        box("2. الخلاصة", "<p>تبدأ الجملة الفعلية بـ<b>فعل</b> (يدل على حدث مقترن بزمن)، ويأتي بعده <b>فاعل</b> مرفوع يدل على من قام بالفعل.</p>", "sec-summary"),
+      quiz: [
+        ["ما نوع الجملة: 'يقرأُ كريمٌ الكتابَ'؟", ["جملة اسمية", "جملة فعلية", "شبه جملة"], 1, "لأنها تبدأ بفعل مضارع وهو (يقرأُ)."],
+        ["أين الفاعل في جملة 'نجحَ التّلميذُ'؟", ["نجحَ", "التّلميذُ"], 1, "التلميذُ هو من قام بفعل النجاح وهو مرفوع بالضمة."]
+      ]
+    }
+  ],
+  "5|إيقاظ علمي": [
+    {
+      title: "الدارة الكهربائية البسيطة: النواقل والعوازل",
+      category: "الثلاثي الأول — درس وتجربة",
+      body: hero("الدارة الكهربائية البسيطة", "⚡", "<span class='badge badge-gold'>السنة الخامسة ابتدائي</span><span class='badge'>الإيقاظ العلمي</span>") +
+        box("1. الوضعية الاستكشافية", "<p>أراد أمين إضاءة مصباح صغير باستخدام بطارية وأسلاك توصيل، لكن المصباح لم يضئ عندما وضع قطعة من البلاستيك بين طرفي السلك. لماذا؟</p>", "sec-situation") +
+        box("2. التجربة العلمية", "<p><b>الأدوات:</b> بطارية 4.5V، مصباح صغير، أسلاك توصيل، قاطعة، مواد للاختبار (مسمار حديدي، مسطرة بلاستيكية، قطعة خشب، شريط ألمنيوم).</p><p><b>الملاحظة:</b> يضيء المصباح مع المعادن وينطفئ مع البلاستيك والخشب الجاف.</p>", "sec-experiment") +
+        box("3. مخطط توضيحي (SVG)", `<div class="sec-svg"><svg width="360" height="160" viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="25" width="240" height="105" fill="none" stroke="#172d49" stroke-width="4" rx="6"/><circle cx="180" cy="25" r="17" fill="#fff3c4" stroke="#c99d3d" stroke-width="3"/><text x="180" y="30" text-anchor="middle" font-size="14">💡</text><rect x="145" y="118" width="70" height="24" fill="#203a59" rx="4"/><text x="180" y="135" text-anchor="middle" font-size="12" fill="#fff">بطارية + −</text></svg></div>`) +
+        box("4. جدول التصنيف", `<div class="sec-table"><table><tr><th>النواقل الكهربائية</th><th>العوازل الكهربائية</th></tr><tr><td>النحاس، الحديد، الألمنيوم</td><td>البلاستيك، المطاط، الخشب الجاف، الزجاج</td></tr></table></div>`) +
+        box("5. الخلاصة", "<p>يمر التيار الكهربائي فقط عندما تكون الدارة <b>مغلقة</b> ومكوّنة من مواد ناقلة.</p>", "sec-summary"),
+      quiz: [
+        ["أي مادة تُعد ناقلة للكهرباء؟", ["المطاط", "الخشب الجاف", "النحاس", "البلاستيك"], 2, "النحاس معدن يسمح بمرور التيار الكهربائي."],
+        ["ما وظيفة القاطعة؟", ["إنتاج الكهرباء", "فتح الدارة وغلقها", "عزل الأسلاك"], 1, "القاطعة تتحكم في مرور التيار بفتح الدارة أو غلقها."]
+      ]
+    }
+  ],
+  "6|رياضيات": [
+    {
+      title: "الكسور العشرية والنسبة المئوية والتناسب",
+      category: "الثلاثي الثاني — درس معمّق",
+      body: hero("الكسور والنسبة المئوية", "📊", "<span class='badge badge-gold'>السنة السادسة ابتدائي</span><span class='badge'>رياضيات</span>") +
+        box("1. الوضعية الاستكشافية", "<p>بمناسبة نهاية السنة، قام صاحب مكتبة في سوسة بتخفيض قدره <b>20%</b>. اشترى تلميذ قصة بـ <b>15 ديناراً</b> وكتاباً بـ <b>25 ديناراً</b>. ما قيمة التخفيض والمبلغ المدفوع؟</p>", "sec-situation") +
+        box("2. الرسم التوضيحي (SVG)", `<div class="sec-svg"><svg width="460" height="100" viewBox="0 0 460 100" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="20" width="440" height="45" rx="8" fill="#e8eff7" stroke="#203a59" stroke-width="2"/><rect x="10" y="20" width="88" height="45" rx="8" fill="#e5a52d"/><text x="54" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#172d49">20%</text><text x="270" y="48" text-anchor="middle" font-size="14" font-weight="bold" fill="#203a59">80% (المبلغ المدفوع)</text></svg></div>`) +
+        box("3. جدول التحويلات", `<div class="sec-table"><table><tr><th>النسبة</th><th>الكسر العشري</th><th>المختزل</th><th>العدد العشري</th></tr><tr><td>50%</td><td>50/100</td><td>1/2</td><td>0.5</td></tr><tr><td>25%</td><td>25/100</td><td>1/4</td><td>0.25</td></tr><tr><td>20%</td><td>20/100</td><td>1/5</td><td>0.2</td></tr><tr><td>10%</td><td>10/100</td><td>1/10</td><td>0.1</td></tr></table></div><p>الثمن الأصلي = 15 + 25 = 40 د. التخفيض = (40×20)÷100 = 8 د. المدفوع = 40 − 8 = <b>32 د</b>.</p>`) +
+        box("4. الخلاصة", "<p>لحساب نسبة مئوية من عدد نضرب العدد في النسبة ثم نقسم على 100.</p>", "sec-summary"),
+      quiz: [
+        ["ما الكسر المختزل الذي يوافق 25%؟", ["1/2", "1/4", "1/5", "3/4"], 1, "لأن 25/100 عند القسمة على 25 تصبح 1/4."],
+        ["قميص ثمنه 50 د، خُفّض بنسبة 10%. ما قيمة التخفيض؟", ["5 د", "10 د", "15 د", "45 د"], 0, "قيمة التخفيض = (50×10)÷100 = 5 دنانير."],
+        ["عدد تلاميذ قسم 40 ونجح منهم 80%. كم عدد الناجحين؟", ["28", "30", "32", "36"], 2, "(40×80)÷100 = 32 تلميذاً."]
+      ]
+    }
+  ],
+  "7|علوم الحياة والأرض": [
+    {
+      title: "الخلية: الوحدة التركيبية والوظيفية للكائن الحي",
+      category: "المحور الأول — إعدادي",
+      body: hero("الخلية النباتية والحيوانية", "🧬", "<span class='badge badge-gold'>السابعة أساسي</span><span class='badge'>علوم الحياة والأرض</span>") +
+        box("1. جدول المقارنة", `<div class="sec-table"><table><tr><th>المكوّن</th><th>الخلية الحيوانية</th><th>الخلية النباتية</th></tr><tr><td>الغشاء السيتوبلازمي</td><td>موجود</td><td>موجود</td></tr><tr><td>السيتوبلازم والنواة</td><td>موجودان</td><td>موجودان</td></tr><tr><td>الجدار السليلوزي</td><td>غير موجود</td><td><b>موجود</b></td></tr><tr><td>الفجوة العصارية</td><td>صغيرة ومتعددة</td><td><b>كبيرة ومركزية</b></td></tr><tr><td>الصانعات الخضراء</td><td>غير موجودة</td><td><b>موجودة</b></td></tr></table></div>`) +
+        box("2. الخلاصة", "<p>الخلية هي الوحدة الأساسية لتركيب الكائنات الحية ووظائفها.</p>", "sec-summary"),
+      quiz: [
+        ["ما المكوّن الخاص بالخلية النباتية فقط؟", ["النواة", "الغشاء السيتوبلازمي", "الجدار السليلوزي"], 2, "الجدار الهيكلي السليلوزي يميز الخلية النباتية."],
+        ["ما العضية المسؤولة عن التركيب الضوئي؟", ["الفجوة", "الصانعات الخضراء", "النواة"], 1, "الصانعات الخضراء تحتوي على اليخضور."]
+      ]
+    }
+  ],
+  "10|الفيزياء والكيمياء": [
+    {
+      title: "بنية الذرة والتوزيع الإلكتروني",
+      category: "المحور الأول — ثانوي",
+      body: hero("بنية الذرة", "⚛️", "<span class='badge badge-gold'>الأولى ثانوي</span><span class='badge'>كيمياء</span>") +
+        box("1. الشرح", "<p>تتكون الذرة من <b>نواة</b> موجبة الشحنة (بروتونات موجبة + نيوترونات متعادلة) و<b>إلكترونات</b> سالبة تدور حولها في طبقات إلكترونية (K, L, M).</p>") +
+        box("2. الخلاصة", "<p>الذرة متعادلة كهربائياً لأن عدد البروتونات (Z) يساوي عدد الإلكترونات.</p>", "sec-summary"),
+      quiz: [
+        ["شحنة الإلكترون هي:", ["موجبة", "سالبة", "متعادلة"], 1, "الإلكترونات تحمل شحنة سالبة."],
+        ["في الذرة المتعادلة، عدد البروتونات يساوي:", ["عدد النيوترونات", "عدد الإلكترونات", "العدد الكتلي"], 1, "التعادل الكهربائي يتحقق بتساوي الشحنات الموجبة والسالبة."]
+      ]
+    }
+  ]
+};
+
+// ==================== إدارة التنقل والحالة ====================
+let currentGrade = 1, currentSubject = "", currentLessons = [], currentLesson = null;
+let quizScore = 0, quizAnswered = 0;
+
+function showScreen(id){
+  document.querySelectorAll('main > .screen').forEach(s => s.classList.toggle('active', s.id === id));
+  if(id === 'board') initBoardSize();
+  if(id === 'progress') renderProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderGrades(){
+  const grid = document.getElementById('gradesGrid');
+  grid.innerHTML = '';
+  GRADES.forEach(g => {
+    const btn = document.createElement('button');
+    btn.className = 'tile';
+    btn.innerHTML = `<span class="symbol">${g.icon}</span><strong>${g.name}</strong><small>${g.stage}</small>`;
+    btn.onclick = () => chooseGrade(g.id);
+    grid.appendChild(btn);
+  });
+}
+
+function chooseGrade(id){
+  currentGrade = id;
+  const g = GRADES.find(x => x.id === id);
+  document.getElementById('subjectsTitle').textContent = `مواد ${g.name}`;
+  const grid = document.getElementById('subjectsGrid');
+  grid.innerHTML = '';
+  (SUBJECTS[id] || []).forEach(([name, icon]) => {
+    const key = `${id}|${name}`;
+    const count = (LESSONS[key] || []).length;
+    const btn = document.createElement('button');
+    btn.className = 'tile';
+    btn.innerHTML = `<span class="symbol">${icon}</span><strong>${name}</strong><small>${count} درس</small>`;
+    btn.onclick = () => chooseSubject(name);
+    grid.appendChild(btn);
+  });
+  showScreen('subjects');
+}
+
+function goSubjects(){ chooseGrade(currentGrade); }
+
+function chooseSubject(name){
+  currentSubject = name;
+  const g = GRADES.find(x => x.id === currentGrade);
+  document.getElementById('lessonsTitle').textContent = `${g.name} — ${name}`;
+  const key = `${currentGrade}|${name}`;
+  currentLessons = LESSONS[key] || [];
+  const list = document.getElementById('lessonsList');
+  list.innerHTML = '';
+  if(!currentLessons.length){
+    list.innerHTML = `<div class="panel" style="text-align:center"><h3>📖 جاري إضافة الدروس لهذه المادة</h3><p>يمكنك إضافة أي درس داخل الكائن <code>LESSONS["${key}"]</code>.</p></div>`;
+  } else {
+    currentLessons.forEach((l, idx) => {
+      const card = document.createElement('div');
+      card.className = 'lesson-card';
+      card.innerHTML = `<strong>${idx+1}. ${l.title}</strong><div class="meta">${l.category || 'درس تفاعلي'} • ${(l.quiz||[]).length} أسئلة تقييمية</div>`;
+      card.onclick = () => openLesson(idx);
+      list.appendChild(card);
+    });
+  }
+  showScreen('lessons');
+}
+
+function goLessons(){ if(currentSubject) chooseSubject(currentSubject); else chooseGrade(currentGrade); }
+
+function openLesson(idx){
+  currentLesson = currentLessons[idx];
+  document.getElementById('lessonBody').innerHTML = currentLesson.body || '';
+  renderQuiz(currentLesson.quiz || []);
+  showScreen('content');
+}
+
+// ==================== الاختبار وحفظ التقدم ====================
+function renderQuiz(quiz){
+  const area = document.getElementById('quizArea');
+  if(!quiz.length){
+    area.innerHTML = '<h3>🎯 الاختبار التفاعلي</h3><p>لا توجد أسئلة مضافة لهذا الدرس بعد.</p>';
+    return;
+  }
+  quizScore = 0; quizAnswered = 0;
+  let html = `<h3>🎯 الاختبار التفاعلي المعلّل (${quiz.length} أسئلة)</h3>
+    <div class="quiz-header">
+      <div class="quiz-stat">المُجاب<b id="qDone">0 / ${quiz.length}</b></div>
+      <div class="quiz-stat">النقاط<b id="qScore">0</b></div>
+    </div>`;
+  quiz.forEach((q, qi) => {
+    const [text, choices, correctIdx, explanation] = q;
+    html += `<div class="quiz-q" id="qq-${qi}"><strong>س${qi+1}: ${text}</strong>`;
+    choices.forEach((c, ci) => {
+      html += `<button type="button" class="answer" onclick="checkAns(${qi},${ci},${correctIdx})">${c}</button>`;
+    });
+    html += `<div class="explain" id="exp-${qi}" data-exp="${(explanation||'').replace(/"/g,'&quot;')}"></div></div>`;
+  });
+  html += `<div id="finalScore"></div>`;
+  area.innerHTML = html;
+}
+
+window.checkAns = function(qi, ci, correctIdx){
+  const boxEl = document.getElementById(`qq-${qi}`);
+  const buttons = boxEl.querySelectorAll('.answer');
+  if(buttons[0].disabled) return;
+  buttons.forEach((b, i) => {
+    b.disabled = true;
+    if(i === correctIdx) b.classList.add('correct');
+    else if(i === ci) b.classList.add('wrong');
+  });
+  const exp = document.getElementById(`exp-${qi}`);
+  const note = exp.getAttribute('data-exp');
+  quizAnswered++;
+  if(ci === correctIdx){
+    quizScore++;
+    exp.className = 'explain show ok';
+    exp.innerHTML = `✅ إجابة صحيحة! ${note ? '<br><b>التعليل:</b> '+note : ''}`;
+  } else {
+    exp.className = 'explain show bad';
+    exp.innerHTML = `❌ إجابة غير صحيحة. ${note ? '<br><b>التعليل:</b> '+note : ''}`;
+  }
+  const total = currentLesson.quiz.length;
+  document.getElementById('qDone').textContent = `${quizAnswered} / ${total}`;
+  document.getElementById('qScore').textContent = quizScore;
+  if(quizAnswered === total){
+    const pct = Math.round((quizScore/total)*100);
+    saveProgress(currentLesson.title, quizScore, total, pct);
+    document.getElementById('finalScore').innerHTML = `<div class="score-box"><div class="big">${quizScore} / ${total} (${pct}%)</div><p>${pct>=80?'🌟 ممتاز! متمكن من الدرس':'💪 أحسنت! راجع التعليلات وحاول مجدداً'}</p><button class="action-btn" onclick="renderQuiz(currentLesson.quiz)">🔄 إعادة الاختبار</button></div>`;
+  }
+};
+
+function saveProgress(title, score, total, pct){
+  const data = JSON.parse(localStorage.getItem('madrasati_prog') || '[]');
+  data.unshift({title, subject:currentSubject, score, total, pct, date:new Date().toLocaleDateString('ar-TN')});
+  localStorage.setItem('madrasati_prog', JSON.stringify(data.slice(0,30)));
+}
+
+function renderProgress(){
+  const data = JSON.parse(localStorage.getItem('madrasati_prog') || '[]');
+  const el = document.getElementById('progressBody');
+  if(!data.length){
+    el.innerHTML = '<p style="text-align:center">لم تُنجز أي اختبارات بعد. ابدأ بأحد الدروس لتسجيل نتيجتك!</p>';
+    return;
+  }
+  let html = `<div class="sec-table"><table><tr><th>الدرس</th><th>المادة</th><th>النتيجة</th><th>التاريخ</th></tr>`;
+  data.forEach(d => {
+    html += `<tr><td>${d.title}</td><td>${d.subject}</td><td><b>${d.score}/${d.total} (${d.pct}%)</b></td><td>${d.date}</td></tr>`;
+  });
+  html += `</table></div>`;
+  el.innerHTML = html;
+}
+
+function resetProgress(){
+  localStorage.removeItem('madrasati_prog');
+  renderProgress();
+}
+
+// ==================== السبورة التفاعلية ====================
+const canvas = document.getElementById('boardCanvas');
+const ctx = canvas.getContext('2d');
+let drawing = false, isEraser = false;
+
+function initBoardSize(){
+  const rect = canvas.getBoundingClientRect();
+  if(canvas.width !== rect.width && rect.width > 0){
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+function getPos(e){
+  const rect = canvas.getBoundingClientRect();
+  const pt = e.touches ? e.touches[0] : e;
+  return {x: pt.clientX - rect.left, y: pt.clientY - rect.top};
+}
+
+function startDraw(e){
+  drawing = true;
+  const p = getPos(e);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+}
+function moveDraw(e){
+  if(!drawing) return;
+  e.preventDefault();
+  const p = getPos(e);
+  ctx.lineWidth = document.getElementById('penSize').value;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = isEraser ? '#ffffff' : document.getElementById('penColor').value;
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+}
+function endDraw(){ drawing = false; }
+
+canvas.addEventListener('mousedown', startDraw);
+canvas.addEventListener('mousemove', moveDraw);
+canvas.addEventListener('mouseup', endDraw);
+canvas.addEventListener('mouseleave', endDraw);
+canvas.addEventListener('touchstart', startDraw, {passive:false});
+canvas.addEventListener('touchmove', moveDraw, {passive:false});
+canvas.addEventListener('touchend', endDraw);
+
+function setEraser(val){ isEraser = val; }
+function clearBoard(){ ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+function saveBoard(){
+  const a = document.createElement('a');
+  a.download = 'madrasati-board.png';
+  a.href = canvas.toDataURL();
+  a.click();
+}
+
+renderGrades();
+</script>
+</body>
+</html>
