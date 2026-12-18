@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدرستي التفاعلية — دروس نموذجية متكاملة</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --ink: #171e2b;
+      --muted: #5b667a;
+      --gold: #c69b2d;
+      --gold-soft: #f5df9c;
+      --dark: #12161f;
+      --accent: #1d5fd6;
+      --accent-soft: #eef4ff;
+      --border: #e1e6f0;
+      --ok: #137333;
+      --ok-bg: #e6f4ea;
+      --err: #c5221f;
+      --err-bg: #fce8e6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--dark), #222a3a);
+      color: #fff;
+      padding: 16px 24px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--gold-soft);
+    }
+
+    .brand small {
+      color: #cbd4e6;
+      font-size: 0.82rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input, button {
+      font: inherit;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    select, input {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input { min-width: 200px; }
+
+    button {
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.16);
+    }
+
+    .top-strip {
+      max-width: 1240px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .layout {
+      max-width: 1240px;
+      margin: 14px auto 34px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 78vh;
+      overflow-y: auto;
+      padding-left: 4px;
+    }
+
+    .lesson-card {
+      text-align: right;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lesson-card:hover { border-color: var(--gold); }
+    .lesson-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(29, 95, 214, 0.16);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .done-tag {
+      font-size: 0.75rem;
+      background: var(--ok-bg);
+      color: var(--ok);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #cfe0fc;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .badge.gold {
+      background: #fdf6e2;
+      color: #8a640b;
+      border-color: #ecd38c;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: #f4f6fa;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--dark);
+      color: var(--gold-soft);
+      border-color: var(--dark);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .box {
+      background: #fafbfe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .box h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--dark);
+    }
+
+    .flashcard {
+      background: linear-gradient(145deg, #161b26, #283247);
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid var(--gold);
+    }
+
+    .flashcard .term {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .flashcard .def {
+      margin-top: 10px;
+      color: #e6ecf8;
+      display: none;
+    }
+
+    .flashcard.revealed .def { display: block; }
+
+    .q-block {
+      background: #fafbfe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      margin: 7px 0;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--err);
+      background: var(--err-bg);
+      color: var(--err);
+    }
+
+    .explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #f1f4fa;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .explain.show { display: block; }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .score-banner {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #fdf6e2;
+      border: 1px solid #e7cb7c;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .match-row { grid-template-columns: 1fr; }
+    }
+
+    .fill-input {
+      width: 100%;
+      max-width: 340px;
+      margin-top: 8px;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .ok { color: var(--ok); }
+    .err { color: var(--err); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>مدرستي التفاعلية</h1>
+      <small>دروس نموذجية متكاملة • المدرسة الابتدائية نهج الشهداء المحرس • المربي مروان سعنون</small>
+    </div>
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="ابحث عن درس أو مفهوم..." aria-label="بحث" />
+      <select id="gradeFilter" aria-label="المستوى">
+        <option value="all">كل المستويات</option>
+        <option value="1">السنة الأولى</option>
+        <option value="2">السنة الثانية</option>
+        <option value="3">السنة الثالثة</option>
+        <option value="4">السنة الرابعة</option>
+        <option value="5">السنة الخامسة</option>
+        <option value="6">السنة السادسة</option>
+      </select>
+      <select id="subjectFilter" aria-label="المادة">
+        <option value="all">كل المواد</option>
+        <option value="العربية">العربية</option>
+        <option value="الفرنسية">الفرنسية</option>
+        <option value="الرياضيات">الرياضيات</option>
+        <option value="الإيقاظ العلمي">الإيقاظ العلمي</option>
+        <option value="التربية التكنولوجية">التربية التكنولوجية</option>
+        <option value="التاريخ">التاريخ</option>
+        <option value="الجغرافيا">الجغرافيا</option>
+        <option value="التربية المدنية">التربية المدنية</option>
+        <option value="التربية التشكيلية">التربية التشكيلية</option>
+        <option value="التربية الموسيقية">التربية الموسيقية</option>
+      </select>
+      <button type="button" class="btn-ghost" id="resetProgressBtn">تصفير التقدم</button>
+    </div>
+  </header>
+
+  <div class="top-strip">
+    <div class="pills" id="statsBar"></div>
+    <div class="pills" id="progressBar"></div>
+  </div>
+
+  <main class="layout">
+    <aside class="sidebar" id="lessonsList"></aside>
+    <section class="stage" id="stage"></section>
+  </main>
+
+  <script>
+    const GRADE_LABELS = {
+      "1": "السنة الأولى",
+      "2": "السنة الثانية",
+      "3": "السنة الثالثة",
+      "4": "السنة الرابعة",
+      "5": "السنة الخامسة",
+      "6": "السنة السادسة"
+    };
+
+    const STORAGE_KEY = "madrasti_v3_progress";
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgress(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch {}
+    }
+
+    let progress = loadProgress();
+
+    const lessonsData = [
+      {
+        id: "hist-5-docs",
+        grade: "5",
+        subject: "التاريخ",
+        title: "الوثائق التاريخية الصامتة والمكتوبة",
+        duration: "35 دقيقة",
+        objective: "أن يميّز المتعلم بين الوثيقة الصامتة والوثيقة المكتوبة ويستثمرهما في بناء رواية تاريخية مضبوطة.",
+        warmUp: "اعرض على السبورة صورة فخار قديم ولوحًا منقوشًا، واسأل: كيف نعرف ما كان يفعله الإنسان قبل اختراع الكتابة؟",
+        summary: "يبني المؤرخ معرفته بالاعتماد على نوعين متكاملين من الوثائق: الصامتة (المادية والأثرية) والمكتوبة (النصوص والسجلات)، والمقارنة بينهما تزيد دقة الاستنتاج.",
+        points: [
+          "الوثائق الصامتة: أدوات حجرية، فخار، رسوم صخرية، ومواقع أثرية.",
+          "الوثائق المكتوبة: نقائش، مخطوطات، رسائل، وعقود رسمية.",
+          "الجمع بين النوعين يقلّص احتمالات الخطأ أو التحيز."
+        ],
+        flashcards: [
+          { term: "وثيقة صامتة", def: "أثر مادي أو مشهد لا يعتمد على الكتابة، مثل أداة صوانية أو جرة فخارية." },
+          { term: "وثيقة مكتوبة", def: "شاهد تاريخي يعتمد على الحروف أو الرموز المدوّنة، مثل نقش أو رسالة." },
+          { term: "نقد الوثيقة", def: "التحقق من أصل الوثيقة وتاريخها ومقارنتها بوثائق أخرى." }
+        ],
+        example: {
+          title: "تطبيق موجّه",
+          text: "عثر باحث على جرة خزفية في موقع أثري، ثم وجد في سجل قديم إشارة إلى تجارة الزيت. الجرة وثيقة صامتة والسجل وثيقة مكتوبة، وكلاهما يثبت النشاط التجاري."
+        },
+        quiz: [
+          {
+            q: "أيٌّ مما يلي يُعدّ وثيقة تاريخية صامتة؟",
+            options: ["رسالة قديمة", "أداة صوانية أثرية", "عقد ملكية مكتوب"],
+            answer: 1,
+            explain: "الأداة الصوانية أثر مادي غير مكتوب، لذا فهي وثيقة صامتة."
+          },
+          {
+            q: "لماذا يجمع المؤرخ بين الوثائق الصامتة والمكتوبة؟",
+            options: ["لزيادة طول البحث فقط", "للتحقق وتكوين صورة أدق", "لإلغاء الآثار"],
+            answer: 1,
+            explain: "تقاطع الشواهد الصامتة والمكتوبة يمنح استنتاجًا أكثر موثوقية."
+          }
+        ],
+        matching: [
+          { left: "نقش على حجر", right: "وثيقة مكتوبة" },
+          { left: "رسوم صخرية", right: "وثيقة صامتة" }
+        ],
+        fillBlank: {
+          prompt: "تُسمّى الآثار المادية غير المدوّنة وثائق تاريخية ______.",
+          answers: ["صامتة", "الصامتة"],
+          hint: "عكس مكتوبة"
+        }
+      },
+      {
+        id: "hist-5-capsa",
+        grade: "5",
+        subject: "التاريخ",
+        title: "الحضارة القبصية",
+        duration: "40 دقيقة",
+        objective: "أن يتعرّف المتعلم إلى خصائص الحضارة القبصية ومواقعها وأهميتها في تاريخ المغرب العربي.",
+        warmUp: "لماذا تتراكم بقايا الرماد والقواقع في بعض المواقع الأثرية بالجنوب التونسي؟",
+        summary: "حضارة من العصر الحجري المتأخر في المغرب العربي، ارتبطت بمواقع الرماديات (الكبص) وتميّزت بصناعة الأدوات الدقيقة وتطوّر نمط العيش.",
+        points: [
+          "عُرفت بالرماديات وهي تجمعات من الرماد والحجارة وبقايا القواقع.",
+          "تطوّرت فيها صناعة الأدوات الحجرية الدقيقة (الميكروليت) والعظمية.",
+          "تُعدّ مرجعًا أساسيًا لفهم التحولات البشرية في المنطقة."
+        ],
+        flashcards: [
+          { term: "الرمادية (الكبص)", def: "مواقع أثرية تتراكم فيها الرماد وبقايا الطعام والقواقع وتدل على استقرار مؤقت." },
+          { term: "الأدوات الدقيقة", def: "أدوات حجرية صغيرة ومصقولة بدقة استُعملت للصيد والعمل اليومي." }
+        ],
+        example: {
+          title: "قراءة شاهد أثري",
+          text: "وجود نصال حجرية صغيرة جدًا قرب طبقات رمادية يدل على مهارة حرفية عالية وتكيّف مع البيئة."
+        },
+        quiz: [
+          {
+            q: "بماذا تشتهر مواقع الحضارة القبصية؟",
+            options: ["الرماديات والأدوات الدقيقة", "المدرجات الرومانية", "العملات الحديثة"],
+            answer: 0,
+            explain: "الرماديات والأدوات الحجرية الدقيقة من أبرز سمات الحضارة القبصية."
+          }
+        ],
+        matching: [
+          { left: "الرماديات", right: "مواقع أثرية مميزة للقبصية" },
+          { left: "الأدوات الدقيقة", right: "صناعة حجرية متطورة" }
+        ],
+        fillBlank: {
+          prompt: "تُعرف مواقع الحضارة القبصية في المغرب العربي باسم ______.",
+          answers: ["الرماديات", "رماديات", "الكبص"],
+          hint: "مرتبطة بالرماد"
+        }
+      },
+      {
+        id: "ar-1-lettres",
+        grade: "1",
+        subject: "العربية",
+        title: "لغتي الأولى: الأصوات والحروف الأساسية",
+        duration: "30 دقيقة",
+        objective: "أن يميّز المتعلم صوت الحرف في الكلمة ويربطه بشكله مع الحركات القصيرة.",
+        warmUp: "صفّق مرة واحدة عندما تسمع صوت الحرف في بداية الكلمة.",
+        summary: "القراءة السليمة تبدأ بالوعي الصوتي: ربط الصوت بالرمز الكتابي وملاحظة تغيّر الشكل حسب الموقع.",
+        points: [
+          "التمييز بين الفتحة والضمة والكسرة.",
+          "ملاحظة شكل الحرف في أول الكلمة ووسطها وآخرها.",
+          "قراءة مقاطع قصيرة قبل تركيب الكلمة."
+        ],
+        flashcards: [
+          { term: "الوعي الصوتي", def: "القدرة على سماع وتمييز أصوات الحروف داخل الكلمات." },
+          { term: "الحركة القصيرة", def: "الفتحة أو الضمة أو الكسرة التي تغيّر نطق الحرف." }
+        ],
+        example: {
+          title: "مثال تطبيقي",
+          text: "بَـ / بُـ / بِـ — تتغيّر الحركة فيتغيّر الصوت مع بقاء أصل الحرف."
+        },
+        quiz: [
+          {
+            q: "ما الهدف الأساسي من التمييز السمعي في السنة الأولى؟",
+            options: ["تعرّف صوت الحرف داخل الكلمة", "حفظ النصوص الطويلة", "إعراب الجمل"],
+            answer: 0,
+            explain: "الوعي الصوتي هو حجر الأساس لتعلّم القراءة والكتابة."
+          }
+        ],
+        matching: [
+          { left: "الفتحة", right: "حركة قصيرة مفتوحة" },
+          { left: "الكسرة", right: "حركة قصيرة مكسورة" }
+        ],
+        fillBlank: {
+          prompt: "من الحركات القصيرة في اللغة العربية: الفتحة والضمة و______.",
+          answers: ["الكسرة", "كسرة"],
+          hint: "تُوضع تحت الحرف"
+        }
+      },
+      {
+        id: "math-2-addition",
+        grade: "2",
+        subject: "الرياضيات",
+        title: "الجمع والطرح ضمن 100",
+        duration: "35 دقيقة",
+        objective: "أن ينجز المتعلم عمليات الجمع والطرح ضمن 100 بدقة ويتحقق من معقولية النتيجة.",
+        warmUp: "إذا كان في القسم 24 تلميذًا والتحق 6 تلاميذ، فكم يصبح العدد؟",
+        summary: "تعتمد العمليات ضمن 100 على ترتيب المنازل (آحاد وعشرات) واستعمال التفكيك أو التحقق بالعملية العكسية.",
+        points: [
+          "جمع الآحاد مع الآحاد والعشرات مع العشرات.",
+          "الاحتفاظ عند تجاوز المجموع 9 في منزلة الآحاد.",
+          "التحقق من النتيجة بالرجوع إلى المسألة."
+        ],
+        flashcards: [
+          { term: "الاحتفاظ", def: "نقل عشرة كاملة من منزلة الآحاد إلى منزلة العشرات." },
+          { term: "العملية العكسية", def: "استعمال الطرح للتحقق من ناتج الجمع والعكس." }
+        ],
+        example: {
+          title: "مثال محلول",
+          text: "45 + 25 = (40 + 20) + (5 + 5) = 60 + 10 = 70."
+        },
+        quiz: [
+          {
+            q: "ناتج 45 + 25 يساوي:",
+            options: ["60", "70", "80"],
+            answer: 1,
+            explain: "45 + 25 = 70."
+          }
+        ],
+        matching: [
+          { left: "45 + 25", right: "70" },
+          { left: "90 - 30", right: "60" }
+        ],
+        fillBlank: {
+          prompt: "ناتج الجمع في 30 + 15 هو ______.",
+          answers: ["45"],
+          hint: "ثلاثون وخمسة عشر"
+        }
+      },
+      {
+        id: "geo-3-espace",
+        grade: "3",
+        subject: "الجغرافيا",
+        title: "الفضاء القريب: المدرسة والحي",
+        duration: "35 دقيقة",
+        objective: "أن يحدد المتعلم المعالم الثابتة في محيطه ويقرأ رسمًا تخطيطيًا بسيطًا.",
+        warmUp: "ما أول معلم تراه عند خروجك من باب المدرسة؟",
+        summary: "يساعد الرسم التخطيطي على تنظيم الفضاء القريب وفهم العلاقة بين المسكن والمدرسة والمرافق.",
+        points: [
+          "التمييز بين المعالم الثابتة (المدرسة، المسجد) والعناصر المتحركة.",
+          "استعمال كلمات الاتجاه: يمين، يسار، أمام، خلف.",
+          "المحافظة على نظافة الفضاء المشترك."
+        ],
+        flashcards: [
+          { term: "معلم ثابت", def: "بناء أو موقع لا يتغير مكانه ويُستخدم للدلالة على الاتجاه." },
+          { term: "رسم تخطيطي", def: "تمثيل مبسّط يوضح مواقع الأشياء والمسارات بينها." }
+        ],
+        example: {
+          title: "تطبيق مكاني",
+          text: "إذا كانت المكتبة على يمين الساحة، فالمسار إليها يبدأ بتحديد نقطة الانطلاق."
+        },
+        quiz: [
+          {
+            q: "يفيد الرسم التخطيطي للحي في:",
+            options: ["تحديد المواقع والمسارات", "قياس الحرارة", "وزن الأشياء"],
+            answer: 0,
+            explain: "الرسم التخطيطي يوضّح مواقع المعالم وطرق الوصول إليها."
+          }
+        ],
+        matching: [
+          { left: "المدرسة", right: "معلم ثابت" },
+          { left: "الرسم التخطيطي", right: "تمثيل مبسّط للمسارات" }
+        ],
+        fillBlank: {
+          prompt: "التمثيل المبسط لمواقع الحي يُسمّى رسما ______.",
+          answers: ["تخطيطيا", "تخطيطيًا"],
+          hint: "يبدأ بحرف التاء"
+        }
+      },
+      {
+        id: "hist-4-temps",
+        grade: "4",
+        subject: "التاريخ",
+        title: "الخط الزمني والمصادر التاريخية",
+        duration: "35 دقيقة",
+        objective: "أن يرتب المتعلم أحداثًا على خط زمني ويستخرج الفارق الزمني بينها.",
+        warmUp: "كيف نرتّب صور طفولتك من الأقدم إلى الأحدث؟",
+        summary: "الخط الزمني أداة بصرية تُظهر تعاقب الأحداث وتساعد على فهم السبب والنتيجة.",
+        points: [
+          "قراءة السنوات والعقود والقرون.",
+          "ترتيب الأحداث من الأقدم إلى الأحدث.",
+          "ربط التواريخ بالشواهد الموثوقة."
+        ],
+        flashcards: [
+          { term: "الخط الزمني", def: "محور مرتب يبيّن تسلسل الأحداث التاريخية عبر الزمن." },
+          { term: "القرن", def: "مدة زمنية تساوي مئة سنة." }
+        ],
+        example: {
+          title: "حساب بسيط",
+          text: "الفرق بين سنة 1956 وسنة 2026 هو 70 سنة."
+        },
+        quiz: [
+          {
+            q: "يُستعمل الخط الزمني أساسًا لـ:",
+            options: ["ترتيب الأحداث وتسلسلها", "حساب الكتلة", "قياس الطول"],
+            answer: 0,
+            explain: "الخط الزمني ينظّم تعاقب الوقائع تاريخيًا."
+          }
+        ],
+        matching: [
+          { left: "القرن", right: "100 سنة" },
+          { left: "الخط الزمني", right: "ترتيب تسلسلي" }
+        ],
+        fillBlank: {
+          prompt: "يضم القرن الواحد ______ سنة.",
+          answers: ["100", "مئة", "مائة"],
+          hint: "رقم ثلاثي"
+        }
+      },
+      {
+        id: "ar-6-synthese",
+        grade: "6",
+        subject: "العربية",
+        title: "المرشد الفذ: بناء النص وإبداء الرأي",
+        duration: "45 دقيقة",
+        objective: "أن يصوغ المتعلم رأيًا واضحًا مدعّمًا بحجج وأدلة مترابطة في فقرة منسجمة.",
+        warmUp: "هل يكفي أن تقول «أوافق» دون أن تشرح السبب؟ لماذا؟",
+        summary: "النص الحجاجي الفعّال يجمع بين وضوح الموقف، وقوة الحجة، وحسن الربط بين الجمل.",
+        points: [
+          "تحديد الفكرة أو القضية بوضوح في التمهيد.",
+          "تقديم حجة منطقية أو مثال واقعي داعم.",
+          "ختم الفقرة بخلاصة تؤكد الموقف."
+        ],
+        flashcards: [
+          { term: "الحجة", def: "دليل أو سبب منطقي يُستعمل لإقناع القارئ بصحة الرأي." },
+          { term: "الانسجام النصي", def: "ترابط الجمل والأفكار عبر أدوات الربط المناسبة." }
+        ],
+        example: {
+          title: "نموذج صياغة",
+          text: "أرى أن المطالعة المنتظمة تثري المعجم؛ لأنها تعرّض القارئ لتراكيب متنوعة في سياقات حية."
+        },
+        quiz: [
+          {
+            q: "تُستخدم الحجة في النص الحجاجي من أجل:",
+            options: ["إقناع القارئ ودعم الفكرة", "إطالة النص بلا معنى", "حذف الخاتمة"],
+            answer: 0,
+            explain: "الحجة تعزز مصداقية الرأي وتقنع المتلقي."
+          }
+        ],
+        matching: [
+          { left: "المقدمة", right: "طرح القضية أو الرأي" },
+          { left: "الحجة", right: "دعم الموقف بدليل" }
+        ],
+        fillBlank: {
+          prompt: "الدليل المنطقي الذي يدعم الرأي يُسمّى ______.",
+          answers: ["حجة", "الحجة"],
+          hint: "تُستعمل في الإقناع"
+        }
+      }
+    ];
+
+    const gradeFilter = document.getElementById("gradeFilter");
+    const subjectFilter = document.getElementById("subjectFilter");
+    const searchInput = document.getElementById("searchInput");
+    const lessonsList = document.getElementById("lessonsList");
+    const stage = document.getElementById("stage");
+    const statsBar = document.getElementById("statsBar");
+    const progressBar = document.getElementById("progressBar");
+    const resetProgressBtn = document.getElementById("resetProgressBtn");
+
+    let activeId = lessonsData[0].id;
+    let activeTab = "lesson";
+    let quizAnswers = {};
+
+    function getFiltered() {
+      const q = searchInput.value.trim().toLowerCase();
+      return lessonsData.filter((l) => {
+        const gOk = gradeFilter.value === "all" || l.grade === gradeFilter.value;
+        const sOk = subjectFilter.value === "all" || l.subject === subjectFilter.value;
+        const qOk = !q ||
+          l.title.toLowerCase().includes(q) ||
+          l.subject.toLowerCase().includes(q) ||
+          l.summary.toLowerCase().includes(q);
+        return gOk && sOk && qOk;
+      });
+    }
+
+    function renderBars(filtered) {
+      const doneCount = Object.values(progress).filter((p) => p.completed).length;
+      statsBar.innerHTML = `
+        <span class="pill">الدروس المعروضة: <strong>${filtered.length}</strong> / ${lessonsData.length}</span>
+        <span class="pill">المستويات: <strong>6</strong> (الأولى إلى السادسة)</span>
+      `;
+      progressBar.innerHTML = `
+        <span class="pill">الدروس المنجزة: <strong>${doneCount}</strong> / ${lessonsData.length}</span>
+      `;
+    }
+
+    function renderSidebar() {
+      const list = getFiltered();
+      renderBars(list);
+      lessonsList.innerHTML = "";
+
+      if (!list.length) {
+        lessonsList.innerHTML = "<p>لا توجد دروس مطابقة.</p>";
+        stage.innerHTML = "<p>غيّر الفلاتر أو عبارة البحث.</p>";
+        return;
+      }
+
+      if (!list.some((l) => l.id === activeId)) {
+        activeId = list[0].id;
+        quizAnswers = {};
+      }
+
+      list.forEach((l) => {
+        const isDone = Boolean(progress[l.id]?.completed);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `lesson-card ${l.id === activeId ? "active" : ""}`;
+        btn.innerHTML = `
+          <div class="card-top">
+            <strong>${l.title}</strong>
+            ${isDone ? '<span class="done-tag">منجز</span>' : ""}
+          </div>
+          <div class="card-meta">${GRADE_LABELS[l.grade]} • ${l.subject} • ${l.duration}</div>
+        `;
+        btn.addEventListener("click", () => {
+          activeId = l.id;
+          quizAnswers = {};
+          renderSidebar();
+          renderStage();
+        });
+        lessonsList.appendChild(btn);
+      });
+    }
+
+    function renderStage() {
+      const lesson = lessonsData.find((l) => l.id === activeId);
+      if (!lesson) return;
+
+      const cardsHtml = lesson.flashcards.map((fc, i) => `
+        <div class="flashcard" id="fc-${i}" onclick="document.getElementById('fc-${i}').classList.toggle('revealed')">
+          <div class="term">${fc.term}</div>
+          <div class="def">${fc.def}</div>
+          <small style="color:#cbd4e6;">انقر لإظهار/إخفاء التعريف</small>
+        </div>
+      `).join("");
+
+      const quizHtml = lesson.quiz.map((item, qi) => {
+        const chosen = quizAnswers[qi];
+        const opts = item.options.map((opt, oi) => {
+          let cls = "opt-btn";
+          if (chosen !== undefined) {
+            if (oi === item.answer) cls += " correct";
+            else if (oi === chosen) cls += " wrong";
+          }
+          return `<button type="button" class="${cls}" data-qi="${qi}" data-oi="${oi}">${opt}</button>`;
+        }).join("");
+        return `
+          <div class="q-block">
+            <strong>${qi + 1}. ${item.q}</strong>
+            <div style="margin-top:8px;">${opts}</div>
+            <div class="explain ${chosen !== undefined ? "show" : ""}">${item.explain}</div>
+          </div>
+        `;
+      }).join("");
+
+      const answeredCount = Object.keys(quizAnswers).length;
+      const correctCount = lesson.quiz.reduce((acc, q, idx) => acc + (quizAnswers[idx] === q.answer ? 1 : 0), 0);
+
+      const rightOptions = lesson.matching.map((m) => m.right);
+      const matchHtml = lesson.matching.map((m, idx) => `
+        <div class="match-row">
+          <div><strong>${m.left}</strong></div>
+          <select class="match-select" data-idx="${idx}" data-expected="${m.right}">
+            <option value="">اختر المطابقة...</option>
+            ${rightOptions.map((r) => `<option value="${r}">${r}</option>`).join("")}
+          </select>
+        </div>
+      `).join("");
+
+      stage.innerHTML = `
+        <div class="badges">
+          <span class="badge">${GRADE_LABELS[lesson.grade]}</span>
+          <span class="badge">${lesson.subject}</span>
+          <span class="badge gold">المدة: ${lesson.duration}</span>
+        </div>
+        <h2 style="margin:0 0 8px;">${lesson.title}</h2>
+        <p style="color:var(--muted); margin:0;"><strong>الهدف التعلمي:</strong> ${lesson.objective}</p>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn ${activeTab === "lesson" ? "active" : ""}" data-tab="lesson">1. الدرس النموذجي</button>
+          <button type="button" class="tab-btn ${activeTab === "cards" ? "active" : ""}" data-tab="cards">2. بطاقات المفاهيم</button>
+          <button type="button" class="tab-btn ${activeTab === "quiz" ? "active" : ""}" data-tab="quiz">3. الاختبار التفاعلي</button>
+          <button type="button" class="tab-btn ${activeTab === "practice" ? "active" : ""}" data-tab="practice">4. تطبيقات إضافية</button>
+        </div>
+
+        <section class="panel ${activeTab === "lesson" ? "active" : ""}" id="panel-lesson">
+          <div class="grid-2">
+            <div class="box">
+              <h3>تمهيد محفّز</h3>
+              <p style="margin:0;">${lesson.warmUp}</p>
+            </div>
+            <div class="box">
+              <h3>${lesson.example.title}</h3>
+              <p style="margin:0;">${lesson.example.text}</p>
+            </div>
+          </div>
+          <div class="box" style="margin-top:14px;">
+            <h3>الخلاصة والنقاط الأساسية</h3>
+            <p>${lesson.summary}</p>
+            <ul style="margin:0; padding-right:18px;">
+              ${lesson.points.map((p) => `<li>${p}</li>`).join("")}
+            </ul>
+          </div>
+        </section>
+
+        <section class="panel ${activeTab === "cards" ? "active" : ""}" id="panel-cards">
+          <div class="grid-2">${cardsHtml}</div>
+        </section>
+
+        <section class="panel ${activeTab === "quiz" ? "active" : ""}" id="panel-quiz">
+          ${quizHtml}
+          <div class="score-banner">
+            <div>
+              <strong>النتيجة الحالية:</strong> ${correctCount} / ${lesson.quiz.length}
+              <span style="color:var(--muted);"> (تمت الإجابة عن ${answeredCount})</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="primary-btn" id="completeLessonBtn">اعتماد إتمام الدرس</button>
+              <button type="button" id="retryQuizBtn">إعادة الاختبار</button>
+            </div>
+          </div>
+          <div class="feedback" id="completeMsg"></div>
+        </section>
+
+        <section class="panel ${activeTab === "practice" ? "active" : ""}" id="panel-practice">
+          <div class="box">
+            <h3>نشاط المطابقة</h3>
+            ${matchHtml}
+            <button type="button" class="primary-btn" id="checkMatchBtn">تحقق من المطابقة</button>
+            <div class="feedback" id="matchFeedback"></div>
+          </div>
+          <div class="box" style="margin-top:14px;">
+            <h3>إكمال الفراغ</h3>
+            <p style="margin:0;">${lesson.fillBlank.prompt}</p>
+            <input type="text" class="fill-input" id="fillInput" placeholder="اكتب الإجابة..." />
+            <div style="margin-top:8px; display:flex; gap:8px;">
+              <button type="button" class="primary-btn" id="checkFillBtn">تحقق</button>
+              <button type="button" id="hintBtn">تلميح</button>
+            </div>
+            <div class="feedback" id="fillFeedback"></div>
+          </div>
+        </section>
+      `;
+
+      stage.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          renderStage();
+        });
+      });
+
+      stage.querySelectorAll(".opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qi = Number(btn.dataset.qi);
+          const oi = Number(btn.dataset.oi);
+          quizAnswers[qi] = oi;
+          renderStage();
+        });
+      });
+
+      document.getElementById("retryQuizBtn")?.addEventListener("click", () => {
+        quizAnswers = {};
+        renderStage();
+      });
+
+      document.getElementById("completeLessonBtn")?.addEventListener("click", () => {
+        progress[lesson.id] = { completed: true, score: correctCount, total: lesson.quiz.length };
+        saveProgress(progress);
+        renderSidebar();
+        const msg = document.getElementById("completeMsg");
+        msg.textContent = "تم حفظ إتمام الدرس في تقدمك المحلي.";
+        msg.className = "feedback ok";
+      });
+
+      document.getElementById("checkMatchBtn")?.addEventListener("click", () => {
+        const selects = [...stage.querySelectorAll(".match-select")];
+        const ok = selects.every((s) => s.value === s.dataset.expected);
+        const fb = document.getElementById("matchFeedback");
+        fb.textContent = ok ? "ممتاز! جميع المطابقات صحيحة." : "راجع بعض المطابقات وحاول مجددًا.";
+        fb.className = `feedback ${ok ? "ok" : "err"}`;
+      });
+
+      document.getElementById("checkFillBtn")?.addEventListener("click", () => {
+        const val = document.getElementById("fillInput").value.trim();
+        const accepted = lesson.fillBlank.answers.map((a) => a.trim());
+        const ok = accepted.includes(val);
+        const fb = document.getElementById("fillFeedback");
+        fb.textContent = ok ? "أحسنت! الإجابة صحيحة." : "غير دقيقة، جرّب صياغة أخرى.";
+        fb.className = `feedback ${ok ? "ok" : "err"}`;
+      });
+
+      document.getElementById("hintBtn")?.addEventListener("click", () => {
+        const fb = document.getElementById("fillFeedback");
+        fb.textContent = `تلميح: ${lesson.fillBlank.hint}`;
+        fb.className = "feedback";
+      });
+    }
+
+    [gradeFilter, subjectFilter].forEach((el) => {
+      el.addEventListener("change", () => {
+        quizAnswers = {};
+        renderSidebar();
+        renderStage();
+      });
+    });
+
+    searchInput.addEventListener("input", () => {
+      quizAnswers = {};
+      renderSidebar();
+      renderStage();
+    });
+
+    resetProgressBtn.addEventListener("click", () => {
+      progress = {};
+      saveProgress(progress);
+      quizAnswers = {};
+      renderSidebar();
+      renderStage();
+    });
+
+    renderSidebar();
+    renderStage();
+  </script>
+</body>
+</html>
