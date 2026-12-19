@@ -356,9 +356,141 @@ header,nav,main,.mw-control-dock{position:relative;z-index:1}nav{position:sticky
 body.mw-reduce-motion *,body.mw-reduce-motion *:before,body.mw-reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 
 </style>
+
+<style id="mw-immersive-world-v2">
+:root{
+ --mw-ink:#122747;--mw-navy:#102844;--mw-blue:#244f78;--mw-gold:#f4d58a;
+ --mw-cyan:#9de9f2;--mw-glass:rgba(255,255,255,.72);
+ --mw-shadow:0 22px 55px rgba(16,39,70,.16);
+}
+html{scroll-behavior:smooth}
+body{
+ color:var(--mw-ink)!important;
+ background:
+ radial-gradient(ellipse at 12% 12%,rgba(108,167,224,.20),transparent 34%),
+ radial-gradient(ellipse at 88% 36%,rgba(192,158,238,.19),transparent 36%),
+ linear-gradient(145deg,#eef7ff 0%,#f8f4ff 48%,#fff8ee 100%)!important;
+ overflow-x:hidden;
+}
+.mw-world-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.mw-orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.48;animation:mwDrift 18s ease-in-out infinite alternate}
+.mw-orb-a{width:260px;height:260px;top:12%;left:-95px;background:radial-gradient(circle at 35% 30%,#fff,rgba(119,193,241,.12) 48%,transparent 72%)}
+.mw-orb-b{width:340px;height:340px;right:-130px;top:55%;background:radial-gradient(circle at 35% 30%,#fff,rgba(197,157,232,.15) 50%,transparent 72%);animation-delay:-8s}
+.mw-cloud{position:absolute;width:180px;height:48px;border-radius:60px;background:rgba(255,255,255,.40);filter:blur(1px);box-shadow:30px 5px 30px rgba(255,255,255,.3)}
+.mw-cloud:before,.mw-cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}
+.mw-cloud:before{width:75px;height:75px;left:28px;top:-35px}.mw-cloud:after{width:55px;height:55px;left:85px;top:-22px}
+.mw-cloud-a{top:28%;right:-60px;animation:mwCloud 34s linear infinite}
+.mw-cloud-b{top:72%;left:-80px;transform:scale(.7);animation:mwCloud 42s linear infinite reverse}
+.mw-spark{position:absolute;color:#e5bd61;text-shadow:0 0 14px #fff,0 0 25px #e8c56c;animation:mwTwinkle 3s ease-in-out infinite}
+.mw-spark-a{top:20%;left:12%;font-size:22px}.mw-spark-b{top:58%;right:9%;font-size:28px;animation-delay:1s}.mw-spark-c{top:83%;left:7%;font-size:17px;animation-delay:1.7s}
+@keyframes mwDrift{to{transform:translate3d(35px,-25px,0) scale(1.08)}}
+@keyframes mwCloud{to{translate:120vw 0}}
+@keyframes mwTwinkle{0%,100%{opacity:.35;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.18) rotate(22deg)}}
+
+header{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:clamp(34px,6vw,66px) 18px clamp(28px,5vw,54px)!important;
+ border:0!important;border-bottom:1px solid rgba(255,255,255,.45)!important;
+ border-radius:0 0 38px 38px;
+ background:
+ radial-gradient(circle at 18% 10%,rgba(105,210,236,.30),transparent 28%),
+ radial-gradient(circle at 86% 78%,rgba(171,123,224,.35),transparent 35%),
+ linear-gradient(125deg,#102b48 0%,#183e66 48%,#332d69 100%)!important;
+ box-shadow:0 22px 55px rgba(15,34,65,.27)!important;
+}
+header:before{content:"";position:absolute;z-index:-1;width:360px;height:360px;border:1px solid rgba(255,255,255,.13);border-radius:50%;top:-245px;right:-80px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+header:after{content:"✦  ✧  ✦";position:absolute;left:7%;bottom:18%;letter-spacing:24px;color:rgba(255,225,160,.65);font-size:18px;animation:mwTwinkle 5s infinite}
+header h1{font-size:clamp(27px,5vw,43px)!important;letter-spacing:.2px;text-shadow:0 5px 18px rgba(0,0,0,.26);margin-bottom:14px!important}
+header p{font-size:clamp(15px,2.4vw,20px)!important;color:#e5f2ff!important}
+.teacher-signature{margin:22px auto 0!important;display:flex;align-items:center;justify-content:center;gap:14px}
+.teacher-photo{width:clamp(72px,10vw,100px)!important;height:clamp(72px,10vw,100px)!important;border:4px solid #f5d98e!important;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 12px 28px #071b35a6!important}
+.teacher-signature{color:#fff!important;font-weight:800;text-shadow:0 2px 10px #071b35}
+#homeButterfly{z-index:20;filter:drop-shadow(0 7px 10px #081d3b55)}
+nav{
+ position:sticky;top:0;z-index:30;display:flex;gap:10px!important;
+ padding:12px clamp(10px,3vw,28px)!important;margin:0 auto;
+ background:rgba(247,251,255,.76)!important;backdrop-filter:blur(18px) saturate(150%);
+ -webkit-backdrop-filter:blur(18px) saturate(150%);
+ border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(24,51,83,.10)!important
+}
+nav button,.back-btn{
+ border:1px solid rgba(255,255,255,.42)!important;border-radius:17px!important;
+ padding:12px 18px!important;background:linear-gradient(145deg,#244e78,#142f52)!important;
+ box-shadow:0 7px 0 #0d2441,0 12px 22px rgba(14,40,70,.20),inset 0 1px 0 #ffffff4d!important;
+ font-weight:800!important;transition:transform .22s,box-shadow .22s,filter .22s!important
+}
+nav button:hover,.back-btn:hover{transform:translateY(-3px);filter:brightness(1.13);background:linear-gradient(145deg,#376c98,#1b3b62)!important}
+main{max-width:1240px!important;padding:clamp(18px,3.4vw,42px)!important}
+.screen{animation:mwScreenIn .48s cubic-bezier(.2,.75,.2,1)}
+.screen:not(.active){animation:none}
+@keyframes mwScreenIn{from{opacity:0;transform:translateY(13px) scale(.992)}to{opacity:1;transform:none}}
+.heading{font-size:clamp(25px,4vw,36px)!important;color:#173657!important;font-weight:900!important;text-shadow:0 2px 0 #fff}
+.subheading{font-size:clamp(15px,2vw,19px)!important;color:#61758d!important}
+#home>.heading:after{content:"";display:block;width:120px;height:5px;border-radius:8px;margin:18px auto 0;background:linear-gradient(90deg,#d5a94e,#ffe7a2,#d5a94e);box-shadow:0 3px 12px #d9b45b66}
+.grid,.feature-grid{gap:clamp(15px,2.4vw,25px)!important}
+.tile,.feature-tile{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(255,255,255,.9)!important;border-radius:28px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(222,241,255,.67))!important;
+ box-shadow:0 17px 36px rgba(31,65,100,.12),inset 0 1px 0 #fff, inset 0 -1px 0 rgba(132,170,205,.18)!important;
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ color:#153452!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,filter .28s!important
+}
+.tile:before,.feature-tile:before{content:"";position:absolute;z-index:-1;width:170px;height:170px;top:-105px;right:-70px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.42) 34%,transparent 70%);opacity:.95}
+.tile:after,.feature-tile:after{content:"";position:absolute;left:12px;right:12px;top:8px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent)}
+.tile:hover,.feature-tile:hover{transform:translateY(-8px) scale(1.018)!important;box-shadow:0 25px 48px rgba(31,65,100,.20),inset 0 1px 0 #fff!important;filter:saturate(1.12)}
+.tile:active,.feature-tile:active{transform:translateY(-2px) scale(.985)!important}
+.tile .symbol,.feature-tile .symbol{font-size:clamp(42px,6vw,58px)!important;filter:drop-shadow(0 9px 8px rgba(31,58,82,.20));transform:translateZ(0);display:inline-block;animation:mwIconFloat 4.2s ease-in-out infinite}
+@keyframes mwIconFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.tile strong,.feature-tile strong{font-size:clamp(16px,2.1vw,20px)!important;color:#173958!important;font-weight:900!important}
+.feature-tile{min-height:160px!important;padding:24px 15px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.feature-tile .symbol{font-size:clamp(48px,7vw,66px)!important}
+.balloon-tile{min-height:210px!important}
+.balloon{width:clamp(92px,12vw,126px)!important;height:clamp(112px,14vw,148px)!important;box-shadow:inset -10px -13px 20px #0002,inset 8px 8px 15px #ffffff50,0 17px 25px rgba(25,54,82,.20)!important;filter:saturate(1.13)}
+.balloon:after{content:"";position:absolute;width:2px;height:34px;top:96%;left:50%;background:linear-gradient(#9ab2c8,#fff);transform:rotate(4deg);transform-origin:top}
+.balloon-tile strong{margin-top:22px!important;font-size:17px!important;text-shadow:0 1px #fff}
+.feature-entry,.lesson-item,.game-card,.subject-card{
+ border-radius:19px!important;border:1px solid rgba(255,255,255,.85)!important;
+ box-shadow:0 9px 25px rgba(29,59,91,.09)!important;background:rgba(255,255,255,.82)!important
+}
+input,select,textarea{border-radius:13px!important;border:1px solid #c9d9e8!important;background:rgba(255,255,255,.94)!important}
+button{touch-action:manipulation}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #e4b64f!important;outline-offset:3px}
+.mw-control-dock{z-index:45!important;backdrop-filter:blur(12px)}
+.mw-control-dock button{box-shadow:0 7px 18px #102b4840!important;border:1px solid #ffffff80!important}
+@media(min-width:900px){
+ .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #gradesGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:650px){
+ header{border-radius:0 0 27px 27px;padding:32px 13px 28px!important}
+ nav{justify-content:space-around!important;gap:6px!important;padding:9px 5px!important}
+ nav button{flex:1;min-width:0;padding:11px 5px!important;font-size:12px!important;border-radius:14px!important}
+ main{padding:15px 13px 30px!important}
+ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+ .feature-tile{min-height:148px!important;border-radius:23px!important;padding:17px 8px!important}
+ .tile{border-radius:23px!important}
+ .balloon-tile{min-height:178px!important}
+ .balloon{width:82px!important;height:98px!important;font-size:32px!important}
+ .teacher-signature{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mw-world-backdrop,.mw-spark,.mw-cloud,.mw-orb,.tile .symbol,.feature-tile .symbol{animation:none!important}
+}
+body.mw-reduce-motion .mw-world-backdrop{display:none}
+</style>
+
 </head>
 
 <body>
+
+<div class="mw-world-backdrop" aria-hidden="true">
+  <span class="mw-orb mw-orb-a"></span><span class="mw-orb mw-orb-b"></span>
+  <span class="mw-cloud mw-cloud-a"></span><span class="mw-cloud mw-cloud-b"></span>
+  <span class="mw-spark mw-spark-a">✦</span><span class="mw-spark mw-spark-b">✧</span>
+  <span class="mw-spark mw-spark-c">✦</span>
+</div>
+
 <div id="homeButterfly" aria-hidden="true"><span>🦋</span></div>
 <header>
 <h1>📚 مدرستي التفاعلية</h1>
@@ -1690,5 +1822,31 @@ document.addEventListener('DOMContentLoaded',()=>{initMadrasatiSupabase();});
 })();
 
 </script>
+
+<script id="mw-soft-soundscape">
+(function(){
+ if(window.__mwSoundscapeInstalled) return; window.__mwSoundscapeInstalled=true;
+ let enabled=true,ctx=null,last=0;
+ function tone(freq,duration,volume,type){
+   if(!enabled) return;
+   try{
+     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+     ctx=ctx||new AC();if(ctx.state==="suspended")ctx.resume();
+     const now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+     osc.type=type||"sine";osc.frequency.setValueAtTime(freq,now);
+     gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume||.035,now+.018);
+     gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+     osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.03);
+   }catch(e){}
+ }
+ document.addEventListener("click",function(e){
+   const b=e.target.closest("button,.tile,.feature-tile");if(!b||b.disabled)return;
+   const now=Date.now();if(now-last<75)return;last=now;
+   tone(520,.09,.022,"sine");setTimeout(()=>tone(760,.12,.018,"sine"),45);
+ },true);
+ window.mwSetSound=function(v){enabled=!!v};
+})();
+</script>
+
 </body>
 </html>
