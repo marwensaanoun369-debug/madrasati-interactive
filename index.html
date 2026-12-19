@@ -271,6 +271,89 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 /* حسابات Supabase */
 .account-modal{display:none;position:fixed;inset:0;z-index:1000;background:#071426b8;padding:18px;align-items:center;justify-content:center}
 .account-modal.open{display:flex}.account-card{position:relative;width:min(100%,440px);max-height:90vh;overflow:auto;background:#fff;border:2px solid #d6ae55;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0005;color:#19344b}.account-card h2{text-align:center;color:#243e5e;margin-top:8px}.account-card label{display:block;margin:12px 0 5px;font-weight:bold}.account-card input{width:100%;padding:12px;border:1px solid #cbd8e4;border-radius:10px;font:inherit;direction:ltr;text-align:left}.account-close{position:absolute;left:12px;top:12px;border:0;border-radius:50%;width:34px;height:34px;background:#edf2f7;cursor:pointer}.account-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:15px}.account-link{display:block;margin:12px auto;border:0;background:none;color:#315b79;text-decoration:underline;cursor:pointer;font:inherit}#accountStatus{margin:12px 0 0;text-align:center;white-space:pre-wrap;font-weight:bold;color:#8a6422}#adminPanelLink{padding:12px;background:#edf8ef;border:1px solid #8ac69a;border-radius:10px}.admin-panel{margin:12px 0;padding:12px;border:1px solid #d6ae55;border-radius:12px;background:#fffdf7}.admin-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.admin-subscriber{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e6e0d2}.admin-subscriber:last-child{border-bottom:0}.admin-subscriber small{display:block;color:#65758a}.admin-subscriber select{padding:7px;border:1px solid #cbd8e4;border-radius:8px;font:inherit}#adminSubscribers{max-height:300px;overflow:auto;margin-top:10px}.admin-panel .action-btn{font-size:13px;padding:7px 10px}
+.admin-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.admin-summary div{background:#f1f5f9;border:1px solid #dce4ec;border-radius:10px;padding:9px 5px;text-align:center;font-size:12px}
+.admin-summary b{display:block;color:#9a7027;font-size:20px;margin-top:3px}
+.admin-subscriber-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.admin-subscriber-actions button{border:1px solid #d6ae55;border-radius:8px;background:#fff8e8;color:#243e5e;padding:7px 9px;font:inherit;font-size:12px;cursor:pointer}
+.admin-subscriber-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:500px){.admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+
+.account-help-toggle{display:block;margin:10px auto 0;border:1px solid #c99d3d;border-radius:20px;background:#fff8e8;color:#243e5e;padding:8px 14px;font:inherit;font-weight:bold;cursor:pointer}
+.account-help{margin:10px 0;padding:11px 13px;background:#f2f7fc;border:1px solid #cbd8e4;border-right:4px solid #c99d3d;border-radius:11px;line-height:1.85;color:#243e5e}
+.account-help p{margin:5px 0}
+.account-help[hidden]{display:none}
+
+</style>
+<style>
+
+/* ============================================================
+   MADRASATI — IMMERSIVE LEARNING WORLD / visual upgrade 2026
+   Responsive, lightweight, accessible, and offline-friendly.
+   ============================================================ */
+:root{--mw-ink:#102b48;--mw-gold:#f4c96b;--mw-cyan:#69e4ef;--mw-violet:#9b83ff;--mw-glass:rgba(255,255,255,.78);--mw-shadow:0 18px 48px rgba(13,35,69,.18)}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% 8%,#d9f5ff 0,transparent 35%),radial-gradient(ellipse at 88% 15%,#f4e3ff 0,transparent 34%),linear-gradient(145deg,#edf8ff 0%,#f8f5ff 48%,#fff5e6 100%);background-attachment:fixed;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.38;background-image:radial-gradient(#fff 1.1px,transparent 1.4px),radial-gradient(rgba(89,139,205,.23) 1px,transparent 1.3px);background-size:47px 47px,83px 83px;background-position:0 0,21px 29px}
+header{position:relative;isolation:isolate;overflow:hidden;padding:clamp(25px,4vw,46px) 14px 28px;background:radial-gradient(ellipse at 50% 130%,rgba(73,157,211,.45),transparent 52%),linear-gradient(125deg,#08182f 0%,#172d54 48%,#382c69 100%);border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#7be8ee,#f5d27a,#c5a1ff) 1;box-shadow:0 16px 42px rgba(15,28,62,.25)}
+header:before,header:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(1px);pointer-events:none}
+header:before{width:260px;height:260px;top:-160px;left:-55px;background:radial-gradient(circle,rgba(99,218,246,.25),transparent 70%);animation:mw-drift 12s ease-in-out infinite alternate}
+header:after{width:330px;height:330px;bottom:-260px;right:-70px;background:radial-gradient(circle,rgba(189,139,255,.28),transparent 70%);animation:mw-drift 15s ease-in-out infinite alternate-reverse}
+header h1{font-size:clamp(27px,4.3vw,42px);letter-spacing:.2px;text-shadow:0 3px 0 rgba(0,0,0,.16),0 0 24px rgba(255,220,130,.24)}
+header p{color:#dceaff;font-size:clamp(14px,2vw,17px);letter-spacing:.3px}
+.teacher-signature{position:relative;z-index:2}
+nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(248,252,255,.82);border-bottom:1px solid rgba(123,158,204,.2);box-shadow:0 8px 28px rgba(24,54,94,.09);gap:9px;padding:10px 12px}
+nav button,.back-btn{border:1px solid rgba(255,255,255,.22);border-radius:15px;padding:11px 17px;background:linear-gradient(145deg,#294a76,#182f53);box-shadow:0 6px 15px rgba(24,47,82,.18),inset 0 1px rgba(255,255,255,.2);transition:transform .25s,box-shadow .25s,filter .25s}
+nav button:hover,.back-btn:hover{background:linear-gradient(145deg,#d6aa4e,#b77e2b);transform:translateY(-2px);box-shadow:0 10px 22px rgba(172,123,43,.25)}
+main{max-width:1240px;padding:clamp(14px,3vw,30px)}
+.heading{font-size:clamp(23px,3vw,32px);color:#1a3761;text-shadow:0 2px 0 #fff;margin:20px 0 10px}
+.subheading{color:#526c8b;font-size:clamp(14px,1.8vw,17px);line-height:1.9}
+.feature-grid{gap:clamp(12px,2vw,20px);margin:22px auto 30px}
+.feature-tile{position:relative;isolation:isolate;overflow:hidden;min-height:132px;border:1px solid rgba(255,255,255,.8)!important;border-radius:25px!important;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(226,240,255,.88))!important;box-shadow:0 13px 30px rgba(33,65,108,.13),inset 0 1px 0 #fff!important;color:#173557!important;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s!important}
+.feature-tile:before{content:"";position:absolute;inset:-45% auto auto -30%;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(115,218,239,.24),transparent 70%);z-index:-1}
+.feature-tile:hover{transform:translateY(-7px) scale(1.025)!important;box-shadow:0 22px 42px rgba(35,77,133,.2),0 0 0 1px rgba(114,201,231,.35)!important}
+.feature-tile .symbol{display:inline-grid;place-items:center;font-size:clamp(36px,5vw,49px);filter:drop-shadow(0 7px 6px rgba(39,66,110,.2));animation:mw-float 4.5s ease-in-out infinite}
+.feature-tile:nth-child(2n) .symbol{animation-delay:-1.4s}.feature-tile:nth-child(3n) .symbol{animation-delay:-2.5s}
+.feature-tile strong{font-size:15px;letter-spacing:.1px}
+.grid{gap:clamp(14px,2.2vw,24px)}
+.tile{border:1px solid rgba(255,255,255,.86)!important;border-radius:24px!important;box-shadow:0 15px 32px rgba(28,55,96,.14),inset 0 1px 0 rgba(255,255,255,.95)!important;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,filter .32s!important;backdrop-filter:blur(8px)}
+.tile:hover{transform:translateY(-8px) rotateX(3deg) scale(1.025)!important;box-shadow:0 24px 45px rgba(25,54,98,.22),0 0 0 2px rgba(255,255,255,.7)!important;filter:saturate(1.12)}
+.balloon-tile{position:relative;min-height:178px!important;background:linear-gradient(155deg,#fff,#e7f7ff)!important;overflow:visible!important}
+.balloon-tile:after{content:"";position:absolute;bottom:16px;left:50%;width:1px;height:35px;background:linear-gradient(#9db4cc,transparent);transform:translateX(-50%);opacity:.65}
+.balloon{display:grid!important;place-items:center;width:92px;height:108px;margin:5px auto 15px;border-radius:53% 53% 48% 48%;font-size:43px!important;color:#fff;text-shadow:0 4px 8px #0003;background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#ff9d9d,#e94e83 65%,#a93269);box-shadow:inset -9px -12px 18px #77224a35,inset 7px 8px 15px #fff7,0 14px 22px #9d4b7540;animation:mw-balloon 5.2s ease-in-out infinite;transform-origin:50% 100%}
+.balloon-tile:nth-child(2) .balloon{background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#9be8ff,#398edc 68%,#2855a4);animation-delay:-.8s}
+.balloon-tile:nth-child(3) .balloon{background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#b9f2bd,#42b98a 68%,#24775f);animation-delay:-1.6s}
+.balloon-tile:nth-child(4) .balloon{background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#ffe39b,#e8a43d 68%,#a96620);animation-delay:-2.4s}
+.balloon-tile:nth-child(5) .balloon{background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#d6b9ff,#8b65dc 68%,#57409a);animation-delay:-3.2s}
+.balloon-tile:nth-child(6) .balloon{background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#fff0a5,#e4b52d 68%,#a87916);animation-delay:-4s}
+.balloon-tile.is-held .balloon{animation:none;transform:scale(1.12) translateY(-8px)}
+.lesson-card,.panel,.journey-panel{border:1px solid rgba(255,255,255,.86)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(242,248,255,.9))!important;box-shadow:0 12px 28px rgba(30,57,98,.1)!important}
+.lesson-card{padding:19px!important;margin:10px 0!important;transition:transform .22s,box-shadow .22s!important}
+.lesson-card:hover{transform:translateX(-5px);box-shadow:0 16px 30px rgba(36,75,123,.16)!important}
+#content .panel,#lessonBody{line-height:2.05}
+#lessonBody{font-size:clamp(16px,1.9vw,19px);color:#203b58}
+#lessonBody h2,#lessonBody h3,#lessonBody h4{color:#1b4774;margin-top:1.45em}
+#lessonBody table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:13px;box-shadow:0 5px 18px #18385b12}
+#lessonBody th{background:#234a73;color:white;padding:11px}#lessonBody td{padding:10px;border:1px solid #dce7f1;background:#fff}
+#lessonBody img{max-width:100%;height:auto;border-radius:15px;box-shadow:0 8px 22px #18385b20}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #e7ad36!important;outline-offset:4px!important}
+.mw-control-dock{position:fixed;left:12px;bottom:14px;z-index:80;display:flex;gap:8px;align-items:center;padding:7px;border:1px solid #ffffffa8;border-radius:18px;background:rgba(13,34,63,.82);box-shadow:0 12px 30px #07172c45;backdrop-filter:blur(16px)}
+.mw-control-dock button{width:42px;height:42px;border:1px solid #ffffff38;border-radius:13px;background:linear-gradient(145deg,#385d8c,#1a355d);color:white;font-size:19px;cursor:pointer;transition:transform .2s,background .2s}
+.mw-control-dock button:hover{transform:translateY(-3px);background:linear-gradient(145deg,#bd9141,#8c622b)}
+.mw-particle-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
+header,nav,main,.mw-control-dock{position:relative;z-index:1}nav{position:sticky}
+.mw-butterfly{position:fixed;z-index:50;top:110px;left:8%;font-size:28px;pointer-events:none;filter:drop-shadow(0 4px 7px #39265b55);animation:mw-butterfly-flight 18s ease-in-out infinite}
+.mw-toast{position:fixed;z-index:100;bottom:78px;left:50%;transform:translate(-50%,15px);padding:12px 20px;border-radius:16px;background:#142e50;color:#fff;box-shadow:0 12px 30px #061a3345;opacity:0;pointer-events:none;transition:.25s;font-weight:700}
+.mw-toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes mw-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes mw-balloon{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes mw-drift{to{transform:translate(35px,22px) scale(1.16)}}
+@keyframes mw-butterfly-flight{0%,100%{transform:translate(0,0) rotate(-9deg)}18%{transform:translate(26vw,35px) rotate(12deg)}38%{transform:translate(48vw,-12px) rotate(-12deg)}60%{transform:translate(70vw,46px) rotate(8deg)}82%{transform:translate(35vw,12px) rotate(-5deg)}}
+@media(max-width:650px){nav{gap:6px;padding:8px 5px}nav button{padding:9px 10px;font-size:12px;border-radius:12px}.feature-tile{min-height:116px;border-radius:19px!important}.balloon-tile{min-height:155px!important}.balloon{width:78px;height:92px;font-size:36px!important}main{padding:12px}.mw-control-dock{left:8px;bottom:8px}.mw-control-dock button{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+body.mw-reduce-motion *,body.mw-reduce-motion *:before,body.mw-reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 
 </style>
 </head>
@@ -300,13 +383,23 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
   <div id="accountSignedOut">
    <label for="accountUsername">اسم المستخدم</label><input id="accountUsername" type="text" autocomplete="username" maxlength="24" placeholder="مثال: ahmed23" autocapitalize="none" spellcheck="false">
    <label for="accountPassword">رمز الدخول</label><input id="accountPassword" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" pattern="[0-9]{6}" placeholder="••••••">
-   <p class="small-note" style="margin:5px 0 10px">اختر رمز الدخول (6 أرقام من اختيارك احفظها جيداً بالترتيب)</p>
+   <button type="button" class="account-help-toggle" id="accountHelpToggle" aria-expanded="false" aria-controls="accountHelp" onclick="toggleAccountHelp()">؟ مساعدة التسجيل والدخول</button>
+   <div id="accountHelp" class="account-help" hidden>
+    <p>اختر اسم مستخدم من اختيارك، مثل <b>ahmed23</b>.</p>
+    <p>أنشئ رمز دخول من <b>6 أرقام</b> من اختيارك، واحفظه جيدًا بالترتيب؛ ستستعمل اسم المستخدم والرمز نفسيهما للدخول إلى التطبيق دائمًا.</p>
+    <p><b>فترة التجربة مجانية لمدة 30 يومًا.</b></p>
+   </div>
    <div class="account-actions"><button class="action-btn" type="button" onclick="accountSignIn()">تسجيل الدخول</button><button class="action-btn" type="button" onclick="accountSignUp()">إنشاء حساب</button></div>
   </div>
   <div id="accountSignedIn" hidden>
    <p id="accountIdentity"></p><p id="accountRole"></p><p id="accountSubscription"></p>
    <div id="adminPanelLink" hidden class="admin-panel"><strong>لوحة المشرف: marwen</strong><p>إدارة حسابات التلاميذ والاشتراكات</p>
     <div class="admin-tools"><button class="action-btn" type="button" onclick="adminLoadSubscribers()">تحديث قائمة المشتركين</button><span id="adminCount"></span></div>
+    <div id="adminSummary" class="admin-summary" aria-live="polite">
+     <div>تجريبي<b id="adminTrialCount">—</b></div><div>نشط<b id="adminActiveCount">—</b></div>
+     <div>منتهٍ<b id="adminExpiredCount">—</b></div><div>موقوف<b id="adminSuspendedCount">—</b></div>
+    </div>
+    <p class="small-note">يمكن تمديد اشتراك أي تلميذ مسجل لمدة 30 يومًا من تاريخ الانتهاء الحالي أو من اليوم إذا كان منتهيًا.</p>
     <div id="adminSubscribers" aria-live="polite"></div>
    </div>
    <button class="action-btn" type="button" onclick="accountSignOut()">تسجيل الخروج</button>
@@ -1462,10 +1555,11 @@ let madrasatiSupabase = null;
 let madrasatiCurrentUser = null;
 let madrasatiIsAdmin = false;
 const MADRASATI_INTERNAL_AUTH_DOMAIN = 'login.madrasati.invalid';
+function toggleAccountHelp(){const panel=document.getElementById('accountHelp'),button=document.getElementById('accountHelpToggle');if(!panel||!button)return;const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));}
 function accountStatus(message, error=false){const el=document.getElementById('accountStatus');if(el){el.textContent=message||'';el.style.color=error?'#b32626':'#8a6422';}}
 function openAccountPanel(){const m=document.getElementById('accountModal');m.classList.add('open');m.setAttribute('aria-hidden','false');refreshAccountState();}
 function closeAccountPanel(){const m=document.getElementById('accountModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');}
-function initMadrasatiSupabase(){if(!window.supabase||!window.supabase.createClient){accountStatus('تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت ثم أعد فتح التطبيق.',true);return false;}if(!madrasatiSupabase){madrasatiSupabase=window.supabase.createClient(MADRASATI_SUPABASE_URL,MADRASATI_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});madrasatiSupabase.auth.onAuthStateChange((_event,session)=>{madrasatiCurrentUser=session?.user||null;renderAccountState();if(madrasatiCurrentUser)loadAccountMetadata();});}return true;}
+function initMadrasatiSupabase(){if(!window.supabase||!window.supabase.createClient){accountStatus('تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت ثم أعد فتح التطبيق.',true);return false;}if(!madrasatiSupabase){madrasatiSupabase=window.supabase.createClient(MADRASATI_SUPABASE_URL,MADRASATI_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});madrasatiSupabase.auth.onAuthStateChange((_event,session)=>{madrasatiCurrentUser=session?.user||null;if(!madrasatiCurrentUser){madrasatiIsAdmin=false;const panel=document.getElementById('adminPanelLink');if(panel)panel.hidden=true;}renderAccountState();if(madrasatiCurrentUser)loadAccountMetadata();});}return true;}
 function usernameEmail(username){return username.toLowerCase()+'@'+MADRASATI_INTERNAL_AUTH_DOMAIN;}
 function getAccountCredentials(){const username=document.getElementById('accountUsername').value.trim().toLowerCase();const password=document.getElementById('accountPassword').value;if(!/^[a-z0-9_]{3,24}$/.test(username)){accountStatus('اسم المستخدم يجب أن يتكوّن من 3 إلى 24 حرفًا أو رقمًا أو _ باللغة اللاتينية.',true);return null;}if(!/^\d{6}$/.test(password)){accountStatus('رمز الدخول يجب أن يتكوّن من 6 أرقام بالضبط.',true);return null;}return {username,password,email:usernameEmail(username)};}
 function renderAccountState(){const signed=!!madrasatiCurrentUser;document.getElementById('accountSignedOut').hidden=signed;document.getElementById('accountSignedIn').hidden=!signed;document.getElementById('accountNavButton').textContent=signed?'👤 حسابي ✓':'👤 حسابي';if(signed){const username=madrasatiCurrentUser.user_metadata?.username||madrasatiCurrentUser.email?.split('@')[0]||'تلميذ';document.getElementById('accountIdentity').textContent='اسم المستخدم: '+username;document.getElementById('accountRole').textContent='جارٍ التحقق من الصلاحيات...';document.getElementById('accountSubscription').textContent='حالة الاشتراك: جارٍ التحقق...';}}
@@ -1473,10 +1567,128 @@ async function refreshAccountState(){if(!initMadrasatiSupabase())return;accountS
 async function accountSignUp(){if(!initMadrasatiSupabase())return;const c=getAccountCredentials();if(!c)return;if(c.username==='marwen'){accountStatus('اسم marwen محجوز لحساب المشرف ولا يمكن إنشاء حساب تلميذ به.',true);return;}accountStatus('جارٍ إنشاء الحساب...');const {data,error}=await madrasatiSupabase.auth.signUp({email:c.email,password:c.password,options:{data:{username:c.username,display_name:c.username}}});if(error){accountStatus(error.message.includes('already')?'اسم المستخدم مستخدم بالفعل؛ جرّب إضافة أرقام مثل ahmed23.':'تعذر إنشاء الحساب: '+error.message,true);return;}if(data.session){madrasatiCurrentUser=data.user;renderAccountState();accountStatus('تم إنشاء الحساب. تبدأ التجربة المجانية لمدة 30 يومًا بعد تفعيل إعداد قاعدة البيانات.');await loadAccountMetadata();}else accountStatus('تم إنشاء الحساب. إذا لم يتم تسجيل الدخول تلقائيًا، تحقق من إعداد تأكيد البريد في Supabase ثم سجّل الدخول.');}
 async function accountSignIn(){if(!initMadrasatiSupabase())return;const c=getAccountCredentials();if(!c)return;accountStatus('جارٍ تسجيل الدخول...');const {data,error}=await madrasatiSupabase.auth.signInWithPassword({email:c.email,password:c.password});if(error){accountStatus('اسم المستخدم أو رمز الدخول غير صحيح.',true);return;}madrasatiCurrentUser=data.user;renderAccountState();accountStatus('تم تسجيل الدخول بنجاح.');await loadAccountMetadata();}
 async function accountSignOut(){if(!madrasatiSupabase)return;const {error}=await madrasatiSupabase.auth.signOut();if(error){accountStatus('تعذر تسجيل الخروج: '+error.message,true);return;}madrasatiCurrentUser=null;madrasatiIsAdmin=false;renderAccountState();accountStatus('تم تسجيل الخروج.');}
-async function loadAccountMetadata(){if(!madrasatiSupabase||!madrasatiCurrentUser)return;const uid=madrasatiCurrentUser.id,roleEl=document.getElementById('accountRole'),subEl=document.getElementById('accountSubscription'),adminLink=document.getElementById('adminPanelLink');adminLink.hidden=true;madrasatiIsAdmin=false;roleEl.textContent='الحساب: تلميذ';try{const {data,error}=await madrasatiSupabase.from('admin_users').select('user_id').eq('user_id',uid).limit(1);if(error)throw error;if(data?.length){madrasatiIsAdmin=true;roleEl.textContent='الصلاحية: مشرف';adminLink.hidden=false;await adminLoadSubscribers();}}catch(e){console.warn('تعذر التحقق من المشرف:',e.message);}try{const {data,error}=await madrasatiSupabase.from('subscriptions').select('status,starts_at,ends_at').eq('user_id',uid).order('starts_at',{ascending:false}).limit(1);if(error)throw error;if(data?.length){const row=data[0],end=row.ends_at?new Date(row.ends_at):null;let status=row.status||'غير محدد';if(end&&end<new Date()&&status==='trialing')status='expired';subEl.textContent='حالة الاشتراك: '+status+(end?' — ينتهي في: '+end.toLocaleDateString('ar-TN'):'');}else subEl.textContent='حالة الاشتراك: لا يوجد سجل اشتراك.';}catch(e){subEl.textContent='حالة الاشتراك: تعذر التحقق من الاشتراك.';console.warn('subscription read:',e.message);}}
-async function adminLoadSubscribers(){if(!madrasatiSupabase||!madrasatiIsAdmin)return;const box=document.getElementById('adminSubscribers'),count=document.getElementById('adminCount');box.textContent='جارٍ تحميل المشتركين...';const {data:profiles,error:pErr}=await madrasatiSupabase.from('profiles').select('id,username,display_name,created_at').order('created_at',{ascending:false}).limit(200);if(pErr){box.textContent='تعذر تحميل قائمة التلاميذ: '+pErr.message;return;}const {data:subs,error:sErr}=await madrasatiSupabase.from('subscriptions').select('user_id,status,starts_at,ends_at').order('starts_at',{ascending:false});if(sErr){box.textContent='تعذر تحميل الاشتراكات: '+sErr.message;return;}count.textContent='عدد الحسابات: '+(profiles?.length||0);if(!profiles?.length){box.textContent='لا يوجد مشتركون بعد.';return;}box.innerHTML='';for(const p of profiles){const sub=(subs||[]).find(x=>x.user_id===p.id),row=document.createElement('div');row.className='admin-subscriber';const info=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('small');name.textContent=p.display_name||p.username||'تلميذ';meta.textContent='@'+(p.username||'—')+' · '+(sub?.status||'دون اشتراك')+(sub?.ends_at?' · إلى '+new Date(sub.ends_at).toLocaleDateString('ar-TN'):'');info.append(name,meta);const select=document.createElement('select');select.setAttribute('aria-label','حالة اشتراك '+(p.username||''));for(const st of ['trialing','active','expired','suspended']){const opt=document.createElement('option');opt.value=st;opt.textContent=({trialing:'تجريبي',active:'نشط',expired:'منتهٍ',suspended:'موقوف'})[st];if((sub?.status||'trialing')===st)opt.selected=true;select.appendChild(opt);}select.disabled=!sub;select.addEventListener('change',()=>adminUpdateSubscription(p.id,select.value,select));row.append(info,select);box.appendChild(row);}}
-async function adminUpdateSubscription(uid,status,select){if(!madrasatiIsAdmin)return;select.disabled=true;const {error}=await madrasatiSupabase.from('subscriptions').update({status,updated_at:new Date().toISOString()}).eq('user_id',uid);select.disabled=false;if(error){accountStatus('تعذر تحديث الاشتراك: '+error.message,true);return;}accountStatus('تم تحديث حالة الاشتراك.');await adminLoadSubscribers();}
+async function loadAccountMetadata(){if(!madrasatiSupabase||!madrasatiCurrentUser)return;const uid=madrasatiCurrentUser.id,roleEl=document.getElementById('accountRole'),subEl=document.getElementById('accountSubscription'),adminLink=document.getElementById('adminPanelLink');adminLink.hidden=true;madrasatiIsAdmin=false;roleEl.textContent='الحساب: تلميذ';try{const {data,error}=await madrasatiSupabase.from('admin_users').select('user_id').eq('user_id',uid).limit(1);if(error)throw error;if(data?.length){madrasatiIsAdmin=true;roleEl.textContent='الصلاحية: مشرف';adminLink.hidden=false;await adminLoadSubscribers();}}catch(e){console.warn('تعذر التحقق من المشرف:',e.message);}try{const {data,error}=await madrasatiSupabase.from('subscriptions').select('status,starts_at,ends_at').eq('user_id',uid).order('starts_at',{ascending:false}).limit(1);if(error)throw error;if(data?.length){const row=data[0],end=row.ends_at?new Date(row.ends_at):null;let status=subscriptionEffectiveStatus(row);subEl.textContent='حالة الاشتراك: '+status+(end?' — ينتهي في: '+end.toLocaleDateString('ar-TN'):'');}else subEl.textContent='حالة الاشتراك: لا يوجد سجل اشتراك.';}catch(e){subEl.textContent='حالة الاشتراك: تعذر التحقق من الاشتراك.';console.warn('subscription read:',e.message);}}
+
+function subscriptionEffectiveStatus(row){
+ if(!row)return 'missing';
+ const end=row.ends_at?new Date(row.ends_at):null;
+ if(row.status!=='suspended'&&end&&Number.isFinite(end.getTime())&&end.getTime()<Date.now())return 'expired';
+ return row.status||'missing';
+}
+function adminSetMetric(id,value){
+ const el=document.getElementById(id);
+ if(el)el.textContent=String(value);
+}
+async function adminLoadSubscribers(){
+ if(!madrasatiSupabase||!madrasatiIsAdmin)return;
+ const box=document.getElementById('adminSubscribers'),count=document.getElementById('adminCount');
+ if(!box||!count)return;
+ box.textContent='جارٍ تحميل المشتركين...';
+ const {data:profiles,error:pErr,count:totalProfiles}=await madrasatiSupabase
+  .from('profiles').select('id,username,display_name,created_at',{count:'exact'})
+  .order('created_at',{ascending:false}).limit(1000);
+ if(pErr){box.textContent='تعذر تحميل قائمة التلاميذ: '+pErr.message;return;}
+ const {data:subs,error:sErr}=await madrasatiSupabase
+  .from('subscriptions').select('user_id,status,starts_at,ends_at')
+  .order('starts_at',{ascending:false}).limit(2000);
+ if(sErr){box.textContent='تعذر تحميل الاشتراكات: '+sErr.message;return;}
+ const latestByUser=new Map();
+ for(const sub of (subs||[])){
+  if(sub.user_id&&!latestByUser.has(sub.user_id))latestByUser.set(sub.user_id,sub);
+ }
+ const stats={trialing:0,active:0,expired:0,suspended:0};
+ for(const p of (profiles||[])){
+  const effective=subscriptionEffectiveStatus(latestByUser.get(p.id));
+  if(Object.prototype.hasOwnProperty.call(stats,effective))stats[effective]++;
+ }
+ adminSetMetric('adminTrialCount',stats.trialing);
+ adminSetMetric('adminActiveCount',stats.active);
+ adminSetMetric('adminExpiredCount',stats.expired);
+ adminSetMetric('adminSuspendedCount',stats.suspended);
+ count.textContent='الحسابات المسجلة: '+(totalProfiles??profiles?.length??0)+' · المعروضة: '+(profiles?.length||0);
+ if(!profiles?.length){box.textContent='لا يوجد مشتركون بعد.';return;}
+ box.replaceChildren();
+ const labels={trialing:'تجريبي',active:'نشط',expired:'منتهٍ',suspended:'موقوف',missing:'دون اشتراك'};
+ const statusOptions=['trialing','active','expired','suspended'];
+ for(const p of profiles){
+  const sub=latestByUser.get(p.id),effective=subscriptionEffectiveStatus(sub);
+  const row=document.createElement('div');row.className='admin-subscriber';
+  const info=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('small');
+  name.textContent=p.display_name||p.username||'تلميذ';
+  const endLabel=sub?.ends_at?' · إلى '+new Date(sub.ends_at).toLocaleDateString('ar-TN'):'';
+  meta.textContent='@'+(p.username||'—')+' · '+(labels[effective]||'دون اشتراك')+endLabel;
+  info.append(name,meta);
+  const actions=document.createElement('div');actions.className='admin-subscriber-actions';
+  const select=document.createElement('select');
+  select.setAttribute('aria-label','حالة اشتراك '+(p.username||''));
+  for(const st of statusOptions){
+   const opt=document.createElement('option');opt.value=st;opt.textContent=labels[st];
+   if((sub?.status||'trialing')===st)opt.selected=true;
+   select.appendChild(opt);
+  }
+  select.disabled=!sub;
+  select.addEventListener('change',()=>adminUpdateSubscription(p.id,select.value,select));
+  actions.appendChild(select);
+  const extend=document.createElement('button');extend.type='button';extend.textContent='تمديد 30 يومًا';
+  extend.disabled=!sub;
+  extend.addEventListener('click',()=>adminExtendSubscription(p.id,sub,extend));
+  actions.appendChild(extend);
+  row.append(info,actions);box.appendChild(row);
+ }
+}
+async function adminUpdateSubscription(uid,status,select){
+ if(!madrasatiIsAdmin||!['trialing','active','expired','suspended'].includes(status))return;
+ if(select)select.disabled=true;
+ try{
+  const {error}=await madrasatiSupabase.from('subscriptions')
+   .update({status,updated_at:new Date().toISOString()}).eq('user_id',uid);
+  if(error)throw error;
+  accountStatus('تم تحديث حالة الاشتراك.');
+  await adminLoadSubscribers();
+ }catch(e){accountStatus('تعذر تحديث الاشتراك: '+e.message,true);}
+ finally{if(select)select.disabled=false;}
+}
+async function adminExtendSubscription(uid,sub,button){
+ if(!madrasatiIsAdmin||!sub)return;
+ if(button)button.disabled=true;
+ try{
+  const now=new Date();
+  const currentEnd=sub.ends_at?new Date(sub.ends_at):now;
+  const base=Number.isFinite(currentEnd.getTime())&&currentEnd>now?currentEnd:now;
+  const newEnd=new Date(base.getTime()+30*24*60*60*1000);
+  const {error}=await madrasatiSupabase.from('subscriptions')
+   .update({status:'active',ends_at:newEnd.toISOString(),updated_at:now.toISOString()})
+   .eq('user_id',uid);
+  if(error)throw error;
+  accountStatus('تم تمديد الاشتراك 30 يومًا. ينتهي في '+newEnd.toLocaleDateString('ar-TN')+'.');
+  await adminLoadSubscribers();
+ }catch(e){accountStatus('تعذر تمديد الاشتراك: '+e.message,true);}
+ finally{if(button)button.disabled=false;}
+}
+
 document.addEventListener('DOMContentLoaded',()=>{initMadrasatiSupabase();});
+</script>
+<script>
+/* MADRASATI immersive interaction layer — no external runtime required. */
+(()=>{
+ 'use strict';
+ const KEY='madrasati_immersive_settings_v1';
+ let settings={sound:true,motion:!window.matchMedia('(prefers-reduced-motion: reduce)').matches};
+ try{settings={...settings,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+ let audioCtx=null,lastSound=0;
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(settings))}catch(e){}}
+ function tone(freq=520,duration=.11,type='sine',volume=.035){if(!settings.sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+duration+.02)}catch(e){}}
+ function chord(){tone(523,.14);setTimeout(()=>tone(659,.15),90);setTimeout(()=>tone(784,.22),180)}
+ function toast(msg){let el=document.querySelector('.mw-toast');if(!el){el=document.createElement('div');el.className='mw-toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=msg;el.classList.add('show');clearTimeout(el._timer);el._timer=setTimeout(()=>el.classList.remove('show'),1900)}
+ function addDock(){if(document.querySelector('.mw-control-dock'))return;const dock=document.createElement('div');dock.className='mw-control-dock';dock.setAttribute('aria-label','إعدادات المؤثرات');dock.innerHTML='<button type="button" id="mwSound" aria-label="تشغيل أو كتم الصوت" title="الصوت">🔊</button><button type="button" id="mwMotion" aria-label="تخفيف الحركة" title="تخفيف الحركة">✨</button>';document.body.appendChild(dock);const s=dock.querySelector('#mwSound'),m=dock.querySelector('#mwMotion');function paint(){s.textContent=settings.sound?'🔊':'🔇';s.setAttribute('aria-pressed',String(settings.sound));m.textContent=settings.motion?'✨':'🪶';m.setAttribute('aria-pressed',String(!settings.motion));document.body.classList.toggle('mw-reduce-motion',!settings.motion)}s.onclick=()=>{settings.sound=!settings.sound;save();paint();if(settings.sound)chord();toast(settings.sound?'تم تشغيل المؤثرات الصوتية':'تم كتم المؤثرات الصوتية')};m.onclick=()=>{settings.motion=!settings.motion;save();paint();toast(settings.motion?'تم تشغيل الحركات':'تم تخفيف الحركات')};paint()}
+ function addCanvas(){if(document.querySelector('.mw-particle-canvas')||!settings.motion)return;const c=document.createElement('canvas');c.className='mw-particle-canvas';c.setAttribute('aria-hidden','true');document.body.prepend(c);const x=c.getContext('2d');if(!x)return;let w=0,h=0,dots=[];function resize(){const d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);dots=Array.from({length:Math.min(55,Math.floor(w/22))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.5,a:Math.random()*.42+.12,v:Math.random()*.18+.04,p:Math.random()*6.28}))}function draw(){if(!document.body.contains(c))return;x.clearRect(0,0,w,h);for(const q of dots){q.y-=q.v;q.p+=.012;if(q.y<-5)q.y=h+5;x.beginPath();x.arc(q.x,q.y,q.r,0,Math.PI*2);x.fillStyle=`rgba(255,255,255,${q.a*(.65+.35*Math.sin(q.p))})`;x.fill()}requestAnimationFrame(draw)}resize();addEventListener('resize',resize,{passive:true});draw()}
+ function addButterfly(){if(document.querySelector('.mw-butterfly'))return;const b=document.createElement('div');b.className='mw-butterfly';b.textContent='🦋';b.setAttribute('aria-hidden','true');document.body.appendChild(b)}
+ function bindInteractions(){document.addEventListener('click',e=>{const b=e.target.closest('button,.tile,.feature-tile,.lesson-card');if(!b||b.disabled)return;const now=Date.now();if(now-lastSound<65)return;lastSound=now;if(b.id==='mwSound'||b.id==='mwMotion')return;tone(b.classList.contains('lesson-card')?590:480,.075,'sine',.022)},true);document.addEventListener('keydown',e=>{if(e.key==='Escape'){const modal=document.querySelector('.account-modal[aria-hidden="false"]');if(modal&&typeof closeAccountPanel==='function')closeAccountPanel()}})}
+ function enhanceLesson(){const title=document.getElementById('contentTitle');if(!title)return;const body=document.getElementById('lessonBody');if(body&&!body.dataset.mwEnhanced){body.dataset.mwEnhanced='1';body.addEventListener('click',e=>{const img=e.target.closest('img');if(!img)return;const src=img.currentSrc||img.src;if(!src)return;const overlay=document.createElement('div');overlay.style.cssText='position:fixed;inset:0;z-index:120;background:#06152ddd;display:grid;place-items:center;padding:18px;cursor:zoom-out';const big=document.createElement('img');big.src=src;big.alt=img.alt||'صورة تعليمية مكبرة';big.style.cssText='max-width:96vw;max-height:92vh;object-fit:contain;border-radius:14px;box-shadow:0 20px 70px #0008';overlay.appendChild(big);overlay.onclick=()=>overlay.remove();document.body.appendChild(overlay)})}}
+ function init(){addDock();addCanvas();addButterfly();bindInteractions();const old=window.openLesson;if(typeof old==='function'&&!old.__mwWrapped){const wrapped=function(...args){const r=old.apply(this,args);enhanceLesson();return r};wrapped.__mwWrapped=true;window.openLesson=wrapped}document.addEventListener('visibilitychange',()=>{if(document.hidden&&audioCtx&&audioCtx.state==='running')audioCtx.suspend()});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
 </script>
 </body>
 </html>
