@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مدرستي التفاعلية - المربي مروان سعنون</title>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. DESIGN TOKENS & RESET
+           ========================================================= */
+        :root {
+            --font-main: 'Cairo', 'Tajawal', Tahoma, Arial, sans-serif;
+            --gold: #f5b727;
+            --gold-bright: #ffe27a;
+            --gold-dark: #b7791f;
+            --obsidian: #060b16;
+            --glass-dark: rgba(8, 14, 28, 0.86);
+            --glass-border: rgba(245, 183, 39, 0.5);
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--font-main);
+            background: #060b16;
+            color: #f8fafc;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #app {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background: linear-gradient(180deg, #1d9bf0 0%, #63c5ff 46%, #d8f2ff 86%, #ffffff 100%);
+            transition: background 1.4s ease;
+        }
+
+        #app.scene-clouds {
+            background: linear-gradient(180deg, #2563eb 0%, #60a5fa 42%, #bae6fd 78%, #fef3c7 100%);
+        }
+
+        #app.scene-train {
+            background: linear-gradient(180deg, #0ea5e9 0%, #7dd3fc 52%, #fef3c7 100%);
+        }
+
+        /* =========================================================
+           2. PERSISTENT BLACK & GOLD GLASSMORPHIC HEADER
+           ========================================================= */
+        .persistent-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.55rem 1rem;
+            background: linear-gradient(180deg, rgba(6, 11, 22, 0.94) 0%, rgba(11, 19, 36, 0.86) 100%);
+            border-bottom: 1.5px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 -1px 0 rgba(255, 226, 122, 0.25);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .educator-frame {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            padding: 2.5px;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--gold-dark));
+            box-shadow: 0 0 16px rgba(245, 183, 39, 0.45);
+        }
+
+        .educator-frame-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: var(--gold-bright);
+            font-weight: 900;
+            font-size: 1rem;
+        }
+
+        .educator-frame-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .brand-title {
+            font-size: clamp(1rem, 2.3vw, 1.26rem);
+            font-weight: 900;
+            line-height: 1.15;
+            background: linear-gradient(90deg, #fff6cc 0%, #f5b727 55%, #ffffff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-sub {
+            font-size: clamp(0.68rem, 1.4vw, 0.78rem);
+            font-weight: 700;
+            color: rgba(248, 250, 252, 0.85);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: nowrap;
+        }
+
+        .nav-pill-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            padding: 0.44rem 0.78rem;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 183, 39, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+        }
+
+        .nav-pill-btn:hover {
+            background: rgba(245, 183, 39, 0.24);
+            border-color: var(--gold-bright);
+            transform: translateY(-1px);
+        }
+
+        .nav-pill-btn.active {
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #0f172a;
+            border-color: #fff8cc;
+            box-shadow: 0 4px 14px rgba(245, 183, 39, 0.42);
+        }
+
+        .student-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            padding: 0.36rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(245, 183, 39, 0.16);
+            border: 1px solid rgba(245, 183, 39, 0.55);
+            color: var(--gold-bright);
+            font-size: 0.8rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .lock-dot {
+            font-size: 0.78rem;
+            margin-right: 0.1rem;
+        }
+
+        @media (max-width: 820px) {
+            .nav-pill-btn .lbl { display: none; }
+            .nav-pill-btn { padding: 0.44rem 0.58rem; font-size: 1rem; }
+            .educator-frame { width: 40px; height: 40px; }
+            .brand-sub { display: none; }
+        }
+
+        /* =========================================================
+           3. STAGE SHARED WRAPPER
+           ========================================================= */
+        .stage-view {
+            position: absolute;
+            inset: 0;
+            padding-top: 66px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
+            overflow: hidden;
+        }
+
+        .stage-view.active-stage {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        /* =========================================================
+           4. HOME SCENE: SERENE TUNISIAN FIELDS & BALLOONS
+           ========================================================= */
+        .sun-orb {
+            position: absolute;
+            top: 12%;
+            left: 8%;
+            width: clamp(76px, 11vw, 124px);
+            height: clamp(76px, 11vw, 124px);
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff9c4 22%, #ffd54f 68%, rgba(255,213,79,0) 100%);
+            box-shadow: 0 0 60px 26px rgba(255, 224, 102, 0.65);
+            animation: sunGlow 5s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes sunGlow {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .sky-cloud {
+            position: absolute;
+            background: rgba(255,255,255,0.9);
+            border-radius: 999px;
+            pointer-events: none;
+            animation: driftSky linear infinite;
+        }
+        .sky-cloud::before, .sky-cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+        .sky-cloud.sc1 { top: 16%; left: -180px; width: 145px; height: 46px; animation-duration: 38s; }
+        .sky-cloud.sc1::before { width: 68px; height: 68px; top: -34px; left: 18px; }
+        .sky-cloud.sc1::after { width: 52px; height: 52px; top: -22px; right: 18px; }
+        .sky-cloud.sc2 { top: 28%; left: -160px; width: 118px; height: 38px; animation-duration: 48s; animation-delay: -20s; opacity: 0.78; }
+        .sky-cloud.sc2::before { width: 54px; height: 54px; top: -26px; left: 14px; }
+        .sky-cloud.sc2::after { width: 42px; height: 42px; top: -18px; right: 14px; }
+        @keyframes driftSky {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(100vw + 260px)); }
+        }
+
+        .home-banner {
+            position: relative;
+            z-index: 20;
+            text-align: center;
+            padding: 0.7rem 1rem 0.1rem;
+        }
+        .home-banner-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #fff;
+            color: #0c4a6e;
+            font-weight: 800;
+            font-size: clamp(0.82rem, 2.1vw, 1.02rem);
+            box-shadow: 0 8px 24px rgba(12, 74, 110, 0.16);
+            backdrop-filter: blur(8px);
+        }
+
+        .butterfly {
+            position: absolute;
+            z-index: 22;
+            font-size: clamp(1.8rem, 3.3vw, 2.5rem);
+            pointer-events: none;
+            animation: butterflyPath 15s ease-in-out infinite;
+        }
+        .butterfly span {
+            display: inline-block;
+            animation: wingFlap 0.34s ease-in-out infinite alternate;
+        }
+        @keyframes wingFlap {
+            from { transform: scaleX(1) rotate(-8deg); }
+            to { transform: scaleX(0.42) rotate(8deg); }
+        }
+        @keyframes butterflyPath {
+            0% { top: 44%; right: 10%; }
+            25% { top: 30%; right: 42%; }
+            50% { top: 48%; right: 74%; }
+            75% { top: 28%; right: 82%; }
+            100% { top: 44%; right: 10%; }
+        }
+
+        .balloons-grid {
+            position: relative;
+            z-index: 18;
+            width: 100%;
+            max-width: 1120px;
+            height: 58%;
+            margin: 0 auto;
+            padding: 0.6rem 0.75rem 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(0.4rem, 2vw, 1.3rem);
+            align-items: center;
+            justify-items: center;
+        }
+        @media (min-width: 780px) {
+            .balloons-grid { grid-template-columns: repeat(6, 1fr); }
+        }
+
+        .balloon-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            animation: floatBal 4.6s ease-in-out infinite;
+            transition: transform 0.3s ease, opacity 0.6s ease;
+        }
+        .balloon-card:nth-child(2n) { animation-duration: 5.2s; animation-delay: -1.4s; }
+        .balloon-card:nth-child(3n) { animation-duration: 4.3s; animation-delay: -2.4s; }
+        @keyframes floatBal {
+            0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+            50% { transform: translateY(-15px) rotate(1.5deg); }
+        }
+        .balloon-card:hover .balloon-orb { transform: scale(1.09) translateY(-5px); }
+        .balloon-card.faded { opacity: 0; pointer-events: none; }
+        .balloon-card.rising {
+            animation: none;
+            transform: translateY(-130vh) scale(1.28);
+            transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 40;
+        }
+
+        .balloon-orb {
+            position: relative;
+            width: clamp(86px, 12.5vw, 128px);
+            height: clamp(106px, 15.5vw, 156px);
+            border-radius: 50% 50% 48% 48% / 44% 44% 56% 56%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.5rem;
+            color: #fff;
+            box-shadow:
+                inset -14px -18px 28px rgba(0,0,0,0.22),
+                inset 12px 14px 22px rgba(255,255,255,0.44),
+                0 18px 28px rgba(12, 74, 110, 0.26);
+            transition: transform 0.25s ease;
+        }
+        .balloon-orb::before {
+            content: '';
+            position: absolute;
+            top: 13%;
+            right: 18%;
+            width: 24%;
+            height: 34%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(255,255,255,0.04));
+            transform: rotate(-22deg);
+        }
+        .bal-lock {
+            position: absolute;
+            top: -8px;
+            left: -6px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #0f172a;
+            border: 2px solid var(--gold);
+            display: grid;
+            place-items: center;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+            z-index: 5;
+        }
+        .balloon-num { font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 900; line-height: 1.05; text-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+        .balloon-lbl { font-size: clamp(0.68rem, 1.25vw, 0.88rem); font-weight: 800; line-height: 1.22; margin-top: 0.15rem; text-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+
+        .balloon-card[data-grade="1"] .balloon-orb { background: radial-gradient(circle at 30% 25%, #ff8fa3, #e63946 70%, #9e1b28 100%); }
+        .balloon-card[data-grade="2"] .balloon-orb { background: radial-gradient(circle at 30% 25%, #ffd166, #f77f00 70%, #b85300 100%); }
+        .balloon-card[data-grade="3"] .balloon-orb { background: radial-gradient(circle at 30% 25%, #6ee7b7, #10b981 70%, #047857 100%); }
+        .balloon-card[data-grade="4"] .balloon-orb { background: radial-gradient(circle at 30% 25%, #7dd3fc, #0284c7 70%, #075985 100%); }
+        .balloon-card[data-grade="5"] .balloon-orb { background: radial-gradient(circle at 30% 25%, #c4b5fd, #7c3aed 70%, #4c1d95 100%); }
+        .balloon-card[data-grade="6"] .balloon-orb { background: radial-gradient(circle at 30% 25%, #f9a8d4, #db2777 70%, #831843 100%); }
+
+        .balloon-knot { width: 14px; height: 9px; margin-top: -3px; border-radius: 3px 3px 6px 6px; background: rgba(0,0,0,0.35); }
+        .balloon-string {
+            width: 2.5px;
+            height: clamp(48px, 8vh, 88px);
+            background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(71,85,105,0.5));
+            transition: transform 0.65s ease, opacity 0.55s ease;
+        }
+        .balloon-string.cut { transform: translateY(80px) rotate(18deg); opacity: 0; }
+
+        .hills-layer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            pointer-events: none;
+            z-index: 6;
+        }
+        .hill { position: absolute; bottom: -20%; border-radius: 50% 50% 0 0; }
+        .hill-a { width: 130%; height: 85%; left: -15%; background: linear-gradient(180deg, #86d85a 0%, #5bb536 100%); }
+        .hill-b { width: 85%; height: 74%; left: -18%; background: linear-gradient(180deg, #6bc942 0%, #449e26 100%); }
+        .hill-c { width: 90%; height: 76%; right: -20%; background: linear-gradient(180deg, #74d148 0%, #47a327 100%); }
+        .hill-d { width: 140%; height: 55%; left: -20%; bottom: -26%; background: linear-gradient(180deg, #4db32c 0%, #2f8019 100%); }
+
+        .tree {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .tree .canopy {
+            border-radius: 50% 50% 45% 45%;
+            background: radial-gradient(circle at 30% 30%, #7ee058 0%, #2f9622 70%, #1d6915 100%);
+        }
+        .tree .trunk { width: 10px; height: 24px; background: #6b4226; border-radius: 3px; margin-top: -4px; }
+        .tree.t1 { left: 8%; bottom: 38%; } .tree.t1 .canopy { width: 52px; height: 58px; }
+        .tree.t2 { right: 9%; bottom: 40%; } .tree.t2 .canopy { width: 56px; height: 64px; }
+        .tree.t3 { right: 20%; bottom: 30%; transform: scale(0.75); } .tree.t3 .canopy { width: 46px; height: 52px; }
+
+        /* Scissors & Cut Spark */
+        #scissorsActor {
+            position: fixed;
+            z-index: 220;
+            font-size: 2.7rem;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6) rotate(25deg);
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3));
+            transition: opacity 0.2s ease, transform 0.35s ease;
+        }
+        #scissorsActor.show { opacity: 1; transform: translate(-50%, -50%) scale(1.18) rotate(-18deg); }
+        #scissorsActor.snip { animation: snipAnim 0.36s ease forwards; }
+        @keyframes snipAnim {
+            0% { transform: translate(-50%, -50%) scale(1.18) rotate(-18deg); }
+            50% { transform: translate(-50%, -50%) scale(1.32) rotate(-42deg); }
+            100% { transform: translate(-50%, -50%) scale(0.95) rotate(10deg); opacity: 0; }
+        }
+        #cutSpark {
+            position: fixed;
+            z-index: 219;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff 0%, #fde047 65%, transparent 100%);
+            pointer-events: none;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+        }
+        #cutSpark.burst { animation: sparkOut 0.5s ease-out forwards; }
+        @keyframes sparkOut {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(4.8); }
+        }
+
+        /* =========================================================
+           5. TRUE 3D VOLUMETRIC CLOUD WORLD (NO PLANETS!)
+           ========================================================= */
+        #cloudWorldStage {
+            perspective: 1100px;
+            -webkit-perspective: 1100px;
+            cursor: grab;
+        }
+        #cloudWorldStage:active { cursor: grabbing; }
+
+        .cloud-bg-mist {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.45), transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(254,243,199,0.4), transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.28), transparent 60%);
+            pointer-events: none;
+        }
+
+        .cloud-grade-banner {
+            position: absolute;
+            top: 78px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 40;
+            padding: 0.45rem 1.3rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.86);
+            border: 2px solid var(--gold);
+            color: #0f172a;
+            font-weight: 900;
+            font-size: clamp(0.88rem, 2vw, 1.08rem);
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+            white-space: nowrap;
+        }
+
+        #cloudCamera {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.24s ease-out;
+        }
+
+        /* Volumetric 3D Subject Cloud */
+        .cloud-subject-node {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: inherit;
+            transform-style: preserve-3d;
+            outline: none;
+            transition: filter 0.3s ease;
+        }
+        .cloud-subject-node:hover,
+        .cloud-subject-node:focus-visible {
+            filter: drop-shadow(0 0 24px rgba(245, 183, 39, 0.92));
+            z-index: 50 !important;
+        }
+
+        .volumetric-cloud {
+            position: relative;
+            width: clamp(160px, 20vw, 225px);
+            min-height: 92px;
+            padding: 0.85rem 1.15rem 0.75rem;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 68%, #cbd5e1 100%);
+            box-shadow:
+                0 18px 34px rgba(15, 23, 42, 0.18),
+                inset 0 8px 14px rgba(255, 255, 255, 1),
+                inset 0 -10px 18px rgba(148, 163, 184, 0.42);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.18rem;
+            text-align: center;
+            animation: cloudBob 5.2s ease-in-out infinite alternate;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .cloud-subject-node:hover .volumetric-cloud {
+            transform: scale(1.1);
+            box-shadow:
+                0 24px 44px rgba(245, 183, 39, 0.38),
+                inset 0 8px 14px rgba(255,255,255,1),
+                0 0 0 2.5px var(--gold-bright);
+        }
+        .volumetric-cloud::before,
+        .volumetric-cloud::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 75%, #e2e8f0 100%);
+            z-index: -1;
+            box-shadow: inset 0 6px 12px #fff;
+        }
+        .volumetric-cloud::before {
+            width: 82px;
+            height: 82px;
+            top: -36px;
+            right: 24px;
+        }
+        .volumetric-cloud::after {
+            width: 66px;
+            height: 66px;
+            top: -28px;
+            left: 26px;
+        }
+        @keyframes cloudBob {
+            from { transform: translateY(-6px); }
+            to { transform: translateY(7px); }
+        }
+
+        .cloud-icon { font-size: 1.95rem; line-height: 1; }
+        .cloud-title { font-size: clamp(0.9rem, 1.5vw, 1.05rem); font-weight: 900; color: #0f172a; line-height: 1.2; }
+        .cloud-lessons-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #92400e;
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            padding: 0.08rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .cloud-controls {
+            position: absolute;
+            bottom: 0.9rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 45;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.7rem;
+            border-radius: 999px;
+            background: var(--glass-dark);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+            backdrop-filter: blur(12px);
+        }
+
+        .ctrl-btn {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 0.68rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .ctrl-btn:hover { background: rgba(245,183,39,0.28); border-color: var(--gold-bright); }
+        .ctrl-btn.gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #0f172a; border-color: #fff6cc; }
+
+        /* =========================================================
+           6. "رحلة في بلادي" INTERACTIVE TUNISIAN TRAIN JOURNEY
+           ========================================================= */
+        .train-layout {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+            padding-bottom: 1rem;
+        }
+
+        /* Animated Station & Railway Track Scene */
+        .railway-viewport {
+            position: relative;
+            width: 100%;
+            min-height: 225px;
+            height: 34vh;
+            overflow: hidden;
+            background: linear-gradient(180deg, #0ea5e9 0%, #bae6fd 65%, #e2e8f0 100%);
+            border-bottom: 4px solid #334155;
+            flex-shrink: 0;
+        }
+
+        .scenery-strip {
+            position: absolute;
+            bottom: 48px;
+            left: 0;
+            width: 220%;
+            height: 110px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            font-size: 3rem;
+            pointer-events: none;
+        }
+        .railway-viewport.moving .scenery-strip {
+            animation: moveScenery 2.4s linear infinite;
+        }
+        @keyframes moveScenery {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .station-sign {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: #0f172a;
+            color: var(--gold-bright);
+            border: 2px solid var(--gold);
+            padding: 0.35rem 1rem;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 0.95rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+            z-index: 12;
+        }
+
+        .train-platform {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: repeating-linear-gradient(90deg, #475569 0 38px, #334155 38px 42px);
+            border-top: 6px solid #facc15;
+            z-index: 8;
+        }
+
+        .student-walker {
+            position: absolute;
+            bottom: 46px;
+            right: 12%;
+            font-size: 2.9rem;
+            z-index: 14;
+            transition: all 0.8s ease;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.28));
+        }
+        .student-walker.boarded {
+            opacity: 0;
+            transform: translateY(-10px) scale(0.5);
+        }
+
+        /* Illustrated Express Train */
+        .tunisian-train {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            z-index: 11;
+            transition: transform 1.4s cubic-bezier(0.32, 0, 0.15, 1);
+            direction: ltr;
+        }
+        .tunisian-train.off-right { transform: translateX(130vw); }
+        .tunisian-train.off-left { transform: translateX(-160vw); }
+
+        .train-loco, .train-car {
+            height: 76px;
+            border-radius: 14px 14px 8px 8px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 12px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.32);
+            border: 2px solid #0f172a;
+        }
+        .train-loco {
+            width: 116px;
+            background: linear-gradient(180deg, #dc2626 0%, #991b1b 70%, #450a0a 100%);
+            border-top-right-radius: 36px;
+        }
+        .train-car {
+            width: 108px;
+            background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 60%, #dc2626 62%, #991b1b 100%);
+        }
+        .train-win {
+            width: 24px;
+            height: 22px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #bae6fd, #0284c7);
+            border: 2px solid #0f172a;
+        }
+        .train-wheel {
+            position: absolute;
+            bottom: -10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #1e293b;
+            border: 3px solid var(--gold);
+        }
+        .train-wheel.w1 { left: 16px; }
+        .train-wheel.w2 { right: 16px; }
+        .railway-viewport.moving .train-wheel {
+            animation: spinWheel 0.5s linear infinite;
+        }
+        @keyframes spinWheel {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Cities Route & Exploration Panel */
+        .train-content-wrap {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .cities-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.65rem;
+        }
+
+        .city-chip {
+            padding: 0.72rem 0.8rem;
+            border-radius: 16px;
+            border: 2px solid rgba(15, 23, 42, 0.14);
+            background: rgba(255, 255, 255, 0.9);
+            color: #0f172a;
+            font-family: inherit;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.22s ease;
+            box-shadow: 0 6px 16px rgba(15,23,42,0.1);
+        }
+        .city-chip:hover:not(.locked) { transform: translateY(-3px); border-color: var(--gold); }
+        .city-chip.active-city { background: linear-gradient(135deg, #fffbeb, #fde68a); border-color: #d97706; }
+        .city-chip.locked { opacity: 0.62; cursor: not-allowed; background: #cbd5e1; }
+        .city-chip-title { font-weight: 900; font-size: 0.92rem; }
+        .city-chip-sub { font-size: 0.72rem; font-weight: 700; color: #475569; margin-top: 0.15rem; }
+
+        .city-explorer-card {
+            background: rgba(255, 255, 255, 0.95);
+            color: #0f172a;
+            border-radius: 22px;
+            padding: 1.25rem;
+            border: 2px solid var(--gold);
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+        }
+        .city-explorer-card h3 { font-size: 1.32rem; font-weight: 900; color: #0c4a6e; margin-bottom: 0.4rem; }
+        .city-explorer-card p { font-size: 0.96rem; font-weight: 600; line-height: 1.7; color: #334155; margin-bottom: 0.8rem; }
+
+        /* =========================================================
+           7. MODALS: AUTH GATE & DETAILED 3-LESSON MODAL
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            background: rgba(4, 8, 20, 0.76);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+        }
+        .modal-backdrop.open { opacity: 1; visibility: visible; }
+
+        .modal-box {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 26px;
+            padding: 1.4rem;
+            border: 2.5px solid var(--gold);
+            box-shadow: 0 28px 70px rgba(0,0,0,0.5);
+        }
+        .modal-box.dark-theme {
+            background: linear-gradient(160deg, #0f172a 0%, #091020 100%);
+            color: #fff;
+        }
+        .modal-close {
+            position: sticky;
+            top: 0;
+            float: left;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #e2e8f0;
+            color: #0f172a;
+            font-size: 1.25rem;
+            font-weight: 900;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .modal-close:hover { background: #ef4444; color: #fff; }
+
+        /* Auth Form */
+        .auth-title { font-size: 1.45rem; font-weight: 900; color: var(--gold-bright); margin-bottom: 0.25rem; }
+        .auth-sub { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 1rem; }
+        .form-grid { display: grid; gap: 0.75rem; }
+        .form-group label { display: block; font-size: 0.86rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 0.25rem; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            border-radius: 12px;
+            border: 1.5px solid rgba(245, 183, 39, 0.45);
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+        .form-group select option { color: #0f172a; }
+        .avatar-picker { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+        .avatar-opt {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .avatar-opt.selected { border-color: var(--gold-bright); background: rgba(245, 183, 39, 0.28); transform: scale(1.08); }
+
+        .primary-gold-btn {
+            width: 100%;
+            padding: 0.78rem 1.2rem;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #0f172a;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 0.4rem;
+            box-shadow: 0 8px 20px rgba(245, 183, 39, 0.35);
+        }
+
+        /* Lesson Tabs & Detailed Sections */
+        .lesson-tabs {
+            display: flex;
+            gap: 0.45rem;
+            margin: 0.9rem 0;
+            flex-wrap: wrap;
+        }
+        .lesson-tab {
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            border: 1.5px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #334155;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+        }
+        .lesson-tab.active {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: var(--gold-bright);
+            border-color: var(--gold);
+        }
+        .lesson-section {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-right: 4px solid var(--gold);
+            border-radius: 14px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.8rem;
+        }
+        .lesson-section h4 { font-size: 0.95rem; font-weight: 900; color: #0c4a6e; margin-bottom: 0.35rem; }
+        .lesson-section p, .lesson-section li { font-size: 0.95rem; font-weight: 600; line-height: 1.75; color: #1e293b; }
+        .lesson-section ul { padding-right: 1.25rem; }
+
+        .quiz-opts { display: grid; gap: 0.5rem; margin-top: 0.6rem; }
+        .quiz-choice {
+            text-align: right;
+            padding: 0.68rem 0.95rem;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #fff;
+            color: #0f172a;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .quiz-choice:hover:not(:disabled) { border-color: #0284c7; background: #e0f2fe; }
+        .quiz-choice.correct { border-color: var(--success); background: #dcfce7; color: #14532d; }
+        .quiz-choice.wrong { border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
+
+        .feedback-box {
+            margin-top: 0.7rem;
+            padding: 0.65rem 0.9rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            display: none;
+        }
+        .feedback-box.show { display: block; }
+        .feedback-box.ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+        .feedback-box.no { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <!-- =========================================================
+         PERSISTENT BLACK & GOLD HEADER
+         ========================================================= -->
+    <header class="persistent-header">
+        <div class="brand-group">
+            <div class="educator-frame" title="المربي مروان سعنون">
+                <div class="educator-frame-inner">
+                    <!-- لإدراج صورتك الشخصية، أزل التعليق عن وسم img وضع رابط صورتك مكان YOUR_IMAGE_URL -->
+                    <span>م.س</span>
+                    <!-- <img src="YOUR_IMAGE_URL" alt="المربي مروان سعنون"> -->
+                </div>
+            </div>
+            <div class="brand-text">
+                <div class="brand-title">مدرستي التفاعلية</div>
+                <div class="brand-sub">المربي مروان سعنون • المدرسة الإبتدائية نهج الشهداء المحرس</div>
+            </div>
+        </div>
+
+        <nav class="header-nav" aria-label="التنقل الرئيسي">
+            <div id="studentBadge" class="student-badge" style="display:none;">
+                <span id="studentAvatarIcon">🧒</span>
+                <span id="studentNameText">تلميذ</span>
+                <span>• ⭐ <strong id="studentPointsText">0</strong></span>
+            </div>
+
+            <button id="navHomeBtn" class="nav-pill-btn active" type="button" title="الرئيسية">
+                <span>🏠</span><span class="lbl">الرئيسية</span>
+            </button>
+            <button id="navTrainBtn" class="nav-pill-btn" type="button" title="رحلة في بلادي">
+                <span>🚂</span><span class="lbl">رحلة في بلادي</span><span id="trainNavLock" class="lock-dot">🔒</span>
+            </button>
+            <button id="navAuthBtn" class="nav-pill-btn" type="button" title="حسابي">
+                <span id="authBtnIcon">🔐</span><span class="lbl" id="authBtnLabel">إنشاء حساب</span>
+            </button>
+            <button id="soundToggleBtn" class="nav-pill-btn" type="button" title="الصوت">
+                <span id="soundIcon">🔊</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- =========================================================
+         STAGE 1: HOME FIELDS & 6 FLOATING BALLOONS
+         ========================================================= -->
+    <section id="homeStage" class="stage-view active-stage" aria-label="الحقول والبالونات">
+        <div class="sun-orb" aria-hidden="true"></div>
+        <div class="sky-cloud sc1" aria-hidden="true"></div>
+        <div class="sky-cloud sc2" aria-hidden="true"></div>
+
+        <div class="home-banner">
+            <span id="homeBannerPill" class="home-banner-pill">🔒 أنشئ حسابك أولاً لفتح جميع البالونات ورحلة في بلادي!</span>
+        </div>
+
+        <div class="butterfly" aria-hidden="true"><span>🦋</span></div>
+
+        <main id="balloonsGrid" class="balloons-grid"></main>
+
+        <div class="hills-layer" aria-hidden="true">
+            <div class="hill hill-a"></div>
+            <div class="hill hill-b"></div>
+            <div class="hill hill-c"></div>
+            <div class="tree t1"><div class="canopy"></div><div class="trunk"></div></div>
+            <div class="tree t2"><div class="canopy"></div><div class="trunk"></div></div>
+            <div class="tree t3"><div class="canopy"></div><div class="trunk"></div></div>
+            <div class="hill hill-d"></div>
+        </div>
+    </section>
+
+    <!-- Scissors & Cut Spark -->
+    <div id="scissorsActor" aria-hidden="true">✂️</div>
+    <div id="cutSpark" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         STAGE 2: TRUE 3D VOLUMETRIC CLOUD WORLD (NO PLANETS)
+         ========================================================= -->
+    <section id="cloudWorldStage" class="stage-view" aria-label="عالم السحب ثلاثي الأبعاد">
+        <div class="cloud-bg-mist" aria-hidden="true"></div>
+        <div id="cloudGradeBanner" class="cloud-grade-banner">☁️ عالم السحب الدراسية</div>
+
+        <div id="cloudCamera">
+            <div id="cloudsContainer"></div>
+        </div>
+
+        <div class="cloud-controls">
+            <button class="ctrl-btn" id="cRightBtn" type="button" title="يمين">▶</button>
+            <button class="ctrl-btn" id="cUpBtn" type="button" title="أعلى">▲</button>
+            <button class="ctrl-btn" id="cDownBtn" type="button" title="أسفل">▼</button>
+            <button class="ctrl-btn" id="cLeftBtn" type="button" title="يسار">◀</button>
+            <button class="ctrl-btn" id="cResetBtn" type="button">🧭 وسط</button>
+            <button class="ctrl-btn gold" id="backFromCloudsBtn" type="button">↩ العودة إلى الحقول</button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 3: "رحلة في بلادي" TUNISIAN TRAIN JOURNEY
+         ========================================================= -->
+    <section id="trainStage" class="stage-view" aria-label="رحلة في بلادي بالقطار">
+        <div class="train-layout">
+            <div id="railwayViewport" class="railway-viewport">
+                <div id="stationSign" class="station-sign">🚉 محطة الانطلاق: تونس العاصمة</div>
+                <div class="scenery-strip" aria-hidden="true">
+                    <span>🌴</span><span>🏛️</span><span>🌊</span><span>🌳</span><span>🕌</span><span>⛰️</span>
+                    <span>🌴</span><span>🏛️</span><span>🌊</span><span>🌳</span><span>🕌</span><span>⛰️</span>
+                </div>
+                <div id="studentWalker" class="student-walker" aria-hidden="true">🧒</div>
+                <div id="tunisianTrain" class="tunisian-train">
+                    <div class="train-car">
+                        <div class="train-win"></div><div class="train-win"></div>
+                        <div class="train-wheel w1"></div><div class="train-wheel w2"></div>
+                    </div>
+                    <div class="train-car">
+                        <div class="train-win"></div><div class="train-win"></div>
+                        <div class="train-wheel w1"></div><div class="train-wheel w2"></div>
+                    </div>
+                    <div class="train-loco">
+                        <div class="train-win"></div>
+                        <div class="train-wheel w1"></div><div class="train-wheel w2"></div>
+                    </div>
+                </div>
+                <div class="train-platform" aria-hidden="true"></div>
+            </div>
+
+            <div class="train-content-wrap">
+                <div id="citiesTimeline" class="cities-timeline"></div>
+                <div id="cityExplorerCard" class="city-explorer-card"></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- =========================================================
+     AUTH GATE MODAL (REGISTRATION / LOGIN / PROFILE)
+     ========================================================= -->
+<div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box dark-theme" style="max-width: 480px;">
+        <button id="authCloseBtn" class="modal-close" type="button">×</button>
+        <div id="authFormView">
+            <h2 class="auth-title">✨ إنشاء حساب تلميذ جديد</h2>
+            <p class="auth-sub">سجّل بياناتك لحفظ نقاطك، فتح بالونات الدروس، والانطلاق في رحلة القطار عبر تونس!</p>
+            <form id="registerForm" class="form-grid">
+                <div class="form-group">
+                    <label for="regFirstName">الاسم</label>
+                    <input id="regFirstName" type="text" required placeholder="مثال: أحمد">
+                </div>
+                <div class="form-group">
+                    <label for="regLastName">اللقب</label>
+                    <input id="regLastName" type="text" required placeholder="مثال: بن علي">
+                </div>
+                <div class="form-group">
+                    <label for="regGrade">المستوى الدراسي</label>
+                    <select id="regGrade" required>
+                        <option value="1">السنة الأولى ابتدائي</option>
+                        <option value="2">السنة الثانية ابتدائي</option>
+                        <option value="3">السنة الثالثة ابتدائي</option>
+                        <option value="4">السنة الرابعة ابتدائي</option>
+                        <option value="5">السنة الخامسة ابتدائي</option>
+                        <option value="6">السنة السادسة ابتدائي</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>اختر رمزك الشخصي</label>
+                    <div id="avatarPicker" class="avatar-picker"></div>
+                </div>
+                <button type="submit" class="primary-gold-btn">🚀 حفظ الحساب وفتح التطبيق</button>
+            </form>
+        </div>
+
+        <div id="profileView" style="display:none; text-align:center;">
+            <div id="profAvatar" style="font-size:3.5rem; margin-bottom:0.4rem;">🧒</div>
+            <h2 id="profName" class="auth-title"></h2>
+            <p id="profMeta" class="auth-sub"></p>
+            <div style="background:rgba(245,183,39,0.16); border:1px solid var(--gold); border-radius:16px; padding:0.9rem; margin-bottom:1rem;">
+                <div style="font-size:1.3rem; font-weight:900; color:var(--gold-bright);">⭐ <span id="profPoints">0</span> نقطة</div>
+                <div style="font-size:0.86rem; color:#e2e8f0; margin-top:0.2rem;">المدن المفتوحة في رحلة بلادي: <strong id="profCities">1</strong> / 6</div>
+            </div>
+            <button id="logoutBtn" type="button" class="primary-gold-btn" style="background:#ef4444; color:#fff;">🚪 تسجيل الخروج</button>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================
+     DETAILED 3-LESSON SUBJECT MODAL
+     ========================================================= -->
+<div id="lessonModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <button id="lessonCloseBtn" class="modal-close" type="button">×</button>
+        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.5rem;">
+            <span id="lessonModalIcon" style="font-size:2.3rem;">☁️</span>
+            <div>
+                <div id="lessonModalGrade" style="font-size:0.8rem; font-weight:800; color:#b45309;"></div>
+                <h2 id="lessonModalSubject" style="font-size:1.45rem; font-weight:900; color:#0f172a;"></h2>
+            </div>
+        </div>
+        <div id="lessonTabs" class="lesson-tabs"></div>
+        <div id="lessonBody"></div>
+    </div>
+</div>
+
+<script>
+    /* =========================================================
+       1. WEB AUDIO API SYNTHESIZER (NO EXTERNAL FILES)
+       ========================================================= */
+    let soundOn = true;
+    let audioCtx = null;
+
+    function ctxAudio() {
+        if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+    }
+
+    function playClick() {
+        if (!soundOn) return;
+        try {
+            const c = ctxAudio(); if (!c) return;
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(520, c.currentTime);
+            o.frequency.exponentialRampToValueAtTime(760, c.currentTime + 0.06);
+            g.gain.setValueAtTime(0.1, c.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.08);
+            o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.09);
+        } catch (_) {}
+    }
+
+    function playSnipSound() {
+        if (!soundOn) return;
+        try {
+            const c = ctxAudio(); if (!c) return;
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(1700, c.currentTime);
+            o.frequency.exponentialRampToValueAtTime(280, c.currentTime + 0.11);
+            g.gain.setValueAtTime(0.22, c.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.13);
+            o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.14);
+        } catch (_) {}
+    }
+
+    function playWindWhoosh() {
+        if (!soundOn) return;
+        try {
+            const c = ctxAudio(); if (!c) return;
+            const buf = c.createBuffer(1, c.sampleRate * 1.1, c.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+            const src = c.createBufferSource(); src.buffer = buf;
+            const f = c.createBiquadFilter(); f.type = 'bandpass';
+            f.frequency.setValueAtTime(220, c.currentTime);
+            f.frequency.exponentialRampToValueAtTime(1400, c.currentTime + 0.55);
+            f.frequency.exponentialRampToValueAtTime(300, c.currentTime + 1.05);
+            const g = c.createGain(); g.gain.setValueAtTime(0.01, c.currentTime);
+            g.gain.linearRampToValueAtTime(0.18, c.currentTime + 0.35);
+            g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 1.08);
+            src.connect(f); f.connect(g); g.connect(c.destination);
+            src.start(); src.stop(c.currentTime + 1.1);
+        } catch (_) {}
+    }
+
+    function playTrainWhistle() {
+        if (!soundOn) return;
+        try {
+            const c = ctxAudio(); if (!c) return;
+            [440, 554.37].forEach(freq => {
+                const o = c.createOscillator(), g = c.createGain();
+                o.type = 'sawtooth';
+                const flt = c.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 1100;
+                o.frequency.setValueAtTime(freq, c.currentTime);
+                g.gain.setValueAtTime(0.001, c.currentTime);
+                g.gain.linearRampToValueAtTime(0.08, c.currentTime + 0.12);
+                g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.9);
+                o.connect(flt); flt.connect(g); g.connect(c.destination);
+                o.start(); o.stop(c.currentTime + 0.92);
+            });
+        } catch (_) {}
+    }
+
+    function playChime(ok = true) {
+        if (!soundOn) return;
+        try {
+            const c = ctxAudio(); if (!c) return;
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'sine';
+            if (ok) {
+                o.frequency.setValueAtTime(523.25, c.currentTime);
+                o.frequency.setValueAtTime(659.25, c.currentTime + 0.1);
+                o.frequency.setValueAtTime(783.99, c.currentTime + 0.2);
+            } else {
+                o.frequency.setValueAtTime(260, c.currentTime);
+                o.frequency.setValueAtTime(195, c.currentTime + 0.14);
+            }
+            g.gain.setValueAtTime(0.14, c.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.42);
+            o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.45);
+        } catch (_) {}
+    }
+
+    /* =========================================================
+       2. PERSISTENT ACCOUNT STORAGE (localStorage)
+       ========================================================= */
+    const STORAGE_KEY = 'madrasati_auth_v2';
+    const AVATARS = ['🧒', '👧', '👦', '🧕', '🎓', '🚀'];
+    let pickedAvatar = AVATARS[0];
+    let currentUser = loadUser();
+
+    function loadUser() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (_) { return null; }
+    }
+    function saveUser() {
+        if (currentUser) localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser));
+        else localStorage.removeItem(STORAGE_KEY);
+    }
+
+    function addPoints(pts) {
+        if (!currentUser) return;
+        currentUser.points = (currentUser.points || 0) + pts;
+        saveUser();
+        refreshHeaderUI();
+    }
+
+    /* =========================================================
+       3. RICH CURRICULUM DATA (3 DETAILED LESSONS PER SUBJECT)
+       ========================================================= */
+    const GRADES = [
+        { id: 1, num: '1', label: 'السنة الأولى\nابتدائي', fullName: 'السنة الأولى ابتدائي' },
+        { id: 2, num: '2', label: 'السنة الثانية\nابتدائي', fullName: 'السنة الثانية ابتدائي' },
+        { id: 3, num: '3', label: 'السنة الثالثة\nابتدائي', fullName: 'السنة الثالثة ابتدائي' },
+        { id: 4, num: '4', label: 'السنة الرابعة\nابتدائي', fullName: 'السنة الرابعة ابتدائي' },
+        { id: 5, num: '5', label: 'السنة الخامسة\nابتدائي', fullName: 'السنة الخامسة ابتدائي' },
+        { id: 6, num: '6', label: 'السنة السادسة\nابتدائي', fullName: 'السنة السادسة ابتدائي' }
+    ];
+
+    function buildDetailedLessons(subjectName, gradeNum) {
+        const templates = {
+            'رياضيات': [
+                { title: 'الدرس 1: الأعداد والعمليات الحسابية', obj: 'يتعرف التلميذ على قراءة وكتابة الأعداد وإنجاز عمليات الجمع والطرح بدقة.', body: `في مستوى السنة ${gradeNum}، تُعتبر الأعداد الأساس المتين لفهم الحساب اليومي. نبدأ بتحديد منزلة الآحاد والعشرات والمئات، ثم نطبّق قاعدة التجميع عند الجمع والاستلاف عند الطرح. تساعد هذه المهارة التلميذ على حساب أثمان المشتريات وتوزيع الأشياء بالتساوي في الحياة اليومية.`, ex: 'مثال تطبيقي: اشترى أحمد 14 كراسًا ثم أضاف 12 كراسًا أخرى. المجموع: 14 + 12 = 26 كراسًا.', sum: ['تحديد منزلة كل رقم قبل الجمع.', 'التحقق من النتيجة باستخدام العملية العكسية.', 'التدرب على الحساب الذهني يوميًا.'], q: 'ما هو ناتج: 15 + 13 = ؟', opts: ['28', '26', '29'], ans: 0 },
+                { title: 'الدرس 2: الأشكال الهندسية والقياس', obj: 'يميز التلميذ بين المربع والمستطيل والمثلث والدائرة ويقيس الأطوال.', body: `الأشكال الهندسية تحيط بنا في كل مكان: باب القسم مستطيل، وساعة الحائط دائرية، وبعض الإشارات مثلثة. للمربع أربعة أضلاع متقايسة وأربع زوايا قائمة، بينما للمستطيل كل ضلعين متقابلين متقايسين.`, ex: 'مثال تطبيقي: مربع طول ضلعه 5 صم، إذن محيطه = 5 × 4 = 20 صم.', sum: ['المربع: 4 أضلاع متقايسة.', 'المستطيل: ضلعان طويلان متقايسان وضلعان قصيران.', 'المحيط هو مجموع أطوال الأضلاع.'], q: 'كم ضلعًا للمثلث؟', opts: ['3 أضلاع', '4 أضلاع', '5 أضلاع'], ans: 0 },
+                { title: 'الدرس 3: حل المسائل الرياضية', obj: 'يحلل التلميذ نص المسألة ويستخرج المعطيات لاختيار العملية المناسبة.', body: `لحل أي مسألة رياضية بنجاح نمر بأربع خطوات: قراءة النص بتمعن، تسطير المعطيات العددية والسؤال المطلوب، اختيار العملية الصحيحة (جمع، طرح، ضرب أو قسمة)، ثم صياغة جملة جوابية واضحة مع الوحدة المناسبة.`, ex: 'مثال: في مكتبة القسم 30 كتابًا، استعار التلاميذ 9 كتب. الباقي: 30 - 9 = 21 كتابًا.', sum: ['قراءة المسألة مرتين على الأقل.', 'عدم نسيان وحدة القياس في الجواب.', 'التأكد من منطقية النتيجة.'], q: 'إذا كان لديك 4 علب في كل علبة 5 أقلام، فكم قلمًا لديك؟', opts: ['20 قلمًا', '9 أقلام', '15 قلمًا'], ans: 0 }
+            ],
+            'إيقاظ علمي': [
+                { title: 'الدرس 1: الكائنات الحية ووسط عيشها', obj: 'يميز التلميذ بين الكائنات الحية والجماد ويحدد حاجياتها الأساسية.', body: `تتميز الكائنات الحية (الإنسان والحيوان والنبات) بأنها تنمو وتتغذى وتتنفس وتتكاثر. لكل كائن حي وسط عيش يناسبه: السمك يعيش في الماء، والجمل يتحمل حرارة الصحراء، والنباتات تحتاج إلى الماء والضوء والهواء والتربة لتنمو بشكل سليم.`, ex: 'مثال: نبتة في الظلام تذبل وتصفرّ لأنها محرومة من ضوء الشمس الضروري لغذائها.', sum: ['الحاجيات الأساسية للنبات: ماء، ضوء، هواء، تربة.', 'تنوع الأوساط البيئية يحفظ التوازن الطبيعي.'], q: 'أي عنصر ضروري لتنفس الإنسان؟', opts: ['الأكسجين في الهواء', 'الزجاج', 'البلاستيك'], ans: 0 },
+                { title: 'الدرس 2: الحالات الثلاث للمادة والماء', obj: 'يتعرف التلميذ على حالات الماء (سائلة، صلبة، غازية) وتحولاتها.', body: `يوجد الماء في الطبيعة في ثلاث حالات: سائلة كالبحار والأنهار، صلبة كالثلج والجليد، وغازية كبخار الماء. يتجمد الماء بالبرودة الشديدة، وينصهر الجليد بالحرارة، ويتبخر الماء عند الغليان. هذه الدورة تحفظ الحياة على الأرض.`, ex: 'مثال: عند ترك كوب به مكعبات ثلج في الشمس تتحول إلى ماء سائل (انصهار).', sum: ['انصهار: صلب ← سائل.', 'تجمد: سائل ← صلب.', 'تبخر: سائل ← غاز.'], q: 'ماذا يسمى تحول الجليد إلى ماء سائل؟', opts: ['انصهار', 'تجمد', 'تكثف'], ans: 0 },
+                { title: 'الدرس 3: الطاقة الشمسية وحماية البيئة', obj: 'يدرك التلميذ أهمية الطاقات النظيفة والمحافظة على نظافة المحيط.', body: `تمدنا الشمس بالضوء والحرارة مجانًا وهي طاقة نظيفة متجددة لا تلوث الهواء. في تونس تُستعمل الألواح الشمسية لتوليد الكهرباء وتسخين المياه. ومن واجب كل تلميذ فرز النفايات وترشيد استهلاك الماء.`, ex: 'مثال: إطفاء مصباح الغرفة عند الخروج منها يوفر الطاقة الكهربائية.', sum: ['الطاقة الشمسية نظيفة ومتجددة.', 'حماية البيئة مسؤولية الجميع.'], q: 'ما هي أفضل طريقة للتعامل مع الأكياس والأوراق في الساحة؟', opts: ['رميها في سلة المهملات', 'تركها على الأرض', 'حرقها'], ans: 0 }
+            ],
+            'القراءة والإنتاج الكتابي': [
+                { title: 'الدرس 1: فهم النص وتحديد الفكرة العامة', obj: 'يقرأ التلميذ نصًا قراءة سليمة ويستخرج شخصياته وأحداثه الرئيسية.', body: `القراءة المعبرة تفتح أمام التلميذ أبواب المعرفة والخيال. أثناء القراءة ننتبه إلى علامات الوقف (النقطة، الفاصلة، علامة الاستفهام) ونحاول فهم معاني المفردات الصعبة من خلال سياق الجملة.`, ex: 'مثال: في قصة «الرحلة المدرسية»، نحدد الزمان (الصباح) والمكان (الحافلة والحديقة) والشخصيات (التلاميذ والمعلم).', sum: ['احترام علامات الوقف يوضح المعنى.', 'تحديد عناصر القصة: زمان، مكان، شخصيات، أحداث.'], q: 'بماذا تنتهي الجملة الاستفهامية؟', opts: ['علامة استفهام (؟)', 'نقطة (.)', 'نقطتان (:)'], ans: 0 },
+                { title: 'الدرس 2: الجملة الاسمية والفعلية', obj: 'يميز التلميذ بين الجملة التي تبدأ باسم وتلك التي تبدأ بفعل.', body: `تتكون اللغة العربية من نوعين أساسيين من الجمل: الجملة الاسمية التي تبدأ باسم (مثل: السماءُ صافيةٌ)، والجملة الفعلية التي تبدأ بفعل يدل على حدث مقترن بزمن (مثل: يقرأُ التلميذُ القصةَ).`, ex: 'مثال: «الحقلُ أخضرُ» جملة اسمية، بينما «أثمرتِ الشجرةُ» جملة فعلية.', sum: ['الجملة الاسمية تبدأ باسم.', 'الجملة الفعلية تبدأ بفعل (ماضٍ، مضارع، أمر).'], q: 'أي جملة مما يلي هي جملة فعلية؟', opts: ['كتبَ الطفلُ درسَهُ', 'الحديقةُ جميلةٌ', 'القسمُ واسعٌ'], ans: 0 },
+                { title: 'الدرس 3: كتابة فقرة سردية مترابطة', obj: 'يرتب التلميذ أفكاره في مقدمة وجوهر وخاتمة مستعملًا أدوات الربط.', body: `لكتابة نص ممتع ومفهوم نبدأ بمقدمة تهيئ القارئ للحدث، ثم ننتقل إلى جوهر الموضوع حيث نروي الأحداث بالتسلسل باستخدام أدوات الربط (في البداية، ثم، بعد ذلك، وأخيرًا)، وننهي بخاتمة تعبر عن الشعور أو العبرة.`, ex: 'مثال: «في عطلة الربيع، زرتُ جدتي بالقرية... وأخيرًا عدتُ وأنا أشعر بسعادة كبيرة».', sum: ['التخطيط للأفكار قبل الكتابة.', 'استعمال أدوات الربط وتجنب التكرار.'], q: 'ما هي الأجزاء الثلاثة للفقرة السردية؟', opts: ['مقدمة، جوهر، خاتمة', 'عنوان فقط', 'سؤال وجواب'], ans: 0 }
+            ],
+            'الفرنسية': [
+                { title: 'Leçon 1 : Se présenter et saluer', obj: 'Savoir saluer poliment et se présenter en français.', body: `Pour communiquer poliment en français, on utilise « Bonjour » le matin, « Bonsoir » le soir, et « Merci » pour remercier. Pour se présenter, on dit son prénom, son âge et sa classe.`, ex: 'Exemple : Bonjour ! Je m’appelle Marwen. J’ai 10 ans et j’habite à Mahres.', sum: ['Bonjour / Bonsoir / Au revoir.', 'Je m’appelle ... / J’habite à ...'], q: 'Que dit-on le matin pour saluer ?', opts: ['Bonjour', 'Bonne nuit', 'Pardon'], ans: 0 },
+                { title: 'Leçon 2 : Les couleurs et la famille', obj: 'Nommer les membres de la famille et les couleurs principales.', body: `Dans la famille, il y a le père, la mère, le frère et la sœur. Les couleurs nous aident à décrire les objets : rouge (أحمر), bleu (أزرق), vert (أخضر), jaune (أصفر).`, ex: 'Exemple : Le ciel est bleu et l’arbre est vert.', sum: ['La famille : père, mère, frère, sœur.', 'Les couleurs : bleu, vert, rouge, jaune.'], q: 'Quelle est la signification de « Merci » ?', opts: ['شكرًا', 'وداعًا', 'مرحبًا'], ans: 0 },
+                { title: 'Leçon 3 : Le verbe être et avoir', obj: 'Utiliser correctement « être » et « avoir » au présent.', body: `Les verbes « être » et « avoir » sont indispensables. On dit : Je suis (أنا أكون)، Tu es، Il est. Et pour avoir : J’ai (أنا أملك)، Tu as، Il a.`, ex: 'Exemple : Je suis élève. J’ai un joli cartable.', sum: ['Je suis / Tu es / Il est.', 'J’ai / Tu as / Il a.'], q: 'Complète : « ___ un stylo bleu. »', opts: ['J’ai', 'Je suis', 'Nous est'], ans: 0 }
+            ],
+            'الإنجليزية': [
+                { title: 'Lesson 1: Greetings & Introduction', obj: 'Learn basic greetings and how to introduce yourself in English.', body: `In English, we greet people with "Hello", "Good morning", and "How are you?". To introduce yourself clearly, say your name and country: "My name is Sara. I am from Tunisia."`, ex: 'Example: Hello! My name is Ali. I am a student.', sum: ['Good morning / Good afternoon.', 'My name is ... / I am from Tunisia.'], q: 'What does "Thank you" mean in Arabic?', opts: ['شكرًا', 'أهلاً', 'مع السلامة'], ans: 0 },
+                { title: 'Lesson 2: Numbers & Classroom', obj: 'Count from 1 to 20 and name classroom objects.', body: `Inside the classroom we use many words: book (كتاب), pen (قلم), desk (طاولة), board (سبورة), teacher (معلم). Knowing numbers helps us count them easily.`, ex: 'Example: I have three books and two pens in my bag.', sum: ['Book, Pen, Ruler, Bag.', 'Numbers: one, two, three, four, five.'], q: 'What is the Arabic meaning of "Book"?', opts: ['كتاب', 'نافذة', 'باب'], ans: 0 },
+                { title: 'Lesson 3: Days & Weather', obj: 'Learn the days of the week and simple weather expressions.', body: `There are 7 days in a week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. We describe the weather using: It is sunny (مشمس), rainy (ممطر), or cloudy (غائم).`, ex: 'Example: Today is Sunday. It is sunny and warm.', sum: ['7 days in a week.', 'Sunny, Rainy, Cloudy, Windy.'], q: 'How many days are in a week?', opts: ['7 days', '5 days', '10 days'], ans: 0 }
+            ],
+            'التاريخ والجغرافيا': [
+                { title: 'الدرس 1: قرطاج وتاريخ تونس العريق', obj: 'يتعرف التلميذ على مدينة قرطاج وتراث تونس الحضاري.', body: `تتميز تونس بتاريخ ضارب في القدم يمتد لآلاف السنين. أسست الأميرة عليسة مدينة قرطاج التي أصبحت حضارة بحرية كبرى في البحر الأبيض المتوسط. كما اشتهرت القيروان بجامع عقبة بن نافع كمنارة للعلم والثقافة.`, ex: 'مثال: توجد آثار قرطاج التاريخية شمال تونس العاصمة قرب البحر.', sum: ['قرطاج من أعرق الحضارات المتوسطية.', 'القيروان أول مدينة إسلامية في شمال إفريقيا.'], q: 'في أي بلد توجد مدينة قرطاج التاريخية؟', opts: ['تونس', 'كندا', 'اليابان'], ans: 0 },
+                { title: 'الدرس 2: موقع تونس وتضاريسها', obj: 'يحدد التلميذ موقع تونس على الخريطة وأهم تضاريسها.', body: `تقع تونس في شمال قارة إفريقيا وتطل على البحر الأبيض المتوسط شرقًا وشمالاً. تتنوع تضاريسها بين السهول الخصبة والجبال في الشمال (مثل جبل الشعانبي) والواحات والصحراء الشاسعة في الجنوب.`, ex: 'مثال: جبل الشعانبي هو أعلى قمة في تونس ويبلغ ارتفاعه 1544 مترًا.', sum: ['تقع تونس في شمال إفريقيا.', 'تنوع التضاريس: سهول، جبال، سواحل، صحراء.'], q: 'في أي قارة تقع تونس؟', opts: ['إفريقيا', 'أوروبا', 'أستراليا'], ans: 0 },
+                { title: 'الدرس 3: المواطنة وحماية التراث', obj: 'يعي التلميذ واجبه في احترام القوانين وحماية المعالم التاريخية.', body: `المواطنة الصالحة تعني حب الوطن واحترام الآخرين والمحافظة على الملك العام كالمدارس والحدائق والآثار التاريخية. كل تلميذ هو سفير لمدرسته ومدينته بسلوكه الحضاري.`, ex: 'مثال: الحفاظ على نظافة المدينة العتيقة واجب وطني.', sum: ['احترام القانون أساس العيش المشترك.', 'حماية التراث تحفظ ذاكرة الأمة.'], q: 'كيف نحافظ على نظافة مدرستنا؟', opts: ['بالتعاون ورمي الفضلات في السلة', 'بإهمال الساحة', 'بالكتابة على الجدران'], ans: 0 }
+            ]
+        };
+        return templates[subjectName] || templates['رياضيات'];
+    }
+
+    const SUBJECTS_BY_GRADE = {
+        1: [
+            { name: 'رياضيات', icon: '🔢' }, { name: 'إيقاظ علمي', icon: '🔬' },
+            { name: 'القراءة والإنتاج الكتابي', icon: '📖' }
+        ],
+        2: [
+            { name: 'رياضيات', icon: '🔢' }, { name: 'إيقاظ علمي', icon: '🔬' },
+            { name: 'القراءة والإنتاج الكتابي', icon: '📖' }
+        ],
+        3: [
+            { name: 'رياضيات', icon: '🔢' }, { name: 'إيقاظ علمي', icon: '🔬' },
+            { name: 'القراءة والإنتاج الكتابي', icon: '📖' }, { name: 'الفرنسية', icon: '🇫🇷' }
+        ],
+        4: [
+            { name: 'رياضيات', icon: '🔢' }, { name: 'إيقاظ علمي', icon: '🔬' },
+            { name: 'القراءة والإنتاج الكتابي', icon: '📖' }, { name: 'الفرنسية', icon: '🇫🇷' },
+            { name: 'الإنجليزية', icon: '🇬🇧' }
+        ],
+        5: [
+            { name: 'رياضيات', icon: '🔢' }, { name: 'إيقاظ علمي', icon: '🔬' },
+            { name: 'القراءة والإنتاج الكتابي', icon: '📖' }, { name: 'الفرنسية', icon: '🇫🇷' },
+            { name: 'الإنجليزية', icon: '🇬🇧' }, { name: 'التاريخ والجغرافيا', icon: '🌍' }
+        ],
+        6: [
+            { name: 'رياضيات', icon: '🔢' }, { name: 'إيقاظ علمي', icon: '🔬' },
+            { name: 'القراءة والإنتاج الكتابي', icon: '📖' }, { name: 'الفرنسية', icon: '🇫🇷' },
+            { name: 'الإنجليزية', icon: '🇬🇧' }, { name: 'التاريخ والجغرافيا', icon: '🌍' }
+        ]
+    };
+
+    /* =========================================================
+       4. TUNISIAN TRAIN JOURNEY DATA (6 CITIES)
+       ========================================================= */
+    const CITIES = [
+        { id: 0, name: 'تونس العاصمة', landmark: 'جامع الزيتونة والمدينة العتيقة', icon: '🏛️', desc: 'تُعدّ تونس العاصمة قلب البلاد النابض بالتاريخ والحضارة. تضم المدينة العتيقة وجامع الزيتونة المعمور الذي كان منارة للعلم منذ قرون، بالإضافة إلى شارع الحبيب بورقيبة ومعالم قرطاج.', q: 'ما هو أشهر جامع تاريخي في المدينة العتيقة بتونس العاصمة؟', opts: ['جامع الزيتونة', 'برج خليفة', 'قصر الحمراء'], ans: 0 },
+        { id: 1, name: 'صفاقس والمحرس', landmark: 'سور صفاقس وشاطئ الشفار', icon: '🏖️', desc: 'صفاقس عاصمة الجنوب التونسي تشتهر بسورها العتيق وبساتين الزيتون، وتقع بالقرب منها مدينة المحرس الجميلة التي تضم شاطئ الشفار ومهرجانها الدولي للفنون التشكيلية والمدرسة الإبتدائية نهج الشهداء المحرس.', q: 'بماذا تشتهر مدينة المحرس القريبة من صفاقس؟', opts: ['شاطئ الشفار والفنون التشكيلية', 'الجليد الدائم', 'الصحراء القطبية'], ans: 0 },
+        { id: 2, name: 'القيروان', landmark: 'جامع عقبة بن نافع والفسقية', icon: '🕌', desc: 'القيروان هي أول مدينة إسلامية في شمال إفريقيا وتُعرف بعاصمة الأغالبة. تشتهر بجامع عقبة بن نافع العظيم، وفسقية الأغالبة، وصناعة الزرابي والمقروض القيرواني اللذيذ.', q: 'ما هي الحلوى التقليدية التي تشتهر بها القيروان؟', opts: ['المقروض القيرواني', 'البيتزا', 'الكريب'], ans: 0 },
+        { id: 3, name: 'سوسة', landmark: 'الرباط والمدينة العتيقة', icon: '🏰', desc: 'سوسة جوهرة الساحل التونسي، تجمع بين سحر البحر الأبيض المتوسط وعبق التاريخ في رباطها العتيق ومدينتها المصنفة ضمن التراث العالمي لليونسكو.', q: 'بماذا تلقب مدينة سوسة؟', opts: ['جوهرة الساحل', 'مدينة الضباب', 'عروس الجليد'], ans: 0 },
+        { id: 4, name: 'توزر', landmark: 'واحات النخيل وشط الجريد', icon: '🌴', desc: 'توزر بوابة الصحراء التونسية، تشتهر بواحاتها الخضراء الشاسعة وإنتاج أجود أنواع التمور (دقلة نور)، وبشط الجريد ذي المناظر الطبيعية الخلابة.', q: 'ما نوع التمور المشهور عالميًا في واحات توزر؟', opts: ['دقلة نور', 'التفاح الأحمر', 'الموز'], ans: 0 },
+        { id: 5, name: 'جربة', landmark: 'جزيرة الأحلام والفخار', icon: '🏝️', desc: 'جربة جزيرة الأحلام تقع في جنوب شرق تونس، وتشتهر بشواطئها الذهبية وحرفتها الأصيلة في صناعة الفخار بقرية قلالة ونسج الملابس التقليدية.', q: 'ما هي القرية الشهيرة بصناعة الفخار في جزيرة جربة؟', opts: ['قلالة', 'باريس', 'طوكيو'], ans: 0 }
+    ];
+
+    /* =========================================================
+       5. DOM ELEMENTS & INITIALIZATION
+       ========================================================= */
+    const appEl = document.getElementById('app');
+    const homeStage = document.getElementById('homeStage');
+    const cloudWorldStage = document.getElementById('cloudWorldStage');
+    const trainStage = document.getElementById('trainStage');
+    const balloonsGrid = document.getElementById('balloonsGrid');
+    const cloudsContainer = document.getElementById('cloudsContainer');
+    const cloudCamera = document.getElementById('cloudCamera');
+    const cloudGradeBanner = document.getElementById('cloudGradeBanner');
+
+    const authModal = document.getElementById('authModal');
+    const lessonModal = document.getElementById('lessonModal');
+    const scissorsActor = document.getElementById('scissorsActor');
+    const cutSpark = document.getElementById('cutSpark');
+
+    let activeGrade = GRADES[0];
+    let cam = { x: 0, y: 0, rotX: 0, rotY: 0 };
+    let isDragging = false, lx = 0, ly = 0;
+    let activeCityIdx = 0;
+    let isTrainMoving = false;
+
+    function refreshHeaderUI() {
+        const badge = document.getElementById('studentBadge');
+        const banner = document.getElementById('homeBannerPill');
+        const trainLock = document.getElementById('trainNavLock');
+        const authIcon = document.getElementById('authBtnIcon');
+        const authLbl = document.getElementById('authBtnLabel');
+
+        if (currentUser) {
+            badge.style.display = 'inline-flex';
+            document.getElementById('studentAvatarIcon').textContent = currentUser.avatar;
+            document.getElementById('studentNameText').textContent = currentUser.firstName;
+            document.getElementById('studentPointsText').textContent = currentUser.points || 0;
+            banner.textContent = `🎈 مرحبًا ${currentUser.firstName}! اختر بالون سنتك الدراسية لقصّ الخيط والطيران إلى عالم السحب 3D`;
+            trainLock.style.display = 'none';
+            authIcon.textContent = currentUser.avatar;
+            authLbl.textContent = 'حسابي';
+        } else {
+            badge.style.display = 'none';
+            banner.textContent = '🔒 أنشئ حسابك أولاً لفتح جميع البالونات ورحلة في بلادي!';
+            trainLock.style.display = 'inline';
+            authIcon.textContent = '🔐';
+            authLbl.textContent = 'إنشاء حساب';
+        }
+        renderBalloons();
+    }
+
+    function switchStage(stageId, navId) {
+        [homeStage, cloudWorldStage, trainStage].forEach(s => s.classList.remove('active-stage'));
+        appEl.classList.remove('scene-clouds', 'scene-train');
+        document.getElementById(stageId).classList.add('active-stage');
+        if (stageId === 'cloudWorldStage') appEl.classList.add('scene-clouds');
+        if (stageId === 'trainStage') appEl.classList.add('scene-train');
+
+        document.querySelectorAll('.nav-pill-btn').forEach(b => b.classList.remove('active'));
+        if (navId) document.getElementById(navId).classList.add('active');
+    }
+
+    function requireAuth() {
+        if (currentUser) return true;
+        playClick();
+        openAuthModal();
+        return false;
+    }
+
+    /* =========================================================
+       6. HOME BALLOONS & SCISSORS LAUNCH INTO 3D CLOUDS
+       ========================================================= */
+    function renderBalloons() {
+        balloonsGrid.innerHTML = '';
+        GRADES.forEach(g => {
+            const card = document.createElement('div');
+            card.className = 'balloon-card';
+            card.dataset.grade = g.id;
+            card.innerHTML = `
+                <div class="balloon-orb">
+                    ${currentUser ? '' : '<span class="bal-lock">🔒</span>'}
+                    <span class="balloon-num">${g.num}</span>
+                    <span class="balloon-lbl">${g.label.replace('\n', '<br>')}</span>
+                </div>
+                <div class="balloon-knot"></div>
+                <div class="balloon-string"></div>
+            `;
+            card.addEventListener('click', () => {
+                if (!requireAuth()) return;
+                launchToClouds(g, card);
+            });
+            balloonsGrid.appendChild(card);
+        });
+    }
+
+    function launchToClouds(grade, cardEl) {
+        const str = cardEl.querySelector('.balloon-string');
+        const r = str.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + 18;
+
+        scissorsActor.style.left = `${cx + 16}px`;
+        scissorsActor.style.top = `${cy}px`;
+        scissorsActor.classList.remove('snip');
+        scissorsActor.classList.add('show');
+        cutSpark.style.left = `${cx}px`;
+        cutSpark.style.top = `${cy}px`;
+
+        setTimeout(() => {
+            playSnipSound();
+            scissorsActor.classList.add('snip');
+            cutSpark.classList.remove('burst');
+            void cutSpark.offsetWidth;
+            cutSpark.classList.add('burst');
+            str.classList.add('cut');
+
+            document.querySelectorAll('.balloon-card').forEach(el => {
+                if (el !== cardEl) el.classList.add('faded');
+            });
+            cardEl.classList.add('rising');
+
+            setTimeout(() => {
+                playWindWhoosh();
+                render3DClouds(grade);
+                switchStage('cloudWorldStage', null);
+                setTimeout(() => {
+                    scissorsActor.classList.remove('show', 'snip');
+                    document.querySelectorAll('.balloon-card').forEach(el => {
+                        el.classList.remove('faded', 'rising');
+                        el.querySelector('.balloon-string').classList.remove('cut');
+                    });
+                }, 400);
+            }, 650);
+        }, 280);
+    }
+
+    /* =========================================================
+       7. TRUE 3D VOLUMETRIC CLOUD WORLD
+       ========================================================= */
+    function updateCloudCam() {
+        cam.x = Math.max(-280, Math.min(280, cam.x));
+        cam.y = Math.max(-180, Math.min(180, cam.y));
+        cloudCamera.style.transform = `translate3d(${cam.x}px, ${cam.y}px, 0px) rotateX(${cam.rotX}deg) rotateY(${cam.rotY}deg)`;
+    }
+
+    function render3DClouds(grade) {
+        activeGrade = grade;
+        cloudGradeBanner.textContent = `☁️ عالم السحب الدراسية — ${grade.fullName}`;
+        cloudsContainer.innerHTML = '';
+        cam = { x: 0, y: 0, rotX: 0, rotY: 0 };
+        updateCloudCam();
+
+        const subjects = SUBJECTS_BY_GRADE[grade.id] || SUBJECTS_BY_GRADE[1];
+        const count = subjects.length;
+        const rx = Math.min(window.innerWidth * 0.34, 370);
+        const ry = Math.min(window.innerHeight * 0.22, 165);
+
+        subjects.forEach((sub, i) => {
+            const ang = (i / count) * Math.PI * 2 - Math.PI / 2;
+            const px = Math.cos(ang) * rx;
+            const py = Math.sin(ang) * ry;
+            const pz = Math.sin(i * 1.4) * 110;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cloud-subject-node';
+            btn.style.transform = `translate3d(${px - 95}px, ${py - 48}px, ${pz}px)`;
+            btn.innerHTML = `
+                <div class="volumetric-cloud" style="animation-delay: ${-(i * 0.7)}s;">
+                    <span class="cloud-icon">${sub.icon}</span>
+                    <span class="cloud-title">${sub.name}</span>
+                    <span class="cloud-lessons-badge">3 دروس مفصلة</span>
+                </div>
+            `;
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playClick();
+                openLessonModal(grade, sub);
+            });
+            cloudsContainer.appendChild(btn);
+        });
+    }
+
+    cloudWorldStage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.cloud-subject-node') || e.target.closest('.cloud-controls')) return;
+        isDragging = true; lx = e.clientX; ly = e.clientY;
+    });
+    window.addEventListener('pointermove', (e) => {
+        if (!cloudWorldStage.classList.contains('active-stage')) return;
+        if (isDragging) {
+            cam.x += (e.clientX - lx) * 1.1;
+            cam.y += (e.clientY - ly) * 1.1;
+            lx = e.clientX; ly = e.clientY;
+        } else {
+            cam.rotY = ((e.clientX / window.innerWidth) - 0.5) * 9;
+            cam.rotX = -((e.clientY / window.innerHeight) - 0.5) * 7;
+        }
+        updateCloudCam();
+    });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+
+    document.getElementById('cRightBtn').onclick = () => { cam.x -= 65; updateCloudCam(); };
+    document.getElementById('cLeftBtn').onclick = () => { cam.x += 65; updateCloudCam(); };
+    document.getElementById('cUpBtn').onclick = () => { cam.y += 55; updateCloudCam(); };
+    document.getElementById('cDownBtn').onclick = () => { cam.y -= 55; updateCloudCam(); };
+    document.getElementById('cResetBtn').onclick = () => { cam = { x: 0, y: 0, rotX: 0, rotY: 0 }; updateCloudCam(); };
+    document.getElementById('backFromCloudsBtn').onclick = () => { playClick(); switchStage('homeStage', 'navHomeBtn'); };
+
+    /* =========================================================
+       8. DETAILED 3-LESSON MODAL
+       ========================================================= */
+    function openLessonModal(grade, subject) {
+        const lessons = buildDetailedLessons(subject.name, grade.num);
+        document.getElementById('lessonModalIcon').textContent = subject.icon;
+        document.getElementById('lessonModalGrade').textContent = grade.fullName;
+        document.getElementById('lessonModalSubject').textContent = subject.name;
+
+        const tabsEl = document.getElementById('lessonTabs');
+        tabsEl.innerHTML = '';
+
+        lessons.forEach((les, idx) => {
+            const tab = document.createElement('button');
+            tab.type = 'button';
+            tab.className = `lesson-tab ${idx === 0 ? 'active' : ''}`;
+            tab.textContent = `الدرس ${idx + 1}`;
+            tab.onclick = () => {
+                playClick();
+                tabsEl.querySelectorAll('.lesson-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderLessonContent(les);
+            };
+            tabsEl.appendChild(tab);
+        });
+
+        renderLessonContent(lessons[0]);
+        lessonModal.classList.add('open');
+    }
+
+    function renderLessonContent(les) {
+        const body = document.getElementById('lessonBody');
+        body.innerHTML = `
+            <h3 style="font-size:1.15rem; font-weight:900; color:#0c4a6e; margin-bottom:0.65rem;">${les.title}</h3>
+            <div class="lesson-section">
+                <h4>🎯 هدف الدرس</h4>
+                <p>${les.obj}</p>
+            </div>
+            <div class="lesson-section">
+                <h4>📘 الشرح المفصّل</h4>
+                <p>${les.body}</p>
+            </div>
+            <div class="lesson-section">
+                <h4>💡 مثال تطبيقي</h4>
+                <p>${les.ex}</p>
+            </div>
+            <div class="lesson-section">
+                <h4>📝 خلاصة الدرس</h4>
+                <ul>${les.sum.map(s => `<li>${s}</li>`).join('')}</ul>
+            </div>
+            <div class="lesson-section">
+                <h4>🧩 سؤال التقييم السريع (+10 نقاط)</h4>
+                <p style="font-weight:800;">${les.q}</p>
+                <div class="quiz-opts" id="lesQuizOpts"></div>
+                <div class="feedback-box" id="lesQuizFb"></div>
+            </div>
+        `;
+        const optsWrap = body.querySelector('#lesQuizOpts');
+        const fb = body.querySelector('#lesQuizFb');
+        les.opts.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'quiz-choice';
+            b.textContent = opt;
+            b.onclick = () => {
+                optsWrap.querySelectorAll('.quiz-choice').forEach(x => x.disabled = true);
+                if (i === les.ans) {
+                    b.classList.add('correct');
+                    addPoints(10);
+                    playChime(true);
+                    fb.className = 'feedback-box show ok';
+                    fb.textContent = '🎉 إجابة صحيحة! ربحت +10 نقاط في حسابك.';
+                } else {
+                    b.classList.add('wrong');
+                    optsWrap.querySelectorAll('.quiz-choice')[les.ans].classList.add('correct');
+                    playChime(false);
+                    fb.className = 'feedback-box show no';
+                    fb.textContent = '💡 محاولة جيدة! الإجابة الصحيحة موضحة باللون الأخضر.';
+                }
+            };
+            optsWrap.appendChild(b);
+        });
+    }
+
+    document.getElementById('lessonCloseBtn').onclick = () => lessonModal.classList.remove('open');
+    lessonModal.onclick = (e) => { if (e.target === lessonModal) lessonModal.classList.remove('open'); };
+
+    /* =========================================================
+       9. "رحلة في بلادي" INTERACTIVE TRAIN JOURNEY
+       ========================================================= */
+    function getUnlockedCount() {
+        return (currentUser && currentUser.unlockedCities) ? currentUser.unlockedCities : 1;
+    }
+
+    function renderTrainStage() {
+        const timeline = document.getElementById('citiesTimeline');
+        const unlocked = getUnlockedCount();
+        timeline.innerHTML = '';
+
+        CITIES.forEach((city, idx) => {
+            const isLocked = idx >= unlocked;
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = `city-chip ${isLocked ? 'locked' : ''} ${idx === activeCityIdx ? 'active-city' : ''}`;
+            chip.innerHTML = `
+                <div class="city-chip-title">${isLocked ? '🔒' : city.icon} ${city.name}</div>
+                <div class="city-chip-sub">${city.landmark}</div>
+            `;
+            chip.onclick = () => {
+                if (isLocked || isTrainMoving) return;
+                rideTrainTo(idx);
+            };
+            timeline.appendChild(chip);
+        });
+
+        renderCityExplorer(CITIES[activeCityIdx]);
+        document.getElementById('studentWalker').textContent = currentUser ? currentUser.avatar : '🧒';
+        document.getElementById('stationSign').textContent = `🚉 محطة: ${CITIES[activeCityIdx].name}`;
+    }
+
+    function rideTrainTo(targetIdx) {
+        isTrainMoving = true;
+        const viewport = document.getElementById('railwayViewport');
+        const walker = document.getElementById('studentWalker');
+        const train = document.getElementById('tunisianTrain');
+        const sign = document.getElementById('stationSign');
+
+        walker.classList.add('boarded');
+        playTrainWhistle();
+        sign.textContent = `🚂 القطار ينطلق نحو: ${CITIES[targetIdx].name}...`;
+        viewport.classList.add('moving');
+
+        setTimeout(() => {
+            train.classList.add('off-left');
+            setTimeout(() => {
+                train.style.transition = 'none';
+                train.classList.remove('off-left');
+                train.classList.add('off-right');
+                void train.offsetWidth;
+                train.style.transition = '';
+                train.classList.remove('off-right');
+                activeCityIdx = targetIdx;
+
+                setTimeout(() => {
+                    viewport.classList.remove('moving');
+                    walker.classList.remove('boarded');
+                    playChime(true);
+                    isTrainMoving = false;
+                    renderTrainStage();
+                }, 1350);
+            }, 950);
+        }, 450);
+    }
+
+    function renderCityExplorer(city) {
+        const card = document.getElementById('cityExplorerCard');
+        const nextCity = CITIES[city.id + 1];
+        const unlocked = getUnlockedCount();
+
+        card.innerHTML = `
+            <h3>${city.icon} ${city.name} — ${city.landmark}</h3>
+            <p>${city.desc}</p>
+            <div style="background:#f1f5f9; border-radius:16px; padding:0.9rem; border-right:4px solid var(--gold);">
+                <div style="font-weight:900; color:#0f172a; margin-bottom:0.4rem;">❓ تحدي المحطة لفتح المدينة التالية (+20 نقطة):</div>
+                <p style="margin-bottom:0.5rem; font-weight:700;">${city.q}</p>
+                <div class="quiz-opts" id="cityQuizOpts"></div>
+                <div class="feedback-box" id="cityQuizFb"></div>
+            </div>
+        `;
+        const optsWrap = card.querySelector('#cityQuizOpts');
+        const fb = card.querySelector('#cityQuizFb');
+
+        city.opts.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'quiz-choice';
+            b.textContent = opt;
+            b.onclick = () => {
+                optsWrap.querySelectorAll('.quiz-choice').forEach(x => x.disabled = true);
+                if (i === city.ans) {
+                    b.classList.add('correct');
+                    addPoints(20);
+                    playChime(true);
+                    if (currentUser && city.id + 1 >= unlocked && city.id + 1 < CITIES.length) {
+                        currentUser.unlockedCities = city.id + 2;
+                        saveUser();
+                    }
+                    fb.className = 'feedback-box show ok';
+                    fb.textContent = nextCity
+                        ? `🎉 أحسنت! ربحت +20 نقطة وتم فتح محطة «${nextCity.name}». يمكنك الآن ركوب القطار والانطلاق!`
+                        : '🏆 مبروك! أتممت رحلتك بنجاح عبر جميع المدن التونسية!';
+                    setTimeout(() => {
+                        const unlockedNow = getUnlockedCount();
+                        const chips = document.querySelectorAll('#citiesTimeline .city-chip');
+                        chips.forEach((ch, idx) => {
+                            if (idx < unlockedNow) {
+                                ch.classList.remove('locked');
+                                ch.querySelector('.city-chip-title').textContent = `${CITIES[idx].icon} ${CITIES[idx].name}`;
+                            }
+                        });
+                    }, 300);
+                } else {
+                    b.classList.add('wrong');
+                    optsWrap.querySelectorAll('.quiz-choice')[city.ans].classList.add('correct');
+                    playChime(false);
+                    fb.className = 'feedback-box show no';
+                    fb.textContent = '💡 حاول مرة أخرى! الإجابة الصحيحة موضحة باللون الأخضر.';
+                }
+            };
+            optsWrap.appendChild(b);
+        });
+    }
+
+    /* =========================================================
+       10. AUTH MODAL LOGIC & HEADER NAV
+       ========================================================= */
+    function renderAvatarPicker() {
+        const wrap = document.getElementById('avatarPicker');
+        wrap.innerHTML = '';
+        AVATARS.forEach(av => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `avatar-opt ${av === pickedAvatar ? 'selected' : ''}`;
+            btn.textContent = av;
+            btn.onclick = () => {
+                pickedAvatar = av;
+                wrap.querySelectorAll('.avatar-opt').forEach(x => x.classList.remove('selected'));
+                btn.classList.add('selected');
+            };
+            wrap.appendChild(btn);
+        });
+    }
+
+    function openAuthModal() {
+        const formView = document.getElementById('authFormView');
+        const profView = document.getElementById('profileView');
+        if (currentUser) {
+            formView.style.display = 'none';
+            profView.style.display = 'block';
+            document.getElementById('profAvatar').textContent = currentUser.avatar;
+            document.getElementById('profName').textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+            document.getElementById('profMeta').textContent = `السنة ${currentUser.grade} ابتدائي • المدرسة الإبتدائية نهج الشهداء المحرس`;
+            document.getElementById('profPoints').textContent = currentUser.points || 0;
+            document.getElementById('profCities').textContent = currentUser.unlockedCities || 1;
+        } else {
+            formView.style.display = 'block';
+            profView.style.display = 'none';
+            renderAvatarPicker();
+        }
+        authModal.classList.add('open');
+    }
+
+    document.getElementById('registerForm').onsubmit = (e) => {
+        e.preventDefault();
+        currentUser = {
+            firstName: document.getElementById('regFirstName').value.trim(),
+            lastName: document.getElementById('regLastName').value.trim(),
+            grade: parseInt(document.getElementById('regGrade').value, 10),
+            avatar: pickedAvatar,
+            points: 0,
+            unlockedCities: 1
+        };
+        saveUser();
+        playChime(true);
+        authModal.classList.remove('open');
+        refreshHeaderUI();
+    };
+
+    document.getElementById('logoutBtn').onclick = () => {
+        currentUser = null;
+        saveUser();
+        playClick();
+        authModal.classList.remove('open');
+        switchStage('homeStage', 'navHomeBtn');
+        refreshHeaderUI();
+    };
+
+    document.getElementById('authCloseBtn').onclick = () => authModal.classList.remove('open');
+    authModal.onclick = (e) => { if (e.target === authModal) authModal.classList.remove('open'); };
+
+    document.getElementById('navHomeBtn').onclick = () => { playClick(); switchStage('homeStage', 'navHomeBtn'); };
+    document.getElementById('navTrainBtn').onclick = () => {
+        if (!requireAuth()) return;
+        playClick();
+        renderTrainStage();
+        switchStage('trainStage', 'navTrainBtn');
+    };
+    document.getElementById('navAuthBtn').onclick = () => { playClick(); openAuthModal(); };
+    document.getElementById('soundToggleBtn').onclick = () => {
+        soundOn = !soundOn;
+        document.getElementById('soundIcon').textContent = soundOn ? '🔊' : '🔇';
+    };
+
+    /* Boot */
+    refreshHeaderUI();
+</script>
+</body>
+</html>
