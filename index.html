@@ -287,210 +287,9 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 .account-help[hidden]{display:none}
 
 </style>
-<style>
-
-/* ============================================================
-   MADRASATI — IMMERSIVE LEARNING WORLD / visual upgrade 2026
-   Responsive, lightweight, accessible, and offline-friendly.
-   ============================================================ */
-:root{--mw-ink:#102b48;--mw-gold:#f4c96b;--mw-cyan:#69e4ef;--mw-violet:#9b83ff;--mw-glass:rgba(255,255,255,.78);--mw-shadow:0 18px 48px rgba(13,35,69,.18)}
-html{scroll-behavior:smooth}
-body{min-height:100vh;background:radial-gradient(ellipse at 12% 8%,#d9f5ff 0,transparent 35%),radial-gradient(ellipse at 88% 15%,#f4e3ff 0,transparent 34%),linear-gradient(145deg,#edf8ff 0%,#f8f5ff 48%,#fff5e6 100%);background-attachment:fixed;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.38;background-image:radial-gradient(#fff 1.1px,transparent 1.4px),radial-gradient(rgba(89,139,205,.23) 1px,transparent 1.3px);background-size:47px 47px,83px 83px;background-position:0 0,21px 29px}
-header{position:relative;isolation:isolate;overflow:hidden;padding:clamp(25px,4vw,46px) 14px 28px;background:radial-gradient(ellipse at 50% 130%,rgba(73,157,211,.45),transparent 52%),linear-gradient(125deg,#08182f 0%,#172d54 48%,#382c69 100%);border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#7be8ee,#f5d27a,#c5a1ff) 1;box-shadow:0 16px 42px rgba(15,28,62,.25)}
-header:before,header:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(1px);pointer-events:none}
-header:before{width:260px;height:260px;top:-160px;left:-55px;background:radial-gradient(circle,rgba(99,218,246,.25),transparent 70%);animation:mw-drift 12s ease-in-out infinite alternate}
-header:after{width:330px;height:330px;bottom:-260px;right:-70px;background:radial-gradient(circle,rgba(189,139,255,.28),transparent 70%);animation:mw-drift 15s ease-in-out infinite alternate-reverse}
-header h1{font-size:clamp(27px,4.3vw,42px);letter-spacing:.2px;text-shadow:0 3px 0 rgba(0,0,0,.16),0 0 24px rgba(255,220,130,.24)}
-header p{color:#dceaff;font-size:clamp(14px,2vw,17px);letter-spacing:.3px}
-.teacher-signature{position:relative;z-index:2}
-nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(248,252,255,.82);border-bottom:1px solid rgba(123,158,204,.2);box-shadow:0 8px 28px rgba(24,54,94,.09);gap:9px;padding:10px 12px}
-nav button,.back-btn{border:1px solid rgba(255,255,255,.22);border-radius:15px;padding:11px 17px;background:linear-gradient(145deg,#294a76,#182f53);box-shadow:0 6px 15px rgba(24,47,82,.18),inset 0 1px rgba(255,255,255,.2);transition:transform .25s,box-shadow .25s,filter .25s}
-nav button:hover,.back-btn:hover{background:linear-gradient(145deg,#d6aa4e,#b77e2b);transform:translateY(-2px);box-shadow:0 10px 22px rgba(172,123,43,.25)}
-main{max-width:1240px;padding:clamp(14px,3vw,30px)}
-.heading{font-size:clamp(23px,3vw,32px);color:#1a3761;text-shadow:0 2px 0 #fff;margin:20px 0 10px}
-.subheading{color:#526c8b;font-size:clamp(14px,1.8vw,17px);line-height:1.9}
-.feature-grid{gap:clamp(12px,2vw,20px);margin:22px auto 30px}
-.feature-tile{position:relative;isolation:isolate;overflow:hidden;min-height:132px;border:1px solid rgba(255,255,255,.8)!important;border-radius:25px!important;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(226,240,255,.88))!important;box-shadow:0 13px 30px rgba(33,65,108,.13),inset 0 1px 0 #fff!important;color:#173557!important;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s!important}
-.feature-tile:before{content:"";position:absolute;inset:-45% auto auto -30%;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(115,218,239,.24),transparent 70%);z-index:-1}
-.feature-tile:hover{transform:translateY(-7px) scale(1.025)!important;box-shadow:0 22px 42px rgba(35,77,133,.2),0 0 0 1px rgba(114,201,231,.35)!important}
-.feature-tile .symbol{display:inline-grid;place-items:center;font-size:clamp(36px,5vw,49px);filter:drop-shadow(0 7px 6px rgba(39,66,110,.2));animation:mw-float 4.5s ease-in-out infinite}
-.feature-tile:nth-child(2n) .symbol{animation-delay:-1.4s}.feature-tile:nth-child(3n) .symbol{animation-delay:-2.5s}
-.feature-tile strong{font-size:15px;letter-spacing:.1px}
-.grid{gap:clamp(14px,2.2vw,24px)}
-.tile{border:1px solid rgba(255,255,255,.86)!important;border-radius:24px!important;box-shadow:0 15px 32px rgba(28,55,96,.14),inset 0 1px 0 rgba(255,255,255,.95)!important;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,filter .32s!important;backdrop-filter:blur(8px)}
-.tile:hover{transform:translateY(-8px) rotateX(3deg) scale(1.025)!important;box-shadow:0 24px 45px rgba(25,54,98,.22),0 0 0 2px rgba(255,255,255,.7)!important;filter:saturate(1.12)}
-.balloon-tile{position:relative;min-height:178px!important;background:linear-gradient(155deg,#fff,#e7f7ff)!important;overflow:visible!important}
-.balloon-tile:after{content:"";position:absolute;bottom:16px;left:50%;width:1px;height:35px;background:linear-gradient(#9db4cc,transparent);transform:translateX(-50%);opacity:.65}
-.balloon{display:grid!important;place-items:center;width:92px;height:108px;margin:5px auto 15px;border-radius:53% 53% 48% 48%;font-size:43px!important;color:#fff;text-shadow:0 4px 8px #0003;background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#ff9d9d,#e94e83 65%,#a93269);box-shadow:inset -9px -12px 18px #77224a35,inset 7px 8px 15px #fff7,0 14px 22px #9d4b7540;animation:mw-balloon 5.2s ease-in-out infinite;transform-origin:50% 100%}
-.balloon-tile:nth-child(2) .balloon{background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#9be8ff,#398edc 68%,#2855a4);animation-delay:-.8s}
-.balloon-tile:nth-child(3) .balloon{background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#b9f2bd,#42b98a 68%,#24775f);animation-delay:-1.6s}
-.balloon-tile:nth-child(4) .balloon{background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#ffe39b,#e8a43d 68%,#a96620);animation-delay:-2.4s}
-.balloon-tile:nth-child(5) .balloon{background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#d6b9ff,#8b65dc 68%,#57409a);animation-delay:-3.2s}
-.balloon-tile:nth-child(6) .balloon{background:radial-gradient(circle at 31% 24%,#fff9,transparent 20%),linear-gradient(145deg,#fff0a5,#e4b52d 68%,#a87916);animation-delay:-4s}
-.balloon-tile.is-held .balloon{animation:none;transform:scale(1.12) translateY(-8px)}
-.lesson-card,.panel,.journey-panel{border:1px solid rgba(255,255,255,.86)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(242,248,255,.9))!important;box-shadow:0 12px 28px rgba(30,57,98,.1)!important}
-.lesson-card{padding:19px!important;margin:10px 0!important;transition:transform .22s,box-shadow .22s!important}
-.lesson-card:hover{transform:translateX(-5px);box-shadow:0 16px 30px rgba(36,75,123,.16)!important}
-#content .panel,#lessonBody{line-height:2.05}
-#lessonBody{font-size:clamp(16px,1.9vw,19px);color:#203b58}
-#lessonBody h2,#lessonBody h3,#lessonBody h4{color:#1b4774;margin-top:1.45em}
-#lessonBody table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:13px;box-shadow:0 5px 18px #18385b12}
-#lessonBody th{background:#234a73;color:white;padding:11px}#lessonBody td{padding:10px;border:1px solid #dce7f1;background:#fff}
-#lessonBody img{max-width:100%;height:auto;border-radius:15px;box-shadow:0 8px 22px #18385b20}
-button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #e7ad36!important;outline-offset:4px!important}
-.mw-control-dock{position:fixed;left:12px;bottom:14px;z-index:80;display:flex;gap:8px;align-items:center;padding:7px;border:1px solid #ffffffa8;border-radius:18px;background:rgba(13,34,63,.82);box-shadow:0 12px 30px #07172c45;backdrop-filter:blur(16px)}
-.mw-control-dock button{width:42px;height:42px;border:1px solid #ffffff38;border-radius:13px;background:linear-gradient(145deg,#385d8c,#1a355d);color:white;font-size:19px;cursor:pointer;transition:transform .2s,background .2s}
-.mw-control-dock button:hover{transform:translateY(-3px);background:linear-gradient(145deg,#bd9141,#8c622b)}
-.mw-particle-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
-header,nav,main,.mw-control-dock{position:relative;z-index:1}nav{position:sticky}
-.mw-butterfly{position:fixed;z-index:50;top:110px;left:8%;font-size:28px;pointer-events:none;filter:drop-shadow(0 4px 7px #39265b55);animation:mw-butterfly-flight 18s ease-in-out infinite}
-.mw-toast{position:fixed;z-index:100;bottom:78px;left:50%;transform:translate(-50%,15px);padding:12px 20px;border-radius:16px;background:#142e50;color:#fff;box-shadow:0 12px 30px #061a3345;opacity:0;pointer-events:none;transition:.25s;font-weight:700}
-.mw-toast.show{opacity:1;transform:translate(-50%,0)}
-@keyframes mw-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
-@keyframes mw-balloon{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
-@keyframes mw-drift{to{transform:translate(35px,22px) scale(1.16)}}
-@keyframes mw-butterfly-flight{0%,100%{transform:translate(0,0) rotate(-9deg)}18%{transform:translate(26vw,35px) rotate(12deg)}38%{transform:translate(48vw,-12px) rotate(-12deg)}60%{transform:translate(70vw,46px) rotate(8deg)}82%{transform:translate(35vw,12px) rotate(-5deg)}}
-@media(max-width:650px){nav{gap:6px;padding:8px 5px}nav button{padding:9px 10px;font-size:12px;border-radius:12px}.feature-tile{min-height:116px;border-radius:19px!important}.balloon-tile{min-height:155px!important}.balloon{width:78px;height:92px;font-size:36px!important}main{padding:12px}.mw-control-dock{left:8px;bottom:8px}.mw-control-dock button{width:38px;height:38px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-body.mw-reduce-motion *,body.mw-reduce-motion *:before,body.mw-reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-
-</style>
-
-<style id="mw-immersive-world-v2">
-:root{
- --mw-ink:#122747;--mw-navy:#102844;--mw-blue:#244f78;--mw-gold:#f4d58a;
- --mw-cyan:#9de9f2;--mw-glass:rgba(255,255,255,.72);
- --mw-shadow:0 22px 55px rgba(16,39,70,.16);
-}
-html{scroll-behavior:smooth}
-body{
- color:var(--mw-ink)!important;
- background:
- radial-gradient(ellipse at 12% 12%,rgba(108,167,224,.20),transparent 34%),
- radial-gradient(ellipse at 88% 36%,rgba(192,158,238,.19),transparent 36%),
- linear-gradient(145deg,#eef7ff 0%,#f8f4ff 48%,#fff8ee 100%)!important;
- overflow-x:hidden;
-}
-.mw-world-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.mw-orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.48;animation:mwDrift 18s ease-in-out infinite alternate}
-.mw-orb-a{width:260px;height:260px;top:12%;left:-95px;background:radial-gradient(circle at 35% 30%,#fff,rgba(119,193,241,.12) 48%,transparent 72%)}
-.mw-orb-b{width:340px;height:340px;right:-130px;top:55%;background:radial-gradient(circle at 35% 30%,#fff,rgba(197,157,232,.15) 50%,transparent 72%);animation-delay:-8s}
-.mw-cloud{position:absolute;width:180px;height:48px;border-radius:60px;background:rgba(255,255,255,.40);filter:blur(1px);box-shadow:30px 5px 30px rgba(255,255,255,.3)}
-.mw-cloud:before,.mw-cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}
-.mw-cloud:before{width:75px;height:75px;left:28px;top:-35px}.mw-cloud:after{width:55px;height:55px;left:85px;top:-22px}
-.mw-cloud-a{top:28%;right:-60px;animation:mwCloud 34s linear infinite}
-.mw-cloud-b{top:72%;left:-80px;transform:scale(.7);animation:mwCloud 42s linear infinite reverse}
-.mw-spark{position:absolute;color:#e5bd61;text-shadow:0 0 14px #fff,0 0 25px #e8c56c;animation:mwTwinkle 3s ease-in-out infinite}
-.mw-spark-a{top:20%;left:12%;font-size:22px}.mw-spark-b{top:58%;right:9%;font-size:28px;animation-delay:1s}.mw-spark-c{top:83%;left:7%;font-size:17px;animation-delay:1.7s}
-@keyframes mwDrift{to{transform:translate3d(35px,-25px,0) scale(1.08)}}
-@keyframes mwCloud{to{translate:120vw 0}}
-@keyframes mwTwinkle{0%,100%{opacity:.35;transform:scale(.75) rotate(0)}50%{opacity:1;transform:scale(1.18) rotate(22deg)}}
-
-header{
- position:relative;isolation:isolate;overflow:hidden;
- padding:clamp(34px,6vw,66px) 18px clamp(28px,5vw,54px)!important;
- border:0!important;border-bottom:1px solid rgba(255,255,255,.45)!important;
- border-radius:0 0 38px 38px;
- background:
- radial-gradient(circle at 18% 10%,rgba(105,210,236,.30),transparent 28%),
- radial-gradient(circle at 86% 78%,rgba(171,123,224,.35),transparent 35%),
- linear-gradient(125deg,#102b48 0%,#183e66 48%,#332d69 100%)!important;
- box-shadow:0 22px 55px rgba(15,34,65,.27)!important;
-}
-header:before{content:"";position:absolute;z-index:-1;width:360px;height:360px;border:1px solid rgba(255,255,255,.13);border-radius:50%;top:-245px;right:-80px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
-header:after{content:"✦  ✧  ✦";position:absolute;left:7%;bottom:18%;letter-spacing:24px;color:rgba(255,225,160,.65);font-size:18px;animation:mwTwinkle 5s infinite}
-header h1{font-size:clamp(27px,5vw,43px)!important;letter-spacing:.2px;text-shadow:0 5px 18px rgba(0,0,0,.26);margin-bottom:14px!important}
-header p{font-size:clamp(15px,2.4vw,20px)!important;color:#e5f2ff!important}
-.teacher-signature{margin:22px auto 0!important;display:flex;align-items:center;justify-content:center;gap:14px}
-.teacher-photo{width:clamp(72px,10vw,100px)!important;height:clamp(72px,10vw,100px)!important;border:4px solid #f5d98e!important;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 12px 28px #071b35a6!important}
-.teacher-signature{color:#fff!important;font-weight:800;text-shadow:0 2px 10px #071b35}
-#homeButterfly{z-index:20;filter:drop-shadow(0 7px 10px #081d3b55)}
-nav{
- position:sticky;top:0;z-index:30;display:flex;gap:10px!important;
- padding:12px clamp(10px,3vw,28px)!important;margin:0 auto;
- background:rgba(247,251,255,.76)!important;backdrop-filter:blur(18px) saturate(150%);
- -webkit-backdrop-filter:blur(18px) saturate(150%);
- border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(24,51,83,.10)!important
-}
-nav button,.back-btn{
- border:1px solid rgba(255,255,255,.42)!important;border-radius:17px!important;
- padding:12px 18px!important;background:linear-gradient(145deg,#244e78,#142f52)!important;
- box-shadow:0 7px 0 #0d2441,0 12px 22px rgba(14,40,70,.20),inset 0 1px 0 #ffffff4d!important;
- font-weight:800!important;transition:transform .22s,box-shadow .22s,filter .22s!important
-}
-nav button:hover,.back-btn:hover{transform:translateY(-3px);filter:brightness(1.13);background:linear-gradient(145deg,#376c98,#1b3b62)!important}
-main{max-width:1240px!important;padding:clamp(18px,3.4vw,42px)!important}
-.screen{animation:mwScreenIn .48s cubic-bezier(.2,.75,.2,1)}
-.screen:not(.active){animation:none}
-@keyframes mwScreenIn{from{opacity:0;transform:translateY(13px) scale(.992)}to{opacity:1;transform:none}}
-.heading{font-size:clamp(25px,4vw,36px)!important;color:#173657!important;font-weight:900!important;text-shadow:0 2px 0 #fff}
-.subheading{font-size:clamp(15px,2vw,19px)!important;color:#61758d!important}
-#home>.heading:after{content:"";display:block;width:120px;height:5px;border-radius:8px;margin:18px auto 0;background:linear-gradient(90deg,#d5a94e,#ffe7a2,#d5a94e);box-shadow:0 3px 12px #d9b45b66}
-.grid,.feature-grid{gap:clamp(15px,2.4vw,25px)!important}
-.tile,.feature-tile{
- position:relative;isolation:isolate;overflow:hidden;
- border:1px solid rgba(255,255,255,.9)!important;border-radius:28px!important;
- background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(222,241,255,.67))!important;
- box-shadow:0 17px 36px rgba(31,65,100,.12),inset 0 1px 0 #fff, inset 0 -1px 0 rgba(132,170,205,.18)!important;
- backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
- color:#153452!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,filter .28s!important
-}
-.tile:before,.feature-tile:before{content:"";position:absolute;z-index:-1;width:170px;height:170px;top:-105px;right:-70px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.42) 34%,transparent 70%);opacity:.95}
-.tile:after,.feature-tile:after{content:"";position:absolute;left:12px;right:12px;top:8px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent)}
-.tile:hover,.feature-tile:hover{transform:translateY(-8px) scale(1.018)!important;box-shadow:0 25px 48px rgba(31,65,100,.20),inset 0 1px 0 #fff!important;filter:saturate(1.12)}
-.tile:active,.feature-tile:active{transform:translateY(-2px) scale(.985)!important}
-.tile .symbol,.feature-tile .symbol{font-size:clamp(42px,6vw,58px)!important;filter:drop-shadow(0 9px 8px rgba(31,58,82,.20));transform:translateZ(0);display:inline-block;animation:mwIconFloat 4.2s ease-in-out infinite}
-@keyframes mwIconFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
-.tile strong,.feature-tile strong{font-size:clamp(16px,2.1vw,20px)!important;color:#173958!important;font-weight:900!important}
-.feature-tile{min-height:160px!important;padding:24px 15px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.feature-tile .symbol{font-size:clamp(48px,7vw,66px)!important}
-.balloon-tile{min-height:210px!important}
-.balloon{width:clamp(92px,12vw,126px)!important;height:clamp(112px,14vw,148px)!important;box-shadow:inset -10px -13px 20px #0002,inset 8px 8px 15px #ffffff50,0 17px 25px rgba(25,54,82,.20)!important;filter:saturate(1.13)}
-.balloon:after{content:"";position:absolute;width:2px;height:34px;top:96%;left:50%;background:linear-gradient(#9ab2c8,#fff);transform:rotate(4deg);transform-origin:top}
-.balloon-tile strong{margin-top:22px!important;font-size:17px!important;text-shadow:0 1px #fff}
-.feature-entry,.lesson-item,.game-card,.subject-card{
- border-radius:19px!important;border:1px solid rgba(255,255,255,.85)!important;
- box-shadow:0 9px 25px rgba(29,59,91,.09)!important;background:rgba(255,255,255,.82)!important
-}
-input,select,textarea{border-radius:13px!important;border:1px solid #c9d9e8!important;background:rgba(255,255,255,.94)!important}
-button{touch-action:manipulation}
-button:focus-visible,[tabindex]:focus-visible{outline:3px solid #e4b64f!important;outline-offset:3px}
-.mw-control-dock{z-index:45!important;backdrop-filter:blur(12px)}
-.mw-control-dock button{box-shadow:0 7px 18px #102b4840!important;border:1px solid #ffffff80!important}
-@media(min-width:900px){
- .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
- #gradesGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-}
-@media(max-width:650px){
- header{border-radius:0 0 27px 27px;padding:32px 13px 28px!important}
- nav{justify-content:space-around!important;gap:6px!important;padding:9px 5px!important}
- nav button{flex:1;min-width:0;padding:11px 5px!important;font-size:12px!important;border-radius:14px!important}
- main{padding:15px 13px 30px!important}
- .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
- .feature-tile{min-height:148px!important;border-radius:23px!important;padding:17px 8px!important}
- .tile{border-radius:23px!important}
- .balloon-tile{min-height:178px!important}
- .balloon{width:82px!important;height:98px!important;font-size:32px!important}
- .teacher-signature{font-size:14px}
-}
-@media(prefers-reduced-motion:reduce){
- .mw-world-backdrop,.mw-spark,.mw-cloud,.mw-orb,.tile .symbol,.feature-tile .symbol{animation:none!important}
-}
-body.mw-reduce-motion .mw-world-backdrop{display:none}
-</style>
-
 </head>
 
 <body>
-
-<div class="mw-world-backdrop" aria-hidden="true">
-  <span class="mw-orb mw-orb-a"></span><span class="mw-orb mw-orb-b"></span>
-  <span class="mw-cloud mw-cloud-a"></span><span class="mw-cloud mw-cloud-b"></span>
-  <span class="mw-spark mw-spark-a">✦</span><span class="mw-spark mw-spark-b">✧</span>
-  <span class="mw-spark mw-spark-c">✦</span>
-</div>
-
 <div id="homeButterfly" aria-hidden="true"><span>🦋</span></div>
 <header>
 <h1>📚 مدرستي التفاعلية</h1>
@@ -1039,7 +838,15 @@ const gradeNames={
 4:"السنة الرابعة ابتدائي",5:"السنة الخامسة ابتدائي",6:"السنة السادسة ابتدائي"
 };
 
+function requireAccountAccess(){
+ // لا يُسمح بفتح أي فضاء تعليمي قبل وجود جلسة دخول مؤكدة.
+ if(typeof madrasatiCurrentUser!=='undefined' && madrasatiCurrentUser)return true;
+ if(typeof openAccountPanel==='function')openAccountPanel();
+ if(typeof accountStatus==='function')accountStatus('هذا الفضاء مخصص للمشتركين. أنشئ حسابًا جديدًا أو سجّل الدخول أولًا.',true);
+ return false;
+}
 function showScreen(id){if(id==='appUpdate')id='home';
+if(id!=='home'&&!requireAccountAccess())return;
 const target=document.getElementById(id);
 if(!target)return;
 if(id!=="tunisiaJourney")clearJourneyTimer();
@@ -1054,11 +861,13 @@ window.scrollTo({top:0,behavior:"smooth"});
 }
 function goHome(){showScreen("home")}
 function goSubjects(){
+ if(!requireAccountAccess())return;
  if(!currentGrade){showScreen("home");return;}
  // لا نكتفي بإظهار الشاشة؛ نعيد بناء بطاقات المواد حتى لا تظهر صفحة فارغة.
  chooseGrade(currentGrade);
 }
 function goLessons(){
+ if(!requireAccountAccess())return;
  if(!currentGrade){showScreen("home");return;}
  if(!currentSubject){chooseGrade(currentGrade);return;}
  // إعادة بناء قائمة الدروس قبل عرضها تضمن عمل زر الدروس من الشريط العلوي.
@@ -1690,6 +1499,7 @@ const MADRASATI_INTERNAL_AUTH_DOMAIN = 'login.madrasati.invalid';
 function toggleAccountHelp(){const panel=document.getElementById('accountHelp'),button=document.getElementById('accountHelpToggle');if(!panel||!button)return;const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));}
 function accountStatus(message, error=false){const el=document.getElementById('accountStatus');if(el){el.textContent=message||'';el.style.color=error?'#b32626':'#8a6422';}}
 function openAccountPanel(){const m=document.getElementById('accountModal');m.classList.add('open');m.setAttribute('aria-hidden','false');refreshAccountState();}
+window.addEventListener('DOMContentLoaded',()=>{refreshAccountState();});
 function closeAccountPanel(){const m=document.getElementById('accountModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');}
 function initMadrasatiSupabase(){if(!window.supabase||!window.supabase.createClient){accountStatus('تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت ثم أعد فتح التطبيق.',true);return false;}if(!madrasatiSupabase){madrasatiSupabase=window.supabase.createClient(MADRASATI_SUPABASE_URL,MADRASATI_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});madrasatiSupabase.auth.onAuthStateChange((_event,session)=>{madrasatiCurrentUser=session?.user||null;if(!madrasatiCurrentUser){madrasatiIsAdmin=false;const panel=document.getElementById('adminPanelLink');if(panel)panel.hidden=true;}renderAccountState();if(madrasatiCurrentUser)loadAccountMetadata();});}return true;}
 function usernameEmail(username){return username.toLowerCase()+'@'+MADRASATI_INTERNAL_AUTH_DOMAIN;}
@@ -1800,51 +1610,178 @@ async function adminExtendSubscription(uid,sub,button){
 
 document.addEventListener('DOMContentLoaded',()=>{initMadrasatiSupabase();});
 </script>
-<script>
-/* MADRASATI immersive interaction layer — no external runtime required. */
+<style id="immersive-world-v1">
+:root{--world-night:#08172b;--world-gold:#f3cf78;--world-cyan:#8ee8ff;--world-glass:rgba(9,27,49,.72)}
+body{background:radial-gradient(ellipse at 50% -12%,#fff4d3 0,#c6e9fa 28%,#8cb7d5 56%,#263f65 100%);background-attachment:fixed;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.24),transparent 36%,rgba(7,22,43,.18));}
+header{position:relative;overflow:hidden;background:linear-gradient(125deg,#07152b,#163c61 55%,#286a83);isolation:isolate}
+header:before,header:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(1px);pointer-events:none}
+header:before{width:230px;height:230px;right:-65px;top:-155px;background:#f7d98b55;box-shadow:0 0 90px 35px #f7d98b22}
+header:after{width:190px;height:190px;left:-65px;bottom:-155px;background:#6be1ff33;box-shadow:0 0 70px 25px #6be1ff22}
+main{max-width:1240px;perspective:1200px}
+.screen{transform-origin:50% 40%;}
+.screen.active{animation:worldEnter .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes worldEnter{from{opacity:0;transform:translateY(18px) rotateX(3deg) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+#home{position:relative;isolation:isolate;padding:18px 10px 34px;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#dff5ffb8,#fff8e8b8 65%,#d4edffb8);box-shadow:0 22px 60px #102e4b22}
+#home:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 15% 20%,#fff 0 2px,transparent 3px),radial-gradient(circle at 82% 32%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 44% 68%,#fff9 0 1.5px,transparent 3px);background-size:190px 170px,230px 190px,160px 140px;animation:skySparkle 9s linear infinite}
+@keyframes skySparkle{to{background-position:190px 170px,-230px 190px,160px -140px}}
+#home .heading{font-size:clamp(24px,4vw,36px);color:#153c5b;text-shadow:0 2px 0 #fff,0 8px 24px #fff9}
+#home .subheading{color:#315c79;font-weight:700}
+.feature-grid{position:relative;z-index:2;gap:14px}
+.feature-tile{position:relative;overflow:hidden;transform-style:preserve-3d;background:linear-gradient(145deg,#ffffffed,#d9f0ffed 55%,#fff4d7);border:1px solid #ffffff;box-shadow:0 12px 26px #16426724,inset 0 1px 0 #fff;transition:transform .35s,box-shadow .35s}
+.feature-tile:before{content:"";position:absolute;inset:-60% auto -60% -45%;width:40%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#fff9,transparent);transition:left .65s}
+.feature-tile:hover{transform:translateY(-7px) rotateX(5deg) rotateY(-3deg);box-shadow:0 20px 35px #16426735}
+.feature-tile:hover:before{left:120%}
+.feature-tile .symbol{filter:drop-shadow(0 5px 4px #14314c33);transform:translateZ(18px)}
+#gradesGrid{position:relative;z-index:1;min-height:240px;align-items:center;perspective:900px}
+.balloon-tile{transition:filter .35s,transform .35s!important;filter:drop-shadow(0 10px 9px #153c5b1b)}
+.balloon-tile .balloon{width:clamp(90px,12vw,124px);height:clamp(110px,14vw,150px);box-shadow:inset -12px -14px 20px #0002,inset 5px 6px 14px #fff7,0 18px 28px #123d5b29;transform:translateZ(30px);transition:transform .45s,filter .45s}
+.balloon-tile:hover .balloon{transform:translateY(-12px) rotate(-5deg) scale(1.08);filter:saturate(1.2)}
+.balloon-tile strong{font-size:16px;padding:7px 13px;border-radius:30px;background:#ffffffd9;box-shadow:0 5px 15px #16426718}
+.balloon-tile.world-launching{pointer-events:none;z-index:20;animation:balloonJourney 1.6s cubic-bezier(.4,0,.15,1) forwards!important}
+.balloon-tile.world-launching .balloon{animation:none!important;transform:scale(1.25) rotate(8deg)}
+@keyframes balloonJourney{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-25px) scale(1.12)}100%{transform:translateY(-125vh) scale(.55);opacity:0}}
+#subjects{position:relative;padding:18px 12px 30px;border-radius:28px;background:linear-gradient(160deg,#d9f6ffdd,#f5f1ffed 55%,#fff7e2dd);box-shadow:0 20px 50px #123b5b24}
+#subjectsGrid{gap:20px}
+#subjectsGrid .tile{position:relative;min-height:155px;border:1px solid #ffffff;background:linear-gradient(150deg,#ffffffed,#e2f5ffed);border-radius:46% 46% 28px 28px;box-shadow:0 16px 24px #19476724,inset 0 -9px 18px #9dcde522;transform-style:preserve-3d;transition:transform .35s,box-shadow .35s}
+#subjectsGrid .tile:after{content:"";position:absolute;left:20%;right:20%;bottom:-8px;height:18px;border-radius:50%;background:#fff9;filter:blur(8px);z-index:-1}
+#subjectsGrid .tile:hover{transform:translateY(-9px) rotateX(7deg) scale(1.035);box-shadow:0 22px 32px #19476735}
+#subjectsGrid .tile .symbol{font-size:48px;filter:drop-shadow(0 8px 5px #14314c2a);transform:translateZ(20px)}
+#lessons{padding:16px;border-radius:26px;background:linear-gradient(145deg,#e4f6ffed,#fff8e9ed);box-shadow:0 20px 50px #123b5b24}
+.lesson-card{position:relative;overflow:hidden;border:1px solid #fff;border-right:6px solid #d6ad58;border-radius:18px;background:linear-gradient(110deg,#fff,#eaf7ff);box-shadow:0 9px 22px #123b5b17;transition:transform .3s,box-shadow .3s}
+.lesson-card:before{content:"✦";position:absolute;left:16px;top:12px;color:#d8b45d;font-size:22px;opacity:.5}
+.lesson-card:hover{transform:translateX(-5px) translateY(-2px);box-shadow:0 15px 28px #123b5b27}
+#content{padding:14px;border-radius:24px;background:linear-gradient(145deg,#e7f7ff,#fffaf0);box-shadow:0 20px 50px #123b5b24}
+#content .panel{border:1px solid #fff;box-shadow:0 12px 30px #123b5b15}
+#worldSceneFX{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;overflow:hidden;background:radial-gradient(circle at 50% 45%,#fff9,#a8e7ffbb 35%,#0b2546f2 100%);transition:opacity .35s}
+#worldSceneFX.active{opacity:1}
+#worldSceneFX .world-ring{position:absolute;left:50%;top:50%;width:12vmin;height:12vmin;border:2px solid #fff9;border-radius:50%;transform:translate(-50%,-50%) scale(.2);box-shadow:0 0 35px #b6f4ff, inset 0 0 22px #fff;animation:worldPortal 1.15s ease-out forwards}
+#worldSceneFX .world-ring:nth-child(2){animation-delay:.12s}.world-ring:nth-child(3){animation-delay:.24s}
+@keyframes worldPortal{to{transform:translate(-50%,-50%) scale(15);opacity:0}}
+#worldSceneFX .world-caption{position:absolute;left:0;right:0;top:48%;text-align:center;color:white;font-size:clamp(18px,4vw,34px);font-weight:900;text-shadow:0 3px 18px #09223f;opacity:0;animation:captionRise .9s .15s forwards}
+@keyframes captionRise{to{opacity:1;transform:translateY(-10px)}}
+#worldAmbientToggle{position:fixed;left:12px;bottom:14px;z-index:1000;border:1px solid #ffffffa8;border-radius:50px;padding:10px 14px;background:#102c49dd;color:#fff;box-shadow:0 8px 22px #07172c55;font-weight:700;cursor:pointer;backdrop-filter:blur(10px)}
+#worldGuide{position:fixed;right:12px;bottom:14px;z-index:1000;border:1px solid #ffffffa8;border-radius:50px;padding:10px 14px;background:#f3d27c;color:#17334d;box-shadow:0 8px 22px #07172c33;font-weight:800;cursor:pointer}
+#worldGuidePanel{position:fixed;right:12px;bottom:64px;z-index:1001;max-width:min(340px,calc(100vw - 24px));padding:16px;border-radius:18px;background:#102c49ed;color:white;box-shadow:0 16px 40px #07172c66;line-height:1.8;display:none}
+#worldGuidePanel.open{display:block;animation:worldEnter .25s ease-out}
+.world-avatar{position:absolute;right:5%;bottom:8px;width:55px;height:84px;z-index:3;pointer-events:none;filter:drop-shadow(0 6px 4px #15314b33);animation:avatarBob 2.8s ease-in-out infinite}
+.world-avatar .head{position:absolute;top:0;left:13px;width:31px;height:31px;border-radius:50%;background:#f1c49c;border:3px solid #fff;box-shadow:inset -4px -2px 0 #d99d79}
+.world-avatar .hair{position:absolute;top:-3px;left:12px;width:33px;height:16px;border-radius:50% 50% 20% 20%;background:#3c2b26}
+.world-avatar .body{position:absolute;top:30px;left:8px;width:41px;height:42px;border-radius:15px 15px 8px 8px;background:linear-gradient(135deg,#f2b94e,#e87562);border:3px solid #fff}
+.world-avatar .leg{position:absolute;top:68px;left:16px;width:9px;height:17px;border-radius:6px;background:#294b71;box-shadow:17px 0 #294b71}
+@keyframes avatarBob{50%{transform:translateY(-8px) rotate(3deg)}}
+@media(max-width:600px){#home{padding-inline:7px;border-radius:20px}#gradesGrid{gap:10px}.balloon-tile{min-height:170px!important}.balloon-tile strong{font-size:13px}#worldAmbientToggle,#worldGuide{font-size:12px;padding:8px 10px}.world-avatar{transform:scale(.8);transform-origin:bottom right}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+<script id="immersive-world-controller">
 (()=>{
- 'use strict';
- const KEY='madrasati_immersive_settings_v1';
- let settings={sound:true,motion:!window.matchMedia('(prefers-reduced-motion: reduce)').matches};
- try{settings={...settings,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
- let audioCtx=null,lastSound=0;
- function save(){try{localStorage.setItem(KEY,JSON.stringify(settings))}catch(e){}}
- function tone(freq=520,duration=.11,type='sine',volume=.035){if(!settings.sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+duration+.02)}catch(e){}}
- function chord(){tone(523,.14);setTimeout(()=>tone(659,.15),90);setTimeout(()=>tone(784,.22),180)}
- function toast(msg){let el=document.querySelector('.mw-toast');if(!el){el=document.createElement('div');el.className='mw-toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=msg;el.classList.add('show');clearTimeout(el._timer);el._timer=setTimeout(()=>el.classList.remove('show'),1900)}
- function addDock(){if(document.querySelector('.mw-control-dock'))return;const dock=document.createElement('div');dock.className='mw-control-dock';dock.setAttribute('aria-label','إعدادات المؤثرات');dock.innerHTML='<button type="button" id="mwSound" aria-label="تشغيل أو كتم الصوت" title="الصوت">🔊</button><button type="button" id="mwMotion" aria-label="تخفيف الحركة" title="تخفيف الحركة">✨</button>';document.body.appendChild(dock);const s=dock.querySelector('#mwSound'),m=dock.querySelector('#mwMotion');function paint(){s.textContent=settings.sound?'🔊':'🔇';s.setAttribute('aria-pressed',String(settings.sound));m.textContent=settings.motion?'✨':'🪶';m.setAttribute('aria-pressed',String(!settings.motion));document.body.classList.toggle('mw-reduce-motion',!settings.motion)}s.onclick=()=>{settings.sound=!settings.sound;save();paint();if(settings.sound)chord();toast(settings.sound?'تم تشغيل المؤثرات الصوتية':'تم كتم المؤثرات الصوتية')};m.onclick=()=>{settings.motion=!settings.motion;save();paint();toast(settings.motion?'تم تشغيل الحركات':'تم تخفيف الحركات')};paint()}
- function addCanvas(){if(document.querySelector('.mw-particle-canvas')||!settings.motion)return;const c=document.createElement('canvas');c.className='mw-particle-canvas';c.setAttribute('aria-hidden','true');document.body.prepend(c);const x=c.getContext('2d');if(!x)return;let w=0,h=0,dots=[];function resize(){const d=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);dots=Array.from({length:Math.min(55,Math.floor(w/22))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.5,a:Math.random()*.42+.12,v:Math.random()*.18+.04,p:Math.random()*6.28}))}function draw(){if(!document.body.contains(c))return;x.clearRect(0,0,w,h);for(const q of dots){q.y-=q.v;q.p+=.012;if(q.y<-5)q.y=h+5;x.beginPath();x.arc(q.x,q.y,q.r,0,Math.PI*2);x.fillStyle=`rgba(255,255,255,${q.a*(.65+.35*Math.sin(q.p))})`;x.fill()}requestAnimationFrame(draw)}resize();addEventListener('resize',resize,{passive:true});draw()}
- function addButterfly(){if(document.querySelector('.mw-butterfly'))return;const b=document.createElement('div');b.className='mw-butterfly';b.textContent='🦋';b.setAttribute('aria-hidden','true');document.body.appendChild(b)}
- function bindInteractions(){document.addEventListener('click',e=>{const b=e.target.closest('button,.tile,.feature-tile,.lesson-card');if(!b||b.disabled)return;const now=Date.now();if(now-lastSound<65)return;lastSound=now;if(b.id==='mwSound'||b.id==='mwMotion')return;tone(b.classList.contains('lesson-card')?590:480,.075,'sine',.022)},true);document.addEventListener('keydown',e=>{if(e.key==='Escape'){const modal=document.querySelector('.account-modal[aria-hidden="false"]');if(modal&&typeof closeAccountPanel==='function')closeAccountPanel()}})}
- function enhanceLesson(){const title=document.getElementById('contentTitle');if(!title)return;const body=document.getElementById('lessonBody');if(body&&!body.dataset.mwEnhanced){body.dataset.mwEnhanced='1';body.addEventListener('click',e=>{const img=e.target.closest('img');if(!img)return;const src=img.currentSrc||img.src;if(!src)return;const overlay=document.createElement('div');overlay.style.cssText='position:fixed;inset:0;z-index:120;background:#06152ddd;display:grid;place-items:center;padding:18px;cursor:zoom-out';const big=document.createElement('img');big.src=src;big.alt=img.alt||'صورة تعليمية مكبرة';big.style.cssText='max-width:96vw;max-height:92vh;object-fit:contain;border-radius:14px;box-shadow:0 20px 70px #0008';overlay.appendChild(big);overlay.onclick=()=>overlay.remove();document.body.appendChild(overlay)})}}
- function init(){addDock();addCanvas();addButterfly();bindInteractions();const old=window.openLesson;if(typeof old==='function'&&!old.__mwWrapped){const wrapped=function(...args){const r=old.apply(this,args);enhanceLesson();return r};wrapped.__mwWrapped=true;window.openLesson=wrapped}document.addEventListener('visibilitychange',()=>{if(document.hidden&&audioCtx&&audioCtx.state==='running')audioCtx.suspend()});}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+'use strict';
+const $=s=>document.querySelector(s);
+const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+function installWorldChrome(){
+ if(!$('#worldSceneFX')){const fx=make('div');fx.id='worldSceneFX';fx.setAttribute('aria-hidden','true');for(let i=0;i<3;i++)fx.append(make('i','world-ring'));fx.append(make('div','world-caption',''));document.body.append(fx)}
+ if(!$('#worldAmbientToggle')){const b=make('button','', '♫ الصوت المحيطي: متوقف');b.id='worldAmbientToggle';b.type='button';b.setAttribute('aria-pressed','false');document.body.append(b)}
+ if(!$('#worldGuide')){const b=make('button','','دليل الرحلة');b.id='worldGuide';b.type='button';document.body.append(b);const p=make('div');p.id='worldGuidePanel';p.innerHTML='<strong>مرحباً بك في عالم مدرستي التفاعلية!</strong><p>اختر بالون السنة لبدء الرحلة، ثم ادخل إلى سحابة المادة، واختر قطرة الدرس. يمكنك الرجوع في أي وقت من أزرار التنقل.</p><p>الصوت المحيطي اختياري، ويعمل بعد الضغط على زر الصوت. خفّض المؤثرات أو أوقفها إذا كان جهازك بطيئاً.</p>';document.body.append(p)}
+ const home=$('#home');if(home&&!home.querySelector('.world-avatar')){const a=make('div','world-avatar');a.setAttribute('aria-hidden','true');a.append(make('span','hair'),make('span','head'),make('span','body'),make('span','leg'));home.append(a)}
+}
+let audioCtx=null,ambientNodes=[],ambientOn=false;
+function stopAmbient(){ambientNodes.forEach(n=>{try{n.stop?.()}catch(e){}try{n.disconnect?.()}catch(e){}});ambientNodes=[];try{audioCtx?.close()}catch(e){}audioCtx=null;ambientOn=false;const b=$('#worldAmbientToggle');if(b){b.textContent='♫ الصوت المحيطي: متوقف';b.setAttribute('aria-pressed','false')}}
+function startAmbient(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){alert('هذا المتصفح لا يدعم الصوت المحيطي.');return}try{audioCtx=new AC();const master=audioCtx.createGain();master.gain.value=.035;master.connect(audioCtx.destination);[174.61,261.63,349.23].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=[.5,.23,.12][i];o.connect(g);g.connect(master);o.start();ambientNodes.push(o,g)});ambientOn=true;const b=$('#worldAmbientToggle');b.textContent='♫ الصوت المحيطي: يعمل';b.setAttribute('aria-pressed','true')}catch(e){stopAmbient()}}
+function portal(label){const fx=$('#worldSceneFX');if(!fx)return;fx.querySelector('.world-caption').textContent=label;fx.classList.add('active');setTimeout(()=>fx.classList.remove('active'),1250)}
+function bind(){
+ $('#worldAmbientToggle')?.addEventListener('click',()=>ambientOn?stopAmbient():startAmbient());
+ $('#worldGuide')?.addEventListener('click',()=>$('#worldGuidePanel')?.classList.toggle('open'));
+ document.addEventListener('click',e=>{
+  const balloon=e.target.closest('#gradesGrid .balloon-tile');
+  if(balloon&&!balloon.classList.contains('world-launching')){balloon.classList.add('world-launching');const name=balloon.innerText.trim().replace(/\s+/g,' ');portal('انطلاق الرحلة إلى '+name);setTimeout(()=>balloon.classList.remove('world-launching'),1700)}
+  const subject=e.target.closest('#subjectsGrid .tile');if(subject){portal('اكتشاف عالم '+subject.innerText.trim())}
+  const lesson=e.target.closest('#lessonsList .lesson-card');if(lesson){portal('بوابة المعرفة: '+lesson.innerText.trim().slice(0,70))}
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#worldGuidePanel')?.classList.remove('open')});
+}
+function boot(){installWorldChrome();bind();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+window.MadrasatiImmersive={portal,stopAmbient,get ambient(){return ambientOn}};
 })();
-
 </script>
 
-<script id="mw-soft-soundscape">
-(function(){
- if(window.__mwSoundscapeInstalled) return; window.__mwSoundscapeInstalled=true;
- let enabled=true,ctx=null,last=0;
- function tone(freq,duration,volume,type){
-   if(!enabled) return;
-   try{
-     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-     ctx=ctx||new AC();if(ctx.state==="suspended")ctx.resume();
-     const now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
-     osc.type=type||"sine";osc.frequency.setValueAtTime(freq,now);
-     gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume||.035,now+.018);
-     gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
-     osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.03);
-   }catch(e){}
- }
- document.addEventListener("click",function(e){
-   const b=e.target.closest("button,.tile,.feature-tile");if(!b||b.disabled)return;
-   const now=Date.now();if(now-last<75)return;last=now;
-   tone(520,.09,.022,"sine");setTimeout(()=>tone(760,.12,.018,"sine"),45);
- },true);
- window.mwSetSound=function(v){enabled=!!v};
+<style>
+#md4d-launch{position:fixed;z-index:9998;left:14px;bottom:16px;border:1px solid #f6d98b;background:linear-gradient(135deg,#173b62,#6b3fa0);color:white;border-radius:999px;padding:13px 18px;font:700 15px system-ui;box-shadow:0 8px 28px #0005;cursor:pointer}#md4d{position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse at 50% 10%,#7dc8ef,#16345c 72%);display:none;color:white;font-family:system-ui,sans-serif}#md4d.open{display:block}#md4d canvas{width:100%;height:100%;display:block;touch-action:pan-y}#md4d-hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:14px}#md4d-hud>*{pointer-events:auto}#md4d-top{display:flex;align-items:center;justify-content:space-between;gap:8px}#md4d-title{font-weight:900;font-size:clamp(18px,3vw,28px);text-shadow:0 2px 8px #123}#md4d-close,#md4d-back{border:1px solid #ffffff66;background:#102b4dcc;color:white;border-radius:16px;padding:10px 14px;font-weight:700}#md4d-help{align-self:center;background:#102b4dbb;border:1px solid #ffffff55;border-radius:20px;padding:10px 16px;text-align:center;max-width:560px;backdrop-filter:blur(8px);font-weight:700}#md4d-choices{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-height:28vh;overflow:auto}#md4d-choices button{background:#fff1;color:white;border:1px solid #ffffff88;border-radius:14px;padding:10px 14px;font-weight:800;backdrop-filter:blur(8px)}#md4d-choices button:active{transform:scale(.96)}@media(prefers-reduced-motion:reduce){#md4d *{animation:none!important}}
+</style>
+<button id="md4d-launch" type="button">✦ ادخل العالم ثلاثي الأبعاد</button>
+<section id="md4d" aria-label="العالم التعليمي ثلاثي الأبعاد"><div id="md4d-hud"><div id="md4d-top"><div id="md4d-title">عالم مدرستي التفاعلية</div><button id="md4d-close">✕ خروج</button></div><div id="md4d-help">المس أحد البالونات لاختيار مستواك، واسحب الشاشة لتغيير زاوية الرؤية</div><div id="md4d-choices"><button id="md4d-home">المستويات</button><button id="md4d-sound">♫ الصوت</button></div></div></section>
+<script type="module">
+const root=document.querySelector('#md4d'),launch=document.querySelector('#md4d-launch'),help=document.querySelector('#md4d-help'),title=document.querySelector('#md4d-title'),choices=document.querySelector('#md4d-choices');let THREE,renderer,scene,camera,raf,objects=[],mode='levels',audio=null;
+const levels=['السنة الأولى','السنة الثانية','السنة الثالثة','السنة الرابعة','السنة الخامسة','السنة السادسة'];const subjects=[['اللغة العربية','📚'],['الرياضيات','➗'],['الإيقاظ العلمي','🌱'],['Français','🇫🇷'],['English','🔤'],['التاريخ','🏛️'],['الجغرافيا','🌍'],['التربية الإسلامية','☾']];
+function labelSprite(text,color='#fff'){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='rgba(10,30,60,.72)';x.roundRect(8,8,496,112,28);x.fill();x.strokeStyle='rgba(255,255,255,.7)';x.lineWidth=3;x.stroke();x.fillStyle=color;x.font='bold 42px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(text,256,64);const t=new THREE.CanvasTexture(c);const m=new THREE.SpriteMaterial({map:t,transparent:true});const s=new THREE.Sprite(m);s.scale.set(4.6,1.15,1);return s}
+function clearWorld(){objects.forEach(o=>{scene.remove(o);o.traverse?.(v=>{v.geometry?.dispose?.();if(v.material){v.material.map?.dispose?.();v.material.dispose?.()}})});objects=[]}
+function add(o,click){scene.add(o);objects.push(o);if(click)o.userData.action=click;return o}
+function sphere(x,y,z,r,color,click){const m=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),new THREE.MeshPhysicalMaterial({color,roughness:.25,metalness:.04,clearcoat:1}));m.position.set(x,y,z);add(m,click);return m}
+function buildSky(){scene.background=new THREE.Color('#72bce9');scene.fog=new THREE.Fog('#72bce9',20,55);const hemi=new THREE.HemisphereLight(0xdaf4ff,0x385070,2.1);add(hemi);const sun=new THREE.DirectionalLight(0xffedcf,3);sun.position.set(-7,12,8);add(sun);const floor=new THREE.Mesh(new THREE.SphereGeometry(45,32,20),new THREE.MeshBasicMaterial({color:'#4388a5',side:THREE.BackSide}));floor.position.y=-7;add(floor);for(let i=0;i<100;i++){const p=sphere((Math.random()-.5)*38,Math.random()*15-4,-Math.random()*28-4,.035+Math.random()*.04,0xe8fbff);p.material.emissive=new THREE.Color('#9de8ff');p.material.emissiveIntensity=.6}}
+function balloon(x,y,z,color,name,index){const group=new THREE.Group();const body=new THREE.Mesh(new THREE.SphereGeometry(.9,32,24),new THREE.MeshPhysicalMaterial({color,roughness:.22,clearcoat:1,metalness:.05}));body.scale.set(.78,1.12,.72);group.add(body);const knot=new THREE.Mesh(new THREE.ConeGeometry(.13,.25,12),new THREE.MeshStandardMaterial({color}));knot.position.y=-1.05;knot.rotation.x=Math.PI;group.add(knot);const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,-1.1,0),new THREE.Vector3(.25,-1.9,0),new THREE.Vector3(0,-2.7,0));group.add(new THREE.Mesh(new THREE.TubeGeometry(curve,16,.012,6,false),new THREE.MeshBasicMaterial({color:0xffffff})));const tag=labelSprite(name);tag.position.y=-1.75;tag.scale.set(3.5,.85,1);group.add(tag);group.position.set(x,y,z);group.userData.action=()=>chooseLevel(index);add(group);return group}
+function cloud(x,y,z,name,idx){const g=new THREE.Group();const mat=new THREE.MeshPhysicalMaterial({color:0xf8fdff,roughness:.4,clearcoat:.7});[[-.65,0,0],[0,.2,0],[.65,0,0],[0,-.05,.35]].forEach(([a,b,c])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.72,24,18),mat);m.position.set(a,b,c);m.scale.set(1.15,.72,.75);g.add(m)});const tag=labelSprite(name);tag.position.y=-.95;tag.scale.set(3.7,.9,1);g.add(tag);g.position.set(x,y,z);g.userData.action=()=>chooseSubject(idx);add(g);return g}
+function showLevels(){mode='levels';clearWorld();buildSky();title.textContent='اختر بالون مستواك';help.textContent='المس أحد البالونات لتبدأ رحلة الطيران إلى مستواك الدراسي';levels.forEach((n,i)=>balloon((i%3-1)*4.2,2.5-Math.floor(i/3)*4,-7-(i%2)*1,[0xff526c,0xffc34e,0x4ecb9a,0x7b8cff,0xc17bff,0x48c7e8][i],n,i));choices.innerHTML='<button id="md4d-home">المستويات</button><button id="md4d-sound">♫ الصوت</button>';bindHud()}
+function chooseLevel(i){title.textContent=levels[i];help.textContent='أحسنت! وصلت إلى عالم '+levels[i]+'، اختر سحابة المادة';portalMotion();showSubjects(i)}
+function showSubjects(level){mode='subjects';clearWorld();buildSky();subjects.forEach((s,i)=>cloud((i%4-1.5)*4.1,2.2-Math.floor(i/4)*4,-7-(i%3),s[0],i));choices.innerHTML='<button id="md4d-home">↶ المستويات</button>';bindHud();}
+function chooseSubject(i){const s=subjects[i][0];mode='lessons';clearWorld();buildSky();title.textContent=s;help.textContent='ممر قطرات المعرفة: اختر إحدى بوابات الدروس';for(let j=0;j<6;j++){const g=new THREE.Group();const drop=new THREE.Mesh(new THREE.SphereGeometry(.72,32,24),new THREE.MeshPhysicalMaterial({color:0x7ce8ff,emissive:0x168bb5,emissiveIntensity:.7,transparent:true,opacity:.88,roughness:.12,metalness:.2}));drop.scale.y=1.35;g.add(drop);const halo=new THREE.Mesh(new THREE.TorusGeometry(.95,.035,8,48),new THREE.MeshBasicMaterial({color:0xc8fbff}));halo.rotation.x=Math.PI/2;g.add(halo);const sp=labelSprite('الدرس '+(j+1));sp.position.y=-1.65;g.add(sp);g.position.set((j-2.5)*2.3,Math.sin(j)*.7,-8);g.userData.action=()=>openLesson(i,j);add(g)}choices.innerHTML='<button id="md4d-home">↶ المستويات</button>';bindHud()}
+function openLesson(si,li){title.textContent='بوابة المعرفة';help.textContent='لقد فتحت بوابة الدرس '+(li+1)+' في '+subjects[si][0]+'! يمكنك متابعة محتوى الدرس داخل التطبيق.';portalMotion();setTimeout(()=>{const candidates=[...document.querySelectorAll('#subjectsGrid .tile')];const target=candidates.find(e=>e.innerText.includes(subjects[si][0]));if(target)target.click();},850)}
+function portalMotion(){camera.position.z=12;}
+function bindHud(){document.querySelector('#md4d-home')?.addEventListener('click',showLevels);document.querySelector('#md4d-sound')?.addEventListener('click',toggleAudio)}
+function toggleAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!audio){audio=new AC();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=196;g.gain.value=.018;o.connect(g);g.connect(audio.destination);o.start();audio._o=o;audio._g=g}else if(audio._g.gain.value>0){audio._g.gain.value=0}else audio._g.gain.value=.018}catch(e){help.textContent='الصوت غير متاح في هذا المتصفح'}}
+let ray,ptr,down=false,lastX=0,rot=0;function animate(){raf=requestAnimationFrame(animate);const t=performance.now()*.001;objects.forEach((o,i)=>{if(o.isGroup||o.isMesh){if(o.userData.action){o.position.y+=Math.sin(t*1.1+i)*.0009;o.rotation.y=Math.sin(t*.25+i)*.05}}});if(scene)renderer.render(scene,camera)}
+function pointer(e){const r=renderer.domElement.getBoundingClientRect();ptr.x=(e.clientX-r.left)/r.width*2-1;ptr.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(ptr,camera);const hits=ray.intersectObjects(objects,true);const hit=hits.find(h=>{let o=h.object;while(o){if(o.userData.action)return true;o=o.parent}return false});if(hit){let o=hit.object;while(o&&!o.userData.action)o=o.parent;o?.userData.action?.()}}
+async function enter(){root.classList.add('open');launch.style.display='none';try{if(!THREE){THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}if(!renderer){scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,100);camera.position.set(0,0,12);renderer=new THREE.WebGLRenderer({antialias:innerWidth>600,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;root.prepend(renderer.domElement);ray=new THREE.Raycaster();ptr=new THREE.Vector2();renderer.domElement.addEventListener('click',pointer);renderer.domElement.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX});renderer.domElement.addEventListener('pointermove',e=>{if(down){camera.position.x=Math.max(-4,Math.min(4,camera.position.x+(lastX-e.clientX)*.008));lastX=e.clientX}});renderer.domElement.addEventListener('pointerup',()=>down=false);addEventListener('resize',()=>{if(camera&&renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}})}showLevels();animate()}catch(err){help.textContent='تعذر تحميل محرك 3D. تحقق من اتصال الإنترنت ثم أعد المحاولة. يمكنك إغلاق المشهد والعودة إلى التطبيق.';console.error(err)}}
+launch.addEventListener('click',enter);document.querySelector('#md4d-close').addEventListener('click',()=>{root.classList.remove('open');launch.style.display='block';cancelAnimationFrame(raf)});
+</script>
+
+
+<style>
+/* Immersive learning journey and readable lesson chapters */
+#md-flight{position:fixed;inset:0;z-index:12000;display:none;overflow:hidden;color:#fff;background:linear-gradient(#64c6f2 0%,#b9e7fa 48%,#fff 100%);font-family:system-ui,sans-serif}
+#md-flight.active{display:block;animation:flightSky 4.2s ease-in-out both}
+#md-flight .flight-sun{position:absolute;width:100px;height:100px;border-radius:50%;background:#fff4b1;box-shadow:0 0 80px 35px #fff8a8;top:12%;right:16%}
+#md-flight .flight-cloud{position:absolute;width:240px;height:75px;background:#fff;border-radius:70px;filter:drop-shadow(0 10px 12px #4d94b655);animation:cloudPass 4s linear infinite}
+#md-flight .flight-cloud:before,#md-flight .flight-cloud:after{content:'';position:absolute;background:#fff;border-radius:50%}#md-flight .flight-cloud:before{width:100px;height:100px;top:-48px;left:38px}#md-flight .flight-cloud:after{width:130px;height:120px;top:-65px;right:25px}
+#md-flight .plane{position:absolute;left:-30%;top:46%;font-size:clamp(70px,15vw,150px);filter:drop-shadow(0 14px 12px #16476a66);animation:planeTrip 4s cubic-bezier(.25,.6,.3,1) forwards}
+#md-flight .flight-caption{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#123c5b;font-size:clamp(22px,4vw,38px);font-weight:900;text-shadow:0 2px #fff}
+@keyframes planeTrip{0%{transform:translate(0,80px) rotate(-9deg) scale(.65)}55%{transform:translate(65vw,-65px) rotate(-2deg) scale(1.12)}100%{transform:translate(135vw,30px) rotate(6deg) scale(.8)}}
+@keyframes cloudPass{from{transform:translateX(110vw)}to{transform:translateX(-300px)}}@keyframes flightSky{0%{filter:brightness(.7)}30%{filter:brightness(1.1)}100%{filter:brightness(1)}}
+.lesson-reader{margin:14px 0;padding:16px;border-radius:18px;background:linear-gradient(150deg,#fff,#f2f8ff);border:1px solid #c9dced;box-shadow:0 8px 25px #173a5812}.lesson-reader-page{min-height:220px;line-height:2;font-size:1.06rem}.lesson-reader-page h2,.lesson-reader-page h3{color:#245a86}.lesson-reader-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #d5e2ee}.lesson-reader-controls button{border:0;border-radius:12px;padding:10px 16px;background:#245b86;color:white;font-weight:800}.lesson-reader-controls button:disabled{opacity:.35}.lesson-reader-count{font-weight:800;color:#285575}
+@media(prefers-reduced-motion:reduce){#md-flight.active,#md-flight .plane,#md-flight .flight-cloud{animation:none!important}}
+</style>
+<div id="md-flight" aria-hidden="true"><div class="flight-sun"></div><div class="flight-cloud" style="top:28%;animation-delay:-1s"></div><div class="flight-cloud" style="top:65%;animation-delay:-2.4s;transform:scale(.7)"></div><div class="plane">✈️</div><div class="flight-caption" id="md-flight-caption">نحلّق لاكتشاف تونس</div></div>
+<script>
+(()=>{
+ const flight=document.getElementById('md-flight');let flightBusy=false;
+ const originalCity=window.openJourneyCity;
+ if(typeof originalCity==='function')window.openJourneyCity=function(i){
+  if(flightBusy){return;} flightBusy=true;
+  const city=(window.JOURNEY_CITIES&&window.JOURNEY_CITIES[i])||null;
+  document.getElementById('md-flight-caption').textContent=city?`رحلتنا الجوية إلى ${city.name} — ولاية ${city.gov}`:'نحلّق لاكتشاف تونس';
+  flight.classList.remove('active');void flight.offsetWidth;flight.classList.add('active');flight.setAttribute('aria-hidden','false');
+  window.setTimeout(()=>{flight.classList.remove('active');flight.setAttribute('aria-hidden','true');flightBusy=false;originalCity.call(this,i);},3900);
+ };
+ // Convert each lesson's authored sections into a paged reader; original text is preserved verbatim.
+ const originalOpen=window.openLesson;
+ if(typeof originalOpen==='function')window.openLesson=function(index){
+  originalOpen.call(this,index);
+  const body=document.getElementById('lessonBody');if(!body)return;
+  const nodes=Array.from(body.childNodes).filter(n=>n.nodeType===1||n.nodeType===3&&n.textContent.trim());
+  if(nodes.length<2)return;
+  const groups=[];let group=[];
+  nodes.forEach((node,i)=>{group.push(node);if(group.length>=3||i===nodes.length-1){groups.push(group);group=[];}});
+  if(groups.length<2)return;
+  const reader=document.createElement('section');reader.className='lesson-reader';reader.setAttribute('aria-label','صفحات الدرس');
+  const page=document.createElement('div');page.className='lesson-reader-page';
+  const controls=document.createElement('div');controls.className='lesson-reader-controls';
+  const prev=document.createElement('button');prev.type='button';prev.textContent='← الصفحة السابقة';
+  const count=document.createElement('span');count.className='lesson-reader-count';
+  const next=document.createElement('button');next.type='button';next.textContent='الصفحة التالية ←';
+  controls.append(prev,count,next);reader.append(page,controls);body.replaceChildren(reader);
+  let at=0;function paint(){page.replaceChildren(...groups[at].map(n=>n.cloneNode(true)));count.textContent=`الصفحة ${at+1} من ${groups.length}`;prev.disabled=at===0;next.disabled=at===groups.length-1;}
+  prev.addEventListener('click',()=>{if(at){at--;paint();page.scrollIntoView({behavior:'smooth',block:'start'});}});
+  next.addEventListener('click',()=>{if(at<groups.length-1){at++;paint();page.scrollIntoView({behavior:'smooth',block:'start'});}});paint();
+ };
 })();
 </script>
 
