@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدرستي التفاعلية - المربي مروان سعنون</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#19364c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مدرستي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#edf5ff,#f9f4e9);color:#19344b}
+header{background:linear-gradient(135deg,#101b31,#263d5d);color:#fff;padding:20px 12px;text-align:center;border-bottom:5px solid #d6ae55;box-shadow:0 4px 15px #0003}
+header h1{margin:0;font-size:25px;color:#f6d889}
+header p{margin:9px 0 0;font-size:14px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;background:#fff;box-shadow:0 3px 10px #0001}
+nav button,.back-btn{border:0;border-radius:10px;padding:10px 15px;background:#243c5b;color:white;font-size:14px;cursor:pointer}
+nav button:hover,.back-btn:hover{background:#c99d3d}
+main{max-width:1100px;margin:auto;padding:16px}
+.screen{display:none}
+.screen.active{display:block}
+.heading{text-align:center;color:#203d60;margin:12px 0 22px;font-size:23px}
+.subheading{text-align:center;color:#8b6725;margin:8px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin:18px 0 25px}
+.feature-tile{border:1px solid #d6ae55;border-radius:18px;padding:16px 10px;min-height:118px;background:linear-gradient(145deg,#fffdf7,#f5e8c9);box-shadow:0 5px 13px #172b4618;text-align:center;cursor:pointer;color:#243e5e;transition:.2s}
+.feature-tile:hover{transform:translateY(-3px);box-shadow:0 8px 18px #172b4630}
+.feature-tile .symbol{display:block;font-size:38px;margin-bottom:8px}
+.feature-tile strong{font-size:15px}
+.feature-entry{display:block;width:100%;text-align:right;border:1px solid #e2d5b7;border-right:5px solid #c99d3d;border-radius:13px;padding:14px;margin:10px 0;background:#fff;color:#243e5e;cursor:pointer;font:inherit}
+.feature-entry:hover{background:#fff8e8}
+.feature-entry small{display:block;color:#718094;margin-top:5px}
+.tile{font:inherit;color:inherit;width:100%;border:1px solid #e2d5b7;border-radius:18px;padding:18px 10px;background:linear-gradient(145deg,#fff,#f7f0df);box-shadow:0 5px 13px #172b4618;text-align:center;cursor:pointer;transition:.2s;min-height:125px}
+.tile:hover{transform:translateY(-4px);box-shadow:0 8px 18px #172b4630}
+.tile .symbol{font-size:40px;display:block;margin-bottom:10px}
+.tile strong{font-size:16px;color:#243e5e}
+.grade-1{background:linear-gradient(145deg,#fff0fa,#fff)}
+.grade-2{background:linear-gradient(145deg,#f0efff,#fff)}
+.grade-5{background:linear-gradient(145deg,#fff6d8,#fff)}
+.subject-math{border-bottom:5px solid #e5a52d}
+.subject-science{border-bottom:5px solid #27a7a0}
+.subject-reading{border-bottom:5px solid #438bd3}
+.subject-writing{border-bottom:5px solid #d77ca8}
+.subject-language{border-bottom:5px solid #9870cf}
+.subject-history{border-bottom:5px solid #c47d3d}
+.subject-geography{border-bottom:5px solid #53a66c}
+.subject-civic{border-bottom:5px solid #e07a65}
+.subject-islamic{border-bottom:5px solid #299c79}
+.subject-french{border-bottom:5px solid #647cc9}
+.subject-english{border-bottom:5px solid #d36b73}
+.subject-technology{border-bottom:5px solid #4c9a9a}
+.subject-music{border-bottom:5px solid #b47bc4}
+.subject-art{border-bottom:5px solid #d58b62}
+.panel{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 4px 15px #00000012;line-height:1.9}
+.panel h3{color:#9b742c;margin-top:0}
+.lesson-card{background:#fff;padding:16px;border-radius:14px;margin:12px 0;border-right:5px solid #d3a74e;box-shadow:0 3px 10px #0001;cursor:pointer}
+.lesson-card:hover{background:#fff9e9}
+.lesson-card strong{color:#254563}
+.lesson-content{line-height:2;font-size:17px}
+.lesson-content h3{color:#a2752d}
+.lesson-content table{width:100%;border-collapse:collapse;margin:15px 0;text-align:center}
+.lesson-content td,.lesson-content th{border:1px solid #b9c9d7;padding:9px}
+.lesson-content th{background:#e8eff7}
+.quiz-question{background:#f2f7fc;border-radius:13px;padding:15px;margin:16px 0}
+.answer{display:block;width:100%;text-align:right;margin:8px 0;padding:12px;border:1px solid #cbd8e4;border-radius:10px;background:white;cursor:pointer;font-size:15px}
+.answer.correct{background:#d8f5df;border-color:#209a43;color:#12652a}
+.answer.wrong{background:#ffe0e0;border-color:#d33;color:#a00}
+.feedback{font-weight:bold;margin-top:8px}
+.action-btn{background:#c99d3d;color:#172b43;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px}
+.action-btn:hover{background:#e2bd69}
+footer{margin-top:35px;background:#172a43;color:#f5d990;text-align:center;padding:18px}
+.small-note{font-size:13px;color:#66798b;text-align:center}
+.activity-box{background:linear-gradient(145deg,#f0fbfa,#fff);border:2px solid #b8e2dc;border-radius:16px;padding:16px;margin:18px 0}
+.activity-box h3{color:#167d75}
+.activity-item,.activity-choice{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #b9d5d3;border-radius:11px;background:#fff;text-align:center;font-size:16px;cursor:pointer;color:#19344b}
+.activity-item:hover,.activity-choice:hover{background:#e5f7f4}
+.activity-item.selected{background:#d8f2ed;border:2px solid #159688}
+.activity-item.done{background:#d8f5df;border:2px solid #209a43}
+.activity-item.error{background:#ffe0e0;border:2px solid #d33}
+.activity-feedback{padding:10px;margin-top:10px;font-weight:bold;border-radius:10px;min-height:35px}
+.activity-group{background:#fff;border:2px dashed #a9c8d4;border-radius:12px;padding:12px;margin:10px 0}
+.activity-group h4{margin:3px 0 10px;color:#315b79}
+.activity-select{width:100%;padding:12px;border:1px solid #b9c9d7;border-radius:10px;font-size:15px;background:#fff}
+.activity-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:10px 0}
+.activity-pair span{background:#fff;padding:10px;border-radius:9px;border:1px solid #d4e0e8}
+.activity-order{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.activity-order button{padding:10px;border:1px solid #cbd8e4;border-radius:9px;background:#fff;cursor:pointer}
+.category-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 18px}
+.category-tab{border:1px solid #c8ad70;border-radius:20px;padding:9px 15px;background:#fff;color:#29435e;cursor:pointer;font-size:14px}
+.category-tab.active{background:#243c5b;color:#fff;border-color:#243c5b}
+.video-box{background:#f4f7fb;border:2px solid #d6ae55;border-radius:16px;padding:15px;margin:15px 0;text-align:center}
+.video-box video{display:block;width:100%;max-width:900px;margin:15px auto;border-radius:12px;background:#000}
+.video-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin:18px 0}
+.video-card{background:#fff;border:1px solid #dfd1ad;border-right:5px solid #c99d3d;border-radius:14px;padding:14px;box-shadow:0 3px 10px #0001}
+.video-card h3{margin:0 0 8px;color:#243e5e;font-size:17px}
+.video-card p{margin:6px 0;color:#65778a;font-size:13px;line-height:1.7}
+.video-card button,.video-card a{display:inline-block;margin:5px 3px;padding:9px 12px;border:0;border-radius:9px;background:#243c5b;color:#fff;text-decoration:none;font:inherit;cursor:pointer}
+.video-card .offline-note{color:#8a6422;font-weight:bold}
+.video-player-panel{background:#fff;border:2px solid #d6ae55;border-radius:16px;padding:14px;margin:15px 0}
+.video-player-panel video{width:100%;max-height:65vh;background:#000;border-radius:12px}
+.video-source{font-size:12px;color:#65778a}
+
+/* فضاء الألعاب التعليمية */
+.games-screen{background:linear-gradient(145deg,#f7fbff,#fff9e9);border:1px solid #e7d6ad;border-radius:20px;padding:14px;margin:12px 0}
+.game-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#203a59;color:#fff;border-radius:14px;padding:12px;margin:12px 0}
+.game-toolbar label{font-weight:bold}.game-toolbar select{padding:10px;border-radius:9px;border:1px solid #d6ae55;background:#fff;color:#19344b;min-width:150px;font:inherit}
+.game-catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:16px 0}
+.game-card{border:2px solid #e2d2aa;border-radius:17px;padding:15px 10px;background:linear-gradient(145deg,#fff,#f7f0df);min-height:145px;text-align:center;cursor:pointer;color:#203a59;font:inherit;box-shadow:0 4px 12px #172b4612;transition:.2s}
+.game-card:hover{transform:translateY(-4px);border-color:#c99d3d;box-shadow:0 8px 18px #172b4625}
+.game-card .game-emoji{display:block;font-size:38px;margin-bottom:8px}.game-card strong{display:block;font-size:16px}.game-card small{display:block;color:#68798a;margin-top:7px;line-height:1.6}
+.game-arena{background:#fff;border:2px solid #d9bd7c;border-radius:18px;padding:16px;margin:15px 0;box-shadow:0 5px 16px #172b4610;min-height:220px}
+.game-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-around;margin:10px 0}.game-stat{background:#f2f6fa;border-radius:12px;padding:8px 13px;text-align:center;min-width:85px}.game-stat b{display:block;color:#9a7027;font-size:20px}
+.game-prompt{text-align:center;font-size:19px;font-weight:bold;color:#243e5e;line-height:1.8;margin:15px 0}
+.game-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px;margin:14px 0}
+.game-choice{border:2px solid #d6dfeb;background:#f8fbff;border-radius:13px;padding:13px 9px;font:inherit;font-size:16px;cursor:pointer;color:#203a59;min-height:55px}
+.game-choice:hover{background:#fff5d9;border-color:#c99d3d}.game-choice.good{background:#dcf5df;border-color:#23944a}.game-choice.bad{background:#ffe3e3;border-color:#cf4444}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:600px;margin:15px auto}
+.memory-card{min-height:78px;border:2px solid #c9b47e;border-radius:12px;background:linear-gradient(145deg,#243e5e,#172b43);color:#fff;font-size:23px;cursor:pointer;padding:8px;overflow-wrap:anywhere}
+.memory-card.open,.memory-card.matched{background:#fff8e7;color:#203a59;border-color:#c99d3d;font-size:16px;font-weight:bold}.memory-card.matched{background:#def5e4;border-color:#26934b}
+.game-feedback{min-height:34px;text-align:center;font-weight:bold;padding:9px;border-radius:10px;margin:10px 0;color:#31536c}
+.game-progress{height:10px;background:#e9eef4;border-radius:20px;overflow:hidden;margin:10px 0}.game-progress span{display:block;height:100%;background:linear-gradient(90deg,#d5a43e,#f0d27c);width:0;transition:width .25s}
+.game-end{text-align:center;padding:18px;background:#fff8e7;border-radius:14px;border:1px dashed #c99d3d}.game-end .big-star{font-size:46px}
+@media(max-width:430px){.memory-grid{gap:6px}.memory-card{min-height:65px;font-size:19px;padding:5px}.game-arena{padding:11px}.game-toolbar select{width:100%}}
+
+/* بالونات المستويات المتحركة */
+#gradesGrid{align-items:start;gap:22px;padding:12px 4px 26px}
+.balloon-tile{background:transparent!important;border:0!important;box-shadow:none!important;min-height:190px!important;padding:4px!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:visible}
+.balloon-tile:hover{transform:translateY(-3px)!important}
+.balloon{--balloon:#ef7890;position:relative;width:104px;height:126px;border-radius:52% 48% 48% 52% / 48% 48% 52% 52%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:37px;text-shadow:0 2px 3px #0003;background:radial-gradient(circle at 30% 24%,#ffffffa8 0 7%,transparent 24%),linear-gradient(135deg,color-mix(in srgb,var(--balloon),white 20%),var(--balloon) 65%,color-mix(in srgb,var(--balloon),black 14%));box-shadow:inset -8px -10px 16px #0002,0 9px 16px #20364b24;animation:balloonFloat 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.balloon:before{content:"";position:absolute;bottom:-7px;left:calc(50% - 6px);width:12px;height:12px;background:var(--balloon);clip-path:polygon(0 0,100% 0,50% 100%)}
+.balloon:after{content:"";position:absolute;top:100%;left:50%;height:49px;border-left:1.5px solid #8796a5;transform:rotate(3deg);transform-origin:top}
+.balloon-tile:nth-child(6n+1) .balloon{--balloon:#ec6684;animation-delay:-.4s}
+.balloon-tile:nth-child(6n+2) .balloon{--balloon:#6d9fe8;animation-delay:-1.1s}
+.balloon-tile:nth-child(6n+3) .balloon{--balloon:#36b9a4;animation-delay:-1.8s}
+.balloon-tile:nth-child(6n+4) .balloon{--balloon:#a77ad9;animation-delay:-.8s}
+.balloon-tile:nth-child(6n+5) .balloon{--balloon:#e9a63c;animation-delay:-1.5s}
+.balloon-tile:nth-child(6n+6) .balloon{--balloon:#5db8d5;animation-delay:-2.2s}
+.balloon-tile strong{display:block;margin-top:43px;color:#243e5e;background:#ffffffdf;border:1px solid #e4d5b5;border-radius:22px;padding:7px 13px;box-shadow:0 3px 9px #172b4615}
+.balloon-tile.is-held .balloon{animation-play-state:paused;transform:translateY(0) rotate(0)}
+.balloon-tile.is-held .balloon:after{transform:rotate(0)}
+@keyframes balloonFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+.quiz-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff8e8;border:1px solid #e1c77f;border-radius:13px;padding:10px 14px;margin:12px 0;color:#5d4920;font-weight:bold}
+.quiz-timer strong{font-size:22px;font-variant-numeric:tabular-nums}
+.quiz-timer.urgent{background:#fff0f0;border-color:#e39a9a;color:#a32b2b}
+.activity-timer{display:flex;justify-content:space-between;align-items:center;background:#fff8e8;border:1px solid #e1c77f;border-radius:12px;padding:9px 13px;margin:10px 0;font-weight:bold;color:#604b20}
+.activity-timer strong{font-size:21px;font-variant-numeric:tabular-nums}
+.quiz-metric b{font-size:22px}
+@media(max-width:500px){.balloon{width:88px;height:108px;font-size:32px}.balloon-tile{min-height:170px!important}.balloon-tile strong{margin-top:38px;font-size:13px}.quiz-timer{font-size:13px}}
+
+@media(max-width:500px){
+header h1{font-size:20px}
+.heading{font-size:20px}
+.tile{min-height:110px;padding:13px 7px}
+.tile .symbol{font-size:34px}
+.activity-pair{grid-template-columns:1fr}
+}
+
+/* تحسين بصري شامل للصفحات والتمارين */
+:root{--navy:#172d49;--gold:#c99d3d;--ink:#243e5e;--soft:#f4f7fb;--green:#198447;--red:#c83b3b}
+body{background:radial-gradient(circle at top right,#fff 0,#edf4fb 42%,#f8f1df 100%);background-attachment:fixed}
+header{position:relative;overflow:hidden;background:linear-gradient(125deg,#101b31 0%,#243f62 62%,#345778 100%);padding:25px 14px 22px}
+header:after{content:"✦";position:absolute;left:7%;top:4px;font-size:76px;color:#f5d889;opacity:.12;pointer-events:none}
+nav{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid #e6dfce}
+nav button,.back-btn,.action-btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);box-shadow:0 5px 13px #172b4622}
+.heading{position:relative;padding-bottom:12px;font-weight:800}
+.heading:after{content:"";display:block;width:76px;height:4px;border-radius:8px;background:linear-gradient(90deg,#d7b45e,#f0dda7);margin:10px auto 0}
+.tile,.feature-tile,.lesson-card,.panel,.games-screen{border:1px solid #e6dfd0;box-shadow:0 7px 22px #1a345012}
+.tile,.feature-tile{position:relative;overflow:hidden}
+.tile:focus-visible,.feature-tile:focus-visible,.lesson-card:focus-visible,.answer:focus-visible{outline:3px solid #d6ae55;outline-offset:3px}
+.tile:hover,.feature-tile:hover,.lesson-card:hover{transform:translateY(-3px);box-shadow:0 11px 25px #172b4620}
+.panel{border-radius:20px;padding:clamp(14px,3vw,24px)}
+.lesson-card{transition:.2s;border-radius:16px;border-right-width:6px}
+.lesson-card p{color:#718094;margin-bottom:0;line-height:1.8}
+#contentTitle{background:linear-gradient(120deg,#fff,#fff8e7);border:1px solid #ead9ad;border-radius:16px;padding:14px;box-shadow:0 5px 16px #172b4610}
+.quiz-question{background:linear-gradient(145deg,#f8fbff,#edf4fb);border:1px solid #dce6f0;border-radius:17px;padding:16px;margin:16px 0;box-shadow:0 3px 10px #1b34500b}
+.quiz-question>strong{display:block;color:#233e5c;font-size:17px;line-height:1.8;margin-bottom:9px}
+.answer{transition:background .18s,border-color .18s,transform .18s;min-height:48px;line-height:1.7}
+.answer:hover:not(:disabled){background:#fff8e8;border-color:#c99d3d;transform:translateX(-2px)}
+.answer.correct{background:#d9f5e2!important;border:2px solid #209a4b!important;color:#12652d!important;font-weight:800}
+.answer.wrong{background:#ffe3e3!important;border:2px solid #d33!important;color:#a00!important}
+.answer:disabled{cursor:default;opacity:1}
+.feedback{min-height:30px;padding:7px 10px;border-radius:10px;line-height:1.7}
+.quiz-dashboard{background:linear-gradient(120deg,#203a59,#315779);color:#fff;border-radius:18px;padding:15px;margin:14px 0 18px;box-shadow:0 7px 18px #172b4620}
+.quiz-dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.quiz-metric{background:#ffffff17;border:1px solid #ffffff25;border-radius:12px;padding:10px 5px}
+.quiz-metric b{display:block;font-size:23px;color:#f7d98c;margin-top:4px}
+.quiz-progress{height:10px;background:#ffffff35;border-radius:20px;overflow:hidden;margin-top:12px}
+.quiz-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0d27c,#fff0bd);transition:width .25s}
+.quiz-result{background:linear-gradient(145deg,#fff9e8,#fff);border:2px solid #d8b65f;border-radius:18px;padding:18px;margin:18px 0;text-align:center;box-shadow:0 7px 20px #172b4612}
+.quiz-result .result-score{font-size:34px;font-weight:900;color:#203d60;margin:8px 0}
+.quiz-result .result-stars{font-size:28px;letter-spacing:4px;margin:6px}
+.quiz-result .result-track{height:12px;background:#e9edf2;border-radius:20px;overflow:hidden;margin:12px 0}
+.quiz-result .result-track span{display:block;height:100%;background:linear-gradient(90deg,#c99d3d,#f1d98e);width:0}
+.quiz-result p{margin:6px 0;color:#52667b}
+.activity-box{box-shadow:0 6px 18px #1a345010}
+@media(max-width:500px){.quiz-dashboard-grid{gap:5px}.quiz-metric{font-size:12px;padding:8px 3px}.quiz-metric b{font-size:20px}.quiz-question{padding:12px}.answer{font-size:14px}}
+/* تأكيد ظهور البالونات وخيوطها فوق حدود البطاقات */
+#gradesGrid .balloon-tile{overflow:visible!important;min-height:220px!important}
+#gradesGrid .balloon-tile .balloon{overflow:visible}
+#gradesGrid .balloon-tile strong{margin-top:43px}
+.quiz-dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.activity-timer.urgent{background:#fff0f0;border-color:#e39a9a;color:#a32b2b}
+@media(max-width:500px){.quiz-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#gradesGrid .balloon-tile{min-height:205px!important}}
+
+
+/* رحلة في بلادي — خريطة ومسار ومراحل */
+.journey-panel{background:linear-gradient(145deg,#f5fbff,#fff8e7);border:1px solid #dfcfaa;border-radius:20px;padding:12px;margin:12px 0;box-shadow:0 5px 16px #172b4610}
+.journey-intro{background:#203a59;color:#fff;border-radius:15px;padding:14px;line-height:1.8}.journey-intro strong{color:#f6d889;font-size:19px}
+.journey-map-wrap{position:relative;max-width:620px;margin:12px auto;background:linear-gradient(#e9f7ff,#f7fbf4);border:1px solid #c7d8d9;border-radius:18px;overflow:hidden;padding:8px}
+.journey-map{display:block;width:100%;height:auto;touch-action:pan-y}.journey-land{fill:#ead9ae;stroke:#a88b55;stroke-width:4;stroke-linejoin:round}.journey-map-label{font-size:13px;font-weight:bold;fill:#233b56;paint-order:stroke;stroke:#fff9e9;stroke-width:4px;stroke-linejoin:round}.journey-node{cursor:pointer;outline:none}.journey-node circle{fill:#fff;stroke:#9a7940;stroke-width:3}.journey-node text{font-size:13px;font-weight:bold;fill:#243b55;text-anchor:middle;pointer-events:none}.journey-node.locked circle{fill:#d9d9d9;stroke:#777}.journey-node.done circle{fill:#b8e4c2;stroke:#21844a}.journey-node.current circle{fill:#ffe28a;stroke:#d38a16;stroke-width:5}.journey-node:focus circle{stroke:#1769aa;stroke-width:6}.journey-map-route{fill:none;stroke:#24a45a;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 8;filter:drop-shadow(0 1px 1px #fff)}
+.journey-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:13px;margin:8px}.journey-legend span{display:inline-flex;align-items:center;gap:5px}.journey-lock{font-size:18px}.journey-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.journey-stage{display:flex;align-items:center;gap:8px;text-align:right;border:1px solid #d8c89e;border-radius:12px;padding:9px;background:#fffaf0;color:#263d58;font:inherit;cursor:pointer;min-width:0}.journey-stage .stage-lock{font-size:22px}.journey-stage.done{border-color:#64ae7a;background:#edf9ef}.journey-stage.current{border:2px solid #d59a28;background:#fff2c9}.journey-stage:disabled{opacity:.72;cursor:not-allowed}
+.journey-detail{background:#fff;border:1px solid #e1d3b3;border-radius:16px;padding:12px;margin:12px 0;line-height:1.85}.journey-detail h3{margin:0;color:#8b6725}.journey-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}.journey-photo{border:1px solid #e2d7c1;border-radius:12px;overflow:hidden;background:#f7f2e8;cursor:zoom-in;padding:0;color:#233b56;font:inherit;text-align:center}.journey-photo img{width:100%;height:130px;object-fit:cover;display:block;background:#e9e3d6}.journey-photo span{display:block;padding:6px;font-size:13px;font-weight:bold}.journey-quiz{background:#fff;border:1px solid #e0d4b8;border-radius:14px;padding:13px;margin:12px 0;line-height:1.8}.journey-quiz h3{margin:0 0 7px;color:#946d27}.journey-quiz-choices{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}.journey-quiz-choices button{border:1px solid #cbd8e4;border-radius:11px;padding:12px;background:#f8fbff;color:#243e5e;font:inherit;cursor:pointer}.journey-quiz-choices button.correct{background:#d8f5df;border-color:#209a43}.journey-quiz-choices button.wrong{background:#ffe0e0;border-color:#d33}.journey-feedback{font-weight:bold;min-height:25px}.journey-progress{height:10px;background:#e8e5dc;border-radius:20px;overflow:hidden;margin:8px 0}.journey-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#26a45c,#8ad69b);transition:width .35s}.journey-key-screen{position:fixed;inset:0;z-index:9999;background:#10243bdc;display:none;align-items:center;justify-content:center;padding:18px}.journey-key-screen.show{display:flex;animation:journeyFade .3s}.journey-key-card{background:linear-gradient(145deg,#fff8d9,#fff);border:4px solid #e4bd55;border-radius:24px;padding:24px 18px;text-align:center;max-width:420px;width:100%;box-shadow:0 15px 60px #0006;animation:journeyPop .55s}.journey-big-key{font-size:86px;display:block;filter:drop-shadow(0 5px 4px #b58b2c);animation:keyTurn 1s ease}.journey-key-card h2{color:#176b3b;margin:8px 0}.journey-medal{font-size:78px;display:block;filter:drop-shadow(0 5px 5px #b78c25)}.journey-zoom{position:fixed;inset:0;z-index:10000;background:#071526ed;display:none;align-items:center;justify-content:center;flex-direction:column;padding:12px}.journey-zoom.show{display:flex}.journey-zoom img{max-width:100%;max-height:78vh;object-fit:contain;transform-origin:center;touch-action:none;border-radius:10px}.journey-zoom p{color:#fff;text-align:center}.journey-zoom button{margin-top:10px}.journey-next{display:none;background:#176b3b;color:#fff;border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:bold;width:100%;cursor:pointer}.journey-next.show{display:block}.journey-complete{text-align:center;background:linear-gradient(145deg,#fff8dc,#fff);border:3px solid #d9ad45;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #b58b2c22}.journey-complete h2{color:#8a641b}.journey-complete p{line-height:1.9}
+@keyframes journeyFade{from{opacity:0}to{opacity:1}}@keyframes journeyPop{0%{transform:scale(.65)}75%{transform:scale(1.05)}100%{transform:scale(1)}}@keyframes keyTurn{from{transform:rotate(-80deg) scale(.4)}to{transform:rotate(0) scale(1)}}
+@media(max-width:500px){.journey-panel{padding:8px}.journey-stages{grid-template-columns:1fr}.journey-photo img{height:115px}.journey-map-label{font-size:12px}}
+
+
+/* أداة استيراد وتحديث التطبيق من ملف HTML */
+.app-update-panel{max-width:720px;margin:16px auto;padding:18px;background:#fff;border:1px solid #dfcfaa;border-radius:18px;box-shadow:0 5px 18px #172b4610;line-height:1.9}
+.app-update-panel h3{color:#8b6725;margin-top:0}.app-update-panel label{display:block;font-weight:bold;margin:12px 0 5px}
+.app-update-panel input[type=file],.app-update-panel input[type=password]{width:100%;padding:12px;border:1px solid #bdc9d5;border-radius:10px;background:#fbfdff;font:inherit}
+.app-update-panel .update-warning{background:#fff5df;border-right:4px solid #d4a43b;border-radius:8px;padding:10px;margin:12px 0}
+.app-update-panel .update-status{padding:10px;border-radius:9px;background:#f1f5f9;min-height:44px;white-space:pre-wrap;overflow-wrap:anywhere}
+.app-update-panel .update-status.success{background:#e9f8ed;color:#176b35}.app-update-panel .update-status.error{background:#fff0f0;color:#a32222}
+.app-update-panel .update-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.app-update-panel .update-actions button{flex:1;min-width:180px}
+
+
+/* فراشة واضحة تبدأ بالوقوف على اسم التطبيق ثم تحوم باستمرار بين الأيقونات */
+#homeButterfly{position:fixed;left:0;top:0;z-index:9998;pointer-events:none;display:block;visibility:hidden;will-change:transform;filter:drop-shadow(0 5px 5px #152b4560);font-size:54px;line-height:1;transform:translate3d(-100px,-100px,0);transition:transform 1.65s cubic-bezier(.22,.72,.2,1);}
+#homeButterfly.show{visibility:visible;animation:butterflyFloat 1.05s ease-in-out infinite}
+#homeButterfly span{display:block;transform-origin:50% 55%;animation:butterflyWings .16s ease-in-out infinite alternate}
+#homeButterfly.leaving{visibility:hidden;transition:none}
+@keyframes butterflyFloat{0%,100%{margin-top:0}50%{margin-top:-12px}}
+@keyframes butterflyWings{from{transform:rotate(-20deg) scaleX(.72) scaleY(.88)}to{transform:rotate(20deg) scaleX(1.16) scaleY(1.08)}}
+@media(max-width:600px){#homeButterfly{font-size:48px}}
+@media(prefers-reduced-motion:reduce){#homeButterfly.show,#homeButterfly span{animation:none!important;transition:none!important}}
+
+
+/* صورة المربي الشخصية — مدمجة داخل الملف لضمان عملها دون ملف إضافي */
+.teacher-signature{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;direction:rtl}
+.teacher-signature p{margin:0;font-size:14px}
+.teacher-photo{width:66px;height:66px;flex:0 0 66px;object-fit:cover;object-position:center;border-radius:50%;border:3px solid #d6ae55;box-shadow:0 0 0 3px #ffffff30,0 4px 12px #0005;background:#fff}
+@media(max-width:500px){.teacher-signature{gap:9px}.teacher-photo{width:56px;height:56px;flex-basis:56px;border-width:2.5px}.teacher-signature p{font-size:13px}}
+
+/* السبورة التفاعلية */
+.board-shell{background:#fff;border:2px solid #d6ae55;border-radius:18px;padding:12px;margin:12px 0;box-shadow:0 5px 16px #172b4612}
+.board-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:#203a59;color:#fff;padding:11px;border-radius:13px;margin:10px 0}
+.board-toolbar label{font-size:13px;font-weight:bold}
+.board-toolbar select,.board-toolbar input[type=text]{font:inherit;border:1px solid #d6ae55;border-radius:8px;padding:8px;max-width:170px;background:#fff;color:#19344b}
+.board-toolbar button{font:inherit;border:1px solid #e2c77e;border-radius:9px;padding:8px 11px;background:#fff;color:#203a59;cursor:pointer}
+.board-toolbar button:active{transform:scale(.97)}
+.board-colors{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center;padding:8px}
+.board-color{width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #9aa8b5;cursor:pointer}
+.board-color.selected{box-shadow:0 0 0 3px #c99d3d}
+.board-size{width:105px;accent-color:#c99d3d}
+.board-viewport{height:min(62vh,620px);min-height:330px;overflow:hidden;position:relative;border:2px solid #b8c7d5;border-radius:12px;background-color:#fff;background-image:linear-gradient(#e9eef3 1px,transparent 1px),linear-gradient(90deg,#e9eef3 1px,transparent 1px);background-size:24px 24px;touch-action:none;overscroll-behavior:contain}
+#interactiveBoardCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transform-origin:0 0;cursor:crosshair;background:transparent}
+.board-hint{text-align:center;color:#61758a;font-size:12px;line-height:1.8;margin:8px 0 0}
+.board-tools-row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:8px 0}
+.board-tools-row button{border:1px solid #d6ae55;background:#fffaf0;border-radius:9px;padding:8px 12px;color:#243e5e;font:inherit;cursor:pointer}
+.board-tools-row button:disabled{opacity:.45;cursor:not-allowed}
+.board-status{text-align:center;color:#8b6725;font-size:13px;min-height:22px;margin:5px}
+@media(max-width:520px){.board-shell{padding:8px}.board-viewport{height:58vh;min-height:300px}.board-toolbar{gap:6px}.board-toolbar select{max-width:145px}.board-size{width:82px}}
+
+
+/* حسابات Supabase */
+.account-modal{display:none;position:fixed;inset:0;z-index:1000;background:#071426b8;padding:18px;align-items:center;justify-content:center}
+.account-modal.open{display:flex}.account-card{position:relative;width:min(100%,440px);max-height:90vh;overflow:auto;background:#fff;border:2px solid #d6ae55;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0005;color:#19344b}.account-card h2{text-align:center;color:#243e5e;margin-top:8px}.account-card label{display:block;margin:12px 0 5px;font-weight:bold}.account-card input{width:100%;padding:12px;border:1px solid #cbd8e4;border-radius:10px;font:inherit;direction:ltr;text-align:left}.account-close{position:absolute;left:12px;top:12px;border:0;border-radius:50%;width:34px;height:34px;background:#edf2f7;cursor:pointer}.account-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:15px}.account-link{display:block;margin:12px auto;border:0;background:none;color:#315b79;text-decoration:underline;cursor:pointer;font:inherit}#accountStatus{margin:12px 0 0;text-align:center;white-space:pre-wrap;font-weight:bold;color:#8a6422}#adminPanelLink{padding:12px;background:#edf8ef;border:1px solid #8ac69a;border-radius:10px}.admin-panel{margin:12px 0;padding:12px;border:1px solid #d6ae55;border-radius:12px;background:#fffdf7}.admin-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.admin-subscriber{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e6e0d2}.admin-subscriber:last-child{border-bottom:0}.admin-subscriber small{display:block;color:#65758a}.admin-subscriber select{padding:7px;border:1px solid #cbd8e4;border-radius:8px;font:inherit}#adminSubscribers{max-height:300px;overflow:auto;margin-top:10px}.admin-panel .action-btn{font-size:13px;padding:7px 10px}
+.admin-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.admin-summary div{background:#f1f5f9;border:1px solid #dce4ec;border-radius:10px;padding:9px 5px;text-align:center;font-size:12px}
+.admin-summary b{display:block;color:#9a7027;font-size:20px;margin-top:3px}
+.admin-subscriber-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.admin-subscriber-actions button{border:1px solid #d6ae55;border-radius:8px;background:#fff8e8;color:#243e5e;padding:7px 9px;font:inherit;font-size:12px;cursor:pointer}
+.admin-subscriber-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:500px){.admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+
+.account-help-toggle{display:block;margin:10px auto 0;border:1px solid #c99d3d;border-radius:20px;background:#fff8e8;color:#243e5e;padding:8px 14px;font:inherit;font-weight:bold;cursor:pointer}
+.account-help{margin:10px 0;padding:11px 13px;background:#f2f7fc;border:1px solid #cbd8e4;border-right:4px solid #c99d3d;border-radius:11px;line-height:1.85;color:#243e5e}
+.account-help p{margin:5px 0}
+.account-help[hidden]{display:none}
+
+</style>
+
+<style id="cinematic-5d-world">
+:root{--world-night:#071329;--world-blue:#102b4e;--world-gold:#f4ca72;--world-glass:rgba(8,24,48,.72);--world-glow:0 0 35px rgba(92,178,255,.25)}
+html{scroll-behavior:smooth}body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% -10%,#426d9b 0,#142d50 32%,#09182f 72%,#050d1c 100%)!important;color:#f5f1e8!important;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background-image:radial-gradient(2px 2px at 8% 16%,#fff 55%,transparent 70%),radial-gradient(1px 1px at 21% 72%,#fff 55%,transparent 70%),radial-gradient(2px 2px at 67% 19%,#ffe6a8 55%,transparent 70%),radial-gradient(1px 1px at 83% 61%,#fff 55%,transparent 70%),radial-gradient(1px 1px at 48% 43%,#fff 55%,transparent 70%),radial-gradient(2px 2px at 92% 31%,#d8edff 55%,transparent 70%);background-size:370px 310px;opacity:.55;animation:starDrift 42s linear infinite}
+body:after{content:"";position:fixed;inset:auto -15vw -30vh;height:65vh;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(26,112,164,.24),transparent 68%);filter:blur(25px)}
+@keyframes starDrift{to{background-position:370px 310px}}
+header{position:relative;overflow:hidden;background:linear-gradient(110deg,rgba(4,14,31,.96),rgba(19,52,83,.9),rgba(4,14,31,.96))!important;border-bottom:1px solid rgba(244,202,114,.7)!important;box-shadow:0 12px 45px #0008!important;backdrop-filter:blur(16px)}
+header:before{content:"";position:absolute;inset:-80% -30%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 36%,rgba(255,222,154,.10) 42%,transparent 49% 100%);animation:headerOrbit 18s linear infinite}
+@keyframes headerOrbit{to{transform:rotate(360deg)}}header h1{position:relative;color:#ffe3a0!important;text-shadow:0 0 22px #f3c56a66;letter-spacing:.3px}header p,.teacher-signature{position:relative;color:#e8f3ff!important}
+nav{position:sticky;top:0;z-index:40;background:rgba(5,17,35,.82)!important;backdrop-filter:blur(18px);border-bottom:1px solid #d6ae5544;box-shadow:0 8px 28px #0005!important}
+nav button,.back-btn{background:linear-gradient(145deg,#274d70,#102b4a)!important;color:#fff!important;border:1px solid #e9c57477!important;border-radius:999px!important;box-shadow:inset 0 1px #ffffff28,0 6px 16px #0004;transition:transform .25s,box-shadow .25s}
+nav button:hover,.back-btn:hover{transform:translateY(-2px);box-shadow:0 0 22px #e9c57455!important}
+main{max-width:1240px!important;position:relative;z-index:1;padding-top:24px!important}
+.screen{transform-origin:50% 20%;perspective:1200px}.screen.active{animation:worldArrival .75s cubic-bezier(.2,.8,.2,1) both}@keyframes worldArrival{0%{opacity:0;transform:translateY(22px) rotateX(5deg) scale(.985);filter:blur(5px)}100%{opacity:1;transform:none;filter:none}}
+.heading{color:#ffe2a0!important;text-shadow:0 3px 18px #0009,0 0 22px #f1c76c44;font-size:clamp(23px,4vw,34px)!important}.subheading{color:#c6e3ff!important}
+.panel,.lesson-card,.feature-tile,.tile,.journey-detail,.journey-quiz,.game-arena,.game-end{background:linear-gradient(145deg,rgba(24,54,83,.92),rgba(8,24,45,.94))!important;color:#f6f4ed!important;border:1px solid rgba(221,190,122,.38)!important;box-shadow:0 18px 38px #0005,inset 0 1px #ffffff18!important;backdrop-filter:blur(12px)}
+.panel h3,.lesson-card strong,.tile strong{color:#ffe0a0!important}.lesson-content{color:#f4f4f1}.lesson-content h3{color:#ffda8c!important}.lesson-content table td,.lesson-content table th{border-color:#8caac5!important}.lesson-content table th{background:#27496a!important;color:#fff}
+.feature-tile{border-radius:22px!important;min-height:136px!important;transition:transform .35s,box-shadow .35s!important}.feature-tile:hover,.tile:hover,.lesson-card:hover{transform:translateY(-7px) rotateX(3deg)!important;box-shadow:0 20px 40px #0008,0 0 24px #7acbff33!important}
+#gradesGrid{perspective:1000px;gap:clamp(12px,3vw,30px)!important}.balloon-tile{filter:drop-shadow(0 14px 14px #0005);animation:balloonEntrance .9s both}.balloon-tile:nth-child(2n){animation-delay:.12s}.balloon-tile:nth-child(3n){animation-delay:.24s}@keyframes balloonEntrance{from{opacity:0;transform:translateY(35px) scale(.7)}to{opacity:1;transform:none}}
+.balloon{width:clamp(94px,14vw,132px)!important;height:clamp(116px,17vw,158px)!important;box-shadow:inset -10px -13px 20px #0003,0 0 30px color-mix(in srgb,var(--balloon),transparent 55%),0 15px 22px #0005!important}.balloon-tile strong,.balloon-tile span:not(.balloon){color:#fff!important;text-shadow:0 2px 8px #000!important}
+#subjectsGrid .tile{min-height:150px;border-radius:26px!important;position:relative;overflow:hidden;transform-style:preserve-3d}#subjectsGrid .tile:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,#ffffff16,transparent 42%,#8acbff10)}
+.lesson-card{border-right:5px solid #e9c574!important;border-radius:17px!important}.answer{background:#132f4d!important;color:#fff!important;border-color:#91b4d0!important}.answer.correct{background:#145c45!important}.answer.wrong{background:#762d3b!important}
+.action-btn,.journey-next{background:linear-gradient(135deg,#ffe3a0,#c18b35)!important;color:#172b43!important;border:1px solid #fff2c7!important;box-shadow:0 8px 22px #0005,0 0 18px #e5b85c33;transition:transform .2s,filter .2s}.action-btn:hover,.journey-next:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.08)}
+#tunisiaJourney .journey-panel{background:linear-gradient(150deg,#0d2845,#061629)!important;border:1px solid #e4c07166!important;box-shadow:0 22px 50px #0007!important;color:#fff!important}#tunisiaJourney .journey-section-title{color:#ffdf9a!important}#tunisiaJourney .journey-intro{background:#173a5b!important;color:#f6f1e6!important}
+#interactiveBoard{background:transparent}#interactiveBoard .panel{color:#fff}
+/* HUD + 3D world frame */
+#worldHud{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 auto 18px;padding:10px 14px;max-width:1160px;border:1px solid #e9c57455;border-radius:18px;background:linear-gradient(90deg,#06162bdc,#173b5bdc,#06162bdc);box-shadow:0 12px 30px #0005;backdrop-filter:blur(14px);color:#eaf4ff}
+#worldHud .world-name{font-weight:900;color:#ffe0a0}#worldHud .world-location{font-size:12px;color:#b8d5ee}#worldHud button{border:1px solid #e9c57477;border-radius:99px;background:#193b5b;color:white;padding:8px 12px;font-weight:700}
+#worldSceneLabel{display:inline-flex;align-items:center;gap:7px}#worldSceneLabel:before{content:"";width:8px;height:8px;border-radius:50%;background:#7ef0c2;box-shadow:0 0 12px #7ef0c2;animation:beacon 1.8s infinite}@keyframes beacon{50%{opacity:.3;transform:scale(.7)}}
+#worldLaunch{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 45%,#254e78 0,#0a1d38 48%,#030916 100%);color:#fff;overflow:hidden;transition:opacity .9s,visibility .9s}#worldLaunch.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+#worldLaunch .launch-stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 20%,#fff 60%,transparent),radial-gradient(2px 2px at 78% 15%,#ffe4a0 60%,transparent),radial-gradient(1px 1px at 34% 76%,#fff 60%,transparent),radial-gradient(2px 2px at 88% 70%,#fff 60%,transparent);background-size:260px 240px;animation:starDrift 22s linear infinite}
+#worldLaunch .launch-card{position:relative;z-index:1;width:min(720px,96vw);text-align:center;padding:clamp(24px,5vw,52px);border:1px solid #f1cf8c88;border-radius:32px;background:linear-gradient(145deg,#173d60df,#07162ceF);box-shadow:0 30px 90px #000a,0 0 60px #5ca9e655;transform-style:preserve-3d;animation:launchCard 1.2s both}
+@keyframes launchCard{from{opacity:0;transform:translateY(45px) rotateX(16deg) scale(.9)}to{opacity:1;transform:none}}
+#worldLaunch h2{font-size:clamp(27px,5vw,43px);color:#ffe1a0;margin:8px 0 12px;text-shadow:0 0 25px #ffda8c55}#worldLaunch p{line-height:1.9;color:#d7eaff;margin:8px auto;max-width:560px}
+#worldLaunch .portal{position:relative;width:170px;height:170px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle,#fff9d7 0 4%,#8fe3ff 8%,#438bd2 20%,#163a69 38%,transparent 62%);filter:drop-shadow(0 0 28px #6bcaff);animation:portalPulse 3s ease-in-out infinite}
+#worldLaunch .portal:before,#worldLaunch .portal:after{content:"";position:absolute;inset:12px;border:3px solid #f4d28b;border-radius:50%;box-shadow:0 0 18px #f4d28b;animation:portalSpin 9s linear infinite}#worldLaunch .portal:after{inset:27px;border-color:#9de8ff;animation-direction:reverse;animation-duration:6s}
+@keyframes portalPulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 48px #6bcaff)}}@keyframes portalSpin{to{transform:rotate(360deg)}}
+#worldLaunch .hero-flight{font-size:42px;display:inline-block;animation:heroFlight 3s ease-in-out infinite;filter:drop-shadow(0 8px 8px #0007)}@keyframes heroFlight{0%,100%{transform:translate(0,4px) rotate(-5deg)}50%{transform:translate(8px,-16px) rotate(7deg)}}
+#worldLaunch .launch-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:15px 30px;border:1px solid #fff1c5;border-radius:999px;background:linear-gradient(135deg,#ffe9ae,#c28a35);color:#152c45;font-size:18px;font-weight:900;box-shadow:0 10px 35px #0006,0 0 28px #f1c56b55;cursor:pointer}#worldLaunch .launch-btn:active{transform:scale(.97)}
+#worldLaunch .launch-note{font-size:12px;color:#b8d5ee;margin-top:14px}
+@media(max-width:600px){#worldHud{padding:8px 10px}#worldHud .world-location{display:none}#worldLaunch .portal{width:135px;height:135px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
+
+<style id="world-stage-scenes">
+#worldStage{--stage-accent:#f2ca79;position:relative;isolation:isolate;overflow:hidden;min-height:220px;margin:16px auto 20px;max-width:1160px;border:1px solid #e8c77d77;border-radius:28px;background:linear-gradient(115deg,#07172beF,#173e62eF 52%,#07172beF);box-shadow:0 24px 55px #0007,inset 0 1px #ffffff24;perspective:1000px}
+#worldStage:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 70% 25%,#70caff35,transparent 38%),radial-gradient(ellipse at 15% 100%,#e8ba6530,transparent 42%)}
+#worldStage:after{content:"";position:absolute;z-index:-1;left:-10%;right:-10%;bottom:-70px;height:140px;border-radius:50%;background:radial-gradient(ellipse,#2a7d9b66,transparent 70%);filter:blur(8px)}
+.world-stage-inner{min-height:220px;display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,34%);align-items:center;gap:12px;padding:22px clamp(16px,4vw,42px)}
+.world-stage-copy{position:relative;z-index:3}.world-stage-kicker{color:#b7dfff;font-size:12px;font-weight:900;letter-spacing:1px}.world-stage-title{margin:7px 0;color:#ffe1a0;font-size:clamp(22px,4vw,34px);text-shadow:0 4px 20px #0008}.world-stage-desc{max-width:660px;line-height:1.9;color:#e3efff;margin:0}.world-stage-action{margin-top:12px;border:1px solid #ffedc0;border-radius:99px;padding:9px 17px;background:linear-gradient(135deg,#ffe5a5,#bd8533);color:#152c45;font-weight:900;box-shadow:0 8px 22px #0006;cursor:pointer}
+.world-stage-art{position:relative;min-height:180px;display:grid;place-items:center;transform-style:preserve-3d}.world-stage-orb{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 2%,#9de8ff 4%,#438ed0 20%,#193f6c 47%,transparent 70%);filter:drop-shadow(0 0 28px #72cfff88);animation:worldOrb 5s ease-in-out infinite}.world-stage-icon{position:relative;z-index:2;font-size:clamp(75px,12vw,112px);filter:drop-shadow(0 17px 10px #0008);transform:translateZ(55px);animation:worldArtifact 4s ease-in-out infinite}.world-stage-ring{position:absolute;width:190px;height:66px;border:2px solid #f4d18c99;border-radius:50%;transform:rotateX(67deg) rotateZ(-18deg);box-shadow:0 0 17px #f4d18c55;animation:worldRing 13s linear infinite}.world-stage-ring.two{width:220px;height:80px;border-color:#8bdfff77;transform:rotateX(67deg) rotateZ(40deg);animation-direction:reverse}
+@keyframes worldOrb{50%{transform:translateY(-9px) scale(1.05)}}@keyframes worldArtifact{0%,100%{transform:translate3d(0,4px,45px) rotate(-4deg)}50%{transform:translate3d(0,-12px,65px) rotate(5deg)}}@keyframes worldRing{to{rotate:360deg}}
+#worldStage[data-scene="home"] .world-stage-art:before{content:"🏰";position:absolute;font-size:100px;right:4%;bottom:-5px;opacity:.78;filter:drop-shadow(0 14px 10px #0008);transform:translateZ(-30px)}
+#worldStage[data-scene="home"] .world-stage-art:after{content:"🎈　🎈　🎈";position:absolute;top:0;left:0;font-size:25px;letter-spacing:8px;animation:balloonSky 7s ease-in-out infinite;filter:drop-shadow(0 5px 5px #0008)}@keyframes balloonSky{50%{transform:translate(12px,-13px)}}
+#worldStage[data-scene="subjects"] .world-stage-art:before{content:"🏝️　🏝️　🏝️";position:absolute;bottom:0;font-size:38px;letter-spacing:-8px;filter:drop-shadow(0 12px 8px #0008);animation:islandFloat 5s ease-in-out infinite}@keyframes islandFloat{50%{transform:translateY(-9px)}}
+#worldStage[data-scene="lessons"] .world-stage-art:before{content:"✨";position:absolute;font-size:45px;top:0;right:10%;animation:magicSpark 2s infinite alternate}@keyframes magicSpark{to{transform:scale(.55) rotate(40deg);opacity:.35}}
+#worldStage[data-scene="content"] .world-stage-art:before{content:"🏛️";position:absolute;font-size:75px;bottom:0;opacity:.7;filter:drop-shadow(0 10px 8px #0008)}
+#worldStage[data-scene="games"] .world-stage-art:before{content:"🎡";position:absolute;font-size:70px;bottom:0;opacity:.65;animation:worldRing 20s linear infinite}
+#worldStage[data-scene="tunisiaJourney"] .world-stage-art:before{content:"☁️　☁️";position:absolute;top:4px;left:0;font-size:34px;animation:cloudCruise 9s linear infinite}@keyframes cloudCruise{to{transform:translateX(-35px)}}
+#worldStage[data-scene="featureHub"] .world-stage-art:before{content:"🎬";position:absolute;font-size:70px;bottom:0;opacity:.5}
+#worldStage[data-scene="interactiveBoard"] .world-stage-art:before{content:"⚙️";position:absolute;font-size:64px;bottom:0;opacity:.6;animation:worldRing 18s linear infinite}
+@media(max-width:620px){#worldStage{min-height:190px;border-radius:20px}.world-stage-inner{grid-template-columns:minmax(0,1fr) 112px;min-height:190px;padding:16px 14px;gap:4px}.world-stage-art{min-height:140px}.world-stage-orb{width:105px;height:105px}.world-stage-ring{width:135px;height:48px}.world-stage-ring.two{width:150px;height:56px}.world-stage-desc{font-size:13px}.world-stage-action{font-size:12px;padding:8px 12px}}
+@media(max-width:390px){.world-stage-inner{grid-template-columns:minmax(0,1fr) 90px}.world-stage-icon{font-size:68px}}
+</style>
+
+</head>
+
+<body>
+
+<div id="worldLaunch" role="dialog" aria-modal="true" aria-label="بوابة عالم المعرفة">
+ <div class="launch-stars"></div><div class="launch-card">
+  <div class="portal"><span class="hero-flight">🧒🎈</span></div>
+  <div style="color:#b8d5ee;font-weight:800;letter-spacing:2px">رحلة إلى عالم المعرفة</div>
+  <h2>مدرستي التفاعلية</h2>
+  <p>أيها البطل، عالم المعرفة ينتظر من ينقذه! استعد لعبور البوابة، والتحليق بين جزر التعلم، واكتشاف أسرار الكتب، وخوض التحديات، وفتح أبواب النجاح.</p>
+  <button class="launch-btn" type="button" onclick="enterKnowledgeWorld()">✨ ابدأ المغامرة السينمائية</button>
+  <div class="launch-note">تجربة تفاعلية غامرة • ستة عوالم تعليمية • مغامرة تتقدم بإنجازك</div>
+ </div>
+</div>
+<div id="worldHud" aria-live="polite"><div><div class="world-name">🏰 عالم المعرفة</div><div class="world-location" id="worldSceneLabel">بوابة القلعة التعليمية</div></div><div style="display:flex;gap:8px;align-items:center"><button type="button" onclick="worldAmbientToggle()" id="worldSoundButton" aria-pressed="false">🔈 المؤثرات</button><button type="button" onclick="worldShowStory()">📜 قصة الرحلة</button></div></div>
+<div id="worldStory" hidden style="position:fixed;inset:0;z-index:9000;background:#020b18eF;display:none;place-items:center;padding:18px"><div style="max-width:560px;background:linear-gradient(145deg,#173d60,#07162c);border:1px solid #e9c574;border-radius:24px;padding:24px;color:#fff;text-align:center;box-shadow:0 25px 70px #0009"><div style="font-size:42px">📜</div><h2 style="color:#ffe0a0">حكاية عالم المعرفة</h2><p style="line-height:2">تعرّض عالم المعرفة لعاصفة أطفأت أنواره وأغلقت أبوابه. اختير التلميذ بطلاً للمهمة: يجتاز جزر المواد، ويجمع نجوم العلم، ويفتح الكتاب السحري، ويجتاز قاعة الاختبارات، ثم ينطلق في رحلة لاكتشاف تونس. كل درس تتقنه يعيد نوراً إلى العالم.</p><button class="action-btn" type="button" onclick="worldHideStory()">أكمل الرحلة</button></div></div>
+
+<div id="homeButterfly" aria-hidden="true"><span>🦋</span></div>
+<header>
+<h1>📚 مدرستي التفاعلية</h1>
+<p>فضاء التعلم والاكتشاف والنجاح</p>
+<div class="teacher-signature">
+<img class="teacher-photo" src="data:image/jpeg;base64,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" alt="صورة المربي مروان سعنون">
+<p><strong>إعداد المربي مروان سعنون</strong></p>
+</div>
+</header>
+
+<nav>
+<button type="button" onclick="goHome()">🏠 الرئيسية</button>
+<button type="button" onclick="goSubjects()">📘 المواد</button>
+<button type="button" onclick="goLessons()">📖 الدروس</button>
+<button type="button" onclick="openAccountPanel()" id="accountNavButton">👤 حسابي</button>
+</nav>
+<div id="accountModal" class="account-modal" aria-hidden="true">
+ <div class="account-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+  <button type="button" class="account-close" onclick="closeAccountPanel()" aria-label="إغلاق">✕</button>
+  <h2 id="accountTitle">👤 حساب التلميذ</h2>
+  <p class="small-note">أنشئ حسابًا أو سجّل الدخول لحفظ حالة اشتراكك.</p>
+  <div id="accountSignedOut">
+   <label for="accountUsername">اسم المستخدم</label><input id="accountUsername" type="text" autocomplete="username" maxlength="24" placeholder="مثال: ahmed23" autocapitalize="none" spellcheck="false">
+   <label for="accountPassword">رمز الدخول</label><input id="accountPassword" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" pattern="[0-9]{6}" placeholder="••••••">
+   <button type="button" class="account-help-toggle" id="accountHelpToggle" aria-expanded="false" aria-controls="accountHelp" onclick="toggleAccountHelp()">؟ مساعدة التسجيل والدخول</button>
+   <div id="accountHelp" class="account-help" hidden>
+    <p>اختر اسم مستخدم من اختيارك، مثل <b>ahmed23</b>.</p>
+    <p>أنشئ رمز دخول من <b>6 أرقام</b> من اختيارك، واحفظه جيدًا بالترتيب؛ ستستعمل اسم المستخدم والرمز نفسيهما للدخول إلى التطبيق دائمًا.</p>
+    <p><b>فترة التجربة مجانية لمدة 30 يومًا.</b></p>
+   </div>
+   <div class="account-actions"><button class="action-btn" type="button" onclick="accountSignIn()">تسجيل الدخول</button><button class="action-btn" type="button" onclick="accountSignUp()">إنشاء حساب</button></div>
+  </div>
+  <div id="accountSignedIn" hidden>
+   <p id="accountIdentity"></p><p id="accountRole"></p><p id="accountSubscription"></p>
+   <div id="adminPanelLink" hidden class="admin-panel"><strong>لوحة المشرف: marwen</strong><p>إدارة حسابات التلاميذ والاشتراكات</p>
+    <div class="admin-tools"><button class="action-btn" type="button" onclick="adminLoadSubscribers()">تحديث قائمة المشتركين</button><span id="adminCount"></span></div>
+    <div id="adminSummary" class="admin-summary" aria-live="polite">
+     <div>تجريبي<b id="adminTrialCount">—</b></div><div>نشط<b id="adminActiveCount">—</b></div>
+     <div>منتهٍ<b id="adminExpiredCount">—</b></div><div>موقوف<b id="adminSuspendedCount">—</b></div>
+    </div>
+    <p class="small-note">يمكن تمديد اشتراك أي تلميذ مسجل لمدة 30 يومًا من تاريخ الانتهاء الحالي أو من اليوم إذا كان منتهيًا.</p>
+    <div id="adminSubscribers" aria-live="polite"></div>
+   </div>
+   <button class="action-btn" type="button" onclick="accountSignOut()">تسجيل الخروج</button>
+  </div>
+  <p id="accountStatus" role="status" aria-live="polite"></p>
+ </div>
+</div>
+
+<section id="worldStage" data-scene="home" aria-live="polite"><div class="world-stage-inner"><div class="world-stage-copy"><div class="world-stage-kicker">رحلتك التعليمية التفاعلية • البعد الخامس</div><h2 class="world-stage-title" id="worldStageTitle">قلعة عالم المعرفة</h2><p class="world-stage-desc" id="worldStageDesc">من هنا تبدأ مغامرتك. حلّق ببالون مستواك، وافتح جزر المواد، واجمع مفاتيح المعرفة.</p><button class="world-stage-action" id="worldStageAction" type="button">ادخل القلعة</button></div><div class="world-stage-art" aria-hidden="true"><div class="world-stage-orb"></div><div class="world-stage-ring"></div><div class="world-stage-ring two"></div><div class="world-stage-icon" id="worldStageIcon">🏰</div></div></div></section>
+<main>
+<section id="home" class="screen active">
+<h2 class="heading">🌟 اختر مستواك الدراسي</h2>
+<p class="subheading">من السنة الأولى إلى السنة السادسة ابتدائي</p>
+<div class="feature-grid" aria-label="فضاءات تعليمية إضافية">
+<button type="button" class="feature-tile" onclick="openFeatureHub('games')"><span class="symbol">🎮</span><strong>ألعاب تعليمية</strong></button>
+<button type="button" class="feature-tile" onclick="openTunisiaJourney()"><span class="symbol">🗺️</span><strong>رحلة في بلادي</strong></button>
+<button type="button" class="feature-tile" onclick="openInteractiveBoard()"><span class="symbol">📐</span><strong>السبورة التفاعلية</strong></button>
+<button type="button" class="feature-tile" onclick="openFeatureHub('tests')"><span class="symbol">📝</span><strong>اختباراتي</strong></button>
+<button type="button" class="feature-tile" onclick="openFeatureHub('videos')"><span class="symbol">🎬</span><strong>فيديوهاتي التعليمية</strong></button>
+</div>
+<div class="grid" id="gradesGrid"></div>
+</section>
+
+<section id="featureHub" class="screen">
+<button class="back-btn" type="button" onclick="goHome()">↩ العودة إلى الرئيسية</button>
+<h2 class="heading" id="featureHubTitle">فضاء التعلم</h2>
+<p class="subheading" id="featureHubDescription"></p>
+<div id="featureHubList"></div>
+<div id="videoPlayerHost"></div>
+</section>
+
+<section id="tunisiaJourney" class="screen">
+<button class="back-btn" type="button" onclick="goHome()">↩ العودة إلى الرئيسية</button>
+<h2 class="heading">🗺️ رحلة في بلادي — تونس</h2>
+<p class="subheading">رحلة على خريطة تونس: افتح المدن بالتتابع، اكتشف معالمها، وأجب عن ثلاثة أسئلة لفتح الطريق.</p>
+<div class="journey-panel">
+ <div class="journey-intro"><strong>🇹🇳 أهلاً أيها المستكشف!</strong><p>ابدأ من المرحلة الأولى. اضغط على المدينة المفتوحة لمشاهدة صورها ومعالمها، واستكشف الجولة البانورامية 360° عندما تكون متاحة، ثم أجب عن الأسئلة الثلاثة صحيحة بالتتالي لتحصل على المفتاح وتفتح المدينة التالية.</p></div>
+ <h3 class="journey-section-title">📍 خريطة تونس ومسار الرحلة</h3>
+ <div class="journey-map-wrap"><svg id="journeyMap" class="journey-map" viewBox="0 0 520 720" role="img" aria-label="خريطة تونس التخطيطية التفاعلية، تضم الولايات التونسية الأربع والعشرين"><path class="journey-land" d="M170 35 L245 48 L285 78 L300 118 L340 143 L326 185 L352 219 L333 263 L350 301 L332 343 L345 390 L319 430 L330 472 L306 510 L290 557 L264 604 L230 660 L204 686 L178 653 L165 612 L145 575 L130 533 L112 497 L99 455 L85 414 L78 371 L90 331 L81 292 L96 251 L110 212 L121 174 L130 135 L144 96 Z"/><path id="journeyMapRoute" class="journey-map-route" d=""/><g id="journeyMapNodes"></g><text x="400" y="690" font-size="13" fill="#4e7183">البحر الأبيض المتوسط</text></svg></div>
+ <p class="caption" style="text-align:center;color:#53677b">خريطة تعليمية تخطيطية لمواقع الولايات ومسار الزيارة، وليست خريطة حدود إدارية.</p><div class="journey-legend"><span>🟡 المرحلة الحالية</span><span>🔒 مرحلة مغلقة</span><span>🟢 مرحلة منجزة</span></div>
+ <h3 class="journey-section-title">🧭 مراحل المسار</h3><div id="journeyStages" class="journey-stages"></div>
+ <div id="journeyPlaceInfo" class="journey-detail"><h3>ابدأ من تونس العاصمة</h3><p>اضغط على الدائرة رقم 1 في الخريطة لبدء رحلتك.</p></div>
+ <div id="journeyQuiz" class="journey-quiz" hidden><h3>🎯 أسئلة المدينة</h3><div class="journey-progress"><span id="journeyQuestionProgress"></span></div><p id="journeyQuizQuestion"></p><div id="journeyQuizChoices" class="journey-quiz-choices"></div><p id="journeyQuizFeedback" class="journey-feedback" aria-live="polite"></p><p id="journeyStreakText">الإجابات الصحيحة المتتالية: 0 من 3</p></div>
+ <button id="journeyNextButton" class="journey-next" type="button" onclick="journeyGoNext()">افتح المدينة التالية ←</button>
+ <div id="journeyComplete" class="journey-complete" hidden><span class="journey-medal">🏆</span><h2>بطل المعلومات!</h2><p>أكملت المراحل الأربع والعشرين واكتشفت ولايات تونس من شمالها إلى جنوبها. تستحق الميدالية والكأس الذهبيين!</p></div>
+</div>
+<div id="journeyKeyScreen" class="journey-key-screen" role="dialog" aria-modal="true"><div class="journey-key-card"><span class="journey-big-key">🗝️</span><h2>أحسنت! يمكنك الانتقال إلى المرحلة التالية</h2><p>أجبت عن الأسئلة الثلاثة إجابة صحيحة متتالية، وفتحت القفل!</p><button class="action-btn" type="button" onclick="closeJourneyKey()">رائع! تابع الرحلة</button></div></div>
+<div id="journeyZoom" class="journey-zoom" role="dialog" aria-modal="true" aria-label="عارض الصور والجولات البانورامية"><iframe id="journeyZoomTour" title="جولة افتراضية بانورامية 360 درجة" allow="fullscreen; gyroscope; accelerometer; xr-spatial-tracking" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:none;width:min(100%,1100px);height:78vh;border:0;border-radius:12px;background:#000"></iframe><img id="journeyZoomImage" alt="صورة مكبرة من معالم المدينة"><p id="journeyZoomCaption">استعمل إصبعين للتكبير والتصغير</p><button class="action-btn" type="button" onclick="closeJourneyZoom()">إغلاق الصورة</button></div>
+</section>
+
+<section id="games" class="screen">
+<button class="back-btn" type="button" onclick="goHome()">↩ العودة إلى الرئيسية</button>
+<h2 class="heading">🎮 مدينة الألعاب التعليمية</h2>
+<p class="subheading">العب، اكتشف، اجمع النجوم، وتعلّم بطريقة مختلفة!</p>
+<div class="games-screen">
+<div class="game-toolbar">
+<label for="gameGrade">المستوى الدراسي</label><select id="gameGrade" onchange="refreshGameCatalog()"></select>
+<label for="gameSubject">المادة</label><select id="gameSubject" onchange="refreshGameCatalog()"></select>
+</div>
+<div class="game-stats"><div class="game-stat">⭐ رصيد النجوم<b id="gameTotalStars">0</b></div><div class="game-stat">🏅 ألعاب مكتملة<b id="gameCompleted">0</b></div></div>
+<div id="gameCatalog" class="game-catalog"></div>
+<div id="gameArena" class="game-arena" style="display:none"></div>
+</div>
+</section>
+
+<section id="subjects" class="screen">
+<button class="back-btn" onclick="goHome()">↩ العودة إلى المستويات</button>
+<h2 class="heading" id="subjectsTitle">مواد المستوى</h2>
+<div class="grid" id="subjectsGrid"></div>
+</section>
+
+<section id="lessons" class="screen">
+<button class="back-btn" onclick="goSubjects()">↩ العودة إلى المواد</button>
+<h2 class="heading" id="lessonsTitle">قائمة الدروس</h2>
+<div id="categoryTabs" class="category-tabs" style="display:none"></div>
+<div id="lessonsList"></div>
+</section>
+
+<section id="content" class="screen">
+<button class="back-btn" onclick="goLessons()">↩ العودة إلى الدروس</button>
+<h2 class="heading" id="contentTitle">عنوان الدرس</h2>
+<div class="panel"><div id="lessonBody" class="lesson-content"></div></div>
+<div id="quizArea" class="panel"></div>
+<div id="activityArea" class="panel"></div>
+<div style="text-align:center">
+<button class="action-btn" onclick="goLessons()">📚 بقية الدروس</button>
+<button class="action-btn" onclick="goHome()">🏠 الرئيسية</button>
+</div>
+</section>
+
+
+
+<section id="interactiveBoard" class="screen">
+<button class="back-btn" type="button" onclick="goHome()">↩ العودة إلى الرئيسية</button>
+<h2 class="heading">📐 السبورة التفاعلية</h2>
+<p class="subheading">ارسم واكتب وأنشئ الأشكال والزوايا باستعمال أدوات هندسية، وكبّر مساحة العمل بإصبعين.</p>
+<div class="board-shell">
+ <div class="board-toolbar">
+  <label for="boardTool">الأداة</label>
+  <select id="boardTool" aria-label="اختيار أداة الرسم">
+   <option value="pen">✏️ قلم حر</option><option value="line">📏 مسطرة — خط مستقيم</option><option value="triangle">📐 الكوس — زاوية قائمة</option><option value="circle">🧭 البركار — دائرة</option><option value="angle">∠ المتقلة — بناء زاوية</option><option value="rect">▱ مستطيل</option><option value="tri">△ مثلث</option><option value="eraser">🧽 ممحاة</option><option value="text">🔤 كتابة</option>
+  </select>
+  <label for="boardWidth">سمك القلم</label><input id="boardWidth" class="board-size" type="range" min="1" max="18" value="3">
+  <button type="button" onclick="boardUndo()">↶ تراجع</button><button type="button" onclick="boardClear()">🗑️ مسح الكل</button>
+ </div>
+ <div class="board-colors" aria-label="ألوان القلم">
+  <button class="board-color selected" style="background:#172b43" data-color="#172b43" aria-label="أسود"></button><button class="board-color" style="background:#e53935" data-color="#e53935" aria-label="أحمر"></button><button class="board-color" style="background:#1976d2" data-color="#1976d2" aria-label="أزرق"></button><button class="board-color" style="background:#159447" data-color="#159447" aria-label="أخضر"></button><button class="board-color" style="background:#8e44ad" data-color="#8e44ad" aria-label="بنفسجي"></button><button class="board-color" style="background:#f39c12" data-color="#f39c12" aria-label="برتقالي"></button><button class="board-color" style="background:#ec4899" data-color="#ec4899" aria-label="وردي"></button><button class="board-color" style="background:#fff" data-color="#ffffff" aria-label="أبيض"></button>
+ </div>
+ <div class="board-toolbar"><label for="boardText">النص</label><input id="boardText" type="text" placeholder="اكتب ثم اختر أداة الكتابة" maxlength="80"><button type="button" onclick="boardResetZoom()">⤢ إعادة حجم السبورة</button><button type="button" onclick="boardDownload()">⬇️ حفظ الرسم</button></div>
+ <div id="boardViewport" class="board-viewport"><canvas id="interactiveBoardCanvas" aria-label="مساحة الرسم والكتابة التفاعلية"></canvas></div>
+ <div id="boardStatus" class="board-status" aria-live="polite">اختر أداة ولونًا، ثم ابدأ الرسم. عند اختيار المتقلة ارسم ضلع الزاوية الثاني لتظهر مساحة الزاوية مظللة.</div>
+ <p class="board-hint">على الهاتف: اسحب بإصبع واحد للرسم، واستعمل إصبعين للتكبير والتصغير وتحريك مساحة العمل. يمكن التراجع عن آخر خطوة أو حفظ السبورة كصورة.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+مدرستي التفاعلية © 2026
+<br>المربي مروان سعنون
+</footer>
+
+<!-- ملفات السنوات الأخرى -->
+<script src="./lessons.js"></script>
+<script>
+window.__legacyLessons=JSON.parse(JSON.stringify(window.lessons||{}));
+</script>
+<script src="./niveau2.js"></script>
+<script src="./niveau3.js"></script>
+<script src="./niveau5.js"></script>
+<script src="./niveau6.js"></script>
+<script src="./qawaed6.js"></script>
+
+<!-- دروس السنة الأولى -->
+<script>
+window.lessons=window.lessons||{};
+(function(){
+function makeLesson(title,symbol,color,content,quiz){
+return {title:title,body:`
+<div style="direction:rtl;text-align:right;line-height:2.1;font-size:18px;color:#20364f">
+<div style="background:${color};border:2px solid #d6b56d;border-radius:16px;padding:16px;text-align:center;margin-bottom:18px">
+<div style="font-size:55px">${symbol}</div><h2>${title}</h2>
+<div style="font-size:14px">السنة الأولى ابتدائي</div></div>
+${content}
+<div style="background:#fff7df;border-right:5px solid #d6a52c;border-radius:10px;padding:12px;margin-top:18px">⭐ تذكّر: تعلّم خطوة خطوة.</div>
+</div>`,quiz:quiz};
+}
+function section(title,text){
+return `<div style="margin:14px 0;padding:13px;background:#f4f7fb;border-radius:12px;border:1px solid #dce5ef"><h3>${title}</h3>${text}</div>`;
+}
+const math=[
+makeLesson("الأعداد من 0 إلى 5","🔢","#e8f3fc",section("أتعرف الأعداد","الأعداد تساعدنا على العدّ ومعرفة عدد الأشياء.")+section("أقرأ وأعدّ","<div style='font-size:32px;text-align:center'>0️⃣ 1️⃣ 2️⃣ 3️⃣ 4️⃣ 5️⃣</div>🍎 = 1<br>🍎🍎 = 2<br>🍎🍎🍎 = 3<br>🍎🍎🍎🍎 = 4<br>🍎🍎🍎🍎🍎 = 5"),[
+["كم تفاحة؟ 🍎🍎🍎",["2","3","4"],1],["ما العدد بعد 3؟",["2","4","5"],1],["ما العدد الذي يمثل لا شيء؟",["0","1","2"],0],["كم إصبعًا في يد واحدة؟",["3","4","5"],2]]),
+makeLesson("الأعداد من 6 إلى 9","🧮","#eaf5ed",section("أتعرف الأعداد","نتعلم الأعداد 6 و7 و8 و9.")+section("أعدّ","6️⃣ 7️⃣ 8️⃣ 9️⃣"),[
+["ما العدد بعد 6؟",["5","7","8"],1],["ما العدد الذي يسبق 9؟",["7","8","6"],1],["كم نجمة؟ ⭐️⭐️⭐️⭐️⭐️⭐️⭐️",["6","7","8"],1],["ما أكبر عدد؟",["6","8","9"],2]]),
+makeLesson("المقارنة والترتيب","⚖️","#fff1dc",section("أقارن","نستعمل: أكثر من، أقل من، يساوي.")+section("أمثلة","3 أقل من 4. و3 يساوي 3.")+section("السابق والتالي","السابق يأتي قبل العدد والتالي يأتي بعده."),[
+["أيهما أكبر: 3 أم 5؟",["3","5","متساويان"],1],["ما السابق لـ4؟",["3","5","6"],0],["ما التالي لـ7؟",["6","8","9"],1],["أكمل: 2، 3، ...، 5",["1","4","6"],1]]),
+makeLesson("الأشكال الهندسية والمواقع","🔺","#f4eafb",section("الأشكال","🔺 مثلث: ثلاثة أضلاع.<br>🟦 مربع: أربعة أضلاع متساوية.<br>▭ مستطيل.<br>⚪ دائرة.")+section("المواقع","فوق، تحت، يمين، يسار."),[
+["كم ضلعًا للمثلث؟",["2","3","4"],1],["أي شكل مستدير؟",["مربع","مثلث","دائرة"],2],["كم ضلعًا للمربع؟",["3","4","5"],1],["أين توجد الشمس؟",["فوق","تحت","داخل"],0]])];
+const science=[
+makeLesson("جسم الإنسان والحواس الخمس","🧒","#e4f5ef",section("أتعرف جسمي","يتكوّن جسمي من الرأس والجذع والذراعين والساقين.")+section("حواسي","👁️ العين للرؤية.<br>👂 الأذن للسمع.<br>👃 الأنف للشم.<br>👅 اللسان للذوق.<br>✋ الجلد للمس."),[
+["بأي عضو نرى؟",["العين","الأذن","الأنف"],0],["بأي عضو نسمع؟",["اللسان","الأذن","اليد"],1],["ما حاسة تمييز الروائح؟",["الشم","اللمس","السمع"],0],["بأي عضو نتذوق؟",["العين","اللسان","الأذن"],1]]),
+makeLesson("النظافة والصحة","🧼","#e8f2ff",section("أحافظ على نظافتي","أغسل يديّ بالماء والصابون، وأنظف أسناني، وأستحم بانتظام.")+section("عادات صحية","أنام مبكرًا، وأتناول غذاء متنوعًا، وأمارس الحركة."),[
+["بماذا نغسل أيدينا؟",["بالتراب","بالماء والصابون","بالزيت"],1],["متى أنظف أسناني؟",["بانتظام","مرة في الشهر","لا أنظفها"],0],["أي عادة تحافظ على الصحة؟",["السهر","الغذاء المتنوع","إهمال النظافة"],1],["ماذا أفعل قبل الأكل؟",["أغسل يديّ","ألعب بالتراب","أهمل النظافة"],0]]),
+makeLesson("النباتات وأجزاؤها","🌱","#e9f6e4",section("أجزاء النبتة","الجذر يثبت النبتة ويمتص الماء. الساق يحمل الأوراق. الأوراق تساعد النبتة على صنع غذائها. الزهرة قد تتحول إلى ثمرة.")+section("حاجات النبتة","تحتاج إلى الماء والهواء والضوء والتربة المناسبة."),[
+["أي جزء يثبت النبتة؟",["الجذر","الزهرة","الثمرة"],0],["ماذا تحتاج النبتة؟",["الماء والضوء","الحجارة فقط","الظلام"],0],["أين نجد البذور غالبًا؟",["في الثمرة","في الهواء","في الماء"],0],["أي جزء يحمل الأوراق؟",["الساق","الجذر","البذرة"],0]]),
+makeLesson("الحيوانات وبيئات عيشها","🐾","#fff2e2",section("أتعرف الحيوانات","تعيش الحيوانات في أوساط مختلفة: اليابسة والماء والهواء.")+section("أمثلة","القط حيوان أليف. الأسد حيوان بري. السمك يعيش في الماء.")+section("أرفق بالحيوان","أوفر له الغذاء والماء ولا أؤذيه."),[
+["أين يعيش السمك؟",["في الماء","في الصحراء","على الأشجار"],0],["أي حيوان أليف؟",["القط","الأسد","النمر"],0],["أي حيوان بري؟",["الدجاجة","الأسد","القطة"],1],["كيف أتعامل مع الحيوانات؟",["أؤذيها","أرفق بها","أحرمها من الماء"],1]])];
+const reading=[
+makeLesson("أقرأ كلمات من محيطي","📖","#e8f1ff",section("كلمات أقرؤها","<div style='font-size:30px;text-align:center'>بَابٌ - بَيْتٌ - أُمٌّ - أَبٌ</div>")+section("أقرأ الجمل","هذا بيت. هذه أمي. أبي في البيت."),[
+["ما معنى أمي؟",["والدتي","صديقي","معلمي"],0],["أكمل: هذا ...",["بيت","يشرب","يلعب"],0],["من أفراد العائلة؟",["الأم","الكرسي","القلم"],0],["أين نجد الباب؟",["في البيت","في السماء","في البحر"],0]]),
+makeLesson("نص: أسرتي","👨‍👩‍👧","#fff1e7",section("النص","أنا سامي. أعيش مع أسرتي. أحب أمي وأبي. أساعدهما في ترتيب البيت.")+section("أفهم","سامي طفل يحب والديه ويساعدهما."),[
+["ما اسم الطفل؟",["سامي","علي","كريم"],0],["مع من يعيش؟",["مع أسرته","وحده","في المدرسة"],0],["ماذا يفعل؟",["يساعد والديه","يهدم البيت","يهمل أسرته"],0],["هل يحب والديه؟",["نعم","لا","لا نعرف"],0]]),
+makeLesson("نص: في المدرسة","🏫","#eaf5ee",section("النص","ذهبت مريم إلى المدرسة. دخلت القسم. فتحت كتابها وجلست في مكانها. استمعت إلى المعلمة.")+section("أفهم","مريم تلميذة تحترم المدرسة وتستعد للتعلم."),[
+["إلى أين ذهبت مريم؟",["المدرسة","السوق","الشاطئ"],0],["ماذا فتحت؟",["كتابها","نافذتها","حقيبتها"],0],["من استمعت إليه؟",["المعلمة","البائع","الطبيب"],0],["أين جلست؟",["في مكانها","في الشارع","في الحديقة"],0]]),
+makeLesson("نص: في الحديقة","🌷","#f1eafa",section("النص","خرجت ليلى إلى الحديقة. شاهدت أزهارًا جميلة وفراشات ملونة. سقت النبتة بالماء.")+section("أفهم","ليلى تحب الطبيعة وتهتم بالنباتات."),[
+["أين ذهبت ليلى؟",["الحديقة","البحر","المستشفى"],0],["ماذا شاهدت؟",["أزهارًا وفراشات","سيارات","أسماكًا"],0],["بماذا سقت النبتة؟",["بالماء","بالزيت","بالعصير"],0],["هل اهتمت بالنبتة؟",["نعم","لا","لا نعرف"],0]])];
+const writing=[
+makeLesson("أكتب اسمي وأتعرف نفسي","✍️","#fceaf3",section("أقدم نفسي","اسمي ............<br>عمري ............ سنوات.<br>أدرس في السنة الأولى.")+section("أتدرب","أكتب اسمي بخط واضح وأترك مسافة بين الكلمات."),[
+["بماذا أبدأ التعريف بنفسي؟",["اسمي","السماء","الكرسي"],0],["أنا ...",["تلميذ","تفاحة","قلم"],0],["أين أدرس؟",["المدرسة","البحر","السوق"],0],["ماذا أستعمل للكتابة؟",["القلم","الملعقة","الكرة"],0]]),
+makeLesson("أكوّن جملة مفيدة","📝","#e9f2ff",section("الجملة","الجملة كلمات مرتبة تعطينا معنى مفهومًا.")+section("أمثلة","أنا أحب أمي. يلعب الطفل بالكرة. تشرق الشمس صباحًا."),[
+["أي عبارة جملة مفيدة؟",["الطفل يلعب.","في إلى.","قلم فوق."],0],["أكمل: تشرق ...",["الشمس","الحذاء","القلم"],0],["أكمل: أشرب ...",["الماء","الكتاب","الحقيبة"],0],["أي جملة عن المدرسة؟",["أتعلم في المدرسة.","أسبح في القلم.","أنام في الكتاب."],0]]),
+makeLesson("أصف صورة بجمل بسيطة","🖼️","#fff1dc",section("ألاحظ","<div style='text-align:center;font-size:55px'>👧 🌳 ⚽ 🌞</div>")+section("أصف","أرى طفلة في الحديقة. الطفلة تلعب بالكرة. الشمس مشرقة."),[
+["ماذا أستعمل لوصف شيء؟",["كلمات مناسبة","أعداد فقط","حروف عشوائية"],0],["ما لون العشب؟",["أخضر","أزرق","أسود"],0],["الطفلة ... بالكرة.",["تلعب","تشرب","تنام"],0],["أي كلمة تصف حجمًا؟",["كبير","يكتب","يجري"],0]]),
+makeLesson("أكتب عن يومي في المدرسة","🎒","#e9f5e9",section("مراحل يومي","أستيقظ صباحًا. أذهب إلى المدرسة. أتعلم وأقرأ. أعود إلى البيت.")+section("كلمات الترتيب","أولًا، ثم، بعد ذلك، أخيرًا."),[
+["متى أذهب إلى المدرسة؟",["صباحًا","منتصف الليل","قبل النوم"],0],["ماذا أفعل في القسم؟",["أتعلم","أهدم","أصرخ"],0],["أي كلمة تفيد الترتيب؟",["ثم","تفاحة","كرسي"],0],["أين أعود بعد المدرسة؟",["البيت","البحر","القمر"],0]])];
+const language=[
+makeLesson("أتعرف الحرف والصوت","🔤","#eee8fa",section("الحروف","الحروف علامات نكتب بها الكلمات، ولكل حرف صوت.")+section("أمثلة","<div style='font-size:35px;text-align:center'>أ - ب - ت - م - س</div>ب: باب<br>م: ماء<br>س: سمك"),[
+["بأي حرف تبدأ كلمة باب؟",["ب","م","س"],0],["بأي حرف تبدأ سمك؟",["ت","س","أ"],1],["أي كلمة تبدأ بالميم؟",["ماء","باب","تفاح"],0],["أيها حرف؟",["ب","بيت","باب"],0]]),
+makeLesson("أميز بين الحرف والكلمة","🧩","#e8f4fc",section("أتعلم الفرق","الحرف جزء من الكلمة، والكلمة تتكون من حرف أو أكثر ولها معنى.")+section("أمثلة","ب: حرف. باب: كلمة. قلم: كلمة."),[
+["أيها حرف واحد؟",["م","ماء","مدرسة"],0],["أيها كلمة؟",["ب","س","بيت"],2],["مم تتكون الكلمة؟",["من حروف","من صور فقط","من ألوان"],0],["قلم ماذا تمثل؟",["كلمة","حرفًا","عددًا"],0]]),
+makeLesson("أتعرف المقطع والكلمة","🔠","#f5eafa",section("النطق","نستطيع تقسيم بعض الكلمات عند النطق إلى مقاطع صوتية.")+section("أمثلة","مَدْرَسَة: مَدْ / رَ / سَة. أقرأ الكلمات ببطء."),[
+["ماذا أفعل لأتعرف المقاطع؟",["أنطق ببطء","أغلق أذني","أحذف الحروف"],0],["أيها كلمة؟",["كتاب","ك","ب"],0],["الكلمة تتكون من؟",["حروف","صور فقط","أرقام فقط"],0],["ما أداة الكتابة؟",["قلم","شجرة","بحر"],0]]),
+makeLesson("الجملة وعلامة الوقف","✏️","#fff1df",section("الجملة","الجملة مجموعة كلمات مرتبة تعطينا معنى تامًا.")+section("علامة الوقف","نستعمل النقطة (.) في نهاية الجملة الخبرية."),[
+["أيها جملة مفيدة؟",["أحب مدرستي.","في إلى.","قلم على."],0],["ماذا نضع في نهاية الجملة؟",["النقطة","الاستفهام","لا شيء"],0],["أكمل: العصفورة ...",["تطير","قلم","نافذة"],0],["هل «في البيت» جملة تامة؟",["لا","نعم دائمًا","عدد"],0]])];
+
+window.lessons["1|رياضيات"]=math;
+window.lessons["1|إيقاظ علمي"]=science;
+window.lessons["1|قراءة"]=reading;
+window.lessons["1|إنتاج كتابي"]=writing;
+window.lessons["1|قواعد اللغة"]=language;
+})();
+</script>
+
+<!-- دروس السنة الرابعة المدمجة -->
+<script>
+(function(){
+window.lessons=window.lessons||{};
+
+function L(title,term,body,quiz){
+return {title:title,category:term,body:`
+<div style="direction:rtl;text-align:right;line-height:2.1">
+<div style="background:#f4f0e5;border:2px solid #d6b56d;border-radius:14px;padding:15px;text-align:center;margin-bottom:16px">
+<div style="font-size:35px">📚</div><h2>${title}</h2>
+<strong>${term}</strong><p>السنة الرابعة ابتدائي</p></div>
+${body}
+<div style="background:#fff6df;border-right:5px solid #d6a52c;padding:12px;border-radius:10px;margin-top:15px">⭐ اقرأ الدرس جيدًا ثم أجب عن الأسئلة.</div>
+</div>`,quiz:quiz||[]};
+}
+function P(title,content){
+return `<div style="background:#f4f7fb;border:1px solid #dce5ef;border-radius:12px;padding:14px;margin:13px 0"><h3>${title}</h3>${content}</div>`;
+}
+const A="الثلاثي الأول",B="الثلاثي الثاني";
+
+/* العربية */
+const ar=[
+L("فهم المقروء: المحافظة على البيئة",A,P("النص","البيئة هي المكان الذي نعيش فيه. تضم الأشجار والحيوانات والماء والهواء. يجب علينا المحافظة عليها، فلا نلقي الفضلات في الشوارع، ولا نقطع الأشجار، ونحرص على نظافة محيطنا.")+P("أفهم النص","المحافظة على البيئة مسؤولية الجميع، وتكون بالنظافة وحماية الأشجار وعدم تلويث الماء والهواء.")+P("أثري رصيدي","البيئة: المحيط الذي نعيش فيه. التلوث: إفساد عناصر البيئة."),[
+["ما موضوع النص؟",["المحافظة على البيئة","الرياضة","السفر"],0],["كيف نحافظ على البيئة؟",["برمي الفضلات","بغراسة الأشجار","بتلويث الماء"],1],["ماذا يعني التلوث؟",["النظافة","إفساد البيئة","التعاون"],1]]),
+L("الوصف: وصف مكان",A,P("أتعلم الوصف","عندما أصف مكانًا أذكر موقعه ومظهره وألوانه وما يوجد فيه.")+P("مثال","حديقتنا جميلة وواسعة. تنتشر فيها الأشجار الخضراء والأزهار الملونة. تتوسطها نافورة صغيرة، وتغرد فوق أغصانها العصافير.")+P("أتدرب","أصف قسمي أو حديقة المدرسة مستعملًا الصفات المناسبة."),[
+["ما فائدة الصفات؟",["توضيح الموصوف","حذف المعنى","إفساد الجملة"],0],["أي كلمة تدل على لون؟",["أخضر","يجري","يكتب"],0],["ماذا نصف؟",["مكانًا","عددًا فقط","عملية حسابية"],0]]),
+L("الجملة الاسمية والجملة الفعلية",A,P("الجملة الاسمية","تبدأ باسم وتتكون غالبًا من مبتدأ وخبر. مثال: الحديقة جميلة. الحديقة مبتدأ وجميلة خبر.")+P("الجملة الفعلية","تبدأ بفعل. مثال: يلعب الطفل بالكرة."),[
+["بماذا تبدأ الجملة الاسمية؟",["باسم","بفعل","بحرف جر"],0],["ما نوع: يقرأ التلميذ؟",["اسمية","فعلية","استفهامية"],1],["ما الخبر في: السماء صافية؟",["السماء","صافية","لا شيء"],1]]),
+L("ترتيب الأحداث والروابط",A,P("أرتب الأحداث","أستعمل: أولًا، ثم، بعد ذلك، أخيرًا.")+P("مثال","أستيقظ صباحًا. ثم أغسل وجهي. بعد ذلك أتناول فطوري. أخيرًا أتوجه إلى المدرسة.")+P("أنتج","أكتب فقرة عن مراحل يوم دراسي."),[
+["كلمة البداية؟",["أولًا","أخيرًا","بعد ذلك"],0],["كلمة النهاية؟",["ثم","أخيرًا","أولًا"],1],["لماذا نستعمل الروابط؟",["لترتيب الأحداث","لإلغاء الجمل","لتغيير الموضوع"],0]]),
+L("الحوار وعلامات الترقيم",A,P("الحوار","الحوار تبادل الكلام بين شخصين أو أكثر.")+P("علامات الترقيم","النقطة (.) في نهاية الجملة. الفاصلة (،) بين الجمل. علامة الاستفهام (؟) في نهاية السؤال. علامة التعجب (!) للتعجب.")+P("مثال","قالت الأم: هل أنهيت واجبك؟ أجاب الطفل: نعم، أنهيته!"),[
+["علامة نهاية السؤال؟",["؟","!","."],0],["علامة نهاية الجملة الخبرية؟",["النقطة","الاستفهام","التعجب"],0],["ما الحوار؟",["تبادل الكلام","نسخ الكلمات","قراءة الأعداد"],0]]),
+L("الفعل الماضي والمضارع والأمر",A,P("الماضي","يدل على حدث وقع: كتبَ، قرأَ، لعبَ.")+P("المضارع","يدل على حدث يقع الآن أو في المستقبل: يكتب، يقرأ، يلعب.")+P("الأمر","يدل على طلب القيام بعمل: اكتب، اقرأ، العب."),[
+["أي فعل يدل على الماضي؟",["كتب","يكتب","اكتب"],0],["أي فعل يدل على الحاضر؟",["قرأ","يقرأ","اقرأ"],1],["أي فعل يدل على الطلب؟",["لعب","يلعب","العب"],2]]),
+L("إنتاج كتابي: كتابة رسالة",A,P("مراحل الرسالة","أبدأ بالتحية، ثم أكتب مضمون الرسالة، وأختم بعبارة مناسبة، وأذكر اسمي.")+P("نموذج","صديقي العزيز، أكتب إليك لأخبرك أنني سعيد بنجاحي في الدراسة. أتمنى أن نلتقي قريبًا. صديقك: أحمد.")+P("أنتج","أكتب رسالة قصيرة إلى صديق أدعوه فيها إلى زيارة مدرستي."),[
+["بماذا أبدأ الرسالة؟",["بالتحية","بالخاتمة","باسمي فقط"],0],["ماذا أكتب في الرسالة؟",["المضمون","أرقامًا عشوائية","حروفًا غير مفهومة"],0],["بماذا أختم؟",["عبارة مناسبة","سؤالًا بلا معنى","لا شيء"],0]]),
+L("فهم المقروء: رحلة إلى الريف",B,P("النص","في عطلة الربيع زارت أسرة أمينة الريف. شاهدت الحقول الخضراء والأشجار المثمرة، واستمتعت بهواء نقي. ساعدت جدها في سقي النباتات، ثم عادت إلى البيت سعيدة.")+P("أفهم","تصف القصة رحلة أمينة إلى الريف ومشاركتها في العناية بالنباتات."),[
+["متى زارت أمينة الريف؟",["في عطلة الربيع","في الشتاء","في الليل"],0],["ماذا ساعدت جدها؟",["سقي النباتات","بناء منزل","بيع الكتب"],0],["كيف كان الهواء؟",["نقيًا","ملوثًا","حارًا جدًا"],0]]),
+L("التعبير عن حدث ومشاعر",B,P("أتعلم","أصف الحدث بذكر المكان والزمان والأشخاص والأعمال والمشاعر.")+P("مثال","شاركت في تنظيف ساحة المدرسة. شعرت بالفرح لأننا عملنا معًا وأصبحت الساحة نظيفة.")+P("أنتج","أكتب فقرة عن موقف شعرت فيه بالفرح أو المساعدة."),[
+["ماذا أذكر عند وصف حدث؟",["المكان والزمان والأعمال","الألوان فقط","الأعداد فقط"],0],["أي كلمة تدل على شعور؟",["فرح","طاولة","قلم"],0],["كيف أختم فقرتي؟",["بفكرة مناسبة","بكلمات عشوائية","بحذف المعنى"],0]]),
+L("التوسّع في الجملة بالنعوت",B,P("أتعلم","النعت كلمة تصف اسمًا وتوضح صفته. مثال: حديقة جميلة، طفل نشيط، كتاب مفيد.")+P("ألاحظ","الحديقة واسعة. أصبحت: الحديقة الواسعة جميلة."),[
+["أي كلمة نعت في: طفل نشيط؟",["طفل","نشيط","في"],1],["أكمل: زهرة ...",["جميلة","يكتب","يجري"],0],["النعت يصف ...",["اسمًا","عددًا","حرفًا فقط"],0]]),
+L("إنتاج كتابي: كتابة قصة قصيرة",B,P("بناء القصة","تتكون القصة من بداية تعرفنا بالشخصيات والمكان، وأحداث تتطور، ونهاية توضح ما حدث.")+P("مثال","وجد طفل عصفورًا صغيرًا قرب شجرة. وضعه في مكان آمن، ثم أعاده إلى عشه. فرح عندما رأى العصفور يطير.")+P("أنتج","أكتب قصة قصيرة عن مساعدة شخص أو حيوان."),[
+["مم تتكون القصة؟",["بداية وأحداث ونهاية","عنوان فقط","أعداد فقط"],0],["أين تظهر الشخصيات؟",["في أحداث القصة","في جدول الضرب","في قائمة الأعداد"],0],["ما وظيفة النهاية؟",["إنهاء الأحداث","بدء قصة أخرى دائمًا","حذف الشخصيات"],0]])
+];
+
+/* الرياضيات */
+const math4=[
+L("الأعداد الطبيعية وقراءتها",A,P("أتعرف الأعداد","الأعداد الطبيعية تستعمل للعد والترتيب. أقرأ العدد بحسب منازله: الآحاد والعشرات والمئات والآلاف.")+P("مثال","٣٤٥٦ = ثلاثة آلاف وأربعمائة وستة وخمسون.")+P("تفكيك العدد","٣٤٥٦ = ٣٠٠٠ + ٤٠٠ + ٥٠ + ٦."),[
+["ما رقم المئات في ٣٤٥٦؟",["٣","٤","٥"],1],["تفكيك ٢٣٤ هو؟",["٢٠٠+٣٠+٤","٢٠+٣+٤","٢+٣+٤"],0],["ما منزلة الرقم ٦ في ٣٤٥٦؟",["الآحاد","العشرات","المئات"],0]]),
+L("المقارنة والترتيب",A,P("أقارن","أستعمل الرموز: أكبر من (>)، أصغر من (<)، يساوي (=).") +P("مثال","٤٥٦ > ٣٩٨، و٢٣٠ < ٣٠٠، و١٢٥ = ١٢٥.")+P("أرتب","أرتب الأعداد تصاعديًا من الأصغر إلى الأكبر، وتنازليًا من الأكبر إلى الأصغر."),[
+["أي عدد أكبر؟",["٤٥٦","٤٦٥","٤٠٠"],1],["رتب تصاعديًا: ٨، ٣، ٥",["٣،٥،٨","٨،٥،٣","٥،٣،٨"],0],["٤٠٠ ... ٣٩٩",["<",">","="],1]]),
+L("الجمع والطرح",A,P("الجمع","نجمع الوحدات مع الوحدات والعشرات مع العشرات والمئات مع المئات، مع احترام الاحتفاظ.")+P("الطرح","نطرح المنازل المتناظرة، ونستعمل الاستلاف عند الحاجة.")+P("مثال","٢٤٥ + ١٣٢ = ٣٧٧<br>٤٥٦ - ١٢٣ = ٣٣٣."),[
+["٢٥٠ + ١٢٠ = ؟",["٣٧٠","٣٦٠","٣٨٠"],0],["٤٠٠ - ١٥٠ = ؟",["٢٥٠","٣٥٠","٢٤٠"],0],["١٢٥ + ١٢٥ = ؟",["٢٥٠","٢٠٠","٢٧٥"],0]]),
+L("الضرب",A,P("أتعلم الضرب","الضرب جمع متكرر لأعداد متساوية. مثال: ٤ × ٣ تعني ٤ مجموعات في كل مجموعة ٣ عناصر.")+P("أحسب","٤ × ٣ = ١٢<br>٥ × ٦ = ٣٠<br>٧ × ٢ = ١٤.")+P("أتحقق","يمكن استعمال الجمع المتكرر للتثبت من النتيجة."),[
+["٦ × ٣ = ؟",["١٨","١٦","٢١"],0],["٥ × ٤ = ؟",["٢٠","١٥","٢٥"],0],["٧ × ٢ = ؟",["١٤","١٢","١٦"],0]]),
+L("القسمة وتوزيع الكميات",A,P("أتعلم القسمة","القسمة توزيع كمية إلى مجموعات متساوية أو معرفة عدد العناصر في كل مجموعة.")+P("مثال","١٢ ÷ ٣ = ٤، لأن ٣ × ٤ = ١٢.")+P("ألاحظ","القسمة عملية عكسية للضرب."),[
+["٢٠ ÷ ٥ = ؟",["٤","٥","٦"],0],["١٨ ÷ ٣ = ؟",["٦","٥","٩"],0],["١٢ ÷ ٢ = ؟",["٦","٤","٨"],0]]),
+L("الكسور",A,P("مفهوم الكسر","الكسر يمثل جزءًا من كل مقسم إلى أجزاء متساوية. يتكون من بسط ومقام.")+P("مثال","١/٢ نصف، و١/٤ ربع. المقام يبين عدد الأجزاء المتساوية، والبسط يبين عدد الأجزاء المأخوذة.")+P("ألاحظ","إذا قسمنا تفاحة إلى جزأين متساويين وأخذنا جزءًا واحدًا نحصل على النصف."),[
+["ما مقام الكسر ٣/٤؟",["٣","٤","٧"],1],["ما نصف الواحد؟",["١/٢","١/٣","١/٤"],0],["الكسر يمثل ...",["جزءًا من كل","عددًا زوجيًا فقط","عملية جمع"],0]]),
+L("القياس: الأطوال والكتل والسعات",B,P("الأطوال","نقيس الطول بالمتر أو السنتيمتر أو الكيلومتر.")+P("الكتل","نقيس الكتلة بالغرام أو الكيلوغرام.")+P("السعات","نقيس سعة السوائل باللتر.")+P("أمثلة","طول قلم بالسنتيمتر، وكتلة كيس بالديلوغرام أو الكيلوغرام، وسعة قارورة باللتر."),[
+["بماذا نقيس طول القسم؟",["المتر","اللتر","الكيلوغرام"],0],["بماذا نقيس كتلة جسم؟",["الكيلوغرام","المتر","اللتر"],0],["بماذا نقيس سعة قارورة؟",["اللتر","السنتيمتر","الغرام"],0]]),
+L("الزمن وقراءة الساعة",B,P("أتعرف وحدات الزمن","الساعة تتكون من ٦٠ دقيقة، والدقيقة تتكون من ٦٠ ثانية. اليوم يتكون من ٢٤ ساعة.")+P("أقرأ الساعة","العقرب القصير يشير إلى الساعات، والعقرب الطويل يشير إلى الدقائق.")+P("أطبق","أحدد وقت بداية النشاط ونهايته وأحسب المدة."),[
+["كم دقيقة في الساعة؟",["٦٠","٣٠","١٠٠"],0],["كم ساعة في اليوم؟",["٢٤","١٢","٦٠"],0],["أي عقرب يشير إلى الدقائق؟",["الطويل","القصير","كلاهما دائمًا"],0]]),
+L("الأشكال الهندسية والمحيط",B,P("الأشكال","المربع له أربعة أضلاع متساوية. المستطيل له أربعة أضلاع، وكل ضلعين متقابلين متساويان. المثلث له ثلاثة أضلاع.")+P("المحيط","محيط شكل هو مجموع أطوال أضلاعه.")+P("مثال","محيط مربع ضلعه ٥ سم = ٥ + ٥ + ٥ + ٥ = ٢٠ سم."),[
+["كم ضلعًا للمثلث؟",["٣","٤","٥"],0],["محيط مربع ضلعه ٤ سم؟",["١٦ سم","٨ سم","١٢ سم"],0],["كم ضلعًا للمستطيل؟",["٤","٣","٥"],0]]),
+L("حل المسائل",B,P("مراحل الحل","أقرأ المسألة جيدًا، وأحدد المعطيات والمطلوب، ثم أختار العملية المناسبة، وأحسب، وأكتب الجواب.")+P("مثال","اشترى تلميذ ٣ كراسات ثمن الواحدة ٢ دينار. المبلغ الجملي = ٣ × ٢ = ٦ دنانير.")+P("أتدرب","أحل المسألة وأتحقق من معقولية النتيجة."),[
+["ما العملية المناسبة لثمن ٤ أشياء متساوية؟",["الضرب","الطرح دائمًا","القسمة دائمًا"],0],["ثمن ٣ أقلام إذا كان الواحد ٢؟",["٦","٥","٩"],0],["ما أول خطوة؟",["قراءة المسألة","كتابة الجواب عشوائيًا","إهمال المعطيات"],0]])
+];
+
+/* الإيقاظ العلمي */
+const sci4=[
+L("التنقل عند الإنسان والحيوان",A,P("أتعلم","يتنقل الإنسان باستعمال ساقيه، وتساعده العظام والعضلات والمفاصل على الحركة.")+P("تنقل الحيوانات","تتنقل الحيوانات بطرق مختلفة: المشي، الجري، القفز، السباحة والطيران.")+P("أمثلة","الحصان يجري، والضفدع يقفز، والسمكة تسبح، والطائر يطير."),[
+["بماذا يتنقل الإنسان؟",["الساقين","الأجنحة","الزعانف"],0],["كيف تتنقل السمكة؟",["السباحة","الطيران","الجري"],0],["أي حيوان يقفز؟",["الضفدع","السمكة","العصفور"],0]]),
+L("الحواس وإدراك المحيط",A,P("الحواس","العين للرؤية، والأذن للسمع، والأنف للشم، واللسان للذوق، والجلد للمس.")+P("أحافظ عليها","أتجنب الأصوات المرتفعة جدًا، ولا أنظر إلى الشمس مباشرة، وأحافظ على نظافة أعضائي."),[
+["أي عضو للشم؟",["الأنف","العين","الأذن"],0],["أي عضو للمس؟",["الجلد","اللسان","الأنف"],0],["بأي عضو نسمع؟",["الأذن","العين","اليد"],0]]),
+L("الوقاية من الحوادث",A,P("أحمي نفسي","أحترم إشارات المرور، وأعبر الطريق من ممر الراجلين، ولا ألمس الأدوات الحادة أو الأسلاك الكهربائية.")+P("في المدرسة","لا أدفع زملائي، ولا أجري في الممرات، وأحافظ على النظام."),[
+["أين أعبر الطريق؟",["ممر الراجلين","وسط السيارات","أي مكان"],0],["هل ألمس الأسلاك الكهربائية؟",["لا","نعم","أحيانًا"],0],["كيف أتصرف في السلم؟",["بهدوء","بالدفع","بالجري"],0]]),
+L("التغذية المتوازنة",A,P("الغذاء","يحتاج الجسم إلى غذاء متنوع يساعده على النمو والنشاط.")+P("مجموعات غذائية","الخضر والغلال، الحبوب، الحليب ومشتقاته، اللحوم والبيض والبقول، والماء.")+P("عادات سليمة","أغسل الخضر والغلال، وأشرب الماء، وأقلل من الحلويات."),[
+["لماذا نحتاج الغذاء؟",["للنمو والطاقة","للنوم فقط","لإضعاف الجسم"],0],["ما الشراب الضروري؟",["الماء","المشروبات الغازية فقط","الزيت"],0],["أي غذاء مفيد؟",["الخضر والغلال","الحلوى فقط","الملح فقط"],0]]),
+L("التنفس",B,P("أتعلم","يتنفس الإنسان الهواء. يدخل الهواء إلى الرئتين عند الشهيق ويخرج عند الزفير.")+P("أحافظ على تنفسي","أبتعد عن الدخان والغبار، وأهوّي الغرف، وأمارس نشاطًا بدنيًا مناسبًا."),[
+["بأي عضو نتنفس؟",["الرئتين","المعدة","العين"],0],["ماذا نسمي دخول الهواء؟",["الشهيق","الزفير","الهضم"],0],["ما الذي يضر التنفس؟",["الدخان","الهواء النقي","التهوية"],0]]),
+L("الماء ودورته في الطبيعة",B,P("أهمية الماء","الماء ضروري للإنسان والحيوان والنبات، ونستعمله للشرب والتنظيف والري.")+P("دورة الماء","تسخن الشمس الماء فيتبخر، ثم يبرد بخار الماء ويتكاثف مكونًا السحب، وبعد ذلك يهطل المطر.")+P("أحافظ على الماء","أغلق الصنبور ولا أسرف في الاستعمال."),[
+["ما مصدر الطاقة الذي يساعد على التبخر؟",["الشمس","القمر","التراب"],0],["ماذا ينتج عن التكاثف؟",["السحب","الحجارة","النبات"],0],["كيف أحافظ على الماء؟",["أغلق الصنبور","أتركه جاريًا","ألوثه"],0]]),
+L("النبات ونموه",B,P("حاجات النبات","يحتاج النبات إلى الماء والهواء والضوء ووسط مناسب للنمو.")+P("أجزاء النبات","الجذر يثبت النبات ويمتص الماء، والساق يحمل الأوراق، والأوراق تصنع الغذاء، والأزهار قد تتحول إلى ثمار.")+P("ألاحظ","أتابع نمو نبتة وأسجل التغيرات التي تحدث لها."),[
+["ما وظيفة الجذر؟",["امتصاص الماء والتثبيت","إنتاج الثمار","الطيران"],0],["ماذا تحتاج النبتة؟",["الماء والضوء","الظلام فقط","الحجارة"],0],["أي جزء يحمل الأوراق؟",["الساق","الجذر","البذرة"],0]]),
+L("المادة وحالاتها",B,P("حالات المادة","توجد المادة في حالات مختلفة: صلبة وسائلة وغازية.")+P("أمثلة","الجليد صلب، والماء سائل، وبخار الماء غاز.")+P("ألاحظ","يمكن أن يتحول الجليد إلى ماء عند التسخين، ويتحول الماء إلى بخار."),[
+["ما حالة الجليد؟",["صلبة","سائلة","غازية"],0],["ما حالة الماء في الكأس؟",["سائلة","صلبة","غازية"],0],["بخار الماء حالته؟",["غازية","صلبة","سائلة"],0]])
+];
+
+/* التربية التكنولوجية */
+const tech4=[
+L("الأدوات واستعمالاتها",A,P("أتعرف الأدوات","نستعمل أدوات مختلفة لإنجاز الأعمال: المقص للقص، والمسطرة للقياس والرسم، والمفك لشد البراغي.")+P("السلامة","أستعمل كل أداة في وظيفتها، وأحافظ عليها، وأطلب مساعدة الكبار عند الحاجة."),[
+["بماذا أقيس الطول؟",["المسطرة","المقص","الملعقة"],0],["ما وظيفة المقص؟",["القص","القياس","الكتابة"],0],["كيف أستعمل الأدوات؟",["بحذر","بإهمال","للعب الخطر"],0]]),
+L("المواد وخصائصها",A,P("أتعرف المواد","نصنع الأشياء من مواد مختلفة مثل الخشب والبلاستيك والمعادن والورق والقماش.")+P("خصائص","بعض المواد صلبة، وبعضها مرن أو قابل للثني، وبعضها يمتص الماء.")+P("أطبق","أختار المادة المناسبة حسب وظيفة الشيء المصنوع."),[
+["من ماذا تصنع الطاولة غالبًا؟",["الخشب","الماء","الهواء"],0],["أي مادة تمتص الماء؟",["الورق","الزجاج","المعدن"],0],["لماذا نختار المادة؟",["حسب وظيفة الشيء","عشوائيًا","حسب اللون فقط"],0]]),
+L("التصميم وإنجاز منتج",A,P("مراحل الإنجاز","أحدد الحاجة، وأرسم فكرة، وأختار المواد والأدوات، ثم أنجز المنتج وأختبره.")+P("مثال","أصمم حامل أقلام من علبة كرتونية نظيفة، وأزينه بالورق الملون."),[
+["ما أول خطوة؟",["تحديد الحاجة","إتلاف المواد","إهمال التخطيط"],0],["لماذا نختبر المنتج؟",["للتأكد من صلاحيته","لإتلافه","لإخفائه"],0],["ما فائدة الرسم؟",["توضيح الفكرة","إضاعة الوقت","تغيير الموضوع"],0]]),
+L("إعادة الاستعمال والرسكلة",B,P("أحافظ على الموارد","يمكن إعادة استعمال بعض الأشياء بدل رميها، كما يمكن رسكلة الورق والبلاستيك والمعادن.")+P("أطبق","أفرز الفضلات، وأستعمل علبة نظيفة لحفظ الأدوات، وأقلل من التبذير."),[
+["ما معنى الرسكلة؟",["تحويل المواد لاستعمالها من جديد","حرق كل الفضلات","رمي الأشياء في الشارع"],0],["ماذا أفعل بالورق المستعمل؟",["أفرزه للرسكلة","أرميه في البحر","أحرقه"],0],["ما فائدة إعادة الاستعمال؟",["تقليل الفضلات","زيادة التلوث","إهدار الموارد"],0]]),
+L("الغراسة والعناية بالنبات",B,P("خطوات الغراسة","أهيئ التربة، وأضع البذرة، وأغطيها بطبقة مناسبة، وأسقيها، وأتابع نموها.")+P("العناية","أوفر الماء والضوء، وأزيل الأعشاب الضارة عند الحاجة."),[
+["ماذا تحتاج البذرة؟",["الماء والتربة المناسبة","البلاستيك","الزيت"],0],["ماذا أفعل بعد الغراسة؟",["أتابع النمو","أهمل النبتة","أقتلعها"],0],["ما فائدة الغراسة؟",["تجميل المحيط وتحسينه","زيادة التلوث","إضاعة الماء"],0]]),
+L("مشروع جماعي",B,P("أعمل مع فريقي","نتقاسم الأدوار، ونحترم آراء الزملاء، ونخطط للعمل، وننجز المشروع، ثم نقيم النتيجة.")+P("قواعد النجاح","التعاون، احترام الوقت، المحافظة على الأدوات، والنظافة."),[
+["ما أساس العمل الجماعي؟",["التعاون","الخصام","الأنانية"],0],["كيف نتقاسم العمل؟",["بتوزيع الأدوار","بترك العمل لشخص واحد","بالفوضى"],0],["ماذا نفعل بعد الإنجاز؟",["نقيم النتيجة","نتلف العمل","نهمل الأدوات"],0]])
+];
+
+/* التربية الإسلامية */
+const islam4=[
+L("الإيمان بالله تعالى",A,P("أؤمن بالله","الله تعالى خالق الكون ومدبره، وهو الذي أنعم علينا بنعم كثيرة.")+P("أشكر الله","أحمد الله على نعمه، وأحافظ على جسمي وأسرتي ومحيطي، وأستعمل النعم فيما ينفع."),[
+["من خالق الكون؟",["الله تعالى","الإنسان","الأشياء"],0],["كيف أشكر الله؟",["بالحمد والعمل الصالح","بإيذاء الناس","بإتلاف النعم"],0],["ماذا أفعل بالنعم؟",["أحافظ عليها","أهملها","أفسدها"],0]]),
+L("الطهارة والوضوء",A,P("الطهارة","الطهارة نظافة ونقاء، وهي شرط للصلاة.")+P("الوضوء","أغسل وجهي ويديّ إلى المرفقين، وأمسح رأسي، وأغسل رجليّ إلى الكعبين، مع احترام الترتيب.")+P("أحافظ على النظافة","أهتم بنظافة جسمي وملابسي ومكاني."),[
+["لماذا نتوضأ؟",["للصلاة","للعب فقط","للنوم"],0],["بماذا أبدأ الوضوء؟",["النية والتسمية","غسل القدمين أولًا","مسح الثوب"],0],["هل الطهارة مهمة؟",["نعم","لا","ليست ضرورية"],0]]),
+L("الصدق والأمانة",A,P("الصدق","الصدق قول الحقيقة والابتعاد عن الكذب.")+P("الأمانة","الأمانة حفظ ما يؤتمن عليه الإنسان، وإرجاع الحقوق إلى أصحابها.")+P("أطبق","أقول الحقيقة، وأحافظ على ممتلكات الآخرين، ولا أغش."),[
+["ما الصدق؟",["قول الحقيقة","الكذب","الغش"],0],["ماذا أفعل إذا وجدت شيئًا ليس لي؟",["أعيده لصاحبه","أخفيه","أتلفه"],0],["الأمانة تعني؟",["حفظ الحقوق","الخيانة","الاعتداء"],0]]),
+L("الصلاة وأهميتها",A,P("الصلاة","الصلاة عبادة عظيمة، وهي صلة بين العبد وربه. أحرص على أدائها في أوقاتها.")+P("الاستعداد للصلاة","أتوضأ، وأرتدي لباسًا طاهرًا، وأتوجه إلى القبلة، وأحافظ على الخشوع."),[
+["كم عدد الصلوات المفروضة؟",["خمس","ثلاث","سبع"],0],["ماذا أفعل قبل الصلاة؟",["أتوضأ","ألعب","أهمل النظافة"],0],["أحافظ على الصلاة في؟",["أوقاتها","أي وقت دون اهتمام","العطل فقط"],0]]),
+L("بر الوالدين",B,P("أحسن إلى والديّ","أحترم والديّ، وأطيعهما في المعروف، وأساعدهما، وأتحدث إليهما بأدب.")+P("أطبق","أستمع إلى نصائحهما، وأشكرهما، وأدعو لهما."),[
+["كيف أتعامل مع والديّ؟",["بالاحترام","بالصراخ","بالإهمال"],0],["أي عمل من البر؟",["مساعدتهما","إيذاؤهما","عصيانهما في المعروف"],0],["كيف أتحدث إليهما؟",["بأدب","بغضب","بسخرية"],0]]),
+L("التعاون والتسامح",B,P("التعاون","أساعد الآخرين وأشاركهم في الأعمال النافعة.")+P("التسامح","أعفو عند المقدرة، وأبتعد عن الخصام، وأحترم اختلاف الآخرين.")+P("في المدرسة","أتعاون مع زملائي وأحترمهم."),[
+["ما التعاون؟",["مساعدة الآخرين","الأنانية","الخصام"],0],["ما التسامح؟",["العفو والصفح","الانتقام","الإيذاء"],0],["كيف أتعامل مع زميلي؟",["باحترام","بسخرية","بعنف"],0]]),
+L("النظافة في الإسلام",B,P("النظافة","أحافظ على نظافة جسمي وملابسي وبيتي ومدرستي، ولا ألقي الفضلات في الطريق.")+P("سلوك يومي","أغسل يديّ، وأنظف أسناني، وأحافظ على الماء والمحيط."),[
+["أين ألقي الفضلات؟",["في المكان المخصص","في الشارع","في القسم"],0],["ما السلوك الصحيح؟",["نظافة الجسم","تلويث الماء","إهمال الثياب"],0],["هل النظافة سلوك حسن؟",["نعم","لا","أحيانًا فقط"],0]]),
+L("الشكر وحسن الخلق",B,P("أشكر الله والناس","أحمد الله على نعمه، وأشكر من يساعدني، وأعامل الناس بلطف.")+P("من حسن الخلق","الرفق، والصدق، والاحترام، ومساعدة المحتاج."),[
+["ماذا أقول لمن يساعدني؟",["شكرًا","ابتعد","لا أهتم"],0],["أيها من حسن الخلق؟",["الرفق","السخرية","الكذب"],0],["كيف أشكر الله؟",["أحمده وأحافظ على نعمه","أفسد النعم","أؤذي الناس"],0]])
+];
+
+/* الفرنسية */
+const french4=[
+L("Se présenter",A,P("Je me présente","Bonjour ! Je m'appelle Sami. J'ai neuf ans. Je suis élève. J'habite à Mahres.")+P("Mots utiles","Bonjour : مرحبًا<br>Je m'appelle : اسمي<br>J'ai : عمري<br>J'habite : أسكن"),[
+["Comment tu t'appelles ? تعني",["ما اسمك؟","أين تسكن؟","كم عمرك؟"],0],["Bonjour تعني",["مرحبًا","وداعًا","شكرًا"],0],["J'ai neuf ans تعني",["عمري تسع سنوات","أنا في البيت","اسمي سامي"],0]]),
+L("Les objets de la classe",A,P("Dans la classe","un livre = كتاب<br>un cahier = كراس<br>un stylo = قلم<br>une règle = مسطرة<br>une gomme = ممحاة"),[
+["Livre تعني",["كتاب","قلم","باب"],0],["Règle تعني",["مسطرة","ممحاة","كرسي"],0],["Cahier تعني",["كراس","نافذة","حقيبة"],0]]),
+L("Les articles et les noms",A,P("J'apprends","On utilise le, la, l' et les au singulier ou au pluriel selon le nom.<br>Le livre – la table – l'école – les élèves."),[
+["ما أداة كلمة livre؟",["le","la","les"],0],["ما أداة كلمة table؟",["la","le","l'"],0],["Les تدل غالبًا على",["الجمع","المفرد","الماضي"],0]]),
+L("La famille",A,P("Ma famille","Mon père, ma mère, mon frère, ma sœur et mes grands-parents.")+P("Exemple","J'aime ma famille. Mon père travaille et ma mère prend soin de la maison."),[
+["Mère تعني",["الأم","الأب","الأخت"],0],["Frère تعني",["الأخ","الأم","الجد"],0],["Famille تعني",["العائلة","المدرسة","الحديقة"],0]]),
+L("Les activités quotidiennes",B,P("Ma journée","Je me réveille le matin. Je prends mon petit déjeuner. Je vais à l'école. Je fais mes devoirs.")+P("Mots","Le matin: صباحًا. Le soir: مساءً. L'école: المدرسة."),[
+["Le matin تعني",["صباحًا","ليلًا","مساءً"],0],["Je vais à l'école تعني",["أذهب إلى المدرسة","أعود إلى البيت","أنام"],0],["Les devoirs تعني",["الواجبات","الألعاب","الأطعمة"],0]]),
+L("Les adjectifs",B,P("Je décris","grand : كبير<br>petit : صغير<br>beau : جميل<br>propre : نظيف<br>rapide : سريع.")+P("Exemple","Un grand arbre. Une belle fleur."),[
+["Grand تعني",["كبير","صغير","نظيف"],0],["Propre تعني",["نظيف","سريع","حزين"],0],["Petit تعني",["صغير","جميل","كبير"],0]]),
+L("Les verbes être et avoir",B,P("Le verbe être","Je suis, tu es, il est, nous sommes.")+P("Le verbe avoir","J'ai, tu as, il a, nous avons.")+P("Exemples","Je suis élève. J'ai un livre."),[
+["Je suis تعني",["أنا أكون","أنا أملك","أنا أذهب"],0],["J'ai تعني",["أملك","أكون","أقرأ"],0],["Nous sommes تعني",["نحن نكون","نحن نملك","نحن نلعب"],0]]),
+L("Décrire une personne",B,P("Je décris une personne","Mon ami est gentil. Il est grand et intelligent. Il aime lire et jouer.")+P("Vocabulaire","gentil : لطيف، intelligent : ذكي، grand : طويل أو كبير."),[
+["Gentil تعني",["لطيف","حزين","غاضب"],0],["Intelligent تعني",["ذكي","كسول","صغير"],0],["Décrire تعني",["يصف","يكتب","يحسب"],0]])
+];
+
+/* الإنجليزية */
+const english4=[
+L("Greetings",A,P("Hello! Good morning! Good afternoon! Goodbye!<br>مرحبًا، صباح الخير، مساء الخير، إلى اللقاء."),[
+["Hello تعني",["مرحبًا","وداعًا","شكرًا"],0],["Goodbye تعني",["إلى اللقاء","صباح الخير","أهلًا"],0],["Good morning تعني",["صباح الخير","مساء الخير","تصبح على خير"],0]]),
+L("Numbers and colours",A,P("Numbers","One, two, three, four, five, six, seven, eight, nine, ten.")+P("Colours","Red أحمر، blue أزرق، green أخضر، yellow أصفر."),[
+["Three هو العدد",["3","4","5"],0],["Red تعني",["أحمر","أزرق","أخضر"],0],["Green تعني",["أخضر","أصفر","أسود"],0]]),
+L("My family",B,P("My family","Father: أب. Mother: أم. Brother: أخ. Sister: أخت. I love my family."),[
+["Father تعني",["أب","أم","أخت"],0],["Sister تعني",["أخت","أخ","جد"],0],["Family تعني",["عائلة","مدرسة","حديقة"],0]])
+];
+
+/* التربية الموسيقية */
+const music4=[
+L("الصوت ومصادره",A,P("أتعرف الصوت","الصوت ينتج عن اهتزاز الأجسام، ونسمعه بالأذن.")+P("مصادر الصوت","أصوات طبيعية مثل المطر والطيور، وأصوات يصدرها الإنسان والآلات."),[
+["بأي عضو نسمع؟",["الأذن","العين","الأنف"],0],["من مصادر الصوت الطبيعي؟",["الطيور","الكرسي","الكتاب"],0],["ينتج الصوت عن",["اهتزاز الأجسام","اختفاء الضوء","توقف الحركة"],0]]),
+L("الإيقاع",A,P("أتعلم الإيقاع","الإيقاع تنظيم الأصوات والسكتات في زمن معين. يمكن التصفيق لمتابعة إيقاع منتظم.")+P("نشاط","أصفق مرتين ببطء ثم ثلاث مرات بسرعة، وألاحظ الفرق."),[
+["ما الإيقاع؟",["تنظيم الأصوات","لون الرسم","شكل هندسي"],0],["كيف أتابع الإيقاع؟",["بالتصفيق","بالكتابة فقط","بالقراءة الصامتة"],0],["هل للسكتة دور في الموسيقى؟",["نعم","لا","لا علاقة لها"],0]]),
+L("حدة الصوت وقوته",A,P("حدة الصوت","قد يكون الصوت حادًا أو غليظًا.")+P("قوة الصوت","قد يكون الصوت قويًا أو ضعيفًا. أحافظ على أذني من الأصوات المرتفعة جدًا."),[
+["هل الصوت الحاد مثل الصوت الغليظ؟",["لا","نعم دائمًا","لا يوجد فرق"],0],["ما الصوت الذي يضر الأذن؟",["الصوت المرتفع جدًا","الصوت المعتدل","الصوت الهادئ"],0],["بأي عضو نميز الأصوات؟",["الأذن","العين","اليد"],0]]),
+L("الغناء الجماعي",B,P("أغني مع زملائي","أحترم بداية الأغنية ونهايتها، وأتابع الإيقاع، وأحافظ على وضوح الصوت والانسجام مع المجموعة."),[
+["ماذا نحترم أثناء الغناء؟",["الإيقاع","الفوضى","الصراخ"],0],["كيف نغني جماعيًا؟",["بانسجام","بالتشويش","دون إصغاء"],0],["ما فائدة الإصغاء؟",["تحقيق الانسجام","إفساد الأغنية","إيقاف التعلم"],0]]),
+L("الآلات الموسيقية",B,P("أتعرف الآلات","توجد آلات إيقاعية مثل الطبل والدف، وآلات وترية مثل العود، وآلات نفخ مثل الناي.")+P("ألاحظ","تختلف الآلات في طريقة إصدار الصوت."),[
+["الطبل من آلات",["الإيقاع","النفخ","الوتر"],0],["العود من آلات",["الوتر","الإيقاع","النفخ"],0],["الناي من آلات",["النفخ","الوتر","الإيقاع"],0]]),
+L("التعبير الموسيقي",B,P("أعبر بالموسيقى","أستعمل الصوت والحركة والإيقاع للتعبير عن الفرح والهدوء والحماس، وأصغي إلى زملائي."),[
+["بماذا نعبر موسيقيًا؟",["الصوت والإيقاع","الأعداد فقط","الكتابة فقط"],0],["كيف أصغي؟",["بانتباه","بالتشويش","بالحديث المستمر"],0],["هل الموسيقى تساعد على التعبير؟",["نعم","لا","أبدًا"],0]])
+];
+
+/* التربية التشكيلية */
+const art4=[
+L("الخطوط والأشكال",A,P("أتعرف الخطوط","الخطوط قد تكون مستقيمة أو منحنية أو متعرجة أو أفقية أو عمودية.")+P("الأشكال","الدائرة والمربع والمثلث والمستطيل أشكال هندسية نستعملها في الرسم."),[
+["أيها شكل هندسي؟",["المثلث","الصوت","الرائحة"],0],["الخط المنحني يكون",["غير مستقيم","مستقيمًا دائمًا","نقطة فقط"],0],["كم ضلعًا للمربع؟",["4","3","5"],0]]),
+L("الألوان الأساسية",A,P("أتعرف الألوان","الألوان الأساسية في الرسم المدرسي هي الأحمر والأصفر والأزرق.")+P("أستعمل الألوان","أختار الألوان المناسبة وأمزج بعضها لاكتشاف ألوان جديدة."),[
+["أيها لون أساسي؟",["الأحمر","الأخضر","البنفسجي"],0],["كم لونًا أساسيًا نذكر؟",["3","2","5"],0],["الأزرق من",["الألوان الأساسية","الأشكال","الخطوط"],0]]),
+L("التعبير بالرسم",A,P("أرسم فكرة","أحدد موضوع الرسم، وأرسم العناصر الأساسية، ثم أضيف التفاصيل والألوان.")+P("نشاط","أرسم مشهدًا من محيطي: المدرسة أو الحديقة أو الأسرة."),[
+["ما أول خطوة؟",["تحديد الموضوع","تلوين الورقة كلها","تمزيق الورقة"],0],["ماذا أضيف بعد العناصر الأساسية؟",["التفاصيل","الفضلات","لا شيء"],0],["الرسم وسيلة",["للتعبير","للحساب فقط","للقياس فقط"],0]]),
+L("التوازن في التكوين",B,P("أتعلم التوازن","التوازن هو توزيع العناصر في المساحة بطريقة تجعل العمل منسجمًا ومريحًا للنظر.")+P("ألاحظ","أوزع الأشكال والألوان دون تركيز كل العناصر في جهة واحدة."),[
+["ما معنى التوازن؟",["توزيع منسجم للعناصر","جمع كل العناصر في زاوية","إزالة الألوان"],0],["هل يؤثر توزيع العناصر في الرسم؟",["نعم","لا","ليس مطلقًا"],0],["ما الذي يساعد على الانسجام؟",["التوزيع المناسب","الفوضى","إهمال المساحة"],0]]),
+L("الزخرفة والتكرار",B,P("أتعرف الزخرفة","الزخرفة تزيين المساحات باستعمال أشكال وخطوط وألوان، وقد تعتمد على التكرار والتناظر.")+P("نشاط","أرسم وحدة زخرفية بسيطة وأكررها بانتظام."),[
+["ما الزخرفة؟",["تزيين المساحات","عملية قسمة","صوت موسيقي"],0],["ما معنى التكرار؟",["إعادة الوحدة","حذف الشكل","تغيير الموضوع"],0],["أين نستعمل الزخرفة؟",["في تزيين الأشياء","في قياس الزمن","في التنفس"],0]]),
+L("التشكيل بالخامات",B,P("أستعمل خامات مختلفة","يمكن إنجاز عمل تشكيلي بالورق والكرتون والطين والقماش ومواد أخرى آمنة.")+P("السلامة","أحافظ على نظافة المكان وأستعمل الأدوات بحذر."),[
+["أيها خامة للتشكيل؟",["الطين","الصوت","الهواء"],0],["كيف أستعمل الأدوات؟",["بحذر","بإهمال","بخطر"],0],["ماذا أفعل بعد الإنجاز؟",["أنظف المكان","أترك الفضلات","أتلف الأدوات"],0]])
+];
+
+/* ربط دروس السنة الرابعة بموادها */
+window.lessons["4|العربية"]=ar;
+window.lessons["4|قراءة"]=ar.filter(x=>x.title.includes("فهم المقروء"));
+window.lessons["4|إنتاج كتابي"]=ar.filter(x=>x.title.includes("إنتاج كتابي")||x.title.includes("التعبير"));
+window.lessons["4|قواعد اللغة"]=ar.filter(x=>x.title.includes("الجملة")||x.title.includes("الفعل")||x.title.includes("النعوت"));
+window.lessons["4|رياضيات"]=math4;
+window.lessons["4|إيقاظ علمي"]=sci4;
+window.lessons["4|الفرنسية"]=french4;
+window.lessons["4|الإنجليزية"]=english4;
+window.lessons["4|التربية التكنولوجية"]=tech4;
+window.lessons["4|التربية الإسلامية"]=islam4;
+window.lessons["4|التربية الموسيقية"]=music4;
+window.lessons["4|التربية التشكيلية"]=art4;
+})();
+</script>
+
+<!-- دمج الدروس القديمة والجديدة -->
+<script>
+(function(){
+const oldLessons=window.__legacyLessons||{};
+const newLessons=window.lessons||{};
+function normalizeTitle(title){
+return String(title||"")
+.normalize("NFD")
+.replace(/[\u064B-\u065F\u0670\u0640]/g,"")
+.replace(/\s+/g,"")
+.trim();
+}
+const keys=new Set([...Object.keys(oldLessons),...Object.keys(newLessons)]);
+keys.forEach(function(key){
+const combined=[];
+const seen=new Set();
+[...(newLessons[key]||[]),...(oldLessons[key]||[])].forEach(function(lesson){
+const normalized=normalizeTitle(lesson && lesson.title)+"|"+normalizeTitle(lesson && lesson.category);
+if(!seen.has(normalized)){
+seen.add(normalized);
+combined.push(lesson);
+}
+});
+window.lessons[key]=combined;
+});
+delete window.__legacyLessons;
+})();
+</script>
+
+<script>
+const subjects={
+1:[
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["قراءة","📖","reading"],
+["إنتاج كتابي","✍️","writing"],
+["قواعد اللغة","📝","language"]
+],
+2:[
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["قراءة","📖","reading"],
+["إنتاج كتابي","✍️","writing"],
+["قواعد اللغة","📝","language"]
+],
+3:[
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["قراءة","📖","reading"],
+["إنتاج كتابي","✍️","writing"],
+["قواعد اللغة","📝","language"],
+["الفرنسية","🇫🇷","french"]
+],
+4:[
+["العربية","📚","language"],
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["القراءة","📖","reading"],
+["إنتاج كتابي","✍️","writing"],
+["قواعد اللغة","📝","language"],
+["الفرنسية","🇫🇷","french"],
+["الإنجليزية","🇬🇧","english"],
+["التربية التكنولوجية","🛠️","technology"],
+["التربية الإسلامية","🕌","islamic"],
+["التربية الموسيقية","🎵","music"],
+["التربية التشكيلية","🎨","art"]
+],
+5:[
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["العربية","📚","language"],
+["الفرنسية","🇫🇷","french"],
+["الإنجليزية","🇬🇧","english"],
+["التاريخ","🏺","history"],
+["الجغرافيا","🌍","geography"],
+["التربية المدنية","⚖️","civic"],
+["التربية الإسلامية","🕌","islamic"]
+],
+6:[
+["رياضيات","🔢","math"],
+["إيقاظ علمي","🔬","science"],
+["العربية","📚","language"],
+["قواعد اللغة","📝","language"],
+["الفرنسية","🇫🇷","french"],
+["الإنجليزية","🇬🇧","english"],
+["التاريخ","🏺","history"],
+["الجغرافيا","🌍","geography"],
+["التربية المدنية","⚖️","civic"],
+["التربية الإسلامية","🕌","islamic"]
+]
+};
+
+const lessons=window.lessons||{};
+let currentGrade=1,currentSubject="",currentLessonIndex=0,currentLessons=[],currentCategory="الكل";
+
+const gradeNames={
+1:"السنة الأولى ابتدائي",2:"السنة الثانية ابتدائي",3:"السنة الثالثة ابتدائي",
+4:"السنة الرابعة ابتدائي",5:"السنة الخامسة ابتدائي",6:"السنة السادسة ابتدائي"
+};
+
+function requireAccountAccess(){
+ // لا يُسمح بفتح أي فضاء تعليمي قبل وجود جلسة دخول مؤكدة.
+ if(typeof madrasatiCurrentUser!=='undefined' && madrasatiCurrentUser)return true;
+ if(typeof openAccountPanel==='function')openAccountPanel();
+ if(typeof accountStatus==='function')accountStatus('هذا الفضاء مخصص للمشتركين. أنشئ حسابًا جديدًا أو سجّل الدخول أولًا.',true);
+ return false;
+}
+function showScreen(id){if(id==='appUpdate')id='home';
+if(id!=='home'&&!requireAccountAccess())return;
+const target=document.getElementById(id);
+if(!target)return;
+if(id!=="tunisiaJourney")clearJourneyTimer();
+if(id!=="content"){
+if(window.__lessonQuizTimer){clearInterval(window.__lessonQuizTimer);window.__lessonQuizTimer=null;}
+if(window.__lessonActivityTimer){clearInterval(window.__lessonActivityTimer);window.__lessonActivityTimer=null;}
+}
+document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));
+target.classList.add("active");
+if(id==="home")startHomeButterfly();else stopHomeButterfly();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function goHome(){showScreen("home")}
+function goSubjects(){
+ if(!requireAccountAccess())return;
+ if(!currentGrade){showScreen("home");return;}
+ // لا نكتفي بإظهار الشاشة؛ نعيد بناء بطاقات المواد حتى لا تظهر صفحة فارغة.
+ chooseGrade(currentGrade);
+}
+function goLessons(){
+ if(!requireAccountAccess())return;
+ if(!currentGrade){showScreen("home");return;}
+ if(!currentSubject){chooseGrade(currentGrade);return;}
+ // إعادة بناء قائمة الدروس قبل عرضها تضمن عمل زر الدروس من الشريط العلوي.
+ chooseSubject(currentSubject);
+}
+
+// مكتبة الفيديوهات المضمّنة في التطبيق.
+// الملفات المحلية تعمل دون إنترنت إذا كانت موجودة فعلًا في مستودع التطبيق.
+// فيديوهات YouTube تبقى متصلة بالإنترنت ولا يمكن اعتبارها فيديوهات دون إنترنت.
+const BUNDLED_VIDEO_LIBRARY = [
+ {id:"tarikh5",grade:5,subject:"التاريخ",title:"فيديو تعليمي في التاريخ – السنة الخامسة",lesson:"دروس التاريخ للسنة الخامسة",language:"العربية",local:"./tarikh5.mp4",size:10550126},
+ {id:"history-capsian-5",grade:5,subject:"التاريخ",title:"التموقع في الزمن والحضارة القبصية",lesson:"الحضارة القبصية في تونس وما قبل التاريخ",language:"العربية",youtubeId:"2C1s5cUT-Jc",sourceTitle:"قناة امازان – مراجعة تاريخ السنة الخامسة"},
+ {id:"science-air-6",grade:6,subject:"إيقاظ علمي",title:"الإيقاظ العلمي – السنة السادسة",lesson:"مراجعة وتمارين في الإيقاظ العلمي",language:"العربية",youtubeId:"gXAFkxPU-_g",sourceTitle:"TADRIS Tunisie – إيقاظ علمي"},
+ {id:"science-air-components-6",grade:6,subject:"إيقاظ علمي",title:"ما هي مكونات الهواء؟",lesson:"مكونات الهواء وخصائصه",language:"العربية",youtubeId:"5Lsr0taJAD4",sourceTitle:"دروسي وامتحاناتي – إيقاظ علمي"},
+ {id:"math-large-numbers-5",grade:5,subject:"الرياضيات",title:"قراءة وكتابة الأعداد ذات 7 أرقام فأكثر",lesson:"الأعداد الكبيرة – شرح وتمارين",language:"العربية",youtubeId:"XhLjAWv8fzE",sourceTitle:"Nouha Academy – رياضيات السنة الخامسة"},
+ {id:"english-clothes-5",grade:5,subject:"الإنجليزية",title:"Clothes – English for 5th Grade",lesson:"Clothes – الملابس",language:"الإنجليزية",youtubeId:"HRmz2A3MtyI",sourceTitle:"Schooltoon – English for Primary"},
+ {id:"french-poem-5",grade:5,subject:"الفرنسية",title:"Poème : L’école",lesson:"Lecture et mémorisation – L’école",language:"الفرنسية",youtubeId:"4meLNKEaZy4",sourceTitle:"عالم ريحانة وإياد – Français 5ème année"},
+ {id:"french-conversation-6",grade:6,subject:"الفرنسية",title:"Conversation – Module 2",lesson:"Conversation et poésie",language:"الفرنسية",youtubeId:"kAzJ_iigCic",sourceTitle:"Français du primaire – 6ème année"}
+];
+function languageForSubject(subject){
+ const value=String(subject||"").trim().toLowerCase();
+ if(value.includes("إنجليزية")||value.includes("الإنجليزية")||value==="english")return "الإنجليزية";
+ if(value.includes("فرنسية")||value.includes("الفرنسية")||value==="french")return "الفرنسية";
+ return "العربية";
+}
+function allowedVideoLanguage(video){
+ return String(video.language||"").trim()===languageForSubject(video.subject);
+}
+function renderSavedVideoLibrary(){
+ const list=document.getElementById("featureHubList");if(!list)return;
+ list.replaceChildren();
+ const intro=document.createElement("div");intro.className="panel";
+ intro.innerHTML="<h3>📚 مكتبة الفيديوهات حسب المستوى والمادة</h3><p>تظهر عناوين الدروس والفيديوهات المطابقة للغة كل مادة. لا توجد في هذه المكتبة أزرار لإضافة الفيديوهات أو حفظها أو حذفها.</p><p class=\"small-note\">الفيديو المحلي يعمل دون إنترنت عند وجود ملفه داخل التطبيق. أما فيديوهات YouTube فتحتاج إلى اتصال بالإنترنت.</p>";
+ list.appendChild(intro);
+ const all=BUNDLED_VIDEO_LIBRARY.filter(allowedVideoLanguage)
+  .sort((a,b)=>(a.grade-b.grade)||a.subject.localeCompare(b.subject,"ar")||a.title.localeCompare(b.title,"ar"));
+ const groups=new Map();
+ all.forEach(video=>{const key=video.grade+"|"+video.subject;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(video);});
+ groups.forEach((items,key)=>{
+  const [grade,subject]=key.split("|");
+  const section=document.createElement("section");section.className="panel";
+  const heading=document.createElement("h3");heading.textContent="📘 "+gradeNames[Number(grade)]+" — "+subject;
+  const language=document.createElement("p");language.className="small-note";language.textContent="لغة النطق المعتمدة: "+languageForSubject(subject);
+  const grid=document.createElement("div");grid.className="video-library";
+  items.forEach(video=>{
+   const card=document.createElement("article");card.className="video-card";
+   const h=document.createElement("h3");h.textContent="🎞️ "+video.title;
+   const lesson=document.createElement("p");lesson.textContent="الدرس: "+video.lesson;
+   const play=document.createElement("button");play.type="button";play.textContent="▶ تشغيل الفيديو";
+   play.addEventListener("click",()=>playBundledVideo(video));
+   const source=document.createElement("p");source.className="video-source";
+   source.textContent=video.youtubeId?"يتطلب اتصالًا بالإنترنت — المصدر: "+(video.sourceTitle||"YouTube"):"ملف محلي داخل التطبيق — يعمل دون إنترنت عند توفره";
+   card.append(h,lesson,play,source);grid.appendChild(card);
+  });
+  section.append(heading,language,grid);list.appendChild(section);
+ });
+}
+function playBundledVideo(video){
+ const host=document.getElementById("videoPlayerHost");host.replaceChildren();
+ const panel=document.createElement("section");panel.className="video-player-panel";
+ const title=document.createElement("h3");title.textContent="▶ "+video.title;
+ const note=document.createElement("p");
+ let player;
+ if(video.youtubeId){
+  note.textContent="هذا الفيديو يُعرض من مصدره الأصلي عبر YouTube، ولذلك يحتاج إلى الإنترنت. لغة النطق: "+video.language;
+  player=document.createElement("iframe");
+  player.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(video.youtubeId)+"?rel=0&playsinline=1";
+  player.title=video.title;player.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";player.allowFullscreen=true;player.referrerPolicy="strict-origin-when-cross-origin";
+  player.style.cssText="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000";
+ }else{
+  note.textContent="يُشغّل هذا الفيديو من ملف محلي داخل التطبيق. لا يحتاج إلى الإنترنت إذا كان الملف موجودًا. لغة النطق: "+video.language;
+  player=document.createElement("video");player.controls=true;player.controlsList="nodownload noplaybackrate";player.disablePictureInPicture=true;player.preload="metadata";player.playsInline=true;player.src=video.local;player.style.cssText="width:100%;max-height:65vh;background:#000;border-radius:12px";
+  player.addEventListener("contextmenu",event=>event.preventDefault());
+  player.addEventListener("error",()=>{note.textContent="تعذر العثور على ملف الفيديو المحلي tarikh5.mp4 في مستودع التطبيق.";});
+ }
+ const close=document.createElement("button");close.type="button";close.className="action-btn";close.textContent="إغلاق المشغل";close.addEventListener("click",()=>{if(player.tagName==="VIDEO"){player.pause();player.removeAttribute("src");player.load();}else{player.src="about:blank";}host.replaceChildren();});
+ panel.append(title,note,player,close);host.appendChild(panel);panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+
+// ================== رحلة في بلادي: خريطة ومراحل متتابعة ==================
+const JOURNEY_CITIES=[
+{name:"تونس",gov:"تونس",region:"الشمال",x:205,y:115,about:"عاصمة تونس، تجمع المدينة العتيقة والأسواق والقصور والمتاحف، وتجاورها قرطاج وسيدي بوسعيد.",places:["المدينة العتيقة وأسواقها","جامع الزيتونة","متحف باردو","قرطاج وسيدي بوسعيد"],photos:[["المدينة العتيقة بتونس","https://commons.wikimedia.org/wiki/Special:FilePath/Tunis%20Medina%20Bab%20Bhar.jpg"],["جامع الزيتونة","https://commons.wikimedia.org/wiki/Special:FilePath/Zitouna%20Mosque%20Tunis.jpg"],["قرطاج","https://commons.wikimedia.org/wiki/Special:FilePath/Carthage%20Antonine%20Baths.jpg"],["سيدي بوسعيد","https://commons.wikimedia.org/wiki/Special:FilePath/Sidi%20Bou%20Said%20Tunisia.jpg"]],quiz:[["ما اسم الجامع الشهير في المدينة العتيقة؟",["جامع الزيتونة","جامع عقبة","جامع الكبير بسوسة"],0],["ما المتحف المعروف بفسيفسائه الرومانية؟",["متحف باردو","متحف جربة","متحف قابس"],0],["أي موقع أثري يوجد قرب العاصمة؟",["قرطاج","دوز","مطماطة"],0]]},
+{name:"أريانة",gov:"أريانة",region:"الشمال",x:230,y:91,about:"من ولايات تونس الكبرى، وتشتهر بسهولها وبساتينها وموقع إشكل القريب من مجالها الشمالي.",places:["رواد وشاطئها","سكرة","السهول والبساتين","قربها من محمية إشكل"],photos:[["شاطئ رواد","https://commons.wikimedia.org/wiki/Special:FilePath/Raoued%20beach%20Tunisia.jpg"],["السهول والبساتين","https://commons.wikimedia.org/wiki/Special:FilePath/Ariana%20Tunisia.jpg"]],quiz:[["أريانة جزء من أي إقليم حضري؟",["تونس الكبرى","الساحل","الجريد"],0],["ما النشاط الذي تشتهر به سهول أريانة؟",["الفلاحة والبساتين","التعدين البحري","صيد اللؤلؤ"],0],["أريانة تقع في أي جهة؟",["الشمال","الجنوب","الوسط الغربي"],0]]},
+{name:"بن عروس",gov:"بن عروس",region:"الشمال",x:214,y:151,about:"ولاية جنوب العاصمة، تضم مناطق صناعية وفلاحية ومواقع أثرية قريبة من خليج تونس.",places:["حمام الأنف","جبل بوقرنين","مواقع رادس","الواجهة البحرية"],photos:[["جبل بوقرنين","https://commons.wikimedia.org/wiki/Special:FilePath/Bou%20Kornine%20mountain%20Tunisia.jpg"],["حمام الأنف","https://commons.wikimedia.org/wiki/Special:FilePath/Hammam-Lif%20Tunisia.jpg"]],quiz:[["ما الجبل المعروف في بن عروس؟",["بوقرنين","الشعانبي","سمامة"],0],["تقع بن عروس بالنسبة إلى العاصمة في جهة؟",["الجنوب","الشمال الغربي","الجنوب الشرقي البعيد"],0],["بن عروس من ولايات؟",["تونس الكبرى","الجنوب الشرقي","الوسط الغربي"],0]]},
+{name:"منوبة",gov:"منوبة",region:"الشمال",x:177,y:119,about:"ولاية من إقليم تونس الكبرى، تجمع بين الأراضي الفلاحية والقرى والمواقع التاريخية.",places:["قصر السعيد","طبربة","السهول الفلاحية","المعالم التقليدية"],photos:[["قصر السعيد","https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20Ksar%20Said%20Tunisia.jpg"],["منوبة","https://commons.wikimedia.org/wiki/Special:FilePath/Manouba%20Tunisia.jpg"]],quiz:[["منوبة تتبع أي إقليم؟",["تونس الكبرى","الساحل","الجريد"],0],["ما النشاط البارز في سهول منوبة؟",["الفلاحة","استخراج الملح البحري فقط","صيد الإسفنج"],0],["منوبة تقع قرب مدينة؟",["تونس","تطاوين","دوز"],0]]},
+{name:"بنزرت",gov:"بنزرت",region:"الشمال",x:250,y:43,about:"أقصى الشمال التونسي، تشتهر بمينائها وبحيرتها وشواطئها وبمحمية إشكل الطبيعية.",places:["الميناء القديم","بحيرة بنزرت","محمية إشكل","رأس إنجلة"],photos:[["الميناء القديم ببنزرت","https://commons.wikimedia.org/wiki/Special:FilePath/Bizerte%20old%20port.jpg"],["بحيرة إشكل","https://commons.wikimedia.org/wiki/Special:FilePath/Ichkeul%20Lake%20Tunisia.jpg"],["رأس إنجلة","https://commons.wikimedia.org/wiki/Special:FilePath/Cap%20Angela%20Tunisia.jpg"]],quiz:[["ما المحمية الطبيعية الشهيرة في بنزرت؟",["إشكل","الشعانبي","بوهدمة"],0],["بنزرت تقع في أقصى أي جهة؟",["الشمال","الجنوب","الوسط"],0],["ما الذي يميز مدينة بنزرت؟",["ميناؤها وبحيرتها","واحاتها الصحراوية","قصورها الجبلية"],0]]},
+{name:"نابل",gov:"نابل",region:"الشمال",x:300,y:155,about:"عاصمة الوطن القبلي، تشتهر بصناعة الفخار والحمضيات والشواطئ والمواقع الأثرية.",places:["مدينة نابل والفخار","الحمامات","قليبية","كركوان الأثرية"],photos:[["فخار نابل","https://commons.wikimedia.org/wiki/Special:FilePath/Nabeul%20pottery.jpg"],["قلعة قليبية","https://commons.wikimedia.org/wiki/Special:FilePath/Kelibia%20fort.jpg"],["كركوان","https://commons.wikimedia.org/wiki/Special:FilePath/Kerkouane%20Punic%20city.jpg"]],quiz:[["بماذا تشتهر نابل حرفيا؟",["الفخار","السجاد القيرواني","النقش على النحاس فقط"],0],["في أي شبه جزيرة تقع نابل؟",["الوطن القبلي","جربة","الرأس الطيب الليبي"],0],["أي موقع أثري يوجد في ولاية نابل؟",["كركوان","دقة","مكثر"],0]]},
+{name:"زغوان",gov:"زغوان",region:"الشمال",x:252,y:190,about:"ولاية جبلية معروفة بجبل زغوان ومعبد المياه الروماني الذي ارتبط بقناة جر المياه إلى قرطاج.",places:["معبد المياه","جبل زغوان","القرية الأندلسية بزغوان","الحمامات الطبيعية"],photos:[["معبد المياه بزغوان","https://commons.wikimedia.org/wiki/Special:FilePath/Temple%20des%20Eaux%20Zaghouan.jpg"],["جبل زغوان","https://commons.wikimedia.org/wiki/Special:FilePath/Mount%20Zaghouan%20Tunisia.jpg"]],quiz:[["بماذا يشتهر معبد المياه بزغوان؟",["بتزويد قرطاج بالماء","ببناء السفن","بتخزين الحبوب"],0],["ما طبيعة جبل زغوان؟",["جبل","جزيرة","سبخة"],0],["زغوان تقع في أي جهة؟",["الشمال الشرقي الداخلي","الجنوب الغربي","الساحل الجنوبي"],0]]},
+{name:"باجة",gov:"باجة",region:"الشمال",x:143,y:170,about:"من أهم المناطق الفلاحية بالشمال الغربي، تشتهر بالحبوب والسهول الخضراء والمواقع الأثرية.",places:["دقة الأثرية","القصور القديمة","سهول الحبوب","مدينة تستور القريبة"],photos:[["مسرح دقة","https://commons.wikimedia.org/wiki/Special:FilePath/Dougga%20Roman%20Theatre.jpg"],["موقع دقة الأثري","https://commons.wikimedia.org/wiki/Special:FilePath/Dougga%20Capitol.jpg"]],quiz:[["ما الموقع الأثري العالمي الشهير في ولاية باجة؟",["دقة","قرطاج","الجم"],0],["بماذا تشتهر سهول باجة؟",["زراعة الحبوب","زراعة جوز الهند","مزارع البن"],0],["باجة تقع في أي جهة؟",["الشمال الغربي","الجنوب الشرقي","الساحل الشرقي"],0]]},
+{name:"جندوبة",gov:"جندوبة",region:"الشمال",x:112,y:112,about:"ولاية بالشمال الغربي، تتميز بالغابات والجبال والينابيع والآثار الرومانية في بلاريجيا.",places:["بلاريجيا الأثرية","عين دراهم","طبرقة","غابات الفلين"],photos:[["بلاريجيا","https://commons.wikimedia.org/wiki/Special:FilePath/Bulla%20Regia%20Tunisia.jpg"],["عين دراهم","https://commons.wikimedia.org/wiki/Special:FilePath/Ain%20Draham%20Tunisia.jpg"],["طبرقة","https://commons.wikimedia.org/wiki/Special:FilePath/Tabarka%20Needles.jpg"]],quiz:[["ما الموقع الأثري المعروف بمنازله ذات الطوابق تحت الأرض؟",["بلاريجيا","الجم","أوذنة"],0],["أي مدينة جبلية تشتهر بالغابات؟",["عين دراهم","دوز","المهدية"],0],["جندوبة من ولايات؟",["الشمال الغربي","الجنوب الشرقي","الوسط الشرقي"],0]]},
+{name:"الكاف",gov:"الكاف",region:"الشمال",x:142,y:235,about:"ولاية بالشمال الغربي، تشتهر بالقصبة والمدينة العتيقة والمواقع الجبلية والتراث الموسيقي.",places:["قصبة الكاف","المدينة العتيقة","مائدة يوغرطة","سيدي بومخلوف"],photos:[["قصبة الكاف","https://commons.wikimedia.org/wiki/Special:FilePath/Kef%20Kasbah%20Tunisia.jpg"],["مائدة يوغرطة","https://commons.wikimedia.org/wiki/Special:FilePath/Table%20de%20Jugurtha%20Tunisia.jpg"]],quiz:[["ما المعلم الذي يطل على مدينة الكاف؟",["القصبة","رباط سوسة","قصر غيلان"],0],["ما اسم الهضبة الصخرية الشهيرة بالكاف؟",["مائدة يوغرطة","جبل الشعانبي","جبل زغوان"],0],["الكاف تقع في أي جهة؟",["الشمال الغربي","الجنوب الشرقي","الساحل"],0]]},
+{name:"سليانة",gov:"سليانة",region:"الشمال",x:190,y:220,about:"ولاية داخلية بالشمال الغربي، تضم مواقع أثرية مثل مكثر وجبالا وحقولا زراعية.",places:["مكثر الأثرية","كسرى","جبل السرج","السهول الزراعية"],photos:[["مكثر الأثرية","https://commons.wikimedia.org/wiki/Special:FilePath/Makthar%20Tunisia%20archaeological%20site.jpg"],["كسرى","https://commons.wikimedia.org/wiki/Special:FilePath/Kesra%20Tunisia.jpg"]],quiz:[["أي موقع أثري يوجد في سليانة؟",["مكثر","قرطاج","كركوان"],0],["ما طبيعة كسرى؟",["قرية جبلية","جزيرة","ميناء"],0],["سليانة تقع في أي جهة؟",["الشمال الغربي","الجنوب الشرقي","الساحل الجنوبي"],0]]},
+{name:"سوسة",gov:"سوسة",region:"الوسط",x:300,y:285,about:"مدينة ساحلية بالساحل التونسي، تشتهر بالرباط والمدينة العتيقة والميناء والشواطئ.",places:["رباط سوسة","المدينة العتيقة","المتحف الأثري","ميناء القنطاوي"],photos:[["رباط سوسة","https://commons.wikimedia.org/wiki/Special:FilePath/Sousse%20Ribat.jpg"],["المدينة العتيقة بسوسة","https://commons.wikimedia.org/wiki/Special:FilePath/Sousse%20Medina.jpg"],["ميناء القنطاوي","https://commons.wikimedia.org/wiki/Special:FilePath/Port%20El%20Kantaoui.jpg"]],quiz:[["ما المعلم الدفاعي الشهير في سوسة؟",["الرباط","قصبة الكاف","معبد المياه"],0],["سوسة مدينة؟",["ساحلية","صحراوية داخلية","جبلية ثلجية"],0],["ما اسم الميناء السياحي المعروف قرب سوسة؟",["القنطاوي","رادس","جرجيس"],0]]},
+{name:"المنستير",gov:"المنستير",region:"الوسط",x:330,y:320,about:"مدينة ساحلية تشتهر بالرباط التاريخي وضريح الحبيب بورقيبة والمارينا والشواطئ.",places:["رباط المنستير","ضريح بورقيبة","المارينا","جزيرة قوريا"],photos:[["رباط المنستير","https://commons.wikimedia.org/wiki/Special:FilePath/Monastir%20Ribat.jpg"],["ضريح بورقيبة","https://commons.wikimedia.org/wiki/Special:FilePath/Bourguiba%20Mausoleum%20Monastir.jpg"]],quiz:[["ما المعلم الدفاعي الشهير بالمنستير؟",["الرباط","القصبة","المدرج"],0],["ضريح من يوجد في المنستير؟",["الحبيب بورقيبة","حنبعل","عقبة بن نافع"],0],["المنستير تطل على أي بحر؟",["البحر الأبيض المتوسط","البحر الأحمر","المحيط الأطلسي"],0]]},
+{name:"المهدية",gov:"المهدية",region:"الوسط",x:344,y:357,about:"مدينة ساحلية تاريخية، عرفت بدورها في الدولة الفاطمية، وتشتهر بسقيفتها الكحلة ومينائها.",places:["السقيفة الكحلة","الجامع الكبير","الميناء البحري","الشواطئ"],photos:[["السقيفة الكحلة","https://commons.wikimedia.org/wiki/Special:FilePath/Skifa%20Kahla%20Mahdia.jpg"],["الجامع الكبير بالمهدية","https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Mosque%20Mahdia.jpg"]],quiz:[["ما اسم المدخل التاريخي الشهير للمهدية؟",["السقيفة الكحلة","باب البحر","باب الجلادين"],0],["بماذا تشتهر المهدية أيضا؟",["الصيد البحري والنسيج","مناجم الفوسفات فقط","الواحات الصحراوية"],0],["المهدية مدينة؟",["ساحلية","صحراوية","جبلية داخلية"],0]]},
+{name:"القيروان",gov:"القيروان",region:"الوسط",x:250,y:335,about:"مدينة تاريخية أسسها المسلمون في إفريقية، وتشتهر بجامع عقبة بن نافع والفسقيات وصناعة الزرابي.",places:["جامع عقبة بن نافع","فسقيات الأغالبة","المدينة العتيقة","صناعة الزربية"],photos:[["جامع عقبة بن نافع","https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Mosque%20of%20Kairouan.jpg"],["فسقيات الأغالبة","https://commons.wikimedia.org/wiki/Special:FilePath/Aghlabid%20Basins%20Kairouan.jpg"],["زربية القيروان","https://commons.wikimedia.org/wiki/Special:FilePath/Kairouan%20carpet.jpg"]],quiz:[["من بنى جامع القيروان الشهير؟",["عقبة بن نافع","حنبعل","يوسف داي"],0],["بماذا تشتهر القيروان حرفيا؟",["الزرابي","الفخار فقط","السعف البحري"],0],["ما اسم الأحواض التاريخية بالقيروان؟",["فسقيات الأغالبة","بحيرة إشكل","سبخة السيجومي"],0]]},
+{name:"القصرين",gov:"القصرين",region:"الوسط",x:166,y:350,about:"ولاية بالوسط الغربي، تضم جبل الشعانبي أعلى قمة في تونس ومواقع أثرية وطبيعية.",places:["جبل الشعانبي","الحديقة الوطنية بالشعانبي","سبيطلة الأثرية","المواقع الجبلية"],photos:[["جبل الشعانبي","https://commons.wikimedia.org/wiki/Special:FilePath/Mount%20Chambi%20Tunisia.jpg"],["سبيطلة الأثرية","https://commons.wikimedia.org/wiki/Special:FilePath/Sbeitla%20Capitolium.jpg"]],quiz:[["ما أعلى قمة في تونس؟",["جبل الشعانبي","جبل زغوان","مائدة يوغرطة"],0],["ما الموقع الأثري الشهير في سبيطلة؟",["المعابد الرومانية","معبد المياه","مسرح الجم"],0],["القصرين تقع في أي جهة؟",["الوسط الغربي","الشمال الشرقي","الجنوب الشرقي"],0]]},
+{name:"سيدي بوزيد",gov:"سيدي بوزيد",region:"الوسط",x:235,y:405,about:"ولاية داخلية في الوسط، تشتهر بالإنتاج الفلاحي وزراعة الزيتون والخضروات والحبوب.",places:["السهول الفلاحية","بساتين الزيتون","الأسواق المحلية","الموروث الريفي"],photos:[["سهول سيدي بوزيد","https://commons.wikimedia.org/wiki/Special:FilePath/Sidi%20Bouzid%20Tunisia%20landscape.jpg"],["بساتين الزيتون","https://commons.wikimedia.org/wiki/Special:FilePath/Olive%20grove%20Tunisia.jpg"]],quiz:[["ما النشاط الاقتصادي البارز في سيدي بوزيد؟",["الفلاحة","صناعة السفن","صيد الحيتان"],0],["أي شجرة تكثر زراعتها في المنطقة؟",["الزيتون","الموز الاستوائي","الصنوبر البحري فقط"],0],["سيدي بوزيد تقع في؟",["الوسط التونسي","أقصى الشمال","الساحل الشمالي"],0]]},
+{name:"صفاقس",gov:"صفاقس",region:"الجنوب",x:315,y:425,about:"مدينة اقتصادية وساحلية كبرى، تشتهر بالمدينة العتيقة وأسوارها وجزر قرقنة وزيتونها.",places:["المدينة العتيقة والأسوار","باب الديوان","جزر قرقنة","بساتين الزيتون"],photos:[["أسوار صفاقس","https://commons.wikimedia.org/wiki/Special:FilePath/Sfax%20Medina%20walls.jpg"],["باب الديوان","https://commons.wikimedia.org/wiki/Special:FilePath/Bab%20Diwan%20Sfax.jpg"],["جزر قرقنة","https://commons.wikimedia.org/wiki/Special:FilePath/Kerkennah%20islands.jpg"]],quiz:[["ما الجزر التابعة لولاية صفاقس؟",["قرقنة","قوريا","جربة"],0],["ما الذي يحيط بالمدينة العتيقة؟",["الأسوار","الكثبان فقط","الغابات"],0],["بماذا تشتهر صفاقس فلاحيا؟",["الزيتون","الكاكاو","الشاي"],0]]},
+{name:"قابس",gov:"قابس",region:"الجنوب",x:350,y:490,about:"مدينة تجمع بين البحر والواحة، وتشتهر بواحتها الساحلية وأسواق الحناء والبهارات وخليج قابس.",places:["الواحة البحرية","متحف قابس","سوق جارة","خليج قابس"],photos:[["واحة قابس","https://commons.wikimedia.org/wiki/Special:FilePath/Gabes%20oasis%20Tunisia.jpg"],["سوق جارة","https://commons.wikimedia.org/wiki/Special:FilePath/Gabes%20market%20Tunisia.jpg"]],quiz:[["ما الميزة الطبيعية النادرة في قابس؟",["واحة ساحلية","غابة ثلجية","بحيرة جبلية"],0],["ما اسم السوق التقليدي المعروف بقابس؟",["سوق جارة","سوق البلاغجية","سوق العطارين بتونس"],0],["قابس تطل على؟",["خليج قابس","خليج تونس فقط","البحر الأحمر"],0]]},
+{name:"مدنين",gov:"مدنين",region:"الجنوب",x:330,y:505,about:"ولاية بالجنوب الشرقي، تضم جزيرة جربة وجرجيس ومواقع تراثية وقرى تقليدية.",places:["جزيرة جربة","متحف قلالة","حومة السوق","جرجيس"],photos:[["جزيرة جربة","https://commons.wikimedia.org/wiki/Special:FilePath/Djerba%20island%20Tunisia.jpg"],["متحف قلالة","https://commons.wikimedia.org/wiki/Special:FilePath/Guellala%20Museum%20Djerba.jpg"],["حومة السوق","https://commons.wikimedia.org/wiki/Special:FilePath/Houmt%20Souk%20Djerba.jpg"]],quiz:[["أي جزيرة تتبع ولاية مدنين؟",["جربة","قرقنة","قوريا"],0],["بماذا تشتهر جربة؟",["الفخار والتراث والأسواق","مناجم الفحم","غابات الأرز"],0],["جرجيس مدينة في ولاية؟",["مدنين","نابل","باجة"],0]]},
+{name:"تطاوين",gov:"تطاوين",region:"الجنوب",x:350,y:580,about:"ولاية صحراوية بالجنوب الشرقي، تشتهر بالقصور الجبلية والقرى الأمازيغية والعمارة التقليدية.",places:["قصر أولاد سلطان","شنني","دويرات","القصور الصحراوية"],photos:[["قصر أولاد سلطان","https://commons.wikimedia.org/wiki/Special:FilePath/Ksar%20Ouled%20Soltane.jpg"],["شنني","https://commons.wikimedia.org/wiki/Special:FilePath/Chenini%20Tunisia.jpg"],["دويرات","https://commons.wikimedia.org/wiki/Special:FilePath/Douiret%20Tunisia.jpg"]],quiz:[["ما الذي تشتهر به تطاوين؟",["القصور الصحراوية","الموانئ الثلجية","غابات الفلين"],0],["أين يوجد قصر أولاد سلطان؟",["تطاوين","بنزرت","سوسة"],0],["شنني قرية ذات طابع؟",["جبلي تقليدي","ساحلي حديث فقط","واحي شمالي"],0]]},
+{name:"قفصة",gov:"قفصة",region:"الجنوب",x:235,y:505,about:"ولاية بالجنوب الغربي، تشتهر بواحاتها ومواقعها الأثرية وبالحوض المنجمي.",places:["واحة قفصة","المسبح الروماني","الحوض المنجمي","الزربية القفصية"],photos:[["المسبح الروماني بقفصة","https://commons.wikimedia.org/wiki/Special:FilePath/Roman%20Pools%20Gafsa.jpg"],["واحة قفصة","https://commons.wikimedia.org/wiki/Special:FilePath/Gafsa%20oasis.jpg"]],quiz:[["ما المعلم المائي التاريخي بقفصة؟",["المسابح الرومانية","فسقيات الأغالبة","معبد المياه"],0],["بماذا يعرف اقتصاد قفصة؟",["الحوض المنجمي","صناعة السفن","صيد اللؤلؤ"],0],["قفصة تقع في أي جهة؟",["الجنوب الغربي","الشمال الشرقي","الساحل الشمالي"],0]]},
+{name:"توزر",gov:"توزر",region:"الجنوب",x:185,y:555,about:"مدينة واحية بالجريد، تشتهر بنخيل التمور والعمارة بالطوب التقليدي والواحات والشطوط.",places:["واحة توزر","المدينة القديمة","الشط الجريد","متحف دار شريط"],photos:[["واحة توزر","https://commons.wikimedia.org/wiki/Special:FilePath/Tozeur%20oasis%20Tunisia.jpg"],["المدينة القديمة بتوزر","https://commons.wikimedia.org/wiki/Special:FilePath/Tozeur%20old%20town.jpg"],["شط الجريد","https://commons.wikimedia.org/wiki/Special:FilePath/Chott%20el%20Djerid.jpg"]],quiz:[["بماذا تشتهر توزر؟",["التمور والواحات","الحمضيات والفخار","الزيتون الساحلي فقط"],0],["ما اسم الشط الواسع قرب توزر؟",["شط الجريد","شط مريم","شط قوريا"],0],["توزر تقع في منطقة؟",["الجريد","الوطن القبلي","الساحل"],0]]},
+{name:"قبلي",gov:"قبلي",region:"الجنوب",x:285,y:590,about:"ولاية جنوبية تضم واحات دوز والتمور والكثبان الرملية، وتعد بوابة للصحراء الكبرى.",places:["دوز","واحة قبلي","مهرجان الصحراء","الكثبان الرملية"],photos:[["دوز والصحراء","https://commons.wikimedia.org/wiki/Special:FilePath/Douz%20Sahara%20Tunisia.jpg"],["واحة قبلي","https://commons.wikimedia.org/wiki/Special:FilePath/Kebili%20oasis.jpg"]],quiz:[["ما المدينة التي تسمى بوابة الصحراء؟",["دوز","طبرقة","قليبية"],0],["بماذا تشتهر قبلي؟",["التمور والواحات","الفخار البحري","الفلين"],0],["قبلي تقع في؟",["الجنوب","الشمال","الساحل الشمالي"],0]]}
+];
+// بيانات الصور المضمّنة في النسخة المستوردة كانت مبتورة؛ نعتمد صور المدن الشبكية مع معالجة فشل التحميل.
+const JOURNEY_OFFLINE_PHOTOS=[];
+
+let journeyCurrentIndex=0;
+let journeyQuestionIndex=0;
+let journeyStreak=0;
+let journeyUnlocked=1;
+let journeyCompleted=new Set();
+let journeyActiveCity=-1;
+
+(function initJourney(){
+  try {
+    const saved=JSON.parse(localStorage.getItem('madrasati_journey_progress_v1')||'{}');
+    journeyUnlocked=Math.max(1,Math.min(JOURNEY_CITIES.length,Number(saved.unlocked)||1));
+    journeyCompleted=new Set(Array.isArray(saved.completed)?saved.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<JOURNEY_CITIES.length):[]);
+    journeyUnlocked=Math.max(journeyUnlocked,Math.min(JOURNEY_CITIES.length,journeyCompleted.size+1));
+  } catch(e) { journeyUnlocked=1; journeyCompleted=new Set(); }
+  const start=()=>{ if(document.getElementById('journeyMapNodes')) renderJourney(); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+
+function saveJourneyProgress(){
+  try{localStorage.setItem('madrasati_journey_progress_v1',JSON.stringify({unlocked:journeyUnlocked,completed:[...journeyCompleted]}));}catch(e){}
+}
+function renderJourney(){
+  const nodes=document.getElementById('journeyMapNodes');
+  const stages=document.getElementById('journeyStages');
+  const route=document.getElementById('journeyMapRoute');
+  if(!nodes||!stages||!route)return;
+  nodes.replaceChildren(); stages.replaceChildren();
+  const ns='http://www.w3.org/2000/svg';
+  const pts=JOURNEY_CITIES.map(c=>`${c.x},${c.y}`).join(' ');
+  route.setAttribute('d','M'+JOURNEY_CITIES.map(c=>`${c.x} ${c.y}`).join(' L'));
+  JOURNEY_CITIES.forEach((city,i)=>{
+    const locked=i>=journeyUnlocked, done=journeyCompleted.has(i), current=i===Math.min(journeyUnlocked-1,JOURNEY_CITIES.length-1);
+    const g=document.createElementNS(ns,'g'); g.setAttribute('class','journey-node'+(locked?' locked':'')+(done?' done':'')+(current&&!done?' current':''));
+    g.setAttribute('transform',`translate(${city.x} ${city.y})`); g.setAttribute('role','button'); g.setAttribute('tabindex',locked?'-1':'0'); g.setAttribute('aria-label',`${i+1}. ${city.name}${locked?'، مغلقة':''}`);
+    const circle=document.createElementNS(ns,'circle');circle.setAttribute('r','15');
+    const num=document.createElementNS(ns,'text');num.setAttribute('y','5');num.textContent=locked?'🔒':String(i+1);
+    const label=document.createElementNS(ns,'text');label.setAttribute('y','31');label.textContent=city.name;
+    g.append(circle,num,label);
+    if(!locked){g.style.cursor='pointer';g.addEventListener('click',()=>openJourneyCity(i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openJourneyCity(i);}});}
+    nodes.appendChild(g);
+    const b=document.createElement('button');b.type='button';b.className='journey-stage'+(done?' done':'')+(current&&!done?' current':'');b.disabled=locked;
+    const lock=document.createElement('span');lock.className='stage-lock';lock.textContent=done?'✅':locked?'🔒':'📍';
+    const txt=document.createElement('span');txt.textContent=`${i+1}. ${city.name}`;
+    b.append(lock,txt); if(!locked)b.addEventListener('click',()=>openJourneyCity(i)); stages.appendChild(b);
+  });
+  const complete=document.getElementById('journeyComplete'); if(complete)complete.hidden=journeyCompleted.size<JOURNEY_CITIES.length;
+}
+function openJourneyCity(index){
+  if(index<0||index>=JOURNEY_CITIES.length||index>=journeyUnlocked)return;
+  journeyActiveCity=index; journeyQuestionIndex=0; journeyStreak=0;
+  const c=JOURNEY_CITIES[index],info=document.getElementById('journeyPlaceInfo'),quiz=document.getElementById('journeyQuiz'),next=document.getElementById('journeyNextButton');
+  if(next)next.classList.remove('show'); if(quiz)quiz.hidden=false;
+  if(info){
+    info.replaceChildren();const h=document.createElement('h3');h.textContent=`🇹🇳 ${c.name} — ${c.region}`;
+    const p=document.createElement('p');p.textContent=c.about;
+    const list=document.createElement('ul');(c.places||[]).forEach(place=>{const li=document.createElement('li');li.textContent=place;list.appendChild(li);});
+    info.append(h,p,list);
+    if(Array.isArray(c.photos)&&c.photos.length){const grid=document.createElement('div');grid.className='journey-photo-grid';c.photos.forEach((ph,j)=>{
+      const btn=document.createElement('button');btn.type='button';btn.className='journey-photo';const img=document.createElement('img');img.loading='lazy';img.alt=ph[0];img.src=ph[1];
+      img.addEventListener('error',()=>{btn.hidden=true;});const cap=document.createElement('span');cap.textContent=ph[0];btn.append(img,cap);btn.addEventListener('click',()=>openJourneyZoom(ph[1],ph[0]));grid.appendChild(btn);
+    });info.appendChild(grid);}
+  }
+  renderJourneyQuestion();
+}
+function renderJourneyQuestion(){
+  const c=JOURNEY_CITIES[journeyActiveCity];if(!c)return;
+  const q=(c.quiz||[])[journeyQuestionIndex];const question=document.getElementById('journeyQuizQuestion'),choices=document.getElementById('journeyQuizChoices'),feedback=document.getElementById('journeyQuizFeedback'),progress=document.getElementById('journeyQuestionProgress'),streak=document.getElementById('journeyStreakText');
+  if(!q||!choices)return;
+  question.textContent=q[0];choices.replaceChildren();feedback.textContent='';
+  progress.style.width=`${journeyQuestionIndex/3*100}%`;streak.textContent=`الإجابات الصحيحة المتتالية: ${journeyStreak} من 3`;
+  q[1].forEach((answer,i)=>{const b=document.createElement('button');b.type='button';b.textContent=answer;b.addEventListener('click',()=>answerJourneyQuestion(i,b));choices.appendChild(b);});
+}
+function answerJourneyQuestion(choice,button){
+  const c=JOURNEY_CITIES[journeyActiveCity],q=c&&c.quiz&&c.quiz[journeyQuestionIndex];if(!q)return;
+  const choices=document.getElementById('journeyQuizChoices');[...choices.children].forEach(b=>b.disabled=true);
+  const feedback=document.getElementById('journeyQuizFeedback');
+  if(choice===q[2]){
+    button.classList.add('correct');journeyStreak++;journeyQuestionIndex++;
+    feedback.textContent='أحسنت! إجابة صحيحة ⭐';
+    if(journeyStreak===3){
+      journeyCompleted.add(journeyActiveCity);journeyUnlocked=Math.max(journeyUnlocked,Math.min(JOURNEY_CITIES.length,journeyActiveCity+2));saveJourneyProgress();renderJourney();
+      const next=document.getElementById('journeyNextButton');if(next){next.classList.add('show');next.textContent=journeyActiveCity===JOURNEY_CITIES.length-1?'عرض شهادة إتمام الرحلة 🏆':'افتح المدينة التالية ←';}
+      document.getElementById('journeyQuestionProgress').style.width='100%';document.getElementById('journeyStreakText').textContent='اكتملت الأسئلة الثلاثة بنجاح!';
+      const key=document.getElementById('journeyKeyScreen');if(key){key.classList.add('show');key.style.display='flex';}
+    }else setTimeout(renderJourneyQuestion,650);
+  }else{
+    button.classList.add('wrong');journeyStreak=0;journeyQuestionIndex=0;
+    feedback.textContent='ليست هذه الإجابة الصحيحة. سنعيد أسئلة هذه المدينة من البداية؛ حاول مجددًا.';
+    setTimeout(renderJourneyQuestion,1100);
+  }
+}
+function journeyGoNext(){
+  closeJourneyKey();
+  if(journeyActiveCity===JOURNEY_CITIES.length-1){const c=document.getElementById('journeyComplete');if(c)c.hidden=false;return;}
+  const next=Math.min(journeyActiveCity+1,journeyUnlocked-1);openJourneyCity(next);
+  const panel=document.getElementById('journeyPlaceInfo');if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeJourneyKey(){const key=document.getElementById('journeyKeyScreen');if(key){key.classList.remove('show');key.style.display='none';}}
+function openJourneyZoom(src,caption){const z=document.getElementById('journeyZoom'),img=document.getElementById('journeyZoomImage'),tour=document.getElementById('journeyZoomTour'),cap=document.getElementById('journeyZoomCaption');if(!z||!img)return;tour.style.display='none';tour.src='about:blank';img.style.display='block';img.src=src;img.alt=caption;cap.textContent=caption+' — يمكن التكبير بإصبعين.';img.onerror=()=>{cap.textContent='تعذر تحميل الصورة. تحقق من الاتصال بالإنترنت.';};z.classList.add('show');z.style.display='flex';}
+function closeJourneyZoom(){const z=document.getElementById('journeyZoom'),img=document.getElementById('journeyZoomImage'),tour=document.getElementById('journeyZoomTour');if(z){z.classList.remove('show');z.style.display='none';}if(img)img.removeAttribute('src');if(tour)tour.src='about:blank';}
+</script>
+
+<script id="cinematic-5d-controller">
+(function(){
+ const sceneNames={home:'بوابة القلعة التعليمية',featureHub:'مدينة الألعاب وسينما المعرفة',tunisiaJourney:'رحلة الطيران فوق تونس',games:'مدينة التحديات والألعاب',subjects:'جزر المعرفة الست',lessons:'ممرات الدروس',content:'الكتاب السحري وقاعة التعلم',interactiveBoard:'مختبر الابتكار التفاعلي'};
+ let entered=false,audioCtx=null,ambientNodes=[];
+ window.enterKnowledgeWorld=function(){entered=true;const el=document.getElementById('worldLaunch');if(el)el.classList.add('dismissed');document.body.classList.add('world-entered');updateScene();playWorldChime();};
+ window.worldShowStory=function(){const e=document.getElementById('worldStory');if(e){e.hidden=false;e.style.display='grid';}};
+ window.worldHideStory=function(){const e=document.getElementById('worldStory');if(e){e.style.display='none';e.hidden=true;}};
+ window.worldAmbientToggle=function(){
+  const b=document.getElementById('worldSoundButton');
+  try{
+   if(ambientNodes.length){ambientNodes.forEach(n=>{try{n.stop()}catch(e){}});ambientNodes=[];if(audioCtx)audioCtx.close();audioCtx=null;b.textContent='🔈 المؤثرات';b.setAttribute('aria-pressed','false');return;}
+   const C=window.AudioContext||window.webkitAudioContext;if(!C){b.textContent='الصوت غير مدعوم';return;}audioCtx=new C();const master=audioCtx.createGain();master.gain.value=.018;master.connect(audioCtx.destination);
+   [110,164.81,220].forEach((hz,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=i===1?'sine':'triangle';o.frequency.value=hz;g.gain.value=i===0?.5:.22;o.connect(g);g.connect(master);o.start();ambientNodes.push(o);});
+   b.textContent='🔊 إيقاف المؤثرات';b.setAttribute('aria-pressed','true');
+  }catch(e){b.textContent='الصوت غير متاح';}
+ };
+ function playWorldChime(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),g=c.createGain();g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.07,c.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.9);g.connect(c.destination);[523.25,659.25,783.99].forEach((f,i)=>{const o=c.createOscillator(),v=c.createGain();o.frequency.value=f;o.type='sine';v.gain.value=.25;o.connect(v);v.connect(g);o.start(c.currentTime+i*.12);o.stop(c.currentTime+.55+i*.12);});setTimeout(()=>c.close(),1200);}catch(e){}}
+ function updateScene(){const active=document.querySelector('.screen.active');const id=active?.id||'home';document.body.dataset.scene=id;const label=document.getElementById('worldSceneLabel');if(label)label.textContent=sceneNames[id]||'عالم المعرفة';renderWorldStage(id);}
+ const stageData={home:['قلعة عالم المعرفة','من هنا تبدأ مغامرتك. حلّق ببالون مستواك، وافتح جزر المواد، واجمع مفاتيح المعرفة.','🏰','goSubjects','ادخل القلعة'],subjects:['جزر المعرفة الست','كل مادة جزيرة نابضة بالحياة؛ اكتشف أسرارها وافتح بوابة الدروس.','🏝️','goLessons','اكتشف الدروس'],lessons:['الممر السحري للدروس','كل درس بوابة جديدة. افتح الصفحات، تعلّم، ثم اختبر قوتك في التحديات.','📖','goLessons','تابع التعلم'],content:['الكتاب السحري وقاعة التحدي','تتحول المعرفة إلى صفحات تفاعلية وتجارب وأسئلة تكشف مقدار تقدمك.','📜','goLessons','واصل المغامرة'],games:['مدينة الألعاب التعليمية','اختبر مهاراتك في ألعاب متنوعة واجمع النجوم لتضيء عالم المعرفة.','🎡','goHome','اختر لعبة'],featureHub:['سينما المعرفة وفضاءات الأبطال','شاهد وتدرّب واستكشف فضاءات التعلم التي تدعم رحلتك.','🎬','goHome','عودة إلى القلعة'],tunisiaJourney:['رحلة الطيران فوق تونس','اصعد إلى الطائرة، وحلّق بين الولايات، واكتشف المدن والمعالم مرحلة بعد مرحلة.','✈️','openTunisiaJourney','واصل الرحلة'],interactiveBoard:['مختبر الابتكار','جرّب أدواتك وارسم واكتب واكتشف الأفكار بطريقة تفاعلية.','⚙️','openInteractiveBoard','ادخل المختبر']};
+ function renderWorldStage(id){const d=stageData[id]||stageData.home;const stage=document.getElementById('worldStage');if(!stage)return;stage.dataset.scene=id;[['worldStageTitle',d[0]],['worldStageDesc',d[1]],['worldStageIcon',d[2]],['worldStageAction',d[4]]].forEach(([k,v])=>{const el=document.getElementById(k);if(el){if(k==='worldStageAction')el.textContent=v;else el.textContent=v;}});const b=document.getElementById('worldStageAction');if(b)b.onclick=()=>{const fn=window[d[3]];if(typeof fn==='function')fn();};}
+ const originalShow=window.showScreen;
+ if(typeof originalShow==='function')window.showScreen=function(id){const r=originalShow.apply(this,arguments);requestAnimationFrame(updateScene);return r;};
+ document.addEventListener('DOMContentLoaded',()=>{updateScene();document.querySelectorAll('.screen').forEach(s=>{new MutationObserver(updateScene).observe(s,{attributes:true,attributeFilter:['class']});});});
+ document.addEventListener('click',e=>{const t=e.target.closest('.balloon-tile,.feature-tile,.tile,.lesson-card,.feature-entry');if(!t)return;t.classList.remove('world-tap');void t.offsetWidth;t.classList.add('world-tap');});
+ const style=document.createElement('style');style.textContent='.world-tap{animation:worldTap .55s ease!important}@keyframes worldTap{0%{filter:brightness(1)}45%{filter:brightness(1.55) drop-shadow(0 0 22px #ffe09a);transform:translateY(-5px) scale(1.035)}100%{filter:brightness(1)}}';document.head.appendChild(style);
+})();
+</script>
+
+</body>
+</html>
