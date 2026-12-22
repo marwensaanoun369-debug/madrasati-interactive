@@ -269,7 +269,7 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 
 
 /* حسابات Supabase */
-.account-modal{display:none;position:fixed;inset:0;z-index:1000;background:#071426b8;padding:18px;align-items:center;justify-content:center}
+.account-modal{display:none;position:fixed;inset:0;z-index:11000;background:#071426b8;padding:18px;align-items:center;justify-content:center}
 .account-modal.open{display:flex}.account-card{position:relative;width:min(100%,440px);max-height:90vh;overflow:auto;background:#fff;border:2px solid #d6ae55;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0005;color:#19344b}.account-card h2{text-align:center;color:#243e5e;margin-top:8px}.account-card label{display:block;margin:12px 0 5px;font-weight:bold}.account-card input{width:100%;padding:12px;border:1px solid #cbd8e4;border-radius:10px;font:inherit;direction:ltr;text-align:left}.account-close{position:absolute;left:12px;top:12px;border:0;border-radius:50%;width:34px;height:34px;background:#edf2f7;cursor:pointer}.account-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:15px}.account-link{display:block;margin:12px auto;border:0;background:none;color:#315b79;text-decoration:underline;cursor:pointer;font:inherit}#accountStatus{margin:12px 0 0;text-align:center;white-space:pre-wrap;font-weight:bold;color:#8a6422}#adminPanelLink{padding:12px;background:#edf8ef;border:1px solid #8ac69a;border-radius:10px}.admin-panel{margin:12px 0;padding:12px;border:1px solid #d6ae55;border-radius:12px;background:#fffdf7}.admin-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.admin-subscriber{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e6e0d2}.admin-subscriber:last-child{border-bottom:0}.admin-subscriber small{display:block;color:#65758a}.admin-subscriber select{padding:7px;border:1px solid #cbd8e4;border-radius:8px;font:inherit}#adminSubscribers{max-height:300px;overflow:auto;margin-top:10px}.admin-panel .action-btn{font-size:13px;padding:7px 10px}
 .admin-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
 .admin-summary div{background:#f1f5f9;border:1px solid #dce4ec;border-radius:10px;padding:9px 5px;text-align:center;font-size:12px}
@@ -1194,7 +1194,19 @@ function closeJourneyZoom(){const z=document.getElementById('journeyZoom'),img=d
 <style id="madrasati-5d-finish">
 :root{--gold:#e9c574;--deep:#06162b}
 body.world-entered{background:radial-gradient(ellipse at 50% 0%,#254d73 0,#102b4b 38%,#061326 100%)!important}
-#worldStage{transition:filter .4s,transform .4s}#worldStage:hover{filter:brightness(1.08)}
+#worldStage{transition:filter .4s,transform .4s;transform-style:preserve-3d}#worldStage:hover{filter:brightness(1.08)}
+body.world-entered #worldStage{box-shadow:0 28px 70px #0009,inset 0 1px #ffffff35;animation:cinematicStageReveal .9s cubic-bezier(.16,.8,.2,1) both}
+@keyframes cinematicStageReveal{0%{opacity:.35;transform:perspective(1000px) rotateX(8deg) translateY(28px) scale(.96);filter:blur(7px)}100%{opacity:1;transform:none;filter:none}}
+body.world-entered .panel,body.world-entered .games-screen{box-shadow:0 14px 35px #0003,inset 0 1px #ffffff90}
+#worldStage .world-stage-orb{animation:orbPulse 5s ease-in-out infinite alternate}
+@keyframes orbPulse{to{transform:scale(1.09);filter:brightness(1.35) drop-shadow(0 0 24px #78d9ff)}}
+#worldStage .world-stage-icon{animation:iconHover 4s ease-in-out infinite}
+@keyframes iconHover{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+#worldLaunch.dismissed{pointer-events:none}
+#accountModal{backdrop-filter:blur(9px)}
+.account-card{animation:accountCardIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes accountCardIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+
 .screen.active{animation:schoolPortalIn .55s cubic-bezier(.2,.8,.2,1) both}@keyframes schoolPortalIn{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 .feature-tile,.tile,.game-card,.lesson-card{transform-style:preserve-3d;will-change:transform}
 .feature-tile:active,.tile:active,.game-card:active{transform:scale(.97)}
@@ -1209,7 +1221,23 @@ button:focus-visible,select:focus-visible{outline:3px solid #ffe09a;outline-offs
 'use strict';
 const $=id=>document.getElementById(id);
 let butterflyTimer=null,boardState=null,quizState=null,activityTimer=null;
-window.requireAccountAccess=()=>true;
+/* حسابات محلية تعمل دون خادم؛ لا تُعدّ بديلاً عن مزامنة/اشتراك مركزي. */
+let madrasatiCurrentUser=window.madrasatiCurrentUser||null;
+const ACCOUNT_STORE='madrasati_local_accounts_v1',SESSION_STORE='madrasati_local_session_v1';
+function accountRead(){try{return JSON.parse(localStorage.getItem(ACCOUNT_STORE)||'{}')}catch(e){return {}}}
+function accountWrite(data){localStorage.setItem(ACCOUNT_STORE,JSON.stringify(data));}
+async function accountHash(username,password){const data=new TextEncoder().encode(username+':'+password),salt=new TextEncoder().encode('madrasati-local-v1:'+username);if(!crypto?.subtle)throw new Error('secure-hash-unavailable');const key=await crypto.subtle.importKey('raw',data,'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:120000,hash:'SHA-256'},key,256);return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+window.accountStatus=function(message,error=false){const el=$('accountStatus');if(el){el.textContent=message||'';el.style.color=error?'#a32b2b':'#267345';}};
+window.openAccountPanel=function(){const m=$('accountModal');if(!m)return;m.classList.add('open');m.setAttribute('aria-hidden','false');if(madrasatiCurrentUser)accountShowSignedIn();};
+window.closeAccountPanel=function(){const m=$('accountModal');if(m){m.classList.remove('open');m.setAttribute('aria-hidden','true');}};
+function accountShowSignedIn(){const a=$('accountSignedOut'),b=$('accountSignedIn');if(a)a.hidden=true;if(b)b.hidden=false;const u=madrasatiCurrentUser;if($('accountIdentity'))$('accountIdentity').textContent='مرحباً '+u.username+'، أنت مسجل الدخول.';if($('accountRole'))$('accountRole').textContent='حساب تلميذ';if($('accountSubscription'))$('accountSubscription').textContent='حساب محلي على هذا الجهاز — التجربة الأولية 30 يوماً.';}
+function accountActivate(username){madrasatiCurrentUser={username};window.madrasatiCurrentUser=madrasatiCurrentUser;localStorage.setItem(SESSION_STORE,username);accountShowSignedIn();window.closeAccountPanel();if(typeof window.enterKnowledgeWorld==='function')window.enterKnowledgeWorld();if(typeof window.showScreen==='function')window.showScreen('home');}
+window.accountSignUp=async function(){const username=$('accountUsername')?.value.trim(),password=$('accountPassword')?.value.trim();if(!/^[a-zA-Z0-9_]{3,24}$/.test(username||'')){accountStatus('اسم المستخدم: 3 إلى 24 حرفاً إنجليزياً أو رقماً أو _.',true);return;}if(!/^\d{6}$/.test(password||'')){accountStatus('رمز الدخول يجب أن يتكوّن من 6 أرقام.',true);return;}const db=accountRead();if(db[username]){accountStatus('اسم المستخدم موجود. سجّل الدخول أو اختر اسماً آخر.',true);return;}try{db[username]={passwordHash:await accountHash(username,password),createdAt:Date.now()};accountWrite(db);accountActivate(username);accountStatus('تم إنشاء الحساب بنجاح.');}catch(e){accountStatus('تعذر إنشاء الحساب: يتطلب المتصفح اتصالاً آمناً يدعم التشفير.',true);}};
+window.accountSignIn=async function(){const username=$('accountUsername')?.value.trim(),password=$('accountPassword')?.value.trim(),db=accountRead(),record=db[username];try{if(!record||record.passwordHash!==await accountHash(username,password||'')){accountStatus('اسم المستخدم أو رمز الدخول غير صحيح.',true);return;}accountActivate(username);}catch(e){accountStatus('تعذر التحقق من الحساب في هذا المتصفح.',true);}};
+window.accountSignOut=function(){madrasatiCurrentUser=null;window.madrasatiCurrentUser=null;localStorage.removeItem(SESSION_STORE);const a=$('accountSignedOut'),b=$('accountSignedIn');if(a)a.hidden=false;if(b)b.hidden=true;window.closeAccountPanel();window.showScreen('home');window.openAccountPanel();};
+window.toggleAccountHelp=function(){const h=$('accountHelp'),b=$('accountHelpToggle');if(!h||!b)return;h.hidden=!h.hidden;b.setAttribute('aria-expanded',String(!h.hidden));};
+window.requireAccountAccess=function(){if(madrasatiCurrentUser)return true;window.openAccountPanel();window.accountStatus('أنشئ حساباً أو سجّل الدخول أولاً لمتابعة الرحلة.',true);return false;};
+(function restoreLocalSession(){try{const name=localStorage.getItem(SESSION_STORE),db=accountRead();if(name&&db[name]){madrasatiCurrentUser={username:name};window.madrasatiCurrentUser=madrasatiCurrentUser;}}catch(e){}})();
 window.clearJourneyTimer=()=>{if(window.__journeyTimer){clearInterval(window.__journeyTimer);window.__journeyTimer=null;}};
 window.startHomeButterfly=function(){const b=$('homeButterfly'),targets=[document.querySelector('header h1'),...document.querySelectorAll('#home .feature-tile'),...document.querySelectorAll('#gradesGrid .balloon-tile')].filter(Boolean);if(!b||!targets.length)return;clearInterval(butterflyTimer);b.classList.add('show');let i=0;const fly=()=>{const r=targets[i%targets.length].getBoundingClientRect();b.style.transform=`translate3d(${Math.max(8,Math.min(innerWidth-65,r.left+r.width/2-24))}px,${Math.max(8,Math.min(innerHeight-70,r.top+r.height/2-25))}px,0)`;i++;};fly();butterflyTimer=setInterval(fly,1900);};
 window.stopHomeButterfly=function(){clearInterval(butterflyTimer);butterflyTimer=null;const b=$('homeButterfly');if(b)b.classList.remove('show');};
@@ -1230,7 +1258,7 @@ function resizeBoard(){const c=$('interactiveBoardCanvas'),v=$('boardViewport');
 window.boardResetZoom=function(){const v=$('boardViewport'),c=$('interactiveBoardCanvas');if(v&&c){c.style.transform='none';v.scrollLeft=0;v.scrollTop=0;resizeBoard();}};
 window.boardUndo=function(){if(!boardState?.undo.length)return;boardState.ctx.putImageData(boardState.undo.pop(),0,0);};window.boardClear=function(){if(!boardState)return;boardState.undo.push(boardState.ctx.getImageData(0,0,boardState.canvas.width,boardState.canvas.height));boardState.ctx.clearRect(0,0,boardState.canvas.width,boardState.canvas.height);};window.boardDownload=function(){const c=$('interactiveBoardCanvas');if(!c)return;const a=document.createElement('a');a.download='سبورتي-التفاعلية.png';a.href=c.toDataURL('image/png');a.click();};
 window.addEventListener('resize',()=>{if(boardState)resizeBoard();});
-document.addEventListener('DOMContentLoaded',()=>{renderGrades();document.querySelectorAll('.board-color').forEach((b,i)=>{b.dataset.color=b.dataset.color||b.style.backgroundColor||['#19344b','#d33','#198447','#246ac4','#c99d3d'][i%5];b.addEventListener('click',()=>{document.querySelectorAll('.board-color').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');});});const first=document.querySelector('.board-color');if(first)first.classList.add('selected');const dl=document.querySelector('[onclick*="boardDownload"]');if(dl)dl.onclick=boardDownload;});
+document.addEventListener('DOMContentLoaded',()=>{renderGrades();if(!madrasatiCurrentUser){setTimeout(()=>{window.openAccountPanel();window.accountStatus('أنشئ حسابك أو سجّل الدخول للانطلاق في المغامرة.');},450);}else{accountShowSignedIn();}document.querySelectorAll('.board-color').forEach((b,i)=>{b.dataset.color=b.dataset.color||b.style.backgroundColor||['#19344b','#d33','#198447','#246ac4','#c99d3d'][i%5];b.addEventListener('click',()=>{document.querySelectorAll('.board-color').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');});});const first=document.querySelector('.board-color');if(first)first.classList.add('selected');const dl=document.querySelector('[onclick*="boardDownload"]');if(dl)dl.onclick=boardDownload;});
 })();
 
 </script>
