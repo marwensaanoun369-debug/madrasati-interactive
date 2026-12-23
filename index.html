@@ -1262,5 +1262,127 @@ document.addEventListener('DOMContentLoaded',()=>{renderGrades();if(!madrasatiCu
 })();
 
 </script>
+
+<style id="madrasati-cinematic-world-v2">
+:root{--cin-gold:#f4d38a;--cin-ice:#9fe7ff;--cin-night:#061629;--cin-glass:rgba(8,27,49,.78)}
+html{scroll-behavior:smooth;background:#061629}
+body{background:radial-gradient(ellipse at 50% -12%,#315b80 0,#102d4b 34%,#061629 78%,#030b16 100%)!important;color:#edf6ff;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1px 1px at 8% 18%,#fff 60%,transparent 70%),radial-gradient(2px 2px at 77% 28%,#ffe5a5 55%,transparent 70%),radial-gradient(1px 1px at 42% 72%,#fff 60%,transparent 70%),radial-gradient(1px 1px at 91% 83%,#b9eaff 60%,transparent 70%);background-size:230px 190px;opacity:.48;animation:cinStars 70s linear infinite}
+@keyframes cinStars{to{background-position:230px 190px}}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,#071426 0%,#173c5e 48%,#091a30 100%)!important;border-bottom:1px solid #f4d38a!important;box-shadow:0 18px 55px #0008,inset 0 -1px #ffffff24!important}
+header:before{content:"";position:absolute;inset:-80% -20%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 72%,#bdeeff16 78%,transparent 84%);animation:cinSweep 32s linear infinite}
+@keyframes cinSweep{to{transform:rotate(360deg)}}
+.teacher-signature{position:relative;z-index:1}
+.teacher-photo{width:54px!important;height:54px!important;object-fit:cover!important;border:2px solid var(--cin-gold)!important;border-radius:50%!important;box-shadow:0 0 0 4px #f4d38a24,0 6px 22px #0008!important}
+nav{position:sticky;top:0;z-index:80;background:#07182bdc!important;border-bottom:1px solid #b5d9ed30;backdrop-filter:blur(18px);box-shadow:0 10px 28px #0005!important}
+nav button,.back-btn{border:1px solid #a9d9ef38!important;background:linear-gradient(145deg,#214767,#102b47)!important;color:#f3f8ff!important;box-shadow:inset 0 1px #ffffff20,0 5px 14px #0003;transition:transform .25s,border-color .25s,filter .25s}
+nav button:hover,.back-btn:hover{background:linear-gradient(145deg,#bd9145,#f1d58e)!important;color:#142a40!important;transform:translateY(-2px)}
+main{position:relative;z-index:1;max-width:1200px!important}
+.screen{transform-origin:50% 10%;}
+.screen.active{animation:cinSceneIn .72s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cinSceneIn{from{opacity:0;transform:translateY(18px) scale(.992);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.heading{color:#ffe3a5!important;text-shadow:0 3px 22px #f4d38a35!important;letter-spacing:.2px}
+.subheading{color:#b8d9ef!important}
+#worldStage{min-height:300px!important;border:1px solid #f4d38a88!important;border-radius:30px!important;background:linear-gradient(112deg,#06172beF 0%,#123b5ceF 48%,#07192eeF 100%)!important;box-shadow:0 28px 70px #0009,inset 0 1px #ffffff25,0 0 55px #67c8ff14!important;transform-style:preserve-3d;transition:background .7s,border-color .7s}
+#worldStage:before{background:radial-gradient(ellipse at 72% 30%,#77d9ff50,transparent 35%),radial-gradient(ellipse at 20% 90%,#f4c66a2e,transparent 42%),linear-gradient(115deg,transparent,#ffffff08,transparent)!important;animation:cinNebula 14s ease-in-out infinite alternate}
+#worldStage:after{height:180px!important;bottom:-110px!important;background:radial-gradient(ellipse,#55b9dc66,transparent 68%)!important}
+@keyframes cinNebula{to{transform:translate3d(-2%,2%,0) scale(1.08);filter:hue-rotate(18deg)}}
+.world-stage-inner{min-height:300px!important;padding:clamp(22px,4vw,42px)!important;position:relative;z-index:1}
+.world-stage-kicker{color:#a8e9ff!important;letter-spacing:1.4px;text-shadow:0 0 18px #69d7ff77}
+.world-stage-title{font-size:clamp(26px,4vw,42px)!important;color:#ffe5ad!important;text-shadow:0 5px 25px #0009,0 0 28px #f2d38b30!important}
+.world-stage-desc{max-width:650px;color:#d8eaff!important;line-height:2!important}
+.world-stage-action{border:1px solid #fff1c4!important;background:linear-gradient(130deg,#fff0bd,#c08b3b)!important;color:#10243b!important;box-shadow:0 10px 30px #0006,0 0 25px #f5d68a40!important;transition:transform .25s,filter .25s}
+.world-stage-action:hover{transform:translateY(-3px) scale(1.025);filter:brightness(1.08)}
+.world-stage-art{filter:drop-shadow(0 22px 22px #0008)}
+.world-stage-orb{background:radial-gradient(circle at 32% 25%,#fff 0,#a6edff 7%,#54a9e5 22%,#23527d 48%,#071b35 72%,transparent 74%)!important;box-shadow:0 0 50px #68cfff66,inset -12px -15px 25px #020b1c!important;animation:cinOrb 8s ease-in-out infinite}
+@keyframes cinOrb{50%{transform:translateY(-12px) rotate(7deg);filter:brightness(1.18)}}
+.world-stage-ring{border-color:#f4d38a!important;box-shadow:0 0 18px #f4d38a77!important}.world-stage-ring.two{border-color:#a7e8ff!important}
+.world-stage-icon{filter:drop-shadow(0 12px 12px #0009);animation:cinIcon 5s ease-in-out infinite}
+@keyframes cinIcon{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.feature-tile,.tile,.lesson-card,.panel,.games-screen,.journey-panel,.journey-detail,.journey-quiz,.game-arena,.video-card,.board-shell{background:linear-gradient(145deg,rgba(24,55,82,.96),rgba(5,20,38,.97))!important;color:#f2f7fc!important;border:1px solid #d7bd8052!important;box-shadow:0 17px 38px #0006,inset 0 1px #ffffff19!important;backdrop-filter:blur(12px)}
+.feature-tile{position:relative;overflow:hidden;border-radius:22px!important;min-height:145px!important;color:#f8f6ef!important}
+.feature-tile:before,.tile:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 25%,#ffffff13 48%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
+.feature-tile:hover:before,.tile:hover:before{transform:translateX(120%)}
+.feature-tile .symbol{filter:drop-shadow(0 7px 8px #0008);font-size:43px!important}
+.feature-tile strong,.tile strong,.lesson-card strong{color:#ffe2a2!important}
+.tile{position:relative;overflow:visible!important;border-radius:20px!important;min-height:145px!important}
+#gradesGrid .balloon-tile{background:linear-gradient(155deg,#163e5d,#07192d)!important;border:1px solid #e9cb83!important;box-shadow:0 18px 35px #0007,inset 0 1px #ffffff20!important}
+#gradesGrid .balloon-tile .balloon{filter:drop-shadow(0 10px 9px #0008)!important}
+#subjectsGrid .tile{min-height:155px!important}
+.panel h3,.journey-detail h3,.journey-quiz h3{color:#ffe0a0!important}
+.lesson-content{color:#f2f7fc!important}
+.lesson-content table td,.lesson-content table th{background:#102c47!important;color:#f3f7fc!important;border-color:#64829b!important}
+#content .panel{position:relative;overflow:hidden;border:1px solid #d8bd7b!important;box-shadow:0 25px 55px #0008,inset 0 1px #fff2!important}
+#content .panel:before{content:"";position:absolute;inset:0 50% 0 auto;width:1px;background:linear-gradient(transparent,#d9bd7b88,transparent);pointer-events:none}
+#content .lesson-content{position:relative;z-index:1}
+.answer,.game-choice,.journey-quiz-choices button{background:linear-gradient(145deg,#173b5b,#0a2038)!important;color:#f4f8ff!important;border:1px solid #9cc6df55!important;transition:transform .2s,border-color .2s,background .2s}
+.answer:hover,.game-choice:hover,.journey-quiz-choices button:hover{transform:translateY(-2px);border-color:#f2d38b!important}
+.answer.correct,.journey-quiz-choices button.correct{background:linear-gradient(145deg,#17654b,#0c3d32)!important;color:#fff!important}
+.answer.wrong,.journey-quiz-choices button.wrong{background:linear-gradient(145deg,#793b48,#421d2a)!important;color:#fff!important}
+.game-toolbar{background:linear-gradient(110deg,#06192e,#1b4667)!important;border:1px solid #e0c27b55}
+.game-toolbar select,.board-toolbar select,.board-toolbar input{background:#f5f8fb;color:#142e48}
+.journey-map-wrap{background:linear-gradient(#b9e7f7,#eaf6ed)!important;border:2px solid #e6c77e!important;box-shadow:0 18px 38px #0006}
+.journey-land{filter:drop-shadow(0 7px 5px #5d6c6a55)}
+.journey-photo{background:#102b46!important;border-color:#d7bd8055!important;color:#fff!important}
+.journey-photo img{background:linear-gradient(135deg,#193d5a,#07172a)!important}
+.video-player-panel{background:#061a30!important;border-color:#d8bd7b!important;color:#fff}
+footer{background:linear-gradient(90deg,#04101f,#173b5a,#04101f)!important;border-top:1px solid #e4c77f66;box-shadow:0 -12px 35px #0005}
+#worldHud{border-color:#e9c57477!important;box-shadow:0 14px 38px #0007,inset 0 1px #ffffff1c!important}
+#worldHud button{border:1px solid #e9c57455;background:#173a59;color:#f7e6bd;border-radius:10px;padding:8px 11px;font:inherit;cursor:pointer}
+#worldHud button:hover{background:#c99d3d;color:#10243b}
+.account-card{background:linear-gradient(145deg,#f9fcff,#e8f0f8)!important}
+#homeButterfly{z-index:95!important}
+.world-cinematic-particle{position:absolute;width:4px;height:4px;border-radius:50%;background:#c8f3ff;box-shadow:0 0 12px 3px #8bdfff88;pointer-events:none;opacity:0;animation:cinParticle 8s ease-in-out infinite}
+@keyframes cinParticle{0%,100%{opacity:0;transform:translate3d(0,18px,0) scale(.5)}35%,70%{opacity:.8}50%{transform:translate3d(15px,-28px,0) scale(1.2)}}
+.world-scene-flash{animation:sceneFlash .55s ease}
+@keyframes sceneFlash{0%{filter:brightness(1)}35%{filter:brightness(1.35) saturate(1.25)}100%{filter:brightness(1)}}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8fe5ff!important;outline-offset:3px!important}
+@media(max-width:620px){#worldStage,.world-stage-inner{min-height:235px!important}.world-stage-inner{padding:18px 14px!important}.world-stage-title{font-size:25px!important}.feature-grid{gap:9px}.feature-tile{min-height:125px!important;padding:13px 8px!important}.feature-tile .symbol{font-size:35px!important}nav{gap:5px;padding:8px 5px}nav button{padding:9px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}body:before{animation:none!important}}
+</style>
+
+
+<script id="madrasati-cinematic-world-controller-v2">
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const stage=$('worldStage');
+ if(stage&&!stage.dataset.cinematicV2){
+  stage.dataset.cinematicV2='1';
+  for(let i=0;i<16;i++){const p=document.createElement('i');p.className='world-cinematic-particle';p.setAttribute('aria-hidden','true');p.style.left=(4+Math.random()*92)+'%';p.style.top=(5+Math.random()*88)+'%';p.style.animationDelay=(-Math.random()*8)+'s';p.style.animationDuration=(6+Math.random()*7)+'s';stage.appendChild(p);}
+  let raf=0,last=0;
+  stage.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const now=performance.now();if(now-last<32)return;last=now;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.setProperty('--pointer-x',(x*10).toFixed(2)+'px');stage.style.setProperty('--pointer-y',(y*8).toFixed(2)+'px');const art=stage.querySelector('.world-stage-art');if(art)art.style.transform=`translate3d(${(x*-7).toFixed(1)}px,${(y*-6).toFixed(1)}px,0)`;});});
+  stage.addEventListener('pointerleave',()=>{const art=stage.querySelector('.world-stage-art');if(art)art.style.transform='';});
+ }
+ // Make the butterfly follow only visible destinations and pause when the app is backgrounded.
+ let butterflyLoop=0,idx=0;
+ window.startHomeButterfly=function(){
+  const b=$('homeButterfly');if(!b||document.hidden)return;
+  clearInterval(butterflyLoop);idx=0;
+  const fly=()=>{
+   if(document.hidden)return;
+   const targets=[document.querySelector('header h1'),...document.querySelectorAll('#home .feature-tile'),...document.querySelectorAll('#gradesGrid .balloon-tile')].filter(el=>el&&el.getClientRects().length);
+   if(!targets.length)return;
+   const el=targets[idx%targets.length],r=el.getBoundingClientRect();
+   b.classList.remove('leaving');b.classList.add('show');
+   b.style.transform=`translate3d(${Math.max(8,Math.min(innerWidth-58,r.left+r.width/2-23))}px,${Math.max(8,Math.min(innerHeight-62,r.top+r.height/2-22))}px,0)`;idx++;
+  };
+  fly();butterflyLoop=setInterval(fly,2600);
+ };
+ window.stopHomeButterfly=function(){clearInterval(butterflyLoop);butterflyLoop=0;const b=$('homeButterfly');if(b)b.classList.remove('show');};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(butterflyLoop);butterflyLoop=0;}else if(document.querySelector('#home.active'))window.startHomeButterfly();});
+ // Subtle scene transition cue without changing the existing navigation or account gate.
+ const oldShow=window.showScreen;
+ if(typeof oldShow==='function'&&!oldShow.__cinematicV2){
+  const wrapped=function(id){const result=oldShow.apply(this,arguments);const active=document.querySelector('.screen.active');if(active){active.classList.remove('world-scene-flash');void active.offsetWidth;active.classList.add('world-scene-flash');}return result;};wrapped.__cinematicV2=true;window.showScreen=wrapped;
+ }
+ // Prevent broken external landmark images from leaving empty tiles or browser broken-image icons.
+ document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement))return;if(img.closest('.journey-photo')){const card=img.closest('.journey-photo');if(card)card.hidden=true;}},{capture:true});
+ // Close transient full-screen viewers with Escape; preserve native input behavior.
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const zoom=$('journeyZoom'),key=$('journeyKeyScreen'),story=$('worldStory');if(zoom?.classList.contains('show')&&typeof window.closeJourneyZoom==='function')window.closeJourneyZoom();else if(key?.classList.contains('show')&&typeof window.closeJourneyKey==='function')window.closeJourneyKey();else if(story&&!story.hidden&&typeof window.worldHideStory==='function')window.worldHideStory();});
+ window.addEventListener('pagehide',()=>{clearInterval(butterflyLoop);});
+})();
+</script>
+
 </body>
 </html>
