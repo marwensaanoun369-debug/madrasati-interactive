@@ -1384,5 +1384,183 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 })();
 </script>
 
+
+<!-- نظام المغامرة السينمائية التفاعلية: اختيار البطل، المقدمة القصصية، سجل الرحلة -->
+<style id="madrasati-full-adventure-style">
+:root{--ad-gold:#f4d58a;--ad-cyan:#8fe8ff;--ad-night:#041426}
+body{background:#030d1b!important;color:#edf6ff}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 15% 15%,#17466a66,transparent 42%),radial-gradient(ellipse at 85% 75%,#593a7550,transparent 40%),linear-gradient(145deg,#020916,#081c32 48%,#030b18)}
+#worldStage{perspective:1100px}
+#worldStage .world-stage-inner{transform-style:preserve-3d}
+#worldStage .world-stage-copy{transform:translateZ(28px)}
+#worldStage .world-stage-art{transform-style:preserve-3d}
+#worldStage .world-stage-icon{transform:translateZ(55px);font-size:clamp(76px,11vw,128px)}
+.adventure-hud{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,#06172beF,#123654ed,#06172beF);border-bottom:1px solid #f4d58a66;box-shadow:0 8px 25px #0007;color:#fff;backdrop-filter:blur(14px)}
+.adventure-avatar-mini{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;font-size:27px;background:radial-gradient(circle at 35% 25%,#fff,#78c8e8 30%,#163d63 75%);border:2px solid var(--ad-gold);box-shadow:0 0 18px #7bdfff66}
+.adventure-hud-name{font-weight:900;color:#ffe4a4}.adventure-hud-sub{font-size:11px;color:#b9d9ee;margin-top:2px}
+.adventure-xp{margin-inline-start:auto;min-width:112px;text-align:center;font-size:12px;color:#d8edff}
+.adventure-xp-bar{height:6px;background:#ffffff24;border-radius:9px;overflow:hidden;margin-top:4px}.adventure-xp-bar i{display:block;height:100%;background:linear-gradient(90deg,#66dfff,#ffe19b);width:0;transition:width .5s}
+.adventure-hud button{border:1px solid #e6c77b88;background:#143653;color:#ffe6ad;border-radius:10px;padding:8px 10px;font:inherit;font-size:12px}
+.adventure-overlay{position:fixed;inset:0;z-index:12000;display:none;place-items:center;overflow:auto;padding:18px;background:radial-gradient(ellipse at 50% 40%,#1b5275dd,#06152af5 58%,#010711f7);color:#f7fbff}
+.adventure-overlay.open{display:grid;animation:adFade .6s ease both}
+.adventure-overlay:before,.adventure-overlay:after{content:"";position:absolute;width:55vw;height:55vw;border:1px solid #a8e8ff22;border-radius:50%;box-shadow:0 0 70px #6edbff18;animation:adOrbit 24s linear infinite;pointer-events:none}
+.adventure-overlay:after{width:75vw;height:75vw;animation-direction:reverse}
+@keyframes adFade{from{opacity:0}to{opacity:1}}@keyframes adOrbit{to{transform:rotate(360deg)}}
+.adventure-card{position:relative;z-index:1;width:min(880px,100%);border:1px solid #f4d58a88;border-radius:28px;padding:clamp(20px,4vw,42px);background:linear-gradient(145deg,#123858f2,#07182cf7 72%);box-shadow:0 30px 100px #000b,inset 0 1px #fff3;text-align:center;overflow:hidden}
+.adventure-eyebrow{color:#9eeaff;font-weight:900;letter-spacing:2px;font-size:12px}
+.adventure-card h2{font-size:clamp(25px,4vw,39px);color:#ffe4a4;margin:12px 0}
+.adventure-card p{line-height:2;color:#dceeff;font-size:16px;max-width:680px;margin:12px auto}
+.hero-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px auto;max-width:650px}
+.hero-choice{border:1px solid #83cbe877;border-radius:22px;background:linear-gradient(150deg,#1b5276,#0a2039);padding:18px;color:#fff;cursor:pointer;transition:.3s;min-height:245px;box-shadow:0 12px 28px #0005}
+.hero-choice:hover,.hero-choice.selected{transform:translateY(-7px) scale(1.02);border-color:#ffe09a;box-shadow:0 0 0 2px #f4d58a55,0 22px 40px #0007}
+.hero-figure{height:145px;display:grid;place-items:center;position:relative;perspective:500px}
+.hero-figure svg{height:150px;width:130px;filter:drop-shadow(0 18px 15px #0008);animation:heroFloat 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes heroFloat{50%{transform:translateY(-9px) rotateY(8deg)}}
+.hero-choice strong{display:block;font-size:20px;color:#ffe3a0;margin-top:8px}.hero-choice small{color:#c5e6f5}
+.adventure-primary{border:1px solid #fff0b7;border-radius:14px;padding:13px 24px;background:linear-gradient(110deg,#d39b3d,#ffe7a5,#c58c30);color:#182b40;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 8px 24px #d8a54844}
+.adventure-secondary{border:1px solid #9fdcff77;border-radius:12px;padding:11px 18px;background:#153b5c;color:#e8f7ff;font-weight:700;cursor:pointer;margin:5px}
+.adventure-scene{min-height:260px;display:grid;place-items:center;position:relative;margin:16px 0;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 48%,#4c91b6 0,#1b5277 20%,#0b2542 55%,#061427 100%)}
+.adventure-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#020b1c),repeating-linear-gradient(115deg,transparent 0 34px,#ffffff08 35px 36px)}
+.adventure-scene-icon{position:relative;font-size:clamp(95px,18vw,170px);filter:drop-shadow(0 20px 22px #0009);animation:sceneHero 4s ease-in-out infinite}
+@keyframes sceneHero{50%{transform:translateY(-15px) scale(1.04);filter:drop-shadow(0 28px 25px #000b) brightness(1.18)}}
+.adventure-scene-caption{position:absolute;bottom:14px;z-index:1;color:#ffe7ae;font-weight:900;text-shadow:0 2px 8px #000}
+.adventure-chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:18px 0}
+.adventure-chapter{border:1px solid #8fdcff55;border-radius:14px;padding:12px;background:#0d2a46;color:#e9f7ff;text-align:center}
+.adventure-chapter b{display:block;font-size:25px;margin-bottom:6px}
+.adventure-toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;z-index:13000;background:#0a2c48;border:1px solid #f4d58a;color:#ffe8b2;padding:12px 18px;border-radius:14px;box-shadow:0 12px 35px #0009;transition:.35s;pointer-events:none;max-width:90%;text-align:center}
+.adventure-toast.show{opacity:1;transform:translate(-50%,0)}
+#home .heading{color:#ffe4a4;text-shadow:0 4px 20px #6edbff55}
+#home .subheading{color:#c7e5f4}
+#home .feature-tile{background:linear-gradient(145deg,#17466a,#071b31)!important;border:1px solid #8ddfff66!important;color:#fff!important}
+#home .balloon-tile{background:linear-gradient(145deg,#103655,#06182b)!important}
+.screen{animation:adScreenIn .55s cubic-bezier(.2,.75,.25,1) both}
+@keyframes adScreenIn{from{opacity:.25;transform:translateY(15px) scale(.99);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:540px){.hero-choices{gap:9px}.hero-choice{padding:10px;min-height:215px}.hero-figure{height:125px}.hero-figure svg{height:130px}.adventure-hud{gap:7px;padding:7px}.adventure-xp{min-width:82px}.adventure-hud button{padding:7px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.adventure-overlay:before,.adventure-overlay:after,.hero-figure svg,.adventure-scene-icon{animation:none!important}}
+</style>
+
+<div id="adventureHud" class="adventure-hud" hidden>
+ <div class="adventure-avatar-mini" id="adventureMiniAvatar">🧭</div>
+ <div><div class="adventure-hud-name" id="adventureHeroName">مستكشف المعرفة</div><div class="adventure-hud-sub" id="adventureHeroRank">رحلة البطل • المستوى 1</div></div>
+ <div class="adventure-xp"><span id="adventureXpText">0 / 100 XP</span><div class="adventure-xp-bar"><i id="adventureXpBar"></i></div></div>
+ <button type="button" id="adventureMapButton">خريطة الرحلة</button>
+</div>
+<div id="adventureOverlay" class="adventure-overlay" role="dialog" aria-modal="true" aria-labelledby="adventureTitle">
+ <div class="adventure-card">
+  <div class="adventure-eyebrow" id="adventureEyebrow">بوابة اختيار البطل</div>
+  <h2 id="adventureTitle">من سيقود مغامرة عالم المعرفة؟</h2>
+  <p id="adventureText">اختر شخصيتك، فأنت بطل الحكاية. سترافقك شخصيتك في رحلتك بين القلعة والجزر والكتاب السحري والتحديات.</p>
+  <div id="adventureBody"></div>
+  <div id="adventureActions"></div>
+ </div>
+</div>
+<div id="adventureToast" class="adventure-toast" role="status" aria-live="polite"></div>
+
+<script id="madrasati-full-adventure-controller">
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const STORE='madrasati_hero_journey_v1';
+let profile=null,stepIndex=0,toastTimer=0,sessionGate=false;
+const chapters=[
+ {icon:'🏰',title:'نداء القلعة',text:'استيقظ عالم المعرفة على ظلام غامض. وصلتَ إلى بوابة القلعة، والمفتاح الأول ينتظر شجاعتك.'},
+ {icon:'🏝️',title:'جزر المعرفة',text:'تنتشر ست جزر تعليمية. في كل مادة ستكتشف أدواتها وتجمع خبرة جديدة كلما تقدمت في الدروس.'},
+ {icon:'📖',title:'الكتاب السحري',text:'يفتح الكتاب صفحاته درساً بعد درس. اقرأ، جرّب الأنشطة، وأجب عن التحديات لتضيء حروفه.'},
+ {icon:'⚔️',title:'ساحة التحديات',text:'اختبر ما تعلمته في الاختبارات والألعاب. كل إجابة صحيحة تقرّبك من استعادة نور العالم.'},
+ {icon:'🗺️',title:'رحلة تونس',text:'انطلق في رحلة عبر الولايات والمعالم. افتح المدن بالتتابع واجمع مفاتيح الاستكشاف.'},
+ {icon:'🏆',title:'تتويج الأبطال',text:'كل إنجاز يبني طريقك نحو كأس المعرفة. رحلتك مستمرة، ويمكنك العودة إلى أي عالم لمتابعة التعلم.'}
+];
+function username(){return String(window.madrasatiCurrentUser?.username||'guest');}
+function loadProfile(){try{const all=JSON.parse(localStorage.getItem(STORE)||'{}');return all[username()]||null}catch(e){return null}}
+function saveProfile(){try{const all=JSON.parse(localStorage.getItem(STORE)||'{}');all[username()]=profile;localStorage.setItem(STORE,JSON.stringify(all))}catch(e){}}
+function svgHero(gender){
+ const isGirl=gender==='girl';
+ const hair=isGirl?'#302044':'#30251e',coat=isGirl?'#9b5bc7':'#247ca9',cape=isGirl?'#e58ab4':'#d5a447';
+ return `<svg viewBox="0 0 150 180" role="img" aria-label="${isGirl?'بطلة':'بطل'} المغامرة"><defs><linearGradient id="heroCoat" x2="0" y2="1"><stop stop-color="${coat}"/><stop offset="1" stop-color="#102d50"/></linearGradient><radialGradient id="heroFace"><stop stop-color="#ffe0bd"/><stop offset="1" stop-color="#c98765"/></radialGradient></defs><ellipse cx="75" cy="166" rx="43" ry="8" fill="#0006"/><path d="M35 90 Q8 120 20 163 L54 148 75 173 98 148 130 163 Q141 116 111 90Z" fill="${cape}" opacity=".92"/><path d="M48 91 Q75 78 102 91 L116 151 Q75 171 34 151Z" fill="url(#heroCoat)" stroke="#f5d68a" stroke-width="2"/><path d="M52 49 Q48 12 78 13 Q113 13 108 56 L103 76 48 75Z" fill="${hair}"/><ellipse cx="75" cy="57" rx="29" ry="34" fill="url(#heroFace)"/><path d="${isGirl?'M46 55 Q36 8 77 9 Q119 8 108 63 L118 110 Q101 98 104 65 L99 39 Q73 55 49 39 L44 79 31 109Z':'M46 43 Q48 12 78 13 Q108 12 105 44 Q80 30 46 43Z'}" fill="${hair}"/><ellipse cx="64" cy="58" rx="3" ry="4" fill="#26364b"/><ellipse cx="86" cy="58" rx="3" ry="4" fill="#26364b"/><path d="M67 74 Q75 81 84 74" fill="none" stroke="#934e4b" stroke-width="2.5" stroke-linecap="round"/><path d="M54 100 L75 122 96 100" fill="none" stroke="#f8df9e" stroke-width="3"/><circle cx="75" cy="129" r="8" fill="#f6d68c" stroke="#fff0bd" stroke-width="2"/><path d="M28 110 L11 141 M122 110 L139 141" stroke="#e8c77b" stroke-width="8" stroke-linecap="round"/><path d="M54 151 L48 172 M96 151 L102 172" stroke="#17283d" stroke-width="10" stroke-linecap="round"/></svg>`;
+}
+function openOverlay(){const o=$('adventureOverlay');if(o)o.classList.add('open')}
+function closeOverlay(){const o=$('adventureOverlay');if(o)o.classList.remove('open')}
+function renderHud(){
+ const hud=$('adventureHud');if(!profile||!window.madrasatiCurrentUser){if(hud)hud.hidden=true;return}
+ if(hud)hud.hidden=false;
+ $('adventureMiniAvatar').textContent=profile.gender==='girl'?'🧝‍♀️':'🧝‍♂️';
+ $('adventureHeroName').textContent=profile.heroName|| (profile.gender==='girl'?'بطلة المعرفة':'بطل المعرفة');
+ const level=Math.floor((profile.xp||0)/100)+1,within=(profile.xp||0)%100;
+ $('adventureHeroRank').textContent=`${profile.gender==='girl'?'البطلة':'البطل'} • المستوى ${level} • ⭐ ${profile.stars||0}`;
+ $('adventureXpText').textContent=`${within} / 100 XP`;
+ $('adventureXpBar').style.width=within+'%';
+}
+function toast(message){const t=$('adventureToast');if(!t)return;t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function award(points,reason){if(!profile)return;profile.xp=(profile.xp||0)+points;profile.stars=(profile.stars||0)+Math.max(0,Math.floor(points/20));saveProfile();renderHud();toast(`✨ ${reason} +${points} نقطة خبرة`)}
+function showHeroPicker(){
+ $('adventureEyebrow').textContent='الفصل صفر • اختيار الشخصية';
+ $('adventureTitle').textContent='من سيقود مغامرة عالم المعرفة؟';
+ $('adventureText').textContent='اختر بطلاً أو بطلة. هذه الشخصية سترافقك في رحلتك وتظهر في لوحة المغامرة.';
+ $('adventureBody').innerHTML=`<div class="hero-choices"><button class="hero-choice" type="button" data-gender="boy"><div class="hero-figure">${svgHero('boy')}</div><strong>البطل</strong><small>حارس أسرار المعرفة</small></button><button class="hero-choice" type="button" data-gender="girl"><div class="hero-figure">${svgHero('girl')}</div><strong>البطلة</strong><small>قائدة نور المعرفة</small></button></div><p style="font-size:12px;color:#a9d5eb">يمكن تغيير الاختيار لاحقاً من لوحة الرحلة.</p>`;
+ $('adventureActions').innerHTML='<button class="adventure-primary" id="adventureConfirmHero" disabled>تأكيد الشخصية والانطلاق</button>';
+ let selected='';
+ $('adventureBody').querySelectorAll('[data-gender]').forEach(b=>b.addEventListener('click',()=>{$('adventureBody').querySelectorAll('.hero-choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selected=b.dataset.gender;$('adventureConfirmHero').disabled=false;$('adventureConfirmHero').style.opacity='1';}));
+ $('adventureConfirmHero').onclick=()=>{if(!selected)return;profile={...(profile||{}),gender:selected,heroName:selected==='girl'?'بطلة المعرفة':'بطل المعرفة',xp:profile?.xp||0,stars:profile?.stars||0,visited:profile?.visited||[],createdAt:profile?.createdAt||Date.now()};saveProfile();renderHud();startPrologue();};
+ openOverlay();
+}
+function startPrologue(){
+ stepIndex=0;renderPrologue();
+}
+function renderPrologue(){
+ const c=chapters[stepIndex];
+ $('adventureEyebrow').textContent=`فيلم المغامرة الافتتاحي • المشهد ${stepIndex+1} من ${chapters.length}`;
+ $('adventureTitle').textContent=c.title;
+ $('adventureText').textContent=c.text;
+ $('adventureBody').innerHTML=`<div class="adventure-scene"><div class="adventure-scene-icon">${c.icon}</div><div class="adventure-scene-caption">${profile.gender==='girl'?'البطلة':'البطل'} يستعد للمهمة</div></div><div class="adventure-chapters">${chapters.map((x,i)=>`<div class="adventure-chapter" style="opacity:${i<=stepIndex?1:.38};border-color:${i===stepIndex?'#f4d58a':'#8fdcff55'}"><b>${x.icon}</b>${x.title}</div>`).join('')}</div>`;
+ $('adventureActions').innerHTML=`<button class="adventure-secondary" id="adventurePrev" ${stepIndex===0?'disabled':''}>السابق</button><button class="adventure-primary" id="adventureNext">${stepIndex===chapters.length-1?'ادخل عالم المعرفة ✨':'المشهد التالي ←'}</button>`;
+ $('adventurePrev').onclick=()=>{if(stepIndex>0){stepIndex--;renderPrologue()}};
+ $('adventureNext').onclick=()=>{if(stepIndex<chapters.length-1){stepIndex++;renderPrologue()}else{profile.prologueSeen=true;saveProfile();closeOverlay();renderHud();toast('بدأت مغامرتك! اختر أول عالم لاستعادة نور القلعة.');}};
+ openOverlay();
+}
+function showJourneyMap(){
+ if(!profile)return;
+ $('adventureEyebrow').textContent='خريطة عالم المعرفة';
+ $('adventureTitle').textContent='رحلتك ومراحل تقدمك';
+ $('adventureText').textContent='تنقّل بين العوالم، وواصل التعلم لجمع الخبرة والنجوم. تقدمك محفوظ على هذا الجهاز لهذا الحساب.';
+ $('adventureBody').innerHTML=`<div class="adventure-chapters">${chapters.map((x,i)=>`<div class="adventure-chapter"><b>${x.icon}</b>${x.title}<small style="display:block;color:#a9d5eb;margin-top:6px">${i===0?'القلعة':i===1?'المواد':i===2?'الدروس':i===3?'الألعاب والاختبارات':i===4?'تونس':'الإنجازات'}</small></div>`).join('')}</div><p>⭐ ${profile.stars||0} نجمة • ✨ ${profile.xp||0} نقطة خبرة • المستوى ${Math.floor((profile.xp||0)/100)+1}</p>`;
+ $('adventureActions').innerHTML='<button class="adventure-primary" id="adventureMapClose">متابعة المغامرة</button> <button class="adventure-secondary" id="adventureChangeHero">تغيير الشخصية</button>';
+ $('adventureMapClose').onclick=closeOverlay;
+ $('adventureChangeHero').onclick=showHeroPicker;
+ openOverlay();
+}
+function beginAfterLogin(){
+ if(!window.madrasatiCurrentUser)return;
+ profile=loadProfile();
+ renderHud();
+ if(!profile){showHeroPicker();return}
+ if(!profile.prologueSeen){startPrologue();return}
+ toast(`مرحباً بعودتك ${profile.heroName||'يا بطل'}! تابع مغامرتك.`);
+}
+function trackScreen(id){
+ if(!profile||!window.madrasatiCurrentUser)return;
+ if(!profile.visited)profile.visited=[];
+ if(!profile.visited.includes(id)){profile.visited.push(id);award(10,'اكتشاف عالم جديد');}
+}
+const mapBtn=$('adventureMapButton');if(mapBtn)mapBtn.addEventListener('click',showJourneyMap);
+// تحويل الإنجازات الفعلية داخل الدروس والألعاب ورحلة تونس إلى خبرة محفوظة.
+const rewarded=new WeakSet();
+function rewardElement(el){if(!el||rewarded.has(el)||!profile)return;rewarded.add(el);let pts=0,label='إنجاز جديد';if(el.classList.contains('correct')){pts=8;label='إجابة صحيحة';}else if(el.classList.contains('good')){pts=12;label='فوز في تحدٍ';}else if(el.classList.contains('done')){pts=10;label='نشاط مكتمل';}if(pts)award(pts,label);}
+const achievementObserver=new MutationObserver(records=>{for(const rec of records){if(rec.type==='attributes'){rewardElement(rec.target)}else for(const node of rec.addedNodes){if(node.nodeType!==1)continue;if(node.matches?.('.correct,.good,.done'))rewardElement(node);node.querySelectorAll?.('.correct,.good,.done').forEach(rewardElement);}}});
+achievementObserver.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+
+const baseShow=window.showScreen;
+if(typeof baseShow==='function'&&!baseShow.__adventureStory){
+ const wrapped=function(id){const r=baseShow.apply(this,arguments);trackScreen(id);renderHud();return r};
+ wrapped.__adventureStory=true;window.showScreen=wrapped;
+}
+const baseSignIn=window.accountSignIn,baseSignUp=window.accountSignUp;
+if(typeof baseSignIn==='function')window.accountSignIn=async function(){const r=await baseSignIn.apply(this,arguments);setTimeout(()=>{if(window.madrasatiCurrentUser)beginAfterLogin()},80);return r};
+if(typeof baseSignUp==='function')window.accountSignUp=async function(){const r=await baseSignUp.apply(this,arguments);setTimeout(()=>{if(window.madrasatiCurrentUser)beginAfterLogin()},80);return r};
+document.addEventListener('DOMContentLoaded',()=>{if(window.madrasatiCurrentUser)setTimeout(beginAfterLogin,650);});
+window.addEventListener('storage',e=>{if(e.key===STORE){profile=loadProfile();renderHud()}});
+window.madrasatiAdventure={award,showMap:showJourneyMap,showHeroPicker,refresh:renderHud};
+})();
+</script>
+
 </body>
 </html>
