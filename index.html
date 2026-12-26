@@ -271,11 +271,177 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
 /* حسابات Supabase */
 .account-modal{display:none;position:fixed;inset:0;z-index:1000;background:#071426b8;padding:18px;align-items:center;justify-content:center}
 .account-modal.open{display:flex}.account-card{position:relative;width:min(100%,440px);max-height:90vh;overflow:auto;background:#fff;border:2px solid #d6ae55;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0005;color:#19344b}.account-card h2{text-align:center;color:#243e5e;margin-top:8px}.account-card label{display:block;margin:12px 0 5px;font-weight:bold}.account-card input{width:100%;padding:12px;border:1px solid #cbd8e4;border-radius:10px;font:inherit;direction:ltr;text-align:left}.account-close{position:absolute;left:12px;top:12px;border:0;border-radius:50%;width:34px;height:34px;background:#edf2f7;cursor:pointer}.account-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:15px}.account-link{display:block;margin:12px auto;border:0;background:none;color:#315b79;text-decoration:underline;cursor:pointer;font:inherit}#accountStatus{margin:12px 0 0;text-align:center;white-space:pre-wrap;font-weight:bold;color:#8a6422}#adminPanelLink{padding:12px;background:#edf8ef;border:1px solid #8ac69a;border-radius:10px}.admin-panel{margin:12px 0;padding:12px;border:1px solid #d6ae55;border-radius:12px;background:#fffdf7}.admin-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.admin-subscriber{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e6e0d2}.admin-subscriber:last-child{border-bottom:0}.admin-subscriber small{display:block;color:#65758a}.admin-subscriber select{padding:7px;border:1px solid #cbd8e4;border-radius:8px;font:inherit}#adminSubscribers{max-height:300px;overflow:auto;margin-top:10px}.admin-panel .action-btn{font-size:13px;padding:7px 10px}
+.admin-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.admin-summary div{background:#f1f5f9;border:1px solid #dce4ec;border-radius:10px;padding:9px 5px;text-align:center;font-size:12px}
+.admin-summary b{display:block;color:#9a7027;font-size:20px;margin-top:3px}
+.admin-subscriber-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.admin-subscriber-actions button{border:1px solid #d6ae55;border-radius:8px;background:#fff8e8;color:#243e5e;padding:7px 9px;font:inherit;font-size:12px;cursor:pointer}
+.admin-subscriber-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:500px){.admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+
+.account-help-toggle{display:block;margin:10px auto 0;border:1px solid #c99d3d;border-radius:20px;background:#fff8e8;color:#243e5e;padding:8px 14px;font:inherit;font-weight:bold;cursor:pointer}
+.account-help{margin:10px 0;padding:11px 13px;background:#f2f7fc;border:1px solid #cbd8e4;border-right:4px solid #c99d3d;border-radius:11px;line-height:1.85;color:#243e5e}
+.account-help p{margin:5px 0}
+.account-help[hidden]{display:none}
+
+
+/* === إضافات مدرستي التفاعلية: السفاري (28 حيوانًا) ورحلة في بلادي — تونس === */
+.app-modal {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(0, 0, 0, 0.8); align-items: center; justify-content: center; padding: 14px;
+}
+.app-modal.open { display: flex; }
+.app-modal-box {
+  width: min(980px, 100%); max-height: 92vh; overflow-y: auto;
+  background: #fffdf7; color: #221a0d; border: 2.5px solid #d4af37;
+  border-radius: 22px; padding: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+.app-modal .modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1.5px solid #eadfb8; padding-bottom: 12px; margin-bottom: 16px; gap: 10px;
+}
+.app-modal .modal-badge {
+  display: inline-block; font-size: 0.72rem; background: #1c1917; color: #f6d365;
+  padding: 2px 10px; border-radius: 99px; margin-bottom: 4px;
+}
+.app-modal .modal-header h2 { margin: 0; color: #2b2111; font-size: 1.35rem; }
+.app-modal .modal-header-stats { display: flex; align-items: center; gap: 10px; }
+.app-modal .modal-stars-pill {
+  background: #fff3c4; border: 1px solid #d4af37; color: #6e4e00;
+  font-weight: 700; padding: 6px 12px; border-radius: 99px; font-size: 0.92rem;
+}
+.app-modal .modal-close-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #d4af37;
+  background: #fff; cursor: pointer; font-weight: 700; color: #2b2111;
+}
+.app-modal .modal-screen { display: none; }
+.app-modal .modal-screen.active { display: block; }
+.app-modal .subtitle { text-align: center; color: #3a2d15; margin-bottom: 18px; }
+.app-modal .characters-row { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.app-modal .char-card {
+  width: 175px; padding: 22px 16px; border-radius: 18px; border: 2px solid #d4af37;
+  background: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: inherit; color: #221a0d;
+}
+.app-modal .char-card:hover { background: #fff9e6; transform: translateY(-2px); }
+.app-modal .char-emoji { font-size: 3rem; }
+.app-modal .map-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px; font-weight: 700; flex-wrap: wrap; gap: 8px;
+}
+.app-modal .safari-scene {
+  position: relative; height: 430px; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(180deg, #87ceeb 0%, #cde8b5 48%, #c9a66b 100%);
+  border: 2px solid #b58d2a; margin-bottom: 14px;
+}
+.app-modal .scene-hint {
+  position: absolute; top: 12px; right: 12px; background: rgba(0, 0, 0, 0.65);
+  color: #fff; padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; z-index: 2;
+}
+.app-modal .safari-hotspot {
+  position: absolute; transform: translate(50%, -50%);
+  background: #1b1b1b; color: #f6d365; border: 2px solid #f6d365;
+  padding: 5px 10px; border-radius: 99px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35); transition: transform 0.2s; font-size: 0.76rem;
+  white-space: nowrap; font-family: inherit;
+}
+.app-modal .safari-hotspot:hover { transform: translate(50%, -55%) scale(1.08); z-index: 5; }
+.app-modal .tunisia-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;
+  margin-top: 10px;
+}
+.app-modal .tunisia-place-card {
+  background: #fff; border: 1.5px solid #e2cfa0; border-radius: 14px; padding: 14px;
+  cursor: pointer; text-align: right; transition: 0.2s; color: #221a0d;
+}
+.app-modal .tunisia-place-card:hover { border-color: #c8102e; background: #fff5f5; transform: translateY(-2px); }
+.app-modal .tunisia-place-card h4 { margin: 4px 0; color: #2b2111; }
+.app-modal .tunisia-place-card small { color: #6b5a34; }
+.app-modal .list-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px;
+}
+.app-modal .list-btn {
+  background: #fff; border: 1.5px solid #e2cfa0; border-radius: 12px;
+  padding: 8px 10px; cursor: pointer; font-weight: 700; color: #2b2111; text-align: right;
+  font-size: 0.88rem; font-family: inherit;
+}
+.app-modal .list-btn:hover { border-color: #d4af37; background: #fff9e6; }
+.app-modal .video-wrap {
+  margin: 12px 0 6px; border-radius: 14px; overflow: hidden; background: #111;
+  border: 1.5px solid #d4af37; aspect-ratio: 16 / 9;
+}
+.app-modal .video-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+.app-modal .video-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px; font-size: 0.82rem; color: #5a4b2c; margin-bottom: 14px;
+}
+.app-modal .video-meta a { color: #1c1917; font-weight: 700; text-decoration: underline; }
+.app-modal .levels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.app-modal .level-card {
+  border: 2px solid #e2cfa0; border-radius: 14px; padding: 14px; background: #fff;
+  cursor: pointer; text-align: center; color: #221a0d;
+}
+.app-modal .level-card:hover { border-color: #d4af37; background: #fff9e6; }
+.app-modal .level-card strong { display: block; font-size: 1.05rem; color: #2b2111; }
+.app-modal .level-card small { color: #6b5a34; }
+.app-modal .quiz-top {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #f5ecd2; padding: 8px 14px; border-radius: 10px; font-weight: 700; margin-bottom: 14px; color: #221a0d;
+}
+.app-modal .question-text { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; color: #221a0d; }
+.app-modal .options-list { display: grid; gap: 10px; }
+.app-modal .option-btn {
+  text-align: right; padding: 12px 16px; border-radius: 12px; border: 2px solid #dfd3b1;
+  background: #fff; cursor: pointer; font-size: 1rem; color: #221a0d; font-family: inherit;
+}
+.app-modal .option-btn.wrong { border-color: #c0392b; background: #fdecea; color: #7b1e16; }
+.app-modal .option-btn.correct { border-color: #1e8449; background: #e9f7ef; color: #145a32; }
+.app-modal .feedback { margin-top: 12px; font-weight: 700; min-height: 24px; color: #221a0d; }
+.app-modal .result-box {
+  text-align: center; padding: 24px; border-radius: 16px;
+  background: #fff8e1; border: 2px solid #d4af37; margin-bottom: 16px; color: #221a0d;
+}
+.app-modal .result-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.app-modal .primary-btn, .app-modal .small-btn {
+  padding: 9px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; font-family: inherit;
+}
+.app-modal .primary-btn { background: #1c1917; color: #f6d365; border: 2px solid #d4af37; }
+.app-modal .primary-btn:hover { background: #2d2515; }
+.app-modal .small-btn { background: #fff; color: #2b2111; border: 1.5px solid #d4af37; }
+.ext-hub-bar {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+  margin: 18px auto; padding: 14px 18px; max-width: 1180px;
+  background: rgba(26, 24, 19, 0.92); border: 1.5px solid rgba(212, 175, 55, 0.55);
+  border-radius: 18px;
+}
+.ext-hub-btn {
+  padding: 10px 16px; border-radius: 12px; border: 1.5px solid #d4af37;
+  background: linear-gradient(135deg, #2b2210, #161209); color: #f6d365;
+  font-family: "Tajawal", sans-serif; font-weight: 700; font-size: 0.95rem;
+  cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+}
+.ext-hub-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25); }
+.ext-hub-btn.tunisia { border-color: #e05a6d; color: #ffd6dc; }
+.ext-stars-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+  border-radius: 999px; background: #fff3c4; color: #6e4e00; border: 1px solid #d4af37;
+  font-weight: 800; font-size: 0.9rem;
+}
 
 </style>
 </head>
 
 <body>
+
+<div class="ext-hub-bar" id="madrasatiExtHubBar" dir="rtl">
+  <button type="button" class="ext-hub-btn" onclick="openSafariModal()">🦁 رحلة في السفاري (28 حيوانًا)</button>
+  <button type="button" class="ext-hub-btn tunisia" onclick="openTunisiaModal()">🇹🇳 رحلة في بلادي — تونس (معالم وأسئلة)</button>
+  <span class="ext-stars-badge">⭐ السفاري وتونس: 0</span>
+</div>
+
 <div id="homeButterfly" aria-hidden="true"><span>🦋</span></div>
 <header>
 <h1>📚 مدرستي التفاعلية</h1>
@@ -300,13 +466,23 @@ nav button:hover,.back-btn:hover,.action-btn:hover{transform:translateY(-2px);bo
   <div id="accountSignedOut">
    <label for="accountUsername">اسم المستخدم</label><input id="accountUsername" type="text" autocomplete="username" maxlength="24" placeholder="مثال: ahmed23" autocapitalize="none" spellcheck="false">
    <label for="accountPassword">رمز الدخول</label><input id="accountPassword" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" pattern="[0-9]{6}" placeholder="••••••">
-   <p class="small-note" style="margin:5px 0 10px">اختر رمز الدخول (6 أرقام من اختيارك احفظها جيداً بالترتيب)</p>
+   <button type="button" class="account-help-toggle" id="accountHelpToggle" aria-expanded="false" aria-controls="accountHelp" onclick="toggleAccountHelp()">؟ مساعدة التسجيل والدخول</button>
+   <div id="accountHelp" class="account-help" hidden>
+    <p>اختر اسم مستخدم من اختيارك، مثل <b>ahmed23</b>.</p>
+    <p>أنشئ رمز دخول من <b>6 أرقام</b> من اختيارك، واحفظه جيدًا بالترتيب؛ ستستعمل اسم المستخدم والرمز نفسيهما للدخول إلى التطبيق دائمًا.</p>
+    <p><b>فترة التجربة مجانية لمدة 30 يومًا.</b></p>
+   </div>
    <div class="account-actions"><button class="action-btn" type="button" onclick="accountSignIn()">تسجيل الدخول</button><button class="action-btn" type="button" onclick="accountSignUp()">إنشاء حساب</button></div>
   </div>
   <div id="accountSignedIn" hidden>
    <p id="accountIdentity"></p><p id="accountRole"></p><p id="accountSubscription"></p>
    <div id="adminPanelLink" hidden class="admin-panel"><strong>لوحة المشرف: marwen</strong><p>إدارة حسابات التلاميذ والاشتراكات</p>
     <div class="admin-tools"><button class="action-btn" type="button" onclick="adminLoadSubscribers()">تحديث قائمة المشتركين</button><span id="adminCount"></span></div>
+    <div id="adminSummary" class="admin-summary" aria-live="polite">
+     <div>تجريبي<b id="adminTrialCount">—</b></div><div>نشط<b id="adminActiveCount">—</b></div>
+     <div>منتهٍ<b id="adminExpiredCount">—</b></div><div>موقوف<b id="adminSuspendedCount">—</b></div>
+    </div>
+    <p class="small-note">يمكن تمديد اشتراك أي تلميذ مسجل لمدة 30 يومًا من تاريخ الانتهاء الحالي أو من اليوم إذا كان منتهيًا.</p>
     <div id="adminSubscribers" aria-live="polite"></div>
    </div>
    <button class="action-btn" type="button" onclick="accountSignOut()">تسجيل الخروج</button>
@@ -1462,10 +1638,11 @@ let madrasatiSupabase = null;
 let madrasatiCurrentUser = null;
 let madrasatiIsAdmin = false;
 const MADRASATI_INTERNAL_AUTH_DOMAIN = 'login.madrasati.invalid';
+function toggleAccountHelp(){const panel=document.getElementById('accountHelp'),button=document.getElementById('accountHelpToggle');if(!panel||!button)return;const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));}
 function accountStatus(message, error=false){const el=document.getElementById('accountStatus');if(el){el.textContent=message||'';el.style.color=error?'#b32626':'#8a6422';}}
 function openAccountPanel(){const m=document.getElementById('accountModal');m.classList.add('open');m.setAttribute('aria-hidden','false');refreshAccountState();}
 function closeAccountPanel(){const m=document.getElementById('accountModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');}
-function initMadrasatiSupabase(){if(!window.supabase||!window.supabase.createClient){accountStatus('تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت ثم أعد فتح التطبيق.',true);return false;}if(!madrasatiSupabase){madrasatiSupabase=window.supabase.createClient(MADRASATI_SUPABASE_URL,MADRASATI_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});madrasatiSupabase.auth.onAuthStateChange((_event,session)=>{madrasatiCurrentUser=session?.user||null;renderAccountState();if(madrasatiCurrentUser)loadAccountMetadata();});}return true;}
+function initMadrasatiSupabase(){if(!window.supabase||!window.supabase.createClient){accountStatus('تعذر تحميل مكتبة الاتصال. تحقق من الإنترنت ثم أعد فتح التطبيق.',true);return false;}if(!madrasatiSupabase){madrasatiSupabase=window.supabase.createClient(MADRASATI_SUPABASE_URL,MADRASATI_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});madrasatiSupabase.auth.onAuthStateChange((_event,session)=>{madrasatiCurrentUser=session?.user||null;if(!madrasatiCurrentUser){madrasatiIsAdmin=false;const panel=document.getElementById('adminPanelLink');if(panel)panel.hidden=true;}renderAccountState();if(madrasatiCurrentUser)loadAccountMetadata();});}return true;}
 function usernameEmail(username){return username.toLowerCase()+'@'+MADRASATI_INTERNAL_AUTH_DOMAIN;}
 function getAccountCredentials(){const username=document.getElementById('accountUsername').value.trim().toLowerCase();const password=document.getElementById('accountPassword').value;if(!/^[a-z0-9_]{3,24}$/.test(username)){accountStatus('اسم المستخدم يجب أن يتكوّن من 3 إلى 24 حرفًا أو رقمًا أو _ باللغة اللاتينية.',true);return null;}if(!/^\d{6}$/.test(password)){accountStatus('رمز الدخول يجب أن يتكوّن من 6 أرقام بالضبط.',true);return null;}return {username,password,email:usernameEmail(username)};}
 function renderAccountState(){const signed=!!madrasatiCurrentUser;document.getElementById('accountSignedOut').hidden=signed;document.getElementById('accountSignedIn').hidden=!signed;document.getElementById('accountNavButton').textContent=signed?'👤 حسابي ✓':'👤 حسابي';if(signed){const username=madrasatiCurrentUser.user_metadata?.username||madrasatiCurrentUser.email?.split('@')[0]||'تلميذ';document.getElementById('accountIdentity').textContent='اسم المستخدم: '+username;document.getElementById('accountRole').textContent='جارٍ التحقق من الصلاحيات...';document.getElementById('accountSubscription').textContent='حالة الاشتراك: جارٍ التحقق...';}}
@@ -1473,10 +1650,523 @@ async function refreshAccountState(){if(!initMadrasatiSupabase())return;accountS
 async function accountSignUp(){if(!initMadrasatiSupabase())return;const c=getAccountCredentials();if(!c)return;if(c.username==='marwen'){accountStatus('اسم marwen محجوز لحساب المشرف ولا يمكن إنشاء حساب تلميذ به.',true);return;}accountStatus('جارٍ إنشاء الحساب...');const {data,error}=await madrasatiSupabase.auth.signUp({email:c.email,password:c.password,options:{data:{username:c.username,display_name:c.username}}});if(error){accountStatus(error.message.includes('already')?'اسم المستخدم مستخدم بالفعل؛ جرّب إضافة أرقام مثل ahmed23.':'تعذر إنشاء الحساب: '+error.message,true);return;}if(data.session){madrasatiCurrentUser=data.user;renderAccountState();accountStatus('تم إنشاء الحساب. تبدأ التجربة المجانية لمدة 30 يومًا بعد تفعيل إعداد قاعدة البيانات.');await loadAccountMetadata();}else accountStatus('تم إنشاء الحساب. إذا لم يتم تسجيل الدخول تلقائيًا، تحقق من إعداد تأكيد البريد في Supabase ثم سجّل الدخول.');}
 async function accountSignIn(){if(!initMadrasatiSupabase())return;const c=getAccountCredentials();if(!c)return;accountStatus('جارٍ تسجيل الدخول...');const {data,error}=await madrasatiSupabase.auth.signInWithPassword({email:c.email,password:c.password});if(error){accountStatus('اسم المستخدم أو رمز الدخول غير صحيح.',true);return;}madrasatiCurrentUser=data.user;renderAccountState();accountStatus('تم تسجيل الدخول بنجاح.');await loadAccountMetadata();}
 async function accountSignOut(){if(!madrasatiSupabase)return;const {error}=await madrasatiSupabase.auth.signOut();if(error){accountStatus('تعذر تسجيل الخروج: '+error.message,true);return;}madrasatiCurrentUser=null;madrasatiIsAdmin=false;renderAccountState();accountStatus('تم تسجيل الخروج.');}
-async function loadAccountMetadata(){if(!madrasatiSupabase||!madrasatiCurrentUser)return;const uid=madrasatiCurrentUser.id,roleEl=document.getElementById('accountRole'),subEl=document.getElementById('accountSubscription'),adminLink=document.getElementById('adminPanelLink');adminLink.hidden=true;madrasatiIsAdmin=false;roleEl.textContent='الحساب: تلميذ';try{const {data,error}=await madrasatiSupabase.from('admin_users').select('user_id').eq('user_id',uid).limit(1);if(error)throw error;if(data?.length){madrasatiIsAdmin=true;roleEl.textContent='الصلاحية: مشرف';adminLink.hidden=false;await adminLoadSubscribers();}}catch(e){console.warn('تعذر التحقق من المشرف:',e.message);}try{const {data,error}=await madrasatiSupabase.from('subscriptions').select('status,starts_at,ends_at').eq('user_id',uid).order('starts_at',{ascending:false}).limit(1);if(error)throw error;if(data?.length){const row=data[0],end=row.ends_at?new Date(row.ends_at):null;let status=row.status||'غير محدد';if(end&&end<new Date()&&status==='trialing')status='expired';subEl.textContent='حالة الاشتراك: '+status+(end?' — ينتهي في: '+end.toLocaleDateString('ar-TN'):'');}else subEl.textContent='حالة الاشتراك: لا يوجد سجل اشتراك.';}catch(e){subEl.textContent='حالة الاشتراك: تعذر التحقق من الاشتراك.';console.warn('subscription read:',e.message);}}
-async function adminLoadSubscribers(){if(!madrasatiSupabase||!madrasatiIsAdmin)return;const box=document.getElementById('adminSubscribers'),count=document.getElementById('adminCount');box.textContent='جارٍ تحميل المشتركين...';const {data:profiles,error:pErr}=await madrasatiSupabase.from('profiles').select('id,username,display_name,created_at').order('created_at',{ascending:false}).limit(200);if(pErr){box.textContent='تعذر تحميل قائمة التلاميذ: '+pErr.message;return;}const {data:subs,error:sErr}=await madrasatiSupabase.from('subscriptions').select('user_id,status,starts_at,ends_at').order('starts_at',{ascending:false});if(sErr){box.textContent='تعذر تحميل الاشتراكات: '+sErr.message;return;}count.textContent='عدد الحسابات: '+(profiles?.length||0);if(!profiles?.length){box.textContent='لا يوجد مشتركون بعد.';return;}box.innerHTML='';for(const p of profiles){const sub=(subs||[]).find(x=>x.user_id===p.id),row=document.createElement('div');row.className='admin-subscriber';const info=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('small');name.textContent=p.display_name||p.username||'تلميذ';meta.textContent='@'+(p.username||'—')+' · '+(sub?.status||'دون اشتراك')+(sub?.ends_at?' · إلى '+new Date(sub.ends_at).toLocaleDateString('ar-TN'):'');info.append(name,meta);const select=document.createElement('select');select.setAttribute('aria-label','حالة اشتراك '+(p.username||''));for(const st of ['trialing','active','expired','suspended']){const opt=document.createElement('option');opt.value=st;opt.textContent=({trialing:'تجريبي',active:'نشط',expired:'منتهٍ',suspended:'موقوف'})[st];if((sub?.status||'trialing')===st)opt.selected=true;select.appendChild(opt);}select.disabled=!sub;select.addEventListener('change',()=>adminUpdateSubscription(p.id,select.value,select));row.append(info,select);box.appendChild(row);}}
-async function adminUpdateSubscription(uid,status,select){if(!madrasatiIsAdmin)return;select.disabled=true;const {error}=await madrasatiSupabase.from('subscriptions').update({status,updated_at:new Date().toISOString()}).eq('user_id',uid);select.disabled=false;if(error){accountStatus('تعذر تحديث الاشتراك: '+error.message,true);return;}accountStatus('تم تحديث حالة الاشتراك.');await adminLoadSubscribers();}
+async function loadAccountMetadata(){if(!madrasatiSupabase||!madrasatiCurrentUser)return;const uid=madrasatiCurrentUser.id,roleEl=document.getElementById('accountRole'),subEl=document.getElementById('accountSubscription'),adminLink=document.getElementById('adminPanelLink');adminLink.hidden=true;madrasatiIsAdmin=false;roleEl.textContent='الحساب: تلميذ';try{const {data,error}=await madrasatiSupabase.from('admin_users').select('user_id').eq('user_id',uid).limit(1);if(error)throw error;if(data?.length){madrasatiIsAdmin=true;roleEl.textContent='الصلاحية: مشرف';adminLink.hidden=false;await adminLoadSubscribers();}}catch(e){console.warn('تعذر التحقق من المشرف:',e.message);}try{const {data,error}=await madrasatiSupabase.from('subscriptions').select('status,starts_at,ends_at').eq('user_id',uid).order('starts_at',{ascending:false}).limit(1);if(error)throw error;if(data?.length){const row=data[0],end=row.ends_at?new Date(row.ends_at):null;let status=subscriptionEffectiveStatus(row);subEl.textContent='حالة الاشتراك: '+status+(end?' — ينتهي في: '+end.toLocaleDateString('ar-TN'):'');}else subEl.textContent='حالة الاشتراك: لا يوجد سجل اشتراك.';}catch(e){subEl.textContent='حالة الاشتراك: تعذر التحقق من الاشتراك.';console.warn('subscription read:',e.message);}}
+
+function subscriptionEffectiveStatus(row){
+ if(!row)return 'missing';
+ const end=row.ends_at?new Date(row.ends_at):null;
+ if(row.status!=='suspended'&&end&&Number.isFinite(end.getTime())&&end.getTime()<Date.now())return 'expired';
+ return row.status||'missing';
+}
+function adminSetMetric(id,value){
+ const el=document.getElementById(id);
+ if(el)el.textContent=String(value);
+}
+async function adminLoadSubscribers(){
+ if(!madrasatiSupabase||!madrasatiIsAdmin)return;
+ const box=document.getElementById('adminSubscribers'),count=document.getElementById('adminCount');
+ if(!box||!count)return;
+ box.textContent='جارٍ تحميل المشتركين...';
+ const {data:profiles,error:pErr,count:totalProfiles}=await madrasatiSupabase
+  .from('profiles').select('id,username,display_name,created_at',{count:'exact'})
+  .order('created_at',{ascending:false}).limit(1000);
+ if(pErr){box.textContent='تعذر تحميل قائمة التلاميذ: '+pErr.message;return;}
+ const {data:subs,error:sErr}=await madrasatiSupabase
+  .from('subscriptions').select('user_id,status,starts_at,ends_at')
+  .order('starts_at',{ascending:false}).limit(2000);
+ if(sErr){box.textContent='تعذر تحميل الاشتراكات: '+sErr.message;return;}
+ const latestByUser=new Map();
+ for(const sub of (subs||[])){
+  if(sub.user_id&&!latestByUser.has(sub.user_id))latestByUser.set(sub.user_id,sub);
+ }
+ const stats={trialing:0,active:0,expired:0,suspended:0};
+ for(const p of (profiles||[])){
+  const effective=subscriptionEffectiveStatus(latestByUser.get(p.id));
+  if(Object.prototype.hasOwnProperty.call(stats,effective))stats[effective]++;
+ }
+ adminSetMetric('adminTrialCount',stats.trialing);
+ adminSetMetric('adminActiveCount',stats.active);
+ adminSetMetric('adminExpiredCount',stats.expired);
+ adminSetMetric('adminSuspendedCount',stats.suspended);
+ count.textContent='الحسابات المسجلة: '+(totalProfiles??profiles?.length??0)+' · المعروضة: '+(profiles?.length||0);
+ if(!profiles?.length){box.textContent='لا يوجد مشتركون بعد.';return;}
+ box.replaceChildren();
+ const labels={trialing:'تجريبي',active:'نشط',expired:'منتهٍ',suspended:'موقوف',missing:'دون اشتراك'};
+ const statusOptions=['trialing','active','expired','suspended'];
+ for(const p of profiles){
+  const sub=latestByUser.get(p.id),effective=subscriptionEffectiveStatus(sub);
+  const row=document.createElement('div');row.className='admin-subscriber';
+  const info=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('small');
+  name.textContent=p.display_name||p.username||'تلميذ';
+  const endLabel=sub?.ends_at?' · إلى '+new Date(sub.ends_at).toLocaleDateString('ar-TN'):'';
+  meta.textContent='@'+(p.username||'—')+' · '+(labels[effective]||'دون اشتراك')+endLabel;
+  info.append(name,meta);
+  const actions=document.createElement('div');actions.className='admin-subscriber-actions';
+  const select=document.createElement('select');
+  select.setAttribute('aria-label','حالة اشتراك '+(p.username||''));
+  for(const st of statusOptions){
+   const opt=document.createElement('option');opt.value=st;opt.textContent=labels[st];
+   if((sub?.status||'trialing')===st)opt.selected=true;
+   select.appendChild(opt);
+  }
+  select.disabled=!sub;
+  select.addEventListener('change',()=>adminUpdateSubscription(p.id,select.value,select));
+  actions.appendChild(select);
+  const extend=document.createElement('button');extend.type='button';extend.textContent='تمديد 30 يومًا';
+  extend.disabled=!sub;
+  extend.addEventListener('click',()=>adminExtendSubscription(p.id,sub,extend));
+  actions.appendChild(extend);
+  row.append(info,actions);box.appendChild(row);
+ }
+}
+async function adminUpdateSubscription(uid,status,select){
+ if(!madrasatiIsAdmin||!['trialing','active','expired','suspended'].includes(status))return;
+ if(select)select.disabled=true;
+ try{
+  const {error}=await madrasatiSupabase.from('subscriptions')
+   .update({status,updated_at:new Date().toISOString()}).eq('user_id',uid);
+  if(error)throw error;
+  accountStatus('تم تحديث حالة الاشتراك.');
+  await adminLoadSubscribers();
+ }catch(e){accountStatus('تعذر تحديث الاشتراك: '+e.message,true);}
+ finally{if(select)select.disabled=false;}
+}
+async function adminExtendSubscription(uid,sub,button){
+ if(!madrasatiIsAdmin||!sub)return;
+ if(button)button.disabled=true;
+ try{
+  const now=new Date();
+  const currentEnd=sub.ends_at?new Date(sub.ends_at):now;
+  const base=Number.isFinite(currentEnd.getTime())&&currentEnd>now?currentEnd:now;
+  const newEnd=new Date(base.getTime()+30*24*60*60*1000);
+  const {error}=await madrasatiSupabase.from('subscriptions')
+   .update({status:'active',ends_at:newEnd.toISOString(),updated_at:now.toISOString()})
+   .eq('user_id',uid);
+  if(error)throw error;
+  accountStatus('تم تمديد الاشتراك 30 يومًا. ينتهي في '+newEnd.toLocaleDateString('ar-TN')+'.');
+  await adminLoadSubscribers();
+ }catch(e){accountStatus('تعذر تمديد الاشتراك: '+e.message,true);}
+ finally{if(button)button.disabled=false;}
+}
+
 document.addEventListener('DOMContentLoaded',()=>{initMadrasatiSupabase();});
+</script>
+
+<div id="safariModal" class="app-modal" dir="rtl" aria-hidden="true">
+    <div class="app-modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge">مدرستي التفاعلية • 28 حيوانًا</span>
+          <h2>🦁 رحلة في السفاري</h2>
+        </div>
+        <div class="modal-header-stats">
+          <span id="safariTotalStars" class="modal-stars-pill">⭐ 0</span>
+          <button class="modal-close-btn" onclick="closeSafariModal()">✕</button>
+        </div>
+      </div>
+
+<div id="tunisiaModal" class="app-modal" dir="rtl" aria-hidden="true">
+    <div class="app-modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge">مدرستي التفاعلية • الجغرافيا والتاريخ</span>
+          <h2>🇹🇳 رحلة في بلادي — تونس</h2>
+        </div>
+        <div class="modal-header-stats">
+          <span id="tunisiaTotalStars" class="modal-stars-pill">⭐ 0</span>
+          <button class="modal-close-btn" onclick="closeTunisiaModal()">✕</button>
+        </div>
+      </div>
+
+<script>
+(function(){
+
+    // ================== بيانات رحلة في السفاري (28 حيوانًا) ==================
+    const safariAnimals = {
+      lion: { name: "الأسد", emoji: "🦁", desc: "ملك الغابة، يعيش في جماعات تُسمى «زمرة».", youtubeId: "Zz4EdcoBpa0", videoTitle: "معلومات عن الأسد للأطفال — كوكب المرح", watchUrl: "https://www.youtube.com/watch?v=Zz4EdcoBpa0",
+        levels: {
+          beginner: { label: "مبتدئ", questions: [
+            { q: "ما اللقب المشهور للأسد؟", opts: ["ملك الغابة", "سفينة الصحراء", "طائر الليل"], a: 0 },
+            { q: "ماذا يأكل الأسد؟", opts: ["العشب فقط", "اللحوم", "الفواكه فقط"], a: 1 },
+            { q: "ماذا يُسمّى صوت الأسد؟", opts: ["زئير", "مواء", "نباح"], a: 0 }
+          ]},
+          intermediate: { label: "متوسط", questions: [
+            { q: "ماذا يُسمّى بيت أو جماعة الأسود؟", opts: ["زمرة", "سرب", "خلية"], a: 0 },
+            { q: "في أي بيئة يعيش الأسد غالبًا؟", opts: ["السافانا والغابات", "قاع المحيط", "القطب المتجمد"], a: 0 },
+            { q: "من يتولى غالبًا عملية الصيد في الزمرة؟", opts: ["اللبؤات", "الأشبال الصغيرة", "الطيور"], a: 0 }
+          ]},
+          advanced: { label: "متقدم", questions: [
+            { q: "ما شرط الحصول على نجمة كاملة في هذا المستوى؟", opts: ["الإجابة الصحيحة من المحاولة الأولى للأسئلة الثلاثة", "الإجابة من المحاولة الثالثة", "النجاح في سؤال واحد"], a: 0 },
+            { q: "ماذا يُحتسب إذا أجبت عن سؤال من المحاولة الثانية؟", opts: ["نجمتان", "نصف نجمة", "ثلاث نجوم"], a: 1 },
+            { q: "ماذا يُحتسب إذا تركت الإجابة الصحيحة للمحاولة الأخيرة؟", opts: ["نجمة كاملة", "بدون نجمة (0)", "نصف نجمة"], a: 1 }
+          ]}
+        }
+      },
+      giraffe: { name: "الزرافة", emoji: "🦒", desc: "أطول حيوان بري على وجه الأرض.", youtubeId: "TFsH-MsYvx0", videoTitle: "معلومات عن حيوان الزرافة — منصة راويتي", watchUrl: "https://www.youtube.com/watch?v=TFsH-MsYvx0",
+        levels: {
+          beginner: { label: "مبتدئ", questions: [
+            { q: "بماذا تتميز الزرافة؟", opts: ["رقبتها الطويلة", "خرطومها", "أجنحتها"], a: 0 },
+            { q: "ماذا تأكل الزرافة؟", opts: ["اللحوم", "أوراق الأشجار", "الأسماك"], a: 1 },
+            { q: "أين تعيش الزرافة في الطبيعة؟", opts: ["إفريقيا", "القطب الجنوبي", "أوروبا الشمالية"], a: 0 }
+          ]},
+          intermediate: { label: "متوسط", questions: [
+            { q: "كيف يساعد طول رقبة الزرافة في غذائها؟", opts: ["الوصول إلى أعالي الأشجار", "السباحة السريعة", "حفر الجحور"], a: 0 },
+            { q: "في أي فئة تُصنّف الزرافة؟", opts: ["الثدييات العاشبة", "الزواحف", "البرمائيات"], a: 0 },
+            { q: "ما فائدة البقع على جلد الزرافة؟", opts: ["التمويه في الطبيعة", "الطيران", "تخزين الماء"], a: 0 }
+          ]},
+          advanced: { label: "متقدم", questions: [
+            { q: "ما شرط الحصول على نجمة كاملة في مستوى الزرافة؟", opts: ["الإجابة الصحيحة من المحاولة الأولى للأسئلة الثلاثة", "الإجابة من المحاولة الثالثة", "النجاح في سؤال واحد"], a: 0 },
+            { q: "ماذا يُحتسب إذا أجبت من المحاولة الثانية؟", opts: ["نجمتان", "نصف نجمة", "ثلاث نجوم"], a: 1 },
+            { q: "ماذا يُحتسب إذا تركت الإجابة الصحيحة للمحاولة الأخيرة؟", opts: ["نجمة كاملة", "بدون نجمة (0)", "نصف نجمة"], a: 1 }
+          ]}
+        }
+      },
+      elephant: { name: "الفيل", emoji: "🐘", desc: "أضخم حيوان بري، يتميز بذاكرته القوية.", youtubeId: "6hstAHGtKwg", videoTitle: "معلومات عن حيوان الفيل — منصة راويتي", watchUrl: "https://www.youtube.com/watch?v=6hstAHGtKwg",
+        levels: {
+          beginner: { label: "مبتدئ", questions: [
+            { q: "ما الجزء الطويل الذي يستخدمه الفيل للشم والإمساك؟", opts: ["الخرطوم", "الذيل", "القرن"], a: 0 },
+            { q: "ما حجم أذني الفيل الإفريقي؟", opts: ["صغيرتان جدًا", "كبيرتان جدًا", "غير موجودتين"], a: 1 },
+            { q: "ماذا يأكل الفيل؟", opts: ["النباتات والأعشاب", "اللحوم", "الأسماك"], a: 0 }
+          ]},
+          intermediate: { label: "متوسط", questions: [
+            { q: "فيمَ يستخدم الفيل أذنيه الكبيرتين؟", opts: ["تبريد جسمه", "الطيران", "حفر الأرض"], a: 0 },
+            { q: "بماذا يتميز الفيل من حيث الذكاء؟", opts: ["ذاكرته القوية", "فقدان الذاكرة السريع", "لا يتعرف على قطيعه"], a: 0 },
+            { q: "كيف يعيش الفيل في الطبيعة؟", opts: ["ضمن قطيع", "منفردًا دائمًا", "فوق الأشجار"], a: 0 }
+          ]},
+          advanced: { label: "متقدم", questions: [
+            { q: "ما شرط الحصول على نجمة كاملة في مستوى الفيل؟", opts: ["الإجابة من المحاولة الأولى للأسئلة الثلاثة", "المحاولة الثالثة", "سؤال واحد"], a: 0 },
+            { q: "ماذا يُحتسب للإجابة من المحاولة الثانية؟", opts: ["نجمتان", "نصف نجمة", "ثلاث نجوم"], a: 1 },
+            { q: "ماذا يُحتسب للإجابة من المحاولة الأخيرة؟", opts: ["نجمة كاملة", "بدون نجمة (0)", "نصف نجمة"], a: 1 }
+          ]}
+        }
+      },
+      tiger: { name: "النمر", emoji: "🐯", desc: "من أكبر السنوريات، يتميز بخطوطه السوداء الفريدة.", youtubeId: "Zz4EdcoBpa0", videoTitle: "معلومات عن الحيوانات البرية — كوكب المرح", watchUrl: "https://www.youtube.com/watch?v=Zz4EdcoBpa0" },
+      cheetah: { name: "الفهد", emoji: "🐆", desc: "أسرع حيوان بري في مسافات قصيرة.", youtubeId: "Zz4EdcoBpa0", videoTitle: "معلومات عن الحيوانات البرية — كوكب المرح", watchUrl: "https://www.youtube.com/watch?v=Zz4EdcoBpa0" },
+      wolf: { name: "الذئب", emoji: "🐺", desc: "مفترس ذكي يعيش ويتعاون في قطعان منظمة.", youtubeId: "pEpL-Aexvs8", videoTitle: "معلومات عن الحيوانات البرية — بيت الحروف", watchUrl: "https://www.youtube.com/watch?v=pEpL-Aexvs8" },
+      bear: { name: "الدب", emoji: "🐻", desc: "حيوان ضخم يجمع بين أكل النباتات واللحوم حسب الموسم.", youtubeId: "6hstAHGtKwg", videoTitle: "معلومات عن الحيوانات — منصة راويتي", watchUrl: "https://www.youtube.com/watch?v=6hstAHGtKwg" },
+      fox: { name: "الثعلب", emoji: "🦊", desc: "حيوان مراوغ وذكي يتكيف مع بيئات متنوعة.", youtubeId: "TFsH-MsYvx0", videoTitle: "معلومات عن الحيوانات — منصة راويتي", watchUrl: "https://www.youtube.com/watch?v=TFsH-MsYvx0" },
+      deer: { name: "الغزال", emoji: "🦌", desc: "حيوان رشيق وسريع يتميز بقرونه وحواسه الحادة.", youtubeId: "ewhPh21mbBk", videoTitle: "معلومات عن الحيوانات — قناة لوما", watchUrl: "https://www.youtube.com/watch?v=ewhPh21mbBk" },
+      zebra: { name: "الحمار الوحشي", emoji: "🦓", desc: "يشتهر بأشرطته البيضاء والسوداء في سهول إفريقيا.", youtubeId: "ewhPh21mbBk", videoTitle: "معلومات عن الحيوانات — قناة لوما", watchUrl: "https://www.youtube.com/watch?v=ewhPh21mbBk" },
+      crocodile: { name: "التمساح", emoji: "🐊", desc: "زاحف مفترس يعيش في الأنهار والمستنقعات.", youtubeId: "NCQMmHTRUhU", videoTitle: "معلومات عن الحيوانات — قناة لوما", watchUrl: "https://www.youtube.com/watch?v=NCQMmHTRUhU" },
+      hippo: { name: "فرس النهر", emoji: "🦛", desc: "ثديي مائي ضخم يقضي معظم نهاره في الماء.", youtubeId: "NCQMmHTRUhU", videoTitle: "معلومات عن الحيوانات — قناة لوما", watchUrl: "https://www.youtube.com/watch?v=NCQMmHTRUhU" },
+      rhino: { name: "وحيد القرن", emoji: "🦏", desc: "حيوان ضخم بجلد سميك وقرن أو قرنين على أنفه.", youtubeId: "6hstAHGtKwg", videoTitle: "معلومات عن الحيوانات — منصة راويتي", watchUrl: "https://www.youtube.com/watch?v=6hstAHGtKwg" },
+      kangaroo: { name: "الكنغر", emoji: "🦘", desc: "جرابي أسترالي يقفز لمسافات طويلة ويحمل صغيره في كيس.", youtubeId: "TFsH-MsYvx0", videoTitle: "معلومات عن الحيوانات — منصة راويتي", watchUrl: "https://www.youtube.com/watch?v=TFsH-MsYvx0" },
+      panda: { name: "الباندا", emoji: "🐼", desc: "دب أبيض وأسود يعتمد أساسًا على أكل الخيزران.", youtubeId: "Zz4EdcoBpa0", videoTitle: "معلومات عن الحيوانات — كوكب المرح", watchUrl: "https://www.youtube.com/watch?v=Zz4EdcoBpa0" },
+      monkey: { name: "القرد", emoji: "🐒", desc: "رئيسيات سريعة وذكية تتسلق الأشجار بمهارة.", youtubeId: "pEpL-Aexvs8", videoTitle: "معلومات عن الحيوانات — بيت الحروف", watchUrl: "https://www.youtube.com/watch?v=pEpL-Aexvs8" },
+      ostrich: { name: "النعامة", emoji: "🐦", desc: "أكبر طائر لا يطير، وتتمتع بسرعة جري عالية.", youtubeId: "ewhPh21mbBk", videoTitle: "معلومات عن الحيوانات — قناة لوما", watchUrl: "https://www.youtube.com/watch?v=ewhPh21mbBk" },
+      owl: { name: "البومة", emoji: "🦉", desc: "طائر ليلي يمتلك سمعًا حادًا ورؤية ليلية ممتازة.", youtubeId: "pEpL-Aexvs8", videoTitle: "معلومات عن الحيوانات — بيت الحروف", watchUrl: "https://www.youtube.com/watch?v=pEpL-Aexvs8" },
+      eagle: { name: "النسر / الصقر", emoji: "🦅", desc: "جارح قوي البصر يحلق عاليًا لصيد فرائسه.", youtubeId: "Zz4EdcoBpa0", videoTitle: "معلومات عن الحيوانات — كوكب المرح", watchUrl: "https://www.youtube.com/watch?v=Zz4EdcoBpa0" },
+      camel: { name: "الجمل", emoji: "🐪", desc: "يُلقب بسفينة الصحراء ويخزن الطاقة في سنامه.", youtubeId: "TFsH-MsYvx0", videoTitle: "معلومات عن الحيوانات — منصة راويتي", watchUrl: "https://www.youtube.com/watch?v=TFsH-MsYvx0" },
+      ibex: { name: "الوعل الجبلي (متسلق الصخور)", emoji: "🐐", desc: "يُلقب بمتحدّي الجاذبية! يتسلق المنحدرات الصخرية شبه العمودية وجدران السدود بحوافره القوية بحثًا عن الأملاح المعدنية.", youtubeId: "cOVDV6A-DdA", videoTitle: "الوعل الألبي يتحدى الجاذبية بحثًا عن الأملاح — UltraSawt (عربي)", watchUrl: "https://www.youtube.com/watch?v=cOVDV6A-DdA" },
+      nubian_ibex: { name: "الوعل النوبي", emoji: "🦌", desc: "أمهر متسلقي الجبال في المناطق الصحراوية؛ يتميز بقرون مقوسة ضخمة وحوافر مطاطية تساعده على التوازن فوق الصخور الشاهقة.", youtubeId: "TjRyEDfhLVo", videoTitle: "الوعل النوبي متسلق الجبال المذهل — عالم أطفال العالم (عربي)", watchUrl: "https://www.youtube.com/watch?v=TjRyEDfhLVo" },
+      lemur: { name: "الليمور", emoji: "🐒", desc: "حيوان نادر يعيش في غابات جزيرة مدغشقر، يتميز بذيله الطويل المخطط وعينيه الواسعتين وحركته الرشيقة بين الأشجار.", youtubeId: "v3YHdrN1BWo", videoTitle: "حيوانات نادرة بالعربية: ليمور، مدرع، وشق — مناهل العلم (عربي)", watchUrl: "https://www.youtube.com/watch?v=v3YHdrN1BWo" },
+      armadillo: { name: "المُدرّع", emoji: "🦔", desc: "ثديي فريد يغطي جسمه درع عظمي صلب يحميه من المفترسات، وقد يلتف على نفسه كالكرة عند الخطر.", youtubeId: "v3YHdrN1BWo", videoTitle: "حيوانات نادرة بالعربية: ليمور، مدرع، وشق — مناهل العلم (عربي)", watchUrl: "https://www.youtube.com/watch?v=v3YHdrN1BWo" },
+      marmoset: { name: "المَرمُوس (قرد صغير)", emoji: "🐵", desc: "من أصغر القرود في العالم، يعيش في أعالي الأشجار في أمريكا الجنوبية ويستطيع القفز بين الأغصان بمهارة عالية.", youtubeId: "v3YHdrN1BWo", videoTitle: "حيوانات نادرة بالعربية: ليمور، مدرع، وشق — مناهل العلم (عربي)", watchUrl: "https://www.youtube.com/watch?v=v3YHdrN1BWo" },
+      lynx: { name: "الوَشَق", emoji: "🐱", desc: "سنوري بري نادر يشبه القط الكبير لكنه يمتاز بخصلات شعر سوداء على طرفي أذنيه تساعده في السمع الدقيق.", youtubeId: "v3YHdrN1BWo", videoTitle: "حيوانات نادرة بالعربية: ليمور، مدرع، وشق — مناهل العلم (عربي)", watchUrl: "https://www.youtube.com/watch?v=v3YHdrN1BWo" },
+      civet: { name: "الزَّبادة", emoji: "🦡", desc: "حيوان ليلي نادر يعيش في الغابات الاستوائية، رشيق الحركة ويساعد في نشر بذور الفواكه في الطبيعة.", youtubeId: "v3YHdrN1BWo", videoTitle: "حيوانات نادرة بالعربية: ليمور، مدرع، وشق — مناهل العلم (عربي)", watchUrl: "https://www.youtube.com/watch?v=v3YHdrN1BWo" },
+      mountain_goat: { name: "ماعز الجبل الصخري", emoji: "🐏", desc: "متسلق محترف يعيش في المرتفعات الجبلية الوعرة، يمتلك فراءً أبيض سميكًا يحميه من البرد وحوافر تمنع انزلاقه.", youtubeId: "rtOmfEGHOLA", videoTitle: "ماعز الجبل متسلقو الصخور المذهلون — إبراهيم حمدان (عربي)", watchUrl: "https://www.youtube.com/watch?v=rtOmfEGHOLA" }
+    };
+
+    // توليد المستويات الثلاثة تلقائيًا للحيوانات التي لم تُكتب لها أسئلة مخصصة
+    Object.values(safariAnimals).forEach(a => {
+      if (!a.levels) {
+        a.levels = {
+          beginner: { label: "مبتدئ", questions: [
+            { q: `ما اسم الحيوان الذي نستكشفه الآن؟`, opts: [a.name, "الدلفين", "البطريق"], a: 0 },
+            { q: `أي وصف يطابق ${a.name}؟`, opts: ["يعيش في أعماق الفضاء", a.desc, "ينمو تحت الأرض كالنبات"], a: 1 },
+            { q: `هل يُعدّ ${a.name} جزءًا من رحلة السفاري التعليمية؟`, opts: ["نعم بالتأكيد", "لا، هو آلة موسيقية", "فقط في الشتاء"], a: 0 }
+          ]},
+          intermediate: { label: "متوسط", questions: [
+            { q: `ما الهدف من مشاهدة فيديو ${a.name} الناطق بالعربية قبل بدء التحدي؟`, opts: ["تخطي الأسئلة", "اكتساب معلومات تساعد في الإجابة", "إغلاق التطبيق"], a: 1 },
+            { q: `في أي فئة تصنّف ${a.name} ضمن هذا النشاط؟`, opts: ["كائن حي في الحياة البرية", "مركبة فضائية", "أداة هندسية"], a: 0 },
+            { q: `كيف تحافظ على فرصتك في نيل نجمة كاملة مع ${a.name}؟`, opts: ["التخمين العشوائي", "التركيز والإجابة من المحاولة الأولى", "ترك السؤال للأخير"], a: 1 }
+          ]},
+          advanced: { label: "متقدم", questions: [
+            { q: `ما شرط الحصول على نجمة كاملة في مستوى ${a.name}؟`, opts: ["الإجابة الصحيحة من المحاولة الأولى للأسئلة الثلاثة", "الإجابة من المحاولة الثالثة", "النجاح في سؤال واحد"], a: 0 },
+            { q: "ماذا يُحتسب إذا أجبت عن سؤال من المحاولة الثانية دون تركه للأخير؟", opts: ["نجمتان", "نصف نجمة", "ثلاث نجوم"], a: 1 },
+            { q: "ماذا يُحتسب إذا تركت الإجابة الصحيحة للمحاولة الأخيرة؟", opts: ["نجمة كاملة", "بدون نجمة (0)", "نصف نجمة"], a: 1 }
+          ]}
+        };
+      }
+    });
+
+    // ================== بيانات رحلة في بلادي — تونس ==================
+    const tunisiaPlaces = [
+      { id: "carthage", emoji: "🏛️", name: "قرطاج التاريخية", region: "تونس الكبرى", fact: "تُعد قرطاج من أعرق الحضارات المتوسطية، وأُسست على سواحل تونس على يد الفينيقيين بقيادة عليسة.",
+        questions: [
+          { q: "من أسس مدينة قرطاج التاريخية؟", opts: ["الفينيقيون بقيادة عليسة", "الفايكنغ", "الإغريق في أثينا"], a: 0 },
+          { q: "أين تقع قرطاج؟", opts: ["في شمال تونس (تونس الكبرى)", "في أقصى الجنوب الصحراوي", "في وسط أوروبا"], a: 0 },
+          { q: "ما الذي اشتهرت به قرطاج؟", opts: ["التجارة البحرية والملاحة", "صناعة السفن الفضائية", "الزراعة القطبية"], a: 0 }
+        ]
+      },
+      { id: "eljem", emoji: "🏟️", name: "قصر الجم", region: "المهدية", fact: "يضم قصر الجم مدرجًا رومانيًا ضخمًا يُعد من أكبر المدرجات الأثرية في العالم وإفريقيا.",
+        questions: [
+          { q: "إلى أي عصر يعود مدرج قصر الجم؟", opts: ["العصر الروماني", "العصر الحديث", "العصر الجليدي"], a: 0 },
+          { q: "في أي ولاية يقع قصر الجم؟", opts: ["المهدية", "جندوبة", "تطاوين"], a: 0 },
+          { q: "بماذا يُصنف مدرج الجم؟", opts: ["موقع تراث عالمي", "مطار دولي", "ميناء بحري"], a: 0 }
+        ]
+      },
+      { id: "sfax_medina", emoji: "🏰", name: "المدينة العتيقة بصفاقس", region: "صفاقس", fact: "تتميز المدينة العتيقة بصفاقس بأسوارها الحصينة وأبوابها التاريخية مثل باب الديوان وباب الجبلي.",
+        questions: [
+          { q: "ما الذي يحيط بالمدينة العتيقة بصفاقس؟", opts: ["أسوار حصينة وأبواب تاريخية", "جبال ثلجية", "غابات استوائية"], a: 0 },
+          { q: "من أشهر أبواب المدينة العتيقة بصفاقس؟", opts: ["باب الديوان", "باب الخلق", "باب البحرين"], a: 0 },
+          { q: "بماذا تشتهر جهة صفاقس زراعيًا؟", opts: ["الزيتون وإنتاج زيت الزيتون", "الأرز", "الموز الاستوائي"], a: 0 }
+        ]
+      },
+      { id: "mahres", emoji: "🌊", name: "المحرس", region: "صفاقس", fact: "مدينة ساحلية جميلة بولاية صفاقس، تشتهر بشاطئها ومهرجانها الدولي للفنون التشكيلية.",
+        questions: [
+          { q: "في أي ولاية تقع مدينة المحرس؟", opts: ["صفاقس", "بنزرت", "قابس"], a: 0 },
+          { q: "بماذا تشتهر مدينة المحرس ثقافيًا؟", opts: ["مهرجان الفنون التشكيلية", "سباق التزلج على الجليد", "مهرجان الثلوج"], a: 0 },
+          { q: "على أي بحر تطل مدينة المحرس؟", opts: ["البحر الأبيض المتوسط", "البحر الأحمر", "المحيط الهادئ"], a: 0 }
+        ]
+      },
+      { id: "matmata", emoji: "🏜️", name: "مطماطة", region: "قابس", fact: "تشتهر مطماطة بمساكنها المحفورة تحت الأرض (البيوت الغار) التي تحمي السكان من حرارة الصيف وبرد الشتاء.",
+        questions: [
+          { q: "ما الذي يميز مساكن مطماطة؟", opts: ["حفرها تحت الأرض", "بناؤها فوق الماء", "صناعتها من الجليد"], a: 0 },
+          { q: "في أي جهة من تونس تقع مطماطة؟", opts: ["الجنوب (ولاية قابس)", "أقصى الشمال", "الساحل الشرقي الأوسط"], a: 0 },
+          { q: "ما الفائدة المناخية لمساكن مطماطة؟", opts: ["الاعتدال الحراري صيفًا وشتاءً", "جلب الثلوج", "توليد الأمواج"], a: 0 }
+        ]
+      },
+      { id: "djerba", emoji: "🏝️", name: "جزيرة جربة", region: "مدنين", fact: "تُلقب جربة بجزيرة الأحلام، وتشتهر بهندستها المعمارية البيضاء وأسواقها وحرفها التقليدية.",
+        questions: [
+          { q: "بماذا تُلقب جزيرة جربة؟", opts: ["جزيرة الأحلام", "جزيرة الجليد", "جزيرة النيران"], a: 0 },
+          { q: "إلى أي ولاية تتبع جربة؟", opts: ["مدنين", "الكاف", "سليانة"], a: 0 },
+          { q: "ما اللون الغالب على مباني جربة التقليدية؟", opts: ["الأبيض", "الأسود", "البنفسجي"], a: 0 }
+        ]
+      }
+    ];
+
+    // ================== الحالة والتخزين ==================
+    let safariPlayer = null, currentAnimalId = null, currentLevelKey = null, currentQIndex = 0, currentAttempts = 1;
+    let levelAttemptsHistory = [];
+    const safariProgress = JSON.parse(localStorage.getItem("safariProgress_v28") || "{}");
+    const tunisiaProgress = JSON.parse(localStorage.getItem("tunisiaProgress_v1") || "{}");
+
+    // ================== تحديث عداد النجوم العام الموحد ==================
+    function updateAllStars() {
+      const safariTotal = Object.values(safariProgress).reduce((sum, val) => sum + Number(val || 0), 0);
+      const tunisiaTotal = Object.values(tunisiaProgress).reduce((sum, val) => sum + Number(val || 0), 0);
+      const grandTotal = safariTotal + tunisiaTotal;
+
+      document.getElementById("safariTotalStars").textContent = `⭐ ${safariTotal}`;
+      document.getElementById("tunisiaTotalStars").textContent = `⭐ ${tunisiaTotal}`;
+      const gPill = document.getElementById("globalStarsPill"); if (gPill) gPill.textContent = `⭐ ${grandTotal} نجمة`;
+      document.querySelectorAll(".ext-stars-badge").forEach(el => el.textContent = `⭐ السفاري وتونس: ${grandTotal}`);
+    }
+
+    // ================== دوال رحلة في السفاري ==================
+    function buildAnimalsListGrid() {
+      const wrap = document.getElementById("safariAnimalsListGrid");
+      wrap.innerHTML = "";
+      Object.entries(safariAnimals).forEach(([key, a]) => {
+        const btn = document.createElement("button");
+        btn.className = "list-btn";
+        btn.textContent = `${a.emoji} ${a.name}`;
+        btn.onclick = () => openSafariAnimal(key);
+        wrap.appendChild(btn);
+      });
+    }
+    function openSafariModal() {
+      buildAnimalsListGrid();
+      document.getElementById("safariModal").classList.add("open");
+      updateAllStars();
+      showSafariScreen("safariStepCharacter");
+    }
+    function stopSafariVideo() {
+      const iframe = document.getElementById("safariAnimalIframe");
+      if (iframe) iframe.src = "";
+    }
+    function closeSafariModal() {
+      stopSafariVideo();
+      document.getElementById("safariModal").classList.remove("open");
+    }
+    function returnToSafariMap() {
+      stopSafariVideo();
+      showSafariScreen("safariStepMap");
+    }
+    function showSafariScreen(id) {
+      document.querySelectorAll(".safari-screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+    function selectSafariCharacter(name, emoji) {
+      safariPlayer = { name, emoji };
+      document.getElementById("safariPlayerBadge").textContent = `المغامر: ${emoji} ${name}`;
+      showSafariScreen("safariStepMap");
+    }
+    function openSafariAnimal(animalId) {
+      currentAnimalId = animalId;
+      const animal = safariAnimals[animalId];
+      document.getElementById("safariAnimalTitle").textContent = `${animal.emoji} ${animal.name}`;
+      document.getElementById("safariAnimalDesc").textContent = animal.desc;
+      document.getElementById("safariAnimalIframe").src = `https://www.youtube-nocookie.com/embed/${animal.youtubeId}?rel=0`;
+      document.getElementById("safariVideoSourceLabel").textContent = `المصدر: ${animal.videoTitle}`;
+      document.getElementById("safariVideoWatchLink").href = animal.watchUrl;
+
+      const grid = document.getElementById("safariLevelsGrid");
+      grid.innerHTML = "";
+      ["beginner", "intermediate", "advanced"].forEach(lvlKey => {
+        const earned = safariProgress[`${animalId}_${lvlKey}`] || 0;
+        const starText = earned === 1 ? "⭐ نجمة كاملة" : earned === 0.5 ? "✨ نصف نجمة" : "☆ 0 نجمة";
+        const card = document.createElement("div");
+        card.className = "level-card";
+        card.innerHTML = `<strong>${animal.levels[lvlKey].label}</strong><small>${starText}</small>`;
+        card.onclick = () => startSafariLevel(lvlKey);
+        grid.appendChild(card);
+      });
+      showSafariScreen("safariStepAnimal");
+    }
+    function startSafariLevel(lvlKey) {
+      stopSafariVideo();
+      currentLevelKey = lvlKey; currentQIndex = 0; levelAttemptsHistory = [];
+      renderSafariQuestion();
+      showSafariScreen("safariStepQuiz");
+    }
+    function renderSafariQuestion() {
+      const animal = safariAnimals[currentAnimalId];
+      const level = animal.levels[currentLevelKey];
+      const item = level.questions[currentQIndex];
+      currentAttempts = 1;
+      document.getElementById("safariQuizMeta").textContent = `${animal.name} • ${level.label} • سؤال ${currentQIndex + 1} / 3`;
+      document.getElementById("safariAttemptBadge").textContent = `المحاولة: ${currentAttempts}`;
+      document.getElementById("safariQuizQuestion").textContent = item.q;
+      document.getElementById("safariQuizFeedback").textContent = "";
+      const optsWrap = document.getElementById("safariQuizOptions");
+      optsWrap.innerHTML = "";
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = optText;
+        btn.onclick = () => handleSafariAnswer(btn, idx, item.a);
+        optsWrap.appendChild(btn);
+      });
+    }
+    function handleSafariAnswer(btn, chosenIdx, correctIdx) {
+      const feedback = document.getElementById("safariQuizFeedback");
+      const allBtns = document.querySelectorAll("#safariQuizOptions .option-btn");
+      if (chosenIdx === correctIdx) {
+        btn.classList.add("correct");
+        allBtns.forEach(b => b.disabled = true);
+        levelAttemptsHistory.push(currentAttempts);
+        feedback.textContent = currentAttempts === 1
+          ? "✅ إجابة صحيحة من المحاولة الأولى!"
+          : currentAttempts === 2
+            ? "✔️ إجابة صحيحة من المحاولة الثانية (تحسب نصف نجمة)."
+            : "ℹ️ وصلت للإجابة الصحيحة في المحاولة الأخيرة (بدون نجمة).";
+        setTimeout(() => {
+          currentQIndex++;
+          if (currentQIndex < 3) renderSafariQuestion(); else finishSafariLevel();
+        }, 850);
+      } else {
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        currentAttempts++;
+        document.getElementById("safariAttemptBadge").textContent = `المحاولة: ${Math.min(currentAttempts, 3)}`;
+        feedback.textContent = "❌ ليست الإجابة الصحيحة، حاول مرة أخرى.";
+      }
+    }
+    function calculateSafariLevelStars(arr) {
+      if (arr.every(a => a === 1)) return 1;
+      if (arr.some(a => a >= 3)) return 0;
+      return 0.5;
+    }
+    function finishSafariLevel() {
+      const earned = calculateSafariLevelStars(levelAttemptsHistory);
+      const key = `${currentAnimalId}_${currentLevelKey}`;
+      if (earned > (safariProgress[key] || 0)) {
+        safariProgress[key] = earned;
+        localStorage.setItem("safariProgress_v28", JSON.stringify(safariProgress));
+      }
+      updateAllStars();
+      const box = document.getElementById("safariResultBox");
+      let title = "بدون نجمة في هذا المستوى";
+      let msg = "حاول من جديد وأجب عن الأسئلة الثلاثة مباشرة من المحاولة الأولى للحصول على نجمة كاملة.";
+      if (earned === 1) { title = "⭐ أحسنت! نجمة كاملة"; msg = "أجبت عن الأسئلة الثلاثة إجابة صحيحة مباشرة من المحاولة الأولى."; }
+      else if (earned === 0.5) { title = "✨ نصف نجمة"; msg = "أجبت عن بعض الأسئلة من المحاولة الثانية. أعد المحاولة مباشرة لكسب النجمة الكاملة!"; }
+      box.innerHTML = `<h3>${title}</h3><p>${msg}</p>`;
+      showSafariScreen("safariStepResult");
+    }
+
+    // ================== دوال رحلة في بلادي — تونس ==================
+    let currentTunisiaPlace = null, tunisiaQIndex = 0, tunisiaCorrectCount = 0;
+
+    function openTunisiaModal() {
+      const grid = document.getElementById("tunisiaPlacesGrid");
+      grid.innerHTML = "";
+      tunisiaPlaces.forEach(p => {
+        const earned = tunisiaProgress[p.id] || 0;
+        const card = document.createElement("div");
+        card.className = "tunisia-place-card";
+        card.innerHTML = `<div style="font-size:1.8rem">${p.emoji}</div><h4>${p.name}</h4><small>${p.region} • ${earned ? "⭐ مكتمل" : "☆ لم يُكتمل بعد"}</small>`;
+        card.onclick = () => startTunisiaPlace(p);
+        grid.appendChild(card);
+      });
+      document.getElementById("tunisiaModal").classList.add("open");
+      updateAllStars();
+      showTunisiaScreen("tunisiaStepMap");
+    }
+    function closeTunisiaModal() {
+      document.getElementById("tunisiaModal").classList.remove("open");
+    }
+    function showTunisiaScreen(id) {
+      document.querySelectorAll(".tunisia-screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+    function startTunisiaPlace(place) {
+      currentTunisiaPlace = place; tunisiaQIndex = 0; tunisiaCorrectCount = 0;
+      renderTunisiaQuestion();
+      showTunisiaScreen("tunisiaStepQuiz");
+    }
+    function renderTunisiaQuestion() {
+      const qObj = currentTunisiaPlace.questions[tunisiaQIndex];
+      document.getElementById("tunisiaQuizMeta").textContent = `${currentTunisiaPlace.name} • سؤال ${tunisiaQIndex + 1} / ${currentTunisiaPlace.questions.length}`;
+      document.getElementById("tunisiaScoreBadge").textContent = `الإجابات الصحيحة: ${tunisiaCorrectCount}`;
+      document.getElementById("tunisiaPlaceFact").textContent = `💡 معلومة: ${currentTunisiaPlace.fact}`;
+      document.getElementById("tunisiaQuizQuestion").textContent = qObj.q;
+      document.getElementById("tunisiaQuizFeedback").textContent = "";
+      const opts = document.getElementById("tunisiaQuizOptions");
+      opts.innerHTML = "";
+      qObj.opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = optText;
+        btn.onclick = () => {
+          const allBtns = document.querySelectorAll("#tunisiaQuizOptions .option-btn");
+          allBtns.forEach(b => b.disabled = true);
+          if (idx === qObj.a) {
+            btn.classList.add("correct");
+            tunisiaCorrectCount++;
+            document.getElementById("tunisiaQuizFeedback").textContent = "✅ أحسنت! إجابة صحيحة.";
+          } else {
+            btn.classList.add("wrong");
+            allBtns[qObj.a].classList.add("correct");
+            document.getElementById("tunisiaQuizFeedback").textContent = "❌ إجابة غير صحيحة.";
+          }
+          setTimeout(() => {
+            tunisiaQIndex++;
+            if (tunisiaQIndex < currentTunisiaPlace.questions.length) renderTunisiaQuestion();
+            else finishTunisiaPlace();
+          }, 900);
+        };
+        opts.appendChild(btn);
+      });
+    }
+    function finishTunisiaPlace() {
+      const total = currentTunisiaPlace.questions.length;
+      const earned = tunisiaCorrectCount === total ? 1 : (tunisiaCorrectCount >= 2 ? 0.5 : 0);
+      if (earned > (tunisiaProgress[currentTunisiaPlace.id] || 0)) {
+        tunisiaProgress[currentTunisiaPlace.id] = earned;
+        localStorage.setItem("tunisiaProgress_v1", JSON.stringify(tunisiaProgress));
+      }
+      updateAllStars();
+      document.getElementById("tunisiaResultBox").innerHTML =
+        `<h3>${earned === 1 ? "⭐ أحسنت! نجمة كاملة" : earned === 0.5 ? "✨ نصف نجمة" : "حاول مجددًا"}</h3>
+         <p>أجبت بشكل صحيح عن ${tunisiaCorrectCount} من أصل ${total} أسئلة حول ${currentTunisiaPlace.name}.</p>`;
+      showTunisiaScreen("tunisiaStepResult");
+    }
+
+    updateAllStars();
+  
+})();
 </script>
 </body>
 </html>
